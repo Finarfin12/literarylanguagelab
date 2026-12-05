@@ -9,16 +9,11 @@ import { LEARNING_ROOMS, homeShortcuts } from "@/lib/rooms";
 import WotdCard from "@/components/wotd/WotdCard";
 import { getNextStep, isBeginnerHome } from "@/lib/next-step";
 import { neighborLevels } from "@/lib/cefr";
-import { loadLevelContext } from "@/lib/skill-evidence";
-import { canTakeLevelTest, levelUpReadiness } from "@/lib/levels";
+import { loadLevelUpTarget } from "@/lib/level-up-target";
+import { loadLearningPath } from "@/lib/learning-path-server";
 import { toolsForGoal } from "@/lib/menu-config";
 import Kala from "@/components/illustrations/Kala";
-import { getCourseAccess } from "@/lib/course-access";
-import { getStudyAccess } from "@/lib/study-access";
-import { loadCompletedLessons, loadStudyIndex } from "@/lib/study-server";
-import { suggestedLesson } from "@/lib/study";
-import { loadUnitProgress, loadUnits } from "@/lib/course-server";
-import { suggestNextUnit } from "@/lib/course";
+
 import { GOAL_LABELS, isLearningGoal, type LearningGoal } from "@/lib/learning-goals";
 
 type RecentSession = {
@@ -64,20 +59,6 @@ async function loadPersonalization(supabase: Awaited<ReturnType<typeof createCli
   return { goal, cefr, levelTexts: error ? [] : ((data || []) as LevelTextCandidate[]) };
 }
 
-// Level berikutnya jika syarat naik level terpenuhi dan tes boleh diambil (migrasi 0008); selain itu null.
-async function loadLevelUpTarget(supabase: Awaited<ReturnType<typeof createClient>>, userId: string | undefined): Promise<string | null> {
-  if (!userId) return null;
-  try {
-    const ctx = await loadLevelContext(supabase, userId);
-    if (!ctx.schemaReady || !ctx.level) return null;
-    const readiness = levelUpReadiness(ctx.evidence, ctx.level, ctx.vocab, ctx.rules);
-    const cooldown = canTakeLevelTest(ctx.lastTestAt, new Date(), ctx.rules.test.cooldownDays);
-    return readiness.ready && cooldown.allowed ? readiness.target : null;
-  } catch {
-    return null;
-  }
-}
-
 // Fase 15: topik grammar yang jadwal reviewnya sudah lewat (tabel grammar_progress, migrasi 0012). Sebelum migrasi: null.
 async function loadGrammarDue(
   supabase: Awaited<ReturnType<typeof createClient>>,
@@ -95,52 +76,6 @@ async function loadGrammarDue(
     if (error || !data || data.length === 0) return null;
     const { data: topic } = await supabase.from("grammar_topics").select("title").eq("slug", data[0].topic_slug).maybeSingle();
     return { count: data.length, slug: data[0].topic_slug as string, title: (topic?.title as string | undefined) ?? "Grammar" };
-  } catch {
-    return null;
-  }
-}
-
-// Fase 16: unit Kursus Dasar yang disarankan; null bila kursus belum boleh tampil (flag mati, bukan admin) atau tabelnya belum ada.
-// Fase 21: completedUnits (undefined bila kursus tidak tampil) dipakai untuk mengenali pemula baru.
-async function loadCourseSuggestion(
-  supabase: Awaited<ReturnType<typeof createClient>>,
-  userId: string | undefined,
-  cefr: string | null
-): Promise<{ suggestion: { title: string; href: string; started: boolean } | null; completedUnits: number | undefined }> {
-  const none = { suggestion: null, completedUnits: undefined };
-  if (!userId) return none;
-  try {
-    const access = await getCourseAccess(supabase, userId);
-    if (!access.visible) return none;
-    const [{ available, units }, progress] = await Promise.all([loadUnits(supabase), loadUnitProgress(supabase, userId)]);
-    if (!available) return none;
-    const completedUnits = progress.filter((p) => p.completed_at).length;
-    const unit = suggestNextUnit(units, progress, cefr);
-    if (!unit) return { suggestion: null, completedUnits };
-    return {
-      suggestion: { title: unit.title, href: `/kursus/${unit.slug}`, started: (progress.find((p) => p.unit_slug === unit.slug)?.step_index ?? 0) > 0 },
-      completedUnits,
-    };
-  } catch {
-    return none;
-  }
-}
-
-// v6: pelajaran Modul Belajar yang disarankan; null bila modul belum boleh tampil (flag mati, bukan admin) atau tabelnya belum ada.
-async function loadStudySuggestion(
-  supabase: Awaited<ReturnType<typeof createClient>>,
-  userId: string | undefined
-): Promise<{ title: string; href: string; started: boolean } | null> {
-  if (!userId) return null;
-  try {
-    const access = await getStudyAccess(supabase, userId);
-    if (!access.visible) return null;
-    const [index, completed] = await Promise.all([loadStudyIndex(supabase), loadCompletedLessons(supabase, userId)]);
-    if (!index.available) return null;
-    const lesson = suggestedLesson(index.subjects, index.lessons, completed);
-    if (!lesson) return null;
-    const started = index.lessons.some((l) => l.subject_slug === lesson.subject_slug && completed.has(l.slug));
-    return { title: lesson.title, href: `/modul/${lesson.subject_slug}/${lesson.slug}`, started };
   } catch {
     return null;
   }
@@ -240,10 +175,12 @@ export default async function DashboardPage() {
     : null;
 
   const openReading = continueReading.find((t) => t.progress === null || t.progress < 100) ?? null;
-  const [{ suggestion: courseUnit, completedUnits }, studyLesson] = await Promise.all([
-    loadCourseSuggestion(supabase, user?.id, personal.cefr),
-    loadStudySuggestion(supabase, user?.id),
-  ]);
+  // Saran kursus dan modul berasal dari Peta Belajar yang sama (modul "Sekarang"), supaya Beranda dan Peta selalu searah.
+  const loaded = await loadLearningPath(supabase, user?.id, { cefr: personal.cefr, levelUpTarget });
+  const pathNow = loaded.path.summary.current;
+  const courseUnit = pathNow?.kind === "unit" ? { title: pathNow.title, href: pathNow.continueHref, started: pathNow.started } : null;
+  const studyLesson = pathNow?.kind === "subject" ? { title: pathNow.title, href: pathNow.continueHref, started: pathNow.started } : null;
+  const completedUnits = loaded.completedUnits;
   // v6 (K5): level A2 ke bawah atau belum ada level melihat Beranda pemula: satu kartu Langkah berikutnya, paling banyak dua
   // kartu sekunder, sisanya di "Jelajahi lainnya". B1 ke atas melihat Beranda lama dengan Langkah berikutnya di atas.
   const beginnerHome = isBeginnerHome(personal.cefr);

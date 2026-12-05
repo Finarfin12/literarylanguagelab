@@ -27,7 +27,7 @@ export default async function KursusPage() {
             icon={<GraduationCap className="w-8 h-8" aria-hidden="true" />}
             title="Segera hadir"
             description="Kursus Dasar sedang disiapkan. Sementara itu, mulai dari Grammar Dasar, Kosakata Inti, dan bacaan berjenjang di Ruang I."
-            action={<ButtonLink href="/ruang/belajar-dasar" variant="secondary">Buka Ruang I</ButtonLink>}
+            action={<ButtonLink href="/ruang/belajar-dasar?semua=1" variant="secondary">Buka Ruang I</ButtonLink>}
           />
         </Card>
       </AnimatedPage>

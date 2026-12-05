@@ -47,8 +47,9 @@ export default function Kala({ pose, size = 120, label, className = "" }: KalaPr
       role={label ? "img" : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
-      style={{ width: size, height: size }}
-      className={`inline-block shrink-0 align-middle [&>svg]:block [&>svg]:h-full [&>svg]:w-full dark:rounded-[28px] dark:bg-[#EDE6D6] dark:p-[5%] ${className}`}
+      // Padding medali dalam piksel (bukan persen: persen padding mengikuti lebar induk, bukan lebar Kala)
+      style={{ width: size, height: size, ["--kala-pad" as string]: `${Math.round(size * 0.06)}px` }}
+      className={`inline-block shrink-0 align-middle [&>svg]:block [&>svg]:h-full [&>svg]:w-full dark:rounded-[28px] dark:bg-[#EDE6D6] dark:p-[var(--kala-pad)] ${className}`}
       // Isi berasal dari berkas SVG milik repo ini (bukan masukan pengguna).
       dangerouslySetInnerHTML={{ __html: KALA_SVG[pose] }}
     />

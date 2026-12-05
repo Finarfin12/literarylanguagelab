@@ -50,14 +50,17 @@ export function ButtonLink({
   variant = "primary",
   className,
   children,
+  tour,
 }: {
   href: string;
   variant?: ButtonVariant;
   className?: string;
   children: React.ReactNode;
+  /** Penanda sorotan tutorial (data-tour). */
+  tour?: string;
 }) {
   return (
-    <Link href={href} className={buttonClasses(variant, className)}>
+    <Link href={href} className={buttonClasses(variant, className)} data-tour={tour}>
       {children}
     </Link>
   );

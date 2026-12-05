@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import AnimatedPage from "@/components/AnimatedPage";
 import { Badge, Eyebrow } from "@/components/ui/primitives";
@@ -14,10 +14,12 @@ export function generateStaticParams() {
   return ROOMS.map((r) => ({ slug: r.slug }));
 }
 
-export default async function RoomPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function RoomPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ semua?: string }> }) {
   const { slug } = await params;
   const room = getRoom(slug);
   if (!room) notFound();
+  // v6: Ruang I digantikan Peta Belajar. Daftar alat lamanya tetap ada lewat ?semua=1 (tautan di Peta, Sidebar → Lainnya, dan Menu).
+  if (slug === "belajar-dasar" && !(await searchParams).semua) redirect("/belajar");
 
   const goal = await loadLearningGoal();
   const { supabase, user } = await getRequestUser();
