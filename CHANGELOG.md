@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0] - v6 PR admin-mcp, menunggu review
+
+### Ditambahkan
+- Admin MCP: POST /api/mcp (Streamable HTTP), token pribadi ber-hash (kedaluwarsa, cabut, terakhir dipakai), 29 alat konten/AI/pengguna, audit admin_mcp_audit, batas laju, cek Origin, halaman /admin/mcp dengan contoh konfigurasi.
+- Penyedia AI: preset (diverifikasi dari dokumentasi resmi), uji dan ambil model otomatis, kemampuan/harga otomatis, Sinkronkan model, routing massal, uji fitur, cadangan naik jadi utama bila utama nonaktif.
+- OpenRouter OAuth PKCE. Migrasi 0033_admin_mcp.sql (hanya ditulis).
+
+### Diubah
+- GROQ_VISION_MODEL dihapus: OCR memakai rutenya atau model vision aktif pertama.
+- ProviderError tanpa parameter property (agar tes jalan di Node strip-only); /api/mcp dikecualikan dari sesi di proxy.ts.
+
 ## [0.4.0] - v6 PR A4, menunggu review
 
 ### Ditambahkan

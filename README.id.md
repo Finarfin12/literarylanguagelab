@@ -1,5 +1,13 @@
 # Literary Language Lab
 
+## Versi 0.5.0: MCP admin dan penyedia AI tanpa hardcode
+
+**MCP admin.** Admin bisa mengelola aplikasi lewat klien AI (Claude Desktop, Claude Code, Codex) melalui MCP (Streamable HTTP, JSON-RPC 2.0) di `POST /api/mcp`. Di **Admin > MCP** admin membuat token akses pribadi (tampil sekali, hanya hash SHA-256 yang disimpan, berlaku 7 hari sampai 1 tahun, bisa dicabut, ada waktu terakhir dipakai) dan menyalin konfigurasi klien yang siap pakai. Alat mencakup konten (pelajaran, unit, grammar, teks, idiom kurasi, kosakata inti), AI (provider, model, sinkron model, routing fitur, ringkasan pemakaian), dan pengguna/data. Aturan keamanan: tidak ada alat yang bisa membaca atau menulis API key, tidak ada hapus akun, hapus berarti draf/arsip kecuali `delete_text` dengan `confirm: true`, setiap panggilan diaudit (100 terakhir tampil di halaman dan tersimpan di `admin_mcp_audit`), ada batas laju per token, dan token non-admin ditolak 403.
+
+**Penyedia AI tanpa hardcode.** Menambah provider cukup memilih preset (OpenAI, Anthropic, Gemini, OpenRouter, Groq, Mistral, DeepSeek, Together, Ollama, LM Studio, atau kustom) dan mengisi API key. Setelah disimpan, koneksi diuji dan daftar model diambil otomatis; kemampuan (teks, vision, tools, suara, embedding) dan harga diisi dari metadata provider bila ada (OpenRouter, Mistral, Together) atau ditebak dari nama model, dan bisa diubah. "Sinkronkan model" menandai model yang hilang di provider sebagai nonaktif (rute jatuh ke model cadangan, dengan peringatan). Routing hanya menawarkan model aktif yang punya kemampuan yang dibutuhkan, punya aksi massal per kemampuan atau grup, dan tiap fitur bisa diuji. Model vision yang tertanam di `lib/ai/resolve.ts` sudah dihapus: OCR memakai rutenya atau model vision aktif pertama, bila tidak ada admin melihat galat yang jelas. **OpenRouter** bisa dihubungkan lewat OAuth PKCE tanpa menyalin API key.
+
+Migrasi `0033_admin_mcp.sql` menambah tabel token dan audit (hanya ditulis; pasang manual).
+
 ## Versi 0.4.0: percakapan dengan Kala
 
 Tanya Kala membuka tab Ngobrol, dengan delapan alat lama tetap di tab Alat analisis. Tutor mengikuti level CEFR akun dan konteks dari pelajaran, bacaan, atau kata. Ada empat contoh pertanyaan, Markdown aman, salin jawaban, dan Berhenti. Pose Kala berubah mengikuti keadaan; gerak mengikuti reduced-motion, pengaturan tampilan, dan visibilitas tab.
@@ -230,6 +238,24 @@ Pastikan Anda memiliki Node.js terinstal di sistem Anda.
    ```
 
 ---
+
+## MCP Admin
+
+Endpoint: `POST /api/mcp` (Streamable HTTP, JSON-RPC 2.0; `GET` dijawab 405). Buat token di **Admin > MCP**, lalu:
+
+```bash
+# Claude Code
+claude mcp add --transport http lll-admin https://HOST-ANDA/api/mcp --header "Authorization: Bearer lllmcp_TOKEN_ANDA"
+```
+
+```toml
+# Codex: ~/.codex/config.toml (set dulu LLL_MCP_TOKEN)
+[mcp_servers.lll-admin]
+url = "https://HOST-ANDA/api/mcp"
+bearer_token_env_var = "LLL_MCP_TOKEN"
+```
+
+Claude Desktop tersambung lewat jembatan `mcp-remote`; JSON lengkapnya ada di halaman. Butuh `SUPABASE_SERVICE_ROLE_KEY` di server dan migrasi `0033_admin_mcp.sql`. Daftar alat sama dengan bagian MCP di README.md.
 
 ## Keamanan & Performa
 

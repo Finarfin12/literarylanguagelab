@@ -7,9 +7,9 @@ import { getAIConfig } from "@/lib/ai-config";
 import { getServiceClient } from "./admin-client";
 import { decryptSecret } from "./crypto";
 import { getFeature } from "./features";
+import { firstVisionModel, NO_VISION_MODEL_MESSAGE, pickRouteTargets } from "./routing-rules";
 
 const GROQ_BASE_URL = "https://api.groq.com/openai/v1";
-const GROQ_VISION_MODEL = "qwen/qwen3.8-27b";
 const CACHE_TTL_MS = 60 * 1000;
 
 // Hanya env berpola *_API_KEY yang boleh dibaca sebagai key provider bawaan.
@@ -98,9 +98,37 @@ function toResolvedModel(row: ModelRow | null): ResolvedModel | undefined {
   };
 }
 
+/** Model vision pertama yang aktif di registry (tanpa nama model di kode). */
+async function findRegistryVisionModel(): Promise<ResolvedModel | undefined> {
+  const supabase = getServiceClient();
+  if (!supabase) return undefined;
+  try {
+    const { data } = await supabase
+      .from("ai_models")
+      .select(MODEL_SELECT)
+      .eq("is_active", true)
+      .contains("capabilities", ["vision"])
+      .order("created_at", { ascending: true });
+    const rows = (data || []) as unknown as ModelRow[];
+    const resolved = rows
+      .map((row) => ({ row, model: toResolvedModel(row) }))
+      .filter((r): r is { row: ModelRow; model: ResolvedModel } => !!r.model)
+      .map((r) => ({ id: r.row.id, capabilities: r.row.capabilities || [], available: true, model: r.model }));
+    return firstVisionModel(resolved)?.model;
+  } catch {
+    return undefined;
+  }
+}
+
 async function legacyResolve(featureKey: string): Promise<ResolvedFeature> {
-  const config = await getAIConfig("tools");
   const needsVision = getFeature(featureKey)?.requires === "vision";
+  if (needsVision) {
+    // P5: tidak ada model vision bawaan di kode. Pakai model vision aktif pertama; bila tidak ada, galat yang jelas untuk admin.
+    const vision = await findRegistryVisionModel();
+    if (!vision) throw new Error(NO_VISION_MODEL_MESSAGE);
+    return { primary: vision, mcpServerIds: [], source: "registry" };
+  }
+  const config = await getAIConfig("tools");
   return {
     primary: {
       providerId: null,
@@ -109,8 +137,8 @@ async function legacyResolve(featureKey: string): Promise<ResolvedFeature> {
       apiKey: process.env.GROQ_API_KEY || null,
       allowPrivateNetwork: false,
       trusted: true,
-      model: needsVision ? GROQ_VISION_MODEL : config.model,
-      capabilities: needsVision ? ["text", "vision"] : ["text"],
+      model: config.model,
+      capabilities: ["text"],
       defaultTemperature: config.temperature,
       defaultMaxTokens: config.max_tokens,
     },
@@ -142,11 +170,12 @@ export async function resolveFeature(featureKey: string): Promise<ResolvedFeatur
         .maybeSingle();
 
       const row = data as unknown as RouteRow | null;
-      const primary = !error ? toResolvedModel(row?.model ?? null) : undefined;
-      if (row && primary) {
+      // Model utama nonaktif/hilang dari provider -> model cadangan naik jadi utama (P2), bukan langsung ke konfigurasi lama.
+      const picked = !error ? pickRouteTargets(toResolvedModel(row?.model ?? null), toResolvedModel(row?.fallback ?? null)) : null;
+      if (row && picked) {
         value = {
-          primary,
-          fallback: toResolvedModel(row.fallback),
+          primary: picked.primary,
+          fallback: picked.fallback,
           temperature: row.temperature,
           maxTokens: row.max_tokens,
           mcpServerIds: row.mcp_server_ids || [],
