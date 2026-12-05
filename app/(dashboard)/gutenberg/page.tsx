@@ -5,6 +5,8 @@ import { BookOpen, Search, Loader2, Database, Archive } from "lucide-react";
 import Tabs from "@/components/ui/Tabs";
 import Kala from "@/components/illustrations/Kala";
 import { BookSpine, Button, ButtonLink } from "@/components/ui/primitives";
+import FocusCard from "@/components/learn/FocusCard";
+import PageTitle from "@/components/PageTitle";
 
 // "internetarchive" = Internet Archive lewat /api/ia/search (v6 A6, menggantikan tab Gutenberg lewat server);
 // OpenLibrary & Gutendex tetap memanggil sumbernya langsung dan perilakunya tidak berubah.
@@ -233,10 +235,7 @@ export default function GutenbergSearchPage() {
 
   return (
     <div className="p-4 md:p-8 max-w-6xl mx-auto min-h-full flex flex-col pb-24 lg:pb-8">
-      <header className="mb-6 max-w-2xl">
-        <h1 className="text-[28px] md:text-4xl leading-[1.15] font-serif font-medium text-foreground">Baca Buku</h1>
-        <p className="text-muted-foreground mt-2 text-base md:text-lg">Cari buku sastra klasik domain publik, lalu baca utuh dan gratis.</p>
-      </header>
+      <PageTitle title="Baca Buku" kala={<Kala pose="membaca" size={72} />}>Cari buku sastra klasik domain publik, lalu baca utuh dan gratis.</PageTitle>
 
       <Tabs<SearchProvider>
         label="Sumber buku"
@@ -250,7 +249,8 @@ export default function GutenbergSearchPage() {
       />
       <p className="text-sm text-muted-foreground mt-3 mb-5">{SOURCE_NOTE[provider]}</p>
 
-      <form onSubmit={searchBooks} className="mb-10 max-w-3xl w-full flex gap-2" role="search">
+      <FocusCard className="mb-10 max-w-3xl w-full !p-3 md:!p-4">
+      <form onSubmit={searchBooks} className="flex gap-2" role="search">
         <div className="relative flex-1">
           <Search className="w-5 h-5 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
           <input
@@ -264,6 +264,7 @@ export default function GutenbergSearchPage() {
         </div>
         <Button type="submit" loading={loading} className="min-h-[48px] px-6">Cari</Button>
       </form>
+      </FocusCard>
 
       {loading && (
         <div className="flex justify-center items-center py-20" role="status" aria-label="Mencari buku">

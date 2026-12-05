@@ -102,18 +102,19 @@ test("S13 ikon level/tahap di Peta berukuran 48 px (w-12 h-12)", () => {
   assert.match(map, /<StageIcon stage=\{st\.stage\} size=\{48\} className="w-12 h-12" \/>/);
 });
 
-test("S14 satu gaya status: StatusMark dipakai di Peta dan Beranda, tanpa Badge 'Sekarang'", () => {
+test("S14 satu gaya status (A2): jalur berliku yang sama di Beranda dan panel Peta; daftar memakai StatusMark; tanpa Badge 'Sekarang'", () => {
+  assert.match(read("components/belajar/PetaRak.tsx"), /<LearningPath/);
+  assert.match(read("app/(dashboard)/dashboard/page.tsx"), /<LearningPath/);
   assert.match(read("components/belajar/LearningMapView.tsx"), /StatusMark/);
-  assert.match(read("app/(dashboard)/dashboard/page.tsx"), /StatusMark/);
   assert.ok(!/<Badge>Sekarang<\/Badge>/.test(read("components/belajar/LearningMapView.tsx")));
 });
 
 test("S12 Beranda pemula: kartu Peta setengah lebar diganti daftar ringkas dari data + tautan teks", () => {
   const dash = read("app/(dashboard)/dashboard/page.tsx");
   assert.ok(!/title: "Lihat jalur belajarmu"/.test(dash));
-  assert.match(dash, /Di Peta Belajar/);
+  assert.match(dash, /Jalurmu di/);
   assert.match(dash, /Lihat Peta Belajar/);
-  assert.match(dash, /\.slice\(0, 3\)/);
+  assert.match(dash, /pathWindow\(loaded\.path, 4\)/);
 });
 
 test("S15 Sidebar: 'Kata hari ini' dan tombol Pelajari memakai Button secondary", () => {
@@ -127,9 +128,8 @@ test("S16 pose Kala per konteks: Beranda menyapa, Kata membaca (berpikir bila ko
   assert.match(read("app/(dashboard)/dashboard/page.tsx"), /<Kala pose="menyapa"/);
   assert.match(read("components/kata/VocabHubView.tsx"), /"berpikir" : "membaca"/);
   assert.match(read("app/(dashboard)/onboarding/page.tsx"), /<Kala pose="menyapa"/);
-  const map = read("components/belajar/LearningMapView.tsx");
-  assert.match(map, /"merayakan" : "membaca"/);
-  assert.match(map, /<Kala pose="berpikir"/);
+  assert.match(read("components/belajar/PetaRak.tsx"), /"merayakan" : "membaca"/);
+  assert.match(read("components/belajar/LearningMapView.tsx"), /<Kala pose="berpikir"/);
 });
 
 test("teks UI baru: tanpa em dash, tanpa 'opsional'/'default'", () => {

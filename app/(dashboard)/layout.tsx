@@ -6,6 +6,7 @@ import Sidebar from "@/components/Sidebar";
 import TopActions from "@/components/TopActions";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import FeatureSearch from "@/components/FeatureSearch";
+import PaperMain from "@/components/PaperMain";
 import Tour from "@/components/tour/Tour";
 import { tourEligibleNow } from "@/lib/tour";
 import PresenceTracker from "@/components/PresenceTracker";
@@ -57,10 +58,10 @@ export default async function DashboardLayout({
       />
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto relative pb-16 lg:pb-0">
+      <PaperMain>
         <TopActions />
         {children}
-      </main>
+      </PaperMain>
       
       <MobileBottomNav />
       <PresenceTracker />

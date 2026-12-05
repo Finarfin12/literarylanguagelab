@@ -20,6 +20,14 @@
 
 ## About
 
+### Version 0.3.0: storybook learning paths and CEFR references
+
+The dashboard now uses warm paper surfaces, Kala's brief greeting, a focused next chapter, and a winding learning path. The learning map offers book shelves for course levels and study stages, with the complete list still available. Keyboard users can select books with Enter or Space. Both themes support reduced motion, and reading surfaces stay free of the paper pattern.
+
+Lessons show three distinct CEFR relationships: learning outcomes, recommended prerequisites, or not applicable to Indonesian lessons. Course units keep their existing A0/A1/A2 grouping; `cefr_ref_level` stores the separate CEFR reference. Descriptor links open the official 2020 Companion Volume at the printed page. Existing lesson bodies, objectives, summaries, tasks and sources are preserved.
+
+Migration `0029_cefr_mapping.sql` and the reviewed mapping (150 lessons, 12 units, 94 descriptors) are supplied for a separate operator review. They have **not** been applied to production. Until the migration is installed, readers fall back to the previous queries and hide CEFR details. `node scripts/apply-cefr-mapping.mts` only prints a dry run. Writing requires `--apply --confirm-host <target-host>` and environment credentials; do not commit credentials or environment files. See [the A2 report](docs/v6/A2-REPORT.md) for validation and installation notes.
+
 Literary Language Lab is an e-learning app that helps people learn, understand, and master English by dissecting classic literature.
 
 Instead of an ordinary textbook curriculum, it uses immersive reading and AI-powered analysis. Learners can read tens of thousands of free books, break down any word with AI, collect vocabulary in a Vocabulary Bank, and memorize it for good with spaced repetition.

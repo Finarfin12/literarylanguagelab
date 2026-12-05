@@ -29,6 +29,19 @@
   --warning-tint: #fbf0d9;
   --paper: #fbf8f1;
   --ink: #2a2620;
+  /* v6 A2 "Buku cerita + Perpustakaan hangat": latar kertas, garis tinta, pita, punggung buku (docs/v6/11) */
+  --paper-dot: rgba(31, 36, 32, 0.07);
+  --ink-line: #1f2420;
+  --band: #e3efe6;
+  --now: #f2c14e;
+  --on-now: #1f2420;
+  --spine-a0: #8a6420;
+  --spine-a1: #22804f;
+  --spine-a2: #a24a2f;
+  --spine-fondasi: #7a6a2c;
+  --spine-transisi: #3f5a7d;
+  --spine-pendalaman: #6a4c7d;
+  --spine-lanjut: #4f6e4b;
 }
 
 .dark {
@@ -54,6 +67,18 @@
   --warning-tint: #3a2e14;
   --paper: #17150f;
   --ink: #ede6d6;
+  --paper-dot: rgba(237, 230, 214, 0.06);
+  --ink-line: #ede6d6;
+  --band: #1d3a2b;
+  --now: #f2c14e;
+  --on-now: #1f2420;
+  --spine-a0: #8a6420;
+  --spine-a1: #22804f;
+  --spine-a2: #a24a2f;
+  --spine-fondasi: #7a6a2c;
+  --spine-transisi: #3f5a7d;
+  --spine-pendalaman: #6a4c7d;
+  --spine-lanjut: #4f6e4b;
 }
 
 /*
@@ -197,6 +222,22 @@ textarea::placeholder {
   border-radius: var(--radius-control) !important;
 }
 
+/* Latar kertas (D1): titik halus dari CSS murni, tanpa gambar. Dipakai di layar non-baca (components/PaperMain.tsx). */
+.paper-dots {
+  background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Titik "sekarang" di jalur belajar berdenyut halus maksimal dua kali (D7); mati bila reduced-motion (aturan global di bawah). */
+@keyframes lll-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--now) 70%, transparent); }
+  100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--now) 0%, transparent); }
+}
+.now-dot { animation: lll-pulse 1.4s ease-out 2; }
+@media (prefers-reduced-motion: reduce) {
+  .now-dot { animation: none; }
+}
+
 /* Angka rapi (lining + tabular) untuk statistik, progres, dan nomor halaman */
 @utility nums {
   font-variant-numeric: lining-nums tabular-nums;
@@ -210,6 +251,12 @@ textarea::placeholder {
 :focus-visible {
   outline: 2px solid var(--brand-solid);
   outline-offset: 2px;
+}
+
+/* Fokus rak dibedakan dari bingkai kuning penanda level berjalan. */
+.book-spine:focus-visible {
+  outline: 3px dashed var(--foreground) !important;
+  outline-offset: 7px !important;
 }
 
 /* Ruang aman untuk notch / home indicator di HP */
@@ -245,3 +292,7 @@ textarea::placeholder {
 @media (prefers-reduced-motion: reduce) {
   .lll-step-in { animation: none; }
 }
+
+/* Papan rak buku di Peta Belajar (D3); versi gelap lebih redup. */
+:root { --shelf: #8c6a45; }
+.dark { --shelf: #5b4429; }

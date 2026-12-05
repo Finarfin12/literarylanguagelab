@@ -1,4 +1,12 @@
-  # Literary Language Lab
+# Literary Language Lab
+
+## Versi 0.3.0: buku cerita, rak belajar, dan kaitan CEFR
+
+Beranda memakai kertas hangat, pita bergelombang, sapaan Kala singkat, satu bab berikutnya sebagai fokus, dan jalur belajar berliku. Review kata tetap tersedia. Peta Belajar menampilkan rak level Kursus Dasar dan tahap Modul Belajar; daftar lengkap tetap dapat dibuka. Buku dapat dipilih dengan Tab, Enter, atau Spasi. Tema terang dan gelap mendukung reduced-motion, dan area membaca bebas tekstur.
+
+Kaitan CEFR dibedakan menjadi capaian, prasyarat, dan tidak berlaku untuk pelajaran bahasa Indonesia. Tautan deskriptor menuju halaman PDF resmi CV 2020. Level kursus A0/A1/A2 tetap dipakai; rujukan unit disimpan terpisah pada `cefr_ref_level`. Isi pelajaran, tujuan, ringkasan, tugas, dan sumber tidak diubah.
+
+Migrasi `0029_cefr_mapping.sql` dan seed 150 pelajaran, 12 unit, serta 94 deskriptor **belum dipasang ke produksi**. Koordinator memasangnya setelah review. Tanpa kolom baru aplikasi tetap berjalan dan blok CEFR tidak tampil. `node scripts/apply-cefr-mapping.mts` hanya dry-run; penulisan memerlukan `--apply --confirm-host <host-tujuan>` dan kredensial lingkungan. Jangan memasukkan kredensial ke repo. Bukti dan batas pengujian ada di [laporan A2](docs/v6/A2-REPORT.md).
 
   *Versi bahasa Inggris: [README.md](README.md)*
 

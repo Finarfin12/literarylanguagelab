@@ -104,7 +104,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
         </button>
       )}
 
-      <aside className={`hidden lg:flex transition-all duration-300 ease-in-out border-r border-border bg-muted flex-col relative z-40 h-full ${
+      <aside className={`hidden lg:flex transition-all duration-300 ease-in-out border-r-2 border-foreground bg-muted flex-col relative z-40 h-full ${
         isSidebarOpen ? "w-72 translate-x-0" : "w-0 -translate-x-full opacity-0 overflow-hidden border-none"
       }`}>
         <div className="p-6 shrink-0 flex items-center justify-between">
@@ -159,8 +159,8 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
                 href={item.href}
                 data-tour={item.tour}
                 aria-current={active ? "page" : undefined}
-                className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control transition-colors ${
-                  active ? "bg-brand-tint text-brand-ink" : "text-foreground hover:bg-card"
+                className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control border-2 transition-colors ${
+                  active ? "border-foreground bg-brand-tint text-brand-ink" : "border-transparent text-foreground hover:bg-card"
                 }`}
               >
                 <Icon className="w-5 h-5" aria-hidden="true" />
@@ -174,8 +174,8 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
           <Link
             href="/ruang/terjemah"
             aria-current={pathname.startsWith("/ruang/terjemah") ? "page" : undefined}
-            className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control transition-colors ${
-              pathname.startsWith("/ruang/terjemah") ? "bg-brand-tint text-brand-ink" : "text-foreground hover:bg-card"
+            className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control border-2 transition-colors ${
+              pathname.startsWith("/ruang/terjemah") ? "border-foreground bg-brand-tint text-brand-ink" : "border-transparent text-foreground hover:bg-card"
             }`}
           >
             <Languages className="w-5 h-5" aria-hidden="true" />
@@ -185,8 +185,8 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
           <Link
             href="/tools"
             aria-current={pathname === "/tools" ? "page" : undefined}
-            className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control transition-colors ${
-              pathname === "/tools" ? "bg-brand-tint text-brand-ink" : "text-foreground hover:bg-card"
+            className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control border-2 transition-colors ${
+              pathname === "/tools" ? "border-foreground bg-brand-tint text-brand-ink" : "border-transparent text-foreground hover:bg-card"
             }`}
           >
             <Wrench className="w-5 h-5" aria-hidden="true" />
@@ -198,8 +198,8 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
             href="/lingowise"
             data-tour="tanya-kala"
             aria-current={pathname.startsWith("/lingowise") ? "page" : undefined}
-            className={`w-full flex items-center gap-3 px-4 py-2.5 min-h-[48px] rounded-control transition-colors ${
-              pathname.startsWith("/lingowise") ? "bg-brand-tint" : "hover:bg-card"
+            className={`w-full flex items-center gap-3 px-4 py-2.5 min-h-[48px] rounded-control border-2 transition-colors ${
+              pathname.startsWith("/lingowise") ? "border-foreground bg-brand-tint" : "border-transparent hover:bg-card"
             }`}
           >
             <MessageSquareText className="w-5 h-5 text-brand-ink" aria-hidden="true" />

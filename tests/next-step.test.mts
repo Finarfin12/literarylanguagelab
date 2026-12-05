@@ -171,10 +171,11 @@ test("U4 pelajaran Modul Belajar disarankan setelah unit kursus dan sebelum baca
   assert.equal(getNextStep({ goal: "umum", cefr: "A2", dueCount: 0, studyLesson, continueReading: reading }).href, reading.href);
 });
 
-test("K5: dashboard memakai isBeginnerHome, maksimal dua kartu sekunder, dan 'Jelajahi lainnya'", () => {
+test("K5 (A2): dashboard memakai isBeginnerHome, satu FocusCard Langkah berikutnya (bukan dua kartu sekunder), dan 'Jelajahi lainnya'", () => {
   const src = fs.readFileSync(path.join(repo, "app/(dashboard)/dashboard/page.tsx"), "utf8");
   assert.match(src, /isBeginnerHome\(personal\.cefr\)/);
-  assert.match(src, /Math\.min\(secondaryCards\.length, 2\)/);
+  assert.equal((src.match(/<FocusCard/g) ?? []).length, 1); // hanya satu kartu bergaris tinta per layar
+  assert.ok(!/secondaryCards/.test(src));
   assert.match(src, /Jelajahi lainnya/);
   assert.match(src, /<details/);
 });

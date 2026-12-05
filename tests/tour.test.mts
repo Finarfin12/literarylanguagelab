@@ -120,8 +120,8 @@ test("K27 status per akun: server action menyimpan ke profiles.preferences, buka
 });
 
 test("target sorotan ada di halaman: Peta, Lanjutkan, Baca, Kata, Menu, Tanya Kala", () => {
-  assert.match(read("components/belajar/LearningMapView.tsx"), /data-tour="peta"/);
-  assert.match(read("components/belajar/LearningMapView.tsx"), /tour="lanjutkan"/);
+  assert.match(read("components/belajar/PetaRak.tsx"), /data-tour="peta"/);
+  assert.match(read("components/belajar/PetaRak.tsx"), /tour="lanjutkan"/);
   assert.match(read("components/ui/primitives.tsx"), /data-tour=\{tour\}/);
   const nav = read("lib/primary-nav.ts");
   for (const t of ["nav-baca", "nav-kata", "nav-menu"]) assert.ok(nav.includes(t), t);

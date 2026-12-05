@@ -205,4 +205,27 @@ test("findPathItem menemukan kode modul untuk halaman pelajaran", () => {
   assert.equal(lp.stageCode("pendalaman"), "P");
 });
 
+test("T3 rentang CEFR: campuran level dan prasyarat, kosong sebelum migrasi", () => {
+  assert.equal(lp.cefrRange(["A2", "B1–B2", null, "A0"]), "A2–B2");
+  assert.equal(lp.cefrRange([null, undefined]), null);
+  const p = build({ units: units.map((u) => ({ ...u, cefr_ref: "A1" })), lessons: lessons.map((l, i) => ({ ...l, cefr_level: i === 0 ? "A2" : "B2" })) });
+  assert.equal(p.levels[0].range, "A1");
+  assert.equal(p.stages[0].range, "A2–B2");
+  assert.equal(build().stages[0].range, null);
+});
+
+test("T2 jendela jalur: awal, tengah, akhir level dan semua selesai", () => {
+  const many = Array.from({ length: 6 }, (_, i) => ({ ...units[0], slug: `unit-${i}`, cefr_level: "A1", sort_order: i }));
+  for (const [done, expected, current] of [[0, [1, 2, 3, 4], 0], [3, [2, 3, 4, 5], 2], [5, [3, 4, 5, 6], 3]] as const) {
+    const p = build({ units: many, subjects: [], lessons: [], unitProgress: prog(...many.slice(0, done).map((u) => u.slug)) });
+    const w = lp.pathWindow(p);
+    assert.deepEqual(w.localNumbers, expected);
+    assert.equal(w.currentIndex, current);
+    assert.equal(w.points[current].state, "current");
+    assert.ok(w.points.length <= 4);
+  }
+  assert.equal(lp.pathWindow(build({ units: [], subjects: [], lessons: [] })), null);
+  assert.equal(lp.pathWindow(build({ units: many, subjects: [], lessons: [], unitProgress: prog(...many.map((u) => u.slug)) })), null);
+});
+
 console.log(`\n${passed} lulus, 0 gagal`);

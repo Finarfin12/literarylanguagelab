@@ -3,6 +3,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isMissingSchema } from "@/lib/skill-evidence";
 import type { LessonSource } from "@/lib/study";
+import { isMissingCefrSchema, parseCefrInfo, type CefrInfo } from "@/lib/cefr-data";
 
 export interface SubjectRow {
   slug: string;
@@ -31,10 +32,16 @@ export interface LessonRow {
   origin: "claude" | "manual" | "ai";
   edited_at: string | null;
   reviewed_at: string | null;
+  /** Kaitan CEFR (migrasi 0029); null/kosong bila kolomnya belum ada atau pelajaran belum dipetakan. */
+  cefr?: CefrInfo | null;
 }
 
 const SUBJECT_COLUMNS = "slug, stage, title, description_id, outcomes, room_slug, sources, sort_order, status";
 const LESSON_LIST_COLUMNS = "slug, subject_slug, sort_order, title, status, tool_paths";
+/** Kolom CEFR (migrasi 0029), dipisah supaya kueri jatuh ke versi lama bila migrasinya belum dijalankan. */
+type DbRes = { data: unknown; error: { code?: string; message: string } | null };
+const CEFR_LIST_COLUMN = "cefr_level";
+const CEFR_LESSON_COLUMNS = "cefr_kind, cefr_level, cefr_label_path, cefr_ui, cefr_descriptors, cefr_related";
 export const LESSON_COLUMNS = "slug, subject_slug, sort_order, title, objectives, body_md, summary_md, task, tool_paths, sources, status, origin, edited_at, reviewed_at";
 
 const asArray = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
@@ -57,12 +64,17 @@ function toLesson(r: Record<string, unknown>): LessonRow {
 export async function loadStudyIndex(supabase: SupabaseClient): Promise<{
   available: boolean;
   subjects: SubjectRow[];
-  lessons: Pick<LessonRow, "slug" | "subject_slug" | "sort_order" | "title" | "status" | "tool_paths">[];
+  lessons: (Pick<LessonRow, "slug" | "subject_slug" | "sort_order" | "title" | "status" | "tool_paths"> & { cefr_level?: string | null })[];
 }> {
-  const [subjectsRes, lessonsRes] = await Promise.all([
+  const [subjectsRes, firstLessonsRes] = await Promise.all([
     supabase.from("study_subjects").select(SUBJECT_COLUMNS).order("sort_order"),
-    supabase.from("study_lessons").select(LESSON_LIST_COLUMNS).order("sort_order"),
+    supabase.from("study_lessons").select(`${LESSON_LIST_COLUMNS}, ${CEFR_LIST_COLUMN}`).order("sort_order"),
   ]);
+  // Migrasi 0029 belum dijalankan: ulangi tanpa kolom CEFR (rentang level di Peta tidak tampil)
+  let lessonsRes: DbRes = firstLessonsRes;
+  if (lessonsRes.error && isMissingCefrSchema(lessonsRes.error)) {
+    lessonsRes = await supabase.from("study_lessons").select(LESSON_LIST_COLUMNS).order("sort_order");
+  }
   if (subjectsRes.error || lessonsRes.error) {
     const err = subjectsRes.error ?? lessonsRes.error;
     if (err && !isMissingSchema(err)) console.error("loadStudyIndex gagal:", err.message);
@@ -71,7 +83,7 @@ export async function loadStudyIndex(supabase: SupabaseClient): Promise<{
   return {
     available: true,
     subjects: (subjectsRes.data || []).map((r) => toSubject(r as Record<string, unknown>)),
-    lessons: ((lessonsRes.data || []) as Pick<LessonRow, "slug" | "subject_slug" | "sort_order" | "title" | "status">[]).map((l) => ({ ...l, tool_paths: asArray<string>((l as { tool_paths?: unknown }).tool_paths) })),
+    lessons: ((lessonsRes.data || []) as unknown as (Pick<LessonRow, "slug" | "subject_slug" | "sort_order" | "title" | "status"> & { cefr_level?: string | null })[]).map((l) => ({ ...l, tool_paths: asArray<string>((l as { tool_paths?: unknown }).tool_paths), cefr_level: typeof l.cefr_level === "string" ? l.cefr_level : null })),
   };
 }
 
@@ -92,9 +104,13 @@ export async function loadSubject(supabase: SupabaseClient, slug: string): Promi
 }
 
 export async function loadLesson(supabase: SupabaseClient, slug: string): Promise<{ available: boolean; lesson: LessonRow | null }> {
-  const { data, error } = await supabase.from("study_lessons").select(LESSON_COLUMNS).eq("slug", slug).maybeSingle();
+  let res: DbRes = await supabase.from("study_lessons").select(`${LESSON_COLUMNS}, ${CEFR_LESSON_COLUMNS}`).eq("slug", slug).maybeSingle();
+  // Migrasi 0029 belum dijalankan: ulangi tanpa kolom CEFR (blok CEFR tidak tampil)
+  if (res.error && isMissingCefrSchema(res.error)) res = await supabase.from("study_lessons").select(LESSON_COLUMNS).eq("slug", slug).maybeSingle();
+  const { data, error } = res;
   if (error) return { available: !isMissingSchema(error), lesson: null };
-  return { available: true, lesson: data ? toLesson(data as Record<string, unknown>) : null };
+  const row = data as Record<string, unknown> | null;
+  return { available: true, lesson: row ? { ...toLesson(row), cefr: parseCefrInfo(row, "cefr_level") } : null };
 }
 
 /** Jawaban tugas pribadi pengguna ("" bila belum ada). */

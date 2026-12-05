@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import AnimatedPage from "@/components/AnimatedPage";
-import { Badge, Card, EmptyState, Eyebrow } from "@/components/ui/primitives";
+import { Badge, Card, EmptyState } from "@/components/ui/primitives";
 import { getRequestUser } from "@/utils/supabase/get-user";
 import { getCourseAccess } from "@/lib/course-access";
 import { loadUnit, loadUnitProgress, loadUnits } from "@/lib/course-server";
@@ -12,6 +12,7 @@ import { COURSE_SESSION_MINUTES } from "@/lib/next-step";
 import { DIALOGUE_SCENARIOS } from "@/lib/dialogue-scenarios";
 import type { ResolvedText, ResolvedTopic, ResolvedVocab, StepView } from "@/components/course/types";
 import UnitPlayer from "@/components/course/UnitPlayer";
+import CefrBlock from "@/components/learn/CefrBlock";
 
 export const dynamic = "force-dynamic";
 
@@ -124,13 +125,15 @@ export default async function UnitPage({ params }: { params: Promise<{ slug: str
 
       <header className="mt-1 mb-6">
         <div className="flex items-center gap-2 flex-wrap">
-          <Eyebrow>{code ? `${code} · ` : ""}Unit {unit.sort_order} · Level {unit.cefr_level}</Eyebrow>
+          <span className="text-sm font-semibold text-muted-foreground">{code ? `${code} · ` : ""}Unit {unit.sort_order} · Level {unit.cefr_level}</span>
           <span className="text-xs font-semibold text-muted-foreground nums">· ±{COURSE_SESSION_MINUTES} menit</span>
           {previewOnly && <Badge tone="muted">Pratinjau admin</Badge>}
           {access.isAdmin && unit.status === "draft" && <Badge tone="muted">Draft</Badge>}
         </div>
-        <h1 className="font-serif text-[28px] md:text-4xl font-medium leading-[1.15] text-foreground mt-1">{unit.title}</h1>
+        <h1 className="font-serif text-[34px] md:text-[44px] font-medium leading-[1.1] text-foreground mt-1">{unit.title}</h1>
         {unit.intro_id && <p className="text-muted-foreground mt-2 max-w-xl">{unit.intro_id}</p>}
+        <div className="mt-4 h-[5px] border-y border-foreground/70" aria-hidden="true" />
+        <CefrBlock info={unit.cefr} scope="unit" />
       </header>
 
       {views.length === 0 ? (
