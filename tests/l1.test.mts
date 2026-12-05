@@ -70,7 +70,8 @@ test("tag helper", () => {
 });
 
 // ---- Seed migrasi 0014 ----
-const sql = fs.readFileSync(path.join(repo, "supabase/migrations/0014_l1_modules.sql"), "utf8");
+// CRLF (core.autocrlf di Windows) tidak boleh memecah regex per baris di bawah.
+const sql = fs.readFileSync(path.join(repo, "supabase/migrations/0014_l1_modules.sql"), "utf8").replace(/\r\n/g, "\n");
 const unq = (t: string) => t.replace(/''/g, "'");
 /** Memecah satu bagian "INSERT ... VALUES (...), (...)" menjadi baris berisi nilai teks/angka. */
 function rowsOf(section: string): string[][] {

@@ -46,7 +46,7 @@ function makeEnv(opts: { online: boolean; offlineHtml?: string }) {
     self,
     caches: cacheApi,
     URL,
-    Response: class { ok = true; constructor(public body?: any) {} clone() { return this; } static error() { return { error: true }; } },
+    Response: class { ok = true; body?: any; constructor(body?: any) { this.body = body; } clone() { return this; } static error() { return { error: true }; } },
     fetch: async (r: any) => {
       const u = typeof r === "string" ? r : r.url;
       fetched.push(new URL(u, "https://app.test").pathname);
