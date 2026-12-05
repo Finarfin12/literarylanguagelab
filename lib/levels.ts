@@ -200,6 +200,8 @@ export interface Criterion {
   label: string;
   met: boolean;
   progressText: string;
+  /** Kemajuan 0-100 untuk bilah (informasi saja). */
+  percent: number;
 }
 
 export interface Readiness {
@@ -207,6 +209,14 @@ export interface Readiness {
   target: CefrLevel | null;
   criteria: Criterion[];
   ready: boolean;
+}
+
+const clampPct = (n: number) => Math.max(0, Math.min(100, Math.round(n)));
+/** Separuh dari jumlah hasil terhadap yang dibutuhkan, separuh dari rata-rata terhadap targetnya. */
+function blendPercent(count: number, needCount: number, avgScore: number, needAvg: number): number {
+  const a = Math.min(1, count / Math.max(1, needCount));
+  const b = count === 0 ? 0 : Math.min(1, avgScore / Math.max(1, needAvg));
+  return clampPct(((a + b) / 2) * 100);
 }
 
 /** Syarat siap naik dari `level` ke level berikutnya. Di C2 tidak ada target (ready = false). */
@@ -229,6 +239,7 @@ export function levelUpReadiness(
     label: `Membaca: ${rules.reading.minTexts} teks level ${target}, rata-rata kuis ≥ ${rules.reading.minAvgScore}%`,
     met: reading.length >= rules.reading.minTexts && readingAvg >= rules.reading.minAvgScore,
     progressText: reading.length === 0 ? `0/${rules.reading.minTexts} teks` : `${Math.min(reading.length, rules.reading.minTexts)}/${rules.reading.minTexts} teks, rata-rata ${readingAvg}%`,
+    percent: reading.length >= rules.reading.minTexts && readingAvg >= rules.reading.minAvgScore ? 100 : blendPercent(reading.length, rules.reading.minTexts, readingAvg, rules.reading.minAvgScore),
   });
 
   // Kosakata: kosakata inti level saat ini dikuasai
@@ -243,6 +254,7 @@ export function levelUpReadiness(
           ? "Tidak ada daftar kosakata inti untuk level ini"
           : "Belum ada data kosakata inti"
         : `${Math.round(vp)}% dikuasai (${vocab[level]!.mastered}/${vocab[level]!.total})`,
+    percent: vp === null ? 0 : clampPct((vp / Math.max(1, rules.vocabulary.minMasteredPct)) * 100),
   });
 
   // Menulis & berbicara: estimasi AI terbaru mencapai level target
@@ -253,6 +265,7 @@ export function levelUpReadiness(
     label: `Menulis & berbicara: ${rules.production.minResults} hasil terakhir diestimasi ≥ ${target}`,
     met: est.length >= rules.production.minResults && atTarget === est.length,
     progressText: `${atTarget}/${rules.production.minResults} hasil mencapai ${target}`,
+    percent: clampPct((Math.min(atTarget, rules.production.minResults) / Math.max(1, rules.production.minResults)) * 100),
   });
 
   // Grammar & menyimak: rata-rata N hasil terakhir
@@ -265,6 +278,7 @@ export function levelUpReadiness(
       label: `${SKILL_LABELS[skill]}: rata-rata ${rule.minResults} hasil terakhir ≥ ${rule.minAvgScore}%`,
       met: scores.length >= rule.minResults && a >= rule.minAvgScore,
       progressText: scores.length === 0 ? `0/${rule.minResults} hasil` : `${scores.length}/${rule.minResults} hasil, rata-rata ${a}%`,
+      percent: scores.length >= rule.minResults && a >= rule.minAvgScore ? 100 : blendPercent(scores.length, rule.minResults, a, rule.minAvgScore),
     });
   }
 
@@ -324,4 +338,45 @@ export function evaluateLevelTest(
  */
 export function levelAfterTest(current: CefrLevel, target: CefrLevel, passed: boolean): CefrLevel {
   return passed ? maxLevel(current, target) : current;
+}
+
+// ---------- Akses Tes Naik Level (spek 15, R4) ----------
+
+export interface LevelTestAccess {
+  target: CefrLevel | null;
+  /** Tes bisa dimulai sekarang: ada level target dan masa jeda sudah lewat. Tanda kesiapan TIDAK ikut menentukan. */
+  canStart: boolean;
+  /** Tanda kesiapan (informasi saja): semua syarat terpenuhi. */
+  ready: boolean;
+  reason: "ok" | "cooldown" | "top";
+  nextAt: Date | null;
+  daysLeft: number;
+  /** "Tes berikutnya bisa diambil mulai 12 Desember 2026" saat masa jeda aktif; selain itu null. */
+  nextText: string | null;
+}
+
+/** Tanggal panjang bahasa Indonesia ("12 Desember 2026"), zona waktu UTC agar hasil sama di server dan tes. */
+export function formatDateId(d: Date): string {
+  const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+  return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+/**
+ * R4: Tes Naik Level selalu bisa diambil. Kesiapan (levelUpReadiness) hanya informasi; satu-satunya penghalang adalah masa jeda
+ * antar-tes (cooldown), yang ditampilkan dengan tanggal jujur.
+ */
+export function levelTestAccess(readiness: Pick<Readiness, "target" | "ready">, cooldown: CooldownResult): LevelTestAccess {
+  if (!readiness.target) return { target: null, canStart: false, ready: false, reason: "top", nextAt: null, daysLeft: 0, nextText: null };
+  if (!cooldown.allowed) {
+    return {
+      target: readiness.target,
+      canStart: false,
+      ready: readiness.ready,
+      reason: "cooldown",
+      nextAt: cooldown.nextAt,
+      daysLeft: cooldown.daysLeft,
+      nextText: cooldown.nextAt ? `Tes berikutnya bisa diambil mulai ${formatDateId(cooldown.nextAt)}` : null,
+    };
+  }
+  return { target: readiness.target, canStart: true, ready: readiness.ready, reason: "ok", nextAt: null, daysLeft: 0, nextText: null };
 }

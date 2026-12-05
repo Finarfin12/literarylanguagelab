@@ -8,6 +8,7 @@ import {
   SKILLS,
   canTakeLevelTest,
   evaluateLevelTest,
+  formatDateId,
   levelAfterTest,
   levelUpReadiness,
   type SkillLevels,
@@ -48,8 +49,9 @@ export async function POST(req: Request) {
     // ===== MULAI =====
     if (body.action === "start") {
       const readiness = levelUpReadiness(ctx.evidence, ctx.level, ctx.vocab, ctx.rules);
-      if (!readiness.target || !readiness.ready) {
-        return NextResponse.json({ error: "Syarat naik level belum terpenuhi." }, { status: 403 });
+      // Spek 15 (R4): tanda kesiapan hanya informasi, tidak memblokir. Hanya level tertinggi (tanpa target) dan masa jeda yang menolak.
+      if (!readiness.target) {
+        return NextResponse.json({ error: "Kamu sudah di level tertinggi." }, { status: 403 });
       }
 
       // Cooldown dibaca dari sesi tes yang sudah diserahkan (tidak bisa diubah pengguna), bukan dari profil
@@ -63,7 +65,10 @@ export async function POST(req: Request) {
         .maybeSingle();
       const cooldown = canTakeLevelTest(lastSession?.submitted_at ?? null, new Date(), ctx.rules.test.cooldownDays);
       if (!cooldown.allowed) {
-        return NextResponse.json({ error: `Tes ulang tersedia dalam ${cooldown.daysLeft} hari.`, daysLeft: cooldown.daysLeft }, { status: 429 });
+        return NextResponse.json(
+          { error: `Tes berikutnya bisa diambil mulai ${cooldown.nextAt ? formatDateId(cooldown.nextAt) : "nanti"}.`, daysLeft: cooldown.daysLeft },
+          { status: 429 }
+        );
       }
 
       // Sesi terbuka yang belum kedaluwarsa dipakai ulang supaya soal tidak bisa diacak ulang

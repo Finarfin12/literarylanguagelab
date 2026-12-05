@@ -6,7 +6,7 @@ import Link from "next/link";
 import { CheckCircle2, Volume2, XCircle } from "lucide-react";
 import AnimatedPage from "@/components/AnimatedPage";
 import { Button, ButtonLink, Card, CardTitle } from "@/components/ui/primitives";
-import type { LevelSummary } from "@/components/profile/LevelProgressCard";
+import type { LevelSummary } from "@/components/profile/LevelReport";
 import { useToastOn } from "@/lib/swal";
 
 type Question = {
@@ -218,23 +218,29 @@ export default function LevelTestPage() {
             <p className="text-muted-foreground">
               Tentukan levelmu dulu lewat <Link href="/english-lab/placement-test" className="text-brand-ink underline">Placement Test</Link>.
             </p>
-          ) : summary.test?.canStart ? (
-            <>
-              <CardTitle>Siap naik ke {summary.readiness?.target}</CardTitle>
-              <p className="text-sm text-muted-foreground mb-4">12 soal: membaca, grammar, kosakata, dan menyimak. Lulus jika nilai total ≥ 70% dan tidak ada bagian di bawah 50%.</p>
-              <Button onClick={start} loading={starting}>Mulai tes</Button>
-            </>
-          ) : summary.readiness?.ready && summary.test && !summary.test.allowed ? (
-            <p className="text-muted-foreground">Tes ulang tersedia dalam {summary.test.daysLeft} hari.</p>
+          ) : !summary.readiness?.target ? (
+            <p className="text-muted-foreground">Kamu sudah di level tertinggi (C2). Tidak ada tes naik level berikutnya.</p>
           ) : (
             <>
-              <CardTitle>Syarat belum terpenuhi</CardTitle>
-              <ul className="space-y-1 text-sm text-muted-foreground mb-4">
-                {summary.readiness?.criteria.filter((c) => !c.met).map((c) => (
-                  <li key={c.key}>{c.label} <span className="block">{c.progressText}</span></li>
+              {/* Spek 15 (R4): tes selalu bisa diambil. Tanda kesiapan hanya informasi; satu-satunya penghalang adalah masa jeda dengan tanggal jujur. */}
+              <CardTitle>{summary.test?.ready ? `Siap naik ke ${summary.readiness.target}` : `Tes naik ke ${summary.readiness.target}`}</CardTitle>
+              <p className="text-sm text-muted-foreground mb-4">12 soal: membaca, grammar, kosakata, dan menyimak. Lulus jika nilai total ≥ 70% dan tidak ada bagian di bawah 50%. Kamu bisa ikut tes kapan saja.</p>
+              {summary.test?.canStart ? (
+                <Button onClick={start} loading={starting}>Mulai tes</Button>
+              ) : (
+                <p role="status" className="text-foreground font-semibold">{summary.test?.nextText ?? "Tes berikutnya belum bisa diambil."}</p>
+              )}
+              <h3 className="font-serif text-lg font-medium mt-6 mb-2">Tanda kesiapan</h3>
+              <ul className="space-y-2 text-sm text-muted-foreground mb-3">
+                {summary.readiness.criteria.map((c) => (
+                  <li key={c.key}>
+                    <span className="text-foreground">{c.met ? "Terpenuhi: " : "Belum: "}{c.label}</span>
+                    <span className="block">{c.progressText}</span>
+                  </li>
                 ))}
               </ul>
-              <ButtonLink href="/profile" variant="secondary">Lihat progres di profil</ButtonLink>
+              <p className="text-sm text-muted-foreground mb-4">Tanda di atas membantu memperkirakan kesiapanmu. Tidak ada yang menghalangi tes.</p>
+              <ButtonLink href="/profile" variant="secondary">Lihat rapor level di profil</ButtonLink>
             </>
           )}
         </Card>
