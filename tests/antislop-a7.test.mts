@@ -78,12 +78,14 @@ test("S11 'LingoWise' tidak tampil di teks UI pengguna (rute dan API tetap)", ()
 });
 
 test("S2 sampul gagal/kosong → BookSpine berjudul di semua tab, tanpa teks alt 'Cover'", () => {
+  // Komponen bersama components/baca/BookCover.tsx (A4 K0): sama untuk OpenLibrary, Gutendex, Internet Archive, rak, dan Beranda
+  const cover = read("components/baca/BookCover.tsx");
+  assert.match(cover, /export default function BookCover/);
+  assert.ok(cover.includes("onError={() => setFailed(true)}"));
+  assert.ok(cover.includes("<BookSpine title={title}"));
+  assert.ok(!/alt="Cover"/.test(cover));
   const page = read("components/baca/BookSearch.tsx");
-  assert.match(page, /function BookCover/);
-  assert.match(page, /onError=\{\(\) => setFailed\(true\)\}/);
-  assert.match(page, /<BookSpine title=\{book\.title\}/);
-  assert.ok(!/alt="Cover"/.test(page));
-  assert.match(page, /<BookCover book=\{book\} \/>/); // satu komponen untuk OpenLibrary, Gutendex, dan Internet Archive
+  assert.ok(page.includes("<BookCover title={book.title} subtitle={book.author} coverUrl={book.coverUrl} />"));
 });
 
 test("S7-S9 Baca Buku: header rata kiri, Tabs bergaris bawah, tanpa slogan/badge/'Search'/'Anda'", () => {

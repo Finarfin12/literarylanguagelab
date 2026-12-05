@@ -161,6 +161,7 @@ export function LessonCompanion({ lessonSlug }: { lessonSlug: string }) {
   return (
     <Card>
       <CardTitle icon={<LifeBuoy className="w-5 h-5 text-brand-ink" />}>Butuh bantuan memahami?</CardTitle>
+      <Link href={`/lingowise?konteks=${encodeURIComponent(`pelajaran:${lessonSlug}`)}`} className="inline-flex min-h-11 items-center text-brand-ink underline mb-4">Tanya Kala tentang pelajaran ini</Link>
       <p className="text-sm text-muted-foreground -mt-2 mb-4">Dibuat AI, jadi periksa kembali dengan isi pelajaran di atas.</p>
 
       <div className="space-y-5">

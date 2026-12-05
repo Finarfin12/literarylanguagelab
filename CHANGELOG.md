@@ -1,0 +1,95 @@
+# Changelog
+
+## [0.4.0] - v6 PR A4, menunggu review
+
+### Ditambahkan
+- Ngobrol dengan Kala: tutor mengikuti CEFR, empat pembuka, konteks pelajaran/bacaan/kata, Markdown aman, salin jawaban, berhenti menunggu, riwayat per akun dengan RLS dan cadangan sesi sebelum migrasi.
+- Kala berpose sesuai status, kedip/napas/titik berpikir, reduced-motion, pengaturan animasi dan jeda saat tab tersembunyi.
+- Migrasi 0032 (hanya ditulis dan diuji lokal), fitur AI kala-chat menyalin routing liter-ai tanpa id model hardcode. Alias /tanya-kala.
+- Idiom kurasi berdampingan dengan Idiom milikku, filter/cari, arti Indonesia/Inggris, sumber, level perkiraan dan Simpan ke Kata. Migrasi 0031 dari koordinator.
+
+### Diperbaiki
+- Sampul asli di rak, hasil Gutendex dan kepala pembaca; gagal memuat kembali ke BookSpine. Placeholder judul/penulis tidak disimpan; rak lama dipulihkan dari header Gutenberg.
+- Tab Alat analisis tetap memuat delapan alat, tanpa Beta, Sparkles, atau Laboratory Result.
+
+## [0.3.2] - v6 PR A3, menunggu review
+
+### Ditambahkan
+- Pinjam buku modern di Baca > Internet Archive: segmen Baca di sini | Pinjam. Daftar dari OpenLibrary (`ebook_access:borrowable`) lewat `/api/ia/lending` (rate limit, timeout 8 detik, cache 5 menit); tombol "Pinjam di Internet Archive" membuka archive.org di tab baru. Buku pinjaman tidak pernah dibuka di pembaca (route teks tetap 403).
+- Profil: kepala bergaya gabungan, satu kartu Rapor level (level, lima keterampilan dengan kemajuan dan satu langkah berikutnya, Tes Naik Level), Ringkasan belajar, Aktivitas terakhir berbahasa Indonesia, baris Komunitas. `lib/evidence-labels.ts` memetakan sumber bukti ke label Indonesia.
+
+### Diubah
+- Tes Naik Level selalu bisa diambil: tanda kesiapan hanya informasi, penghalangnya hanya masa jeda dengan tanggal jujur (`levelTestAccess`, `/api/level-test`, `/english-lab/level-test`). Saran di Beranda tetap hanya muncul saat tanda kesiapan lengkap.
+- Kata hari ini: satu sumber untuk kartu dan panel (`/api/wotd?ringkas=1`), kata baru dari Kosakata Inti sesuai level yang belum tersimpan, arti singkat Indonesia; panel mengajarkan kata yang sama (`?word=`). Cadangan konsisten bila API gagal.
+
+### Diperbaiki
+- Pembaca buku dari Rak bacaan menampilkan judul dan penulis: href rak membawa `title` dan `author`, cadangan dari header teks Project Gutenberg bila Gutendex tidak menjawab, cache berisi placeholder dipulihkan.
+
+### Dihapus dari profil
+- Lencana/pencapaian, kartu Idiom, dan pengikut di kepala (pengikut pindah ke baris Komunitas bila ada).
+
+## [0.3.0] - v6 PR A2, menunggu review
+
+### Ditambahkan
+- Token kertas, pita bergelombang, kartu fokus, rak buku interaktif, dan jalur belajar bersama untuk Beranda serta Peta; tema terang/gelap dan gerak terbatas.
+- Kaitan CEFR capaian, prasyarat, dan tidak berlaku; deskriptor CV 2020 bertaut halaman PDF dan tanggal pemeriksaan pelajaran.
+- Migrasi idempoten 0029, bank 94 deskriptor, mapping 150 pelajaran dan 12 unit, serta seed dry-run dengan konfirmasi host. Belum dijalankan ke produksi.
+
+### Ditambahkan (T7, T8)
+- Kata menjadi hub bertab berbasis URL: Kata, Vocab Lab, Grammar (Dasar, Intermediate, Pro dari `grammar_topics.cefr_level`), dan Teks (Library teks, Buat & Tambah Teks, OCR Lens), ditambah daftar Alat kata. Baca (`/baca`) memuat pencarian buku dan Rak bacaan.
+- Vocab Lab `/kata/lab`: latihan 10 kata dengan tujuh format, pemilih format per kata, pengecoh dari `core_words`, hasil memperbarui SRS lewat `lib/srs-review.ts` (fungsi SM-2 yang sama dengan Review), tanpa AI dan tanpa migrasi. Rute `/api/vocab-lab`.
+- Rute lama `/library`, `/gutenberg`, `/english-lab/grammar`, `/english-lab/flashcard` mengalihkan ke lokasi baru; menu, sidebar, dan Ctrl+K menunjuk ke lokasi baru. Kartu Idiom menampilkan keadaan kosong yang jujur bila tabel idiom kosong.
+
+### Diubah
+- Beranda memusatkan bab berjalan, dengan review kata serta rak bacaan di samping jalur; semua pintu lama tetap di Jelajahi lainnya.
+- Peta rak dan panel dapat diganti ke daftar lengkap; sidebar tetap lengkap. Kata, Baca Buku, Menu, dan pelajaran memakai tipografi serta garis tinta yang sama.
+- Kolom rujukan unit bernama `cefr_ref_level` agar `course_units.cefr_level` A0/A1/A2 tidak tertimpa. Kueri kembali ke versi lama bila skema CEFR belum tersedia.
+- Konten server tetap terlihat sebelum hidrasi, termasuk ketika preferensi gerak server dan browser berbeda. Kala berhenti setelah satu putaran; penanda sekarang berdenyut paling banyak dua kali.
+
+Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/). Versi 0.x: perubahan minor boleh mengubah perilaku.
+
+## [0.2.2] — v6 A8 pembaca pindaian (belum dirilis; menunggu tinjauan)
+
+### Diperbaiki
+- **O1** Teks pindaian Internet Archive tidak lagi tampil sebagai puisi: baris pindaian dalam satu paragraf digabung menjadi prosa sebelum dipecah menjadi blok (judul bab tetap sendiri). Teks bersih (.txt, Gutenberg, Gutendex) tidak melewati jalur ini, jadi puisinya tetap bait. Pemecah blok dipindah ke `lib/book-blocks.ts` tanpa perubahan perilaku.
+- **O2** Spasi sebelum tanda baca dan di dalam tanda kutip hasil OCR dirapikan ("go ;" menjadi "go;").
+- **O4** Header pembaca berbahasa Indonesia: "Tanya soal bacaan" dan "± 10 jam 43 menit baca" (jam bila lebih dari 60 menit).
+
+## [0.2.1] — v6 A7 perbaikan anti-slop (belum dirilis; menunggu tinjauan)
+
+Spek: `docs/v6/07-Anti-Slop-A7.md`; audit: `anti-slop/audit-001-2026-12-05.md` (16 temuan). Tanpa migrasi dan tanpa dependency baru.
+
+### Diperbaiki
+- **S1** Pembaca pindaian Internet Archive: huruf awal hias tidak lagi hilang ("MR. BENNET" kembali utuh bila teksnya sendiri memuat "Mr. Bennet"; satu huruf kapital sendirian bukan lagi dianggap nomor halaman).
+- **S2** Sampul gagal atau kosong menampilkan `BookSpine` berjudul di ketiga tab, tanpa teks alt rusak.
+
+### Diubah
+- **S3-S5, S15** Label kapital renggang yang hanya mengulang judul dihapus; ikon ✨ (Sparkles) diganti ikon yang relevan; panah dihapus dari tombol; "Kata hari ini" dan tombol Pelajari memakai Button secondary.
+- **S6** Hub Kata: Review jadi blok fokus ("Ulang N kata"), pintu lain daftar ringkas, Vocab Lab "Segera" paling bawah.
+- **S7-S9** Baca Buku: header rata kiri, tab bergaris bawah, kolom cari radius kontrol, tanpa slogan dan badge sumber, teks "Cari"/"Baca"/"kamu".
+- **S10** Di Peta Belajar hanya satu kotak cari ("Cari di materi"); Ctrl+K tetap bekerja.
+- **S11** Satu nama "Tanya Kala" di teks UI (rute `/lingowise` dan API tetap; pencarian fitur masih menemukan "lingowise").
+- **S12, S14** Beranda pemula: cuplikan modul berikutnya dari data menggantikan kartu Peta; satu gaya penanda status (`StatusMark`) di Peta dan Beranda.
+- **S13** Ikon level/tahap di Peta 48 px. **S16** Pose Kala per konteks.
+
+## [0.2.0] — v6 PR A "Fondasi alur" (belum dirilis; menunggu tinjauan)
+
+Spek: `docs/v6/`. Satu alur belajar yang jelas untuk pemula, dengan maskot Kala. Tanpa game, streak, poin, atau fitur terkunci. Tanpa migrasi baru.
+
+### Ditambahkan
+- **A0 Ilustrasi**: 6 pose maskot Kala, ikon level A0–C1 dan tahap Modul (`public/illustrations/`), komponen `Kala` (medali krem di mode gelap, animasi mati saat *reduced motion*).
+- **A1 Navigasi**: Beranda · Belajar · Baca · Kata · Menu (bilah bawah dan Sidebar dari satu sumber, `lib/primary-nav.ts`); hub `/kata`; Sidebar: Terjemahkan, Kotak alat, Tanya Kala; Komunitas dan ruang lama di Lainnya.
+- **A2 Beranda pemula**: satu kartu Langkah berikutnya, maksimal dua kartu sekunder, "Jelajahi lainnya"; onboarding dengan tiga pilihan di layar pertama.
+- **A3 Peta Belajar** `/belajar`: kode modul (`A1.3`, `F.2`), "Modul N dari M", persen menuju level, Selesai · Sekarang · Berikutnya, Lanjutkan, gerbang Tes Naik Level (informasi), latihan pendukung; Ctrl+K "Cari di materi" (`/api/materi/search`).
+- **A4 Halaman pelajaran**: waktu baca, kotak "Kenapa ini penting?", istilah yang bisa disentuh, diagram bertahap, audio normal/pelan, Salin, Berikutnya.
+- **A5 Tutorial awal** 5 langkah bersama Kala, tersimpan per akun (`profiles.preferences.tour_v6`), bisa diulang dari Pusat Bantuan.
+- **A6 Internet Archive** di Buku klasik: pencarian dan pembaca lewat route server dengan penyaring hak cipta, pembersihan OCR, rate limit, timeout, dan cache.
+
+### Diubah
+- `/ruang/belajar-dasar` dialihkan ke `/belajar` (`?semua=1` membuka daftar lama). "Baru mulai dari nol" dan level yang dipilih di onboarding menuju Peta Belajar.
+- Tab Buku klasik: **Gutenberg (server)** diganti **Internet Archive**; OpenLibrary dan Gutendex tidak berubah. Pilihan `server` di localStorage dipetakan ke Internet Archive. `/api/gutenberg/search` ditandai `@deprecated`.
+- Pengaturan tidak lagi menghapus kunci preferensi lain saat menyimpan.
+- `scripts/run-tests.mjs` memakai flag TypeScript hanya bila Node mengenalnya (Node 26); `tests/l1` dan `tests/sw` dibuat portabel (CRLF, parameter property).
+
+### Tidak berubah
+Tidak ada fitur atau route yang dihapus; tidak ada migrasi database.

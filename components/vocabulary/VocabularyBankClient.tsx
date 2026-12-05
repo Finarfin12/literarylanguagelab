@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 
 import Markdown from "@/components/ui/Markdown";
 import { useState } from "react";
@@ -139,6 +140,7 @@ export default function VocabularyBankClient({ initialVocab }: VocabularyBankCli
                 <div className="flex justify-between items-start mb-4">
                   <div>
                     <h2 className="text-2xl font-serif font-medium text-brand-ink">{item.word}</h2>
+                    <Link href={`/lingowise?konteks=${encodeURIComponent(`kata:${item.word}`)}`} className="inline-flex min-h-11 items-center text-sm text-brand-ink underline">Tanya Kala tentang kata ini</Link>
                     <p className="text-xs text-muted-foreground mt-1">Sumber: {item.context_source}</p>
                   </div>
                   <div className="flex gap-2 items-center">

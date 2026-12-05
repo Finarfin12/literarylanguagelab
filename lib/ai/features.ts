@@ -56,6 +56,7 @@ export const AI_FEATURES: AIFeature[] = [
   { key: "lexicon-translation", label: "Lexicon Search (terjemahan)", group: "Translation", requires: "text" },
 
   { key: "liter-ai", label: "Liter-AI (bantuan)", group: "Lainnya", requires: "text" },
+  { key: "kala-chat", label: "Tanya Kala (percakapan)", group: "Lainnya", requires: "text" },
   { key: "wotd", label: "Word of the Day", group: "Lainnya", requires: "text" },
   { key: "lesson-simplify", label: "Modul Belajar: Jelaskan lebih sederhana", group: "Lainnya", requires: "text" },
   { key: "lesson-chat", label: "Modul Belajar: tanya jawab pelajaran", group: "Lainnya", requires: "text" },

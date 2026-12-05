@@ -3,6 +3,7 @@ import AnimatedPage from "@/components/AnimatedPage";
 import BookSearch from "@/components/baca/BookSearch";
 import RakBacaan from "@/components/baca/RakBacaan";
 import { buildReadingShelf } from "@/lib/reading-shelf";
+import { healShelfMeta } from "@/lib/reading-shelf-server";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Baca · Literary Language Lab" };
@@ -23,7 +24,7 @@ export default async function BacaPage() {
       .limit(40);
     rows = full.error ? ((await supabase.from("reading_sessions").select(COLUMNS).eq("user_id", user.id).order("last_active_at", { ascending: false }).limit(40)).data ?? []) : (full.data ?? []);
   }
-  const books = buildReadingShelf(rows as Parameters<typeof buildReadingShelf>[0]);
+  const books = await healShelfMeta(buildReadingShelf(rows as Parameters<typeof buildReadingShelf>[0]));
   return (
     <AnimatedPage>
       <BookSearch shelf={<RakBacaan books={books} />} />

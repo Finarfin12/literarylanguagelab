@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, Glasses, FileText, Wind, Wand2, FlaskConical, Hourglass, Hammer, Search, Loader2, Mic, MicOff } from "lucide-react";
+import { MessageSquareText, Glasses, FileText, Wind, Wand2, FlaskConical, Hourglass, Hammer, Search, Loader2, Mic, MicOff } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Swal from "sweetalert2";
@@ -35,7 +35,7 @@ export default function LingoWiseClient() {
       Swal.fire("Perhatian", "Masukkan teks terlebih dahulu!", "warning");
       return;
     }
-    
+
     setActiveMode(modeId);
     setLoading(true);
     setResult(null);
@@ -71,8 +71,8 @@ export default function LingoWiseClient() {
               disabled={isProcessing}
               title="Dikte Teks (Voice to Text)"
               className={`w-11 h-11 flex items-center justify-center rounded-control transition-all ${
-                isRecording 
-                  ? "bg-danger text-on-brand animate-pulse" 
+                isRecording
+                  ? "bg-danger text-on-brand animate-pulse"
                   : "bg-muted text-muted-foreground hover:bg-brand-tint hover:text-brand-ink"
               }`}
             >
@@ -93,15 +93,15 @@ export default function LingoWiseClient() {
             {TOOLS.map((tool) => {
               const Icon = tool.icon;
               const isActive = activeMode === tool.id;
-              
+
               return (
                 <button
                   key={tool.id}
                   onClick={() => handleProcess(tool.id)}
                   disabled={loading && !isActive}
                   className={`flex flex-col items-start p-5 rounded-card border transition-all duration-300 text-left relative overflow-hidden group
-                    ${isActive 
-                      ? "bg-brand-tint border-brand/50" 
+                    ${isActive
+                      ? "bg-brand-tint border-brand/50"
                       : "bg-card  border-border hover:bg-card   hover:border-border"}
                     ${loading && !isActive ? "opacity-50 cursor-not-allowed" : ""}
                   `}
@@ -122,15 +122,15 @@ export default function LingoWiseClient() {
       <div className="lg:col-span-7">
         <div className="bg-card border border-border rounded-card p-4 md:p-8 min-h-[600px] h-full flex flex-col relative overflow-hidden">
           <div className="absolute top-0 right-0 p-4 md:p-8 opacity-5">
-            <Sparkles className="w-64 h-64" />
+            <MessageSquareText className="w-64 h-64" />
           </div>
-          
+
           <div className="relative z-10 flex-1 flex flex-col">
             <h2 className="text-2xl font-serif font-medium text-foreground mb-6 flex items-center gap-3 border-b border-border pb-4">
-              <Sparkles className="w-6 h-6 text-brand-ink" /> 
-              Laboratory Result
+              <MessageSquareText className="w-6 h-6 text-brand-ink" />
+              Hasil
             </h2>
-            
+
             {!activeMode && !result && !loading ? (
               <div className="flex-1 flex flex-col items-center justify-center text-center text-muted-foreground">
                 <FlaskConical className="w-16 h-16 mb-4 opacity-20" />

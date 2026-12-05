@@ -110,3 +110,11 @@ export function parseGutenbergHeader(text: string): { title: string | null; auth
   };
   return { title: field("Title"), author: field("Author") };
 }
+
+/** Metadata sumber yang boleh ditulis ke reading_sessions: hanya yang bukan placeholder, dipotong 300 karakter. */
+export function cleanSourceMeta(title: unknown, author: unknown): { source_title?: string; source_author?: string } {
+  const out: { source_title?: string; source_author?: string } = {};
+  if (typeof title === "string" && !isPlaceholderMeta(title)) out.source_title = title.trim().slice(0, 300);
+  if (typeof author === "string" && !isPlaceholderMeta(author)) out.source_author = author.trim().slice(0, 300);
+  return out;
+}

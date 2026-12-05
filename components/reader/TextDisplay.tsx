@@ -2,6 +2,7 @@
 
 import { formatReadingTime } from "@/lib/reading-time";
 import Markdown from "@/components/ui/Markdown";
+import Link from "next/link";
 import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { MessageSquareQuote, Clock, Keyboard, BrainCircuit, Loader2, CheckCircle2, XCircle, BookOpen, Mic, Square, Play, Headphones, Wand2, X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
 import WordLookupSidebar from "./WordLookupSidebar";
@@ -821,6 +822,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
             <span className="hidden md:inline">Tanya soal bacaan</span>
             <span className="md:hidden">Tanya</span>
           </button>
+          <Link href={`/lingowise?konteks=${encodeURIComponent(`teks:${textId}`)}`} className="min-h-11 inline-flex items-center px-3 text-sm text-brand-ink underline shrink-0">Tanya Kala</Link>
         </div>
 
         {pages.length > 1 && (

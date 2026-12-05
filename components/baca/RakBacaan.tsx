@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookSpine } from "@/components/ui/primitives";
+import BookCover from "@/components/baca/BookCover";
 import { agoLabel, type ShelfBook } from "@/lib/reading-shelf";
 
 /** Rak bacaan di atas pencarian buku (spek 12): buku dan teks yang sedang dibaca, dengan tautan lanjut. Tidak tampil bila rak kosong. */
@@ -12,7 +12,7 @@ export default function RakBacaan({ books }: { books: ShelfBook[] }) {
         {books.map((b) => (
           <li key={b.id} className="snap-start shrink-0 w-[220px] md:w-[260px]">
             <Link href={b.href} className="flex gap-3 items-start min-h-[44px] rounded-card hover:bg-muted/60 transition-colors p-1 -m-1">
-              <BookSpine title={b.title} className="w-14" />
+              <BookCover title={b.title} subtitle={b.author} coverUrl={b.coverUrl} size="sm" />
               <span className="min-w-0 pt-1">
                 <span className="block font-serif text-lg font-medium leading-tight text-foreground line-clamp-3">{b.title}</span>
                 <span className="block text-sm text-muted-foreground line-clamp-1">{b.author ?? ""}</span>

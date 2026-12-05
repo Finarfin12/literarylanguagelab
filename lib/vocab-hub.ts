@@ -77,7 +77,7 @@ export function buildVocabHub(input: { saved: number; due: number; idioms?: numb
     { key: "kamus", title: "Kamus", description: "Cari arti dan contoh kata dengan cepat.", href: "/tools/a-z-dictionary" },
     idiomsEmpty
       ? { key: "idiom", title: "Idiom", description: `${IDIOM_EMPTY_NOTE} Kamu bisa menambah idiom sendiri.`, href: "/idioms" }
-      : { key: "idiom", title: "Idiom", description: "Idiom Inggris beserta arti dan terjemahannya.", href: "/idioms" },
+      : { key: "idiom", title: "Idiom", description: "Idiom Inggris beserta arti Indonesia, contoh, dan sumbernya.", href: "/idioms", count: typeof input.idioms === "number" ? input.idioms : undefined, countLabel: "idiom" },
     { key: "glosarium", title: "Glosarium", description: "Susun glosarium istilah per buku atau proyek.", href: "/glossary" },
   ];
   return { saved, due, summary, focus, cards };

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { cleanSourceMeta } from "@/lib/book-blocks";
 import { requireUser } from "@/lib/auth";
 
 // Kode error Postgres/PostgREST saat kolom belum ada (migrasi 0005 belum dijalankan)
@@ -42,12 +43,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid text_id" }, { status: 400 });
     }
     const keyColumn = isExternal ? "source_key" : "text_id";
-    const sourceMeta = isExternal
-      ? {
-          source_title: typeof title === "string" ? title.slice(0, 300) : null,
-          source_author: typeof author === "string" ? author.slice(0, 300) : null,
-        }
-      : {};
+    // Jangan pernah menulis placeholder ("Unknown", "Unknown Title", "Loading...", ...) ke reading_sessions: kolom yang placeholder
+    // tidak ikut ditulis, dan nilai asli menimpa yang lama begitu pembaca mendapatkannya.
+    const sourceMeta = isExternal ? cleanSourceMeta(title, author) : {};
 
     // B-05: Hindari kegagalan saat ada sesi ganda dengan order & maybeSingle
     const { data: session, error: selectError } = await supabase

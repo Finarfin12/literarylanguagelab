@@ -1,0 +1,13 @@
+.motion { animation: breathe 4s ease-in-out infinite; }
+.motion[data-state="listening"] { transform: rotate(-3deg); animation: none; }
+.pose { animation: appear 180ms ease-out; }
+.previous { animation: disappear 180ms ease-out forwards; }
+@keyframes disappear { from { opacity: 1; } to { opacity: 0; } }
+.face[data-blink="true"] svg ellipse[cx="204"], .face[data-blink="true"] svg ellipse[cx="308"],
+.face[data-blink="true"] svg circle[cx="210"], .face[data-blink="true"] svg circle[cx="211"],
+.face[data-blink="true"] svg circle[cx="314"], .face[data-blink="true"] svg circle[cx="315"] { transform: scaleY(.1); transform-box: fill-box; transform-origin: center; }
+.dots { animation: thinking 1.5s ease-in-out infinite; }
+@keyframes thinking { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes breathe { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .motion, .pose, .dots { animation: none; transform: none; } }
