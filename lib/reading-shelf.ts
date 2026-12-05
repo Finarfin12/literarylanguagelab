@@ -1,4 +1,6 @@
 // Rak bacaan (spek 12, T7): buku dan teks yang sedang dibaca, dari baris reading_sessions. Fungsi murni, tanpa akses database.
+import { isPlaceholderMeta } from "./book-blocks.ts";
+import { coverUrlForKey } from "./book-cover.ts";
 
 export interface ShelfSessionRow {
   text_id?: string | null;
@@ -18,6 +20,15 @@ export interface ShelfBook {
   lastActive: string | null;
   /** Persen 0..100, null bila posisi belum tercatat. */
   progress: number | null;
+  /** Sampul asli per sumber (Gutenberg, Internet Archive); null = BookSpine. */
+  coverUrl: string | null;
+  /** Judul di baris sumber masih placeholder ("Unknown Title", ...): server memulihkannya dari header teks. */
+  needsMeta: boolean;
+}
+
+/** Judul tampilan tanpa placeholder: dari kunci sumber bila judul kosong ("Buku Gutenberg 1661"). */
+export function titleFromKey(gutenbergId: string | null): string {
+  return gutenbergId && /^[0-9]+$/.test(gutenbergId) ? `Buku Gutenberg ${gutenbergId}` : "Teks tanpa judul";
 }
 
 /**
@@ -51,13 +62,19 @@ export function buildReadingShelf(rows: ShelfSessionRow[] | null | undefined, li
     const source = s.source_key ?? "";
     const book = source.startsWith("gutenberg_") ? source.slice("gutenberg_".length) : null;
     if (!book && !s.text_id) continue; // kunci sumber tak dikenal: tidak ada pembaca yang bisa dibuka
-    const title = text?.title || s.source_title || "Teks tanpa judul";
-    const author = text?.author || s.source_author || null;
+    // Placeholder tersimpan ("Unknown Title", "Unknown Author", ...) dianggap kosong: jangan tampil di rak
+    const rawTitle = text?.title || s.source_title || null;
+    const rawAuthor = text?.author || s.source_author || null;
+    const needsMeta = !!book && isPlaceholderMeta(rawTitle);
+    const title = isPlaceholderMeta(rawTitle) ? titleFromKey(book) : (rawTitle as string);
+    const author = isPlaceholderMeta(rawAuthor) ? null : rawAuthor;
     out.push({
       id: key,
       href: shelfHref(book, s.text_id ?? null, title, author),
       title,
       author,
+      coverUrl: book ? coverUrlForKey(book) : null,
+      needsMeta,
       lastActive: s.last_active_at ?? null,
       progress,
     });

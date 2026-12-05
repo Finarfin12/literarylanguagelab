@@ -7,6 +7,8 @@ import Kala from "@/components/illustrations/Kala";
 import { BookSpine, Button, ButtonLink, buttonClasses } from "@/components/ui/primitives";
 import FocusCard from "@/components/learn/FocusCard";
 import PageTitle from "@/components/PageTitle";
+import BookCover from "@/components/baca/BookCover";
+import { gutenbergCoverUrl } from "@/lib/book-cover";
 import { LENDING_EMPTY_MESSAGE, LENDING_ERROR_MESSAGE, LENDING_LOADING_MESSAGE, LENDING_NOTE, type LendingBook } from "@/lib/ia-lending";
 
 // "internetarchive" = Internet Archive lewat /api/ia/search (v6 A6, menggantikan tab Gutenberg lewat server);
@@ -76,7 +78,7 @@ function mapGutendex(book: GutenbergBook): BookResult {
     title: book.title,
     author: book.authors.map((a) => a.name.split(",").reverse().join(" ")).join(", "),
     subjects: book.subjects,
-    coverUrl: book.formats["image/jpeg"],
+    coverUrl: gutenbergCoverUrl(book.id) ?? book.formats["image/jpeg"],
     provider: "gutendex",
   };
 }
@@ -92,14 +94,6 @@ function mapOpenLibrary(doc: OpenLibraryDoc): BookResult {
       : undefined,
     provider: "openlibrary",
   };
-}
-
-/** Sampul buku; bila tidak ada atau gagal dimuat, punggung buku berjudul (BookSpine) menggantikannya (S2). */
-function BookCover({ book }: { book: BookResult }) {
-  const [failed, setFailed] = useState(false);
-  if (!book.coverUrl || failed) return <BookSpine title={book.title} subtitle={book.author} className="w-20" />;
-  // eslint-disable-next-line @next/next/no-img-element -- sampul dari sumber luar (Internet Archive, OpenLibrary, Gutendex)
-  return <img src={book.coverUrl} alt="" loading="lazy" onError={() => setFailed(true)} className="w-20 h-28 object-cover rounded-md shrink-0 bg-muted" />;
 }
 
 /** Pencarian buku (halaman Baca). `shelf` = Rak bacaan dari server, ditaruh di bawah judul. */
@@ -376,7 +370,7 @@ export default function BookSearch({ shelf }: { shelf?: React.ReactNode }) {
             {books.map((book) => (
               <li key={book.id} className="bg-card border border-border rounded-card p-5 flex flex-col justify-between gap-4">
                 <div className="flex items-start gap-4">
-                  <BookCover book={book} />
+                  <BookCover title={book.title} subtitle={book.author} coverUrl={book.coverUrl} />
                   <div className="min-w-0 flex-1">
                     <h2 className="font-serif font-medium text-lg leading-tight mb-1 line-clamp-3">{book.title}</h2>
                     <p className="text-sm text-muted-foreground line-clamp-2">{book.author}{book.year ? ` · ${book.year}` : ""}</p>

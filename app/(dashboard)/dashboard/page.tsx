@@ -11,7 +11,10 @@ import { getNextStep, isBeginnerHome } from "@/lib/next-step";
 import { neighborLevels } from "@/lib/cefr";
 import { loadLevelUpTarget } from "@/lib/level-up-target";
 import { loadLearningPath } from "@/lib/learning-path-server";
-import { shelfHref } from "@/lib/reading-shelf";
+import { shelfHref, titleFromKey } from "@/lib/reading-shelf";
+import { isPlaceholderMeta } from "@/lib/book-blocks";
+import { coverUrlForKey } from "@/lib/book-cover";
+import BookCover from "@/components/baca/BookCover";
 import { pathWindow } from "@/lib/learning-path";
 import { toolsForGoal } from "@/lib/menu-config";
 import Kala from "@/components/illustrations/Kala";
@@ -162,14 +165,18 @@ export default async function DashboardPage() {
     .map((s) => {
       const text = Array.isArray(s.texts) ? s.texts[0] : s.texts;
       const gutenbergId = s.source_key?.startsWith("gutenberg_") ? s.source_key.slice("gutenberg_".length) : null;
-      const title = text?.title || s.source_title || "Teks tanpa judul";
-      const author = text?.author || s.source_author;
+      // Placeholder tersimpan ("Unknown Title", ...) tidak ditampilkan: pakai judul dari kunci sumber
+      const rawTitle = text?.title || s.source_title;
+      const title = isPlaceholderMeta(rawTitle) ? titleFromKey(gutenbergId) : (rawTitle as string);
+      const rawAuthor = text?.author || s.source_author;
+      const author = isPlaceholderMeta(rawAuthor) ? null : rawAuthor;
       return {
         id: sessionKey(s),
         // Judul dan penulis ikut di tautan supaya pembaca tidak bergantung pada Gutendex (bug "Unknown Title")
         href: shelfHref(gutenbergId, s.text_id, title, author ?? null),
         title,
         author,
+        coverUrl: gutenbergId ? coverUrlForKey(gutenbergId) : null,
         lastActive: s.last_active_at,
         progress: s.progress_pct ?? null,
       };
@@ -274,7 +281,7 @@ export default async function DashboardPage() {
               {continueReading.map((t) => (
                 <li key={t.id}>
                   <Link href={t.href} className="flex gap-4 h-full p-4 rounded-card border border-border bg-card hover:border-brand-solid transition-colors">
-                    <BookSpine title={t.title} subtitle={t.author ?? undefined} className="w-16" />
+                    <BookCover title={t.title} subtitle={t.author} coverUrl={t.coverUrl} size="sm" />
                     <div className="min-w-0 flex-1 flex flex-col">
                       <p className="font-serif text-lg font-medium leading-tight text-foreground line-clamp-2">{t.title}</p>
                       <p className="text-xs text-muted-foreground mt-1 truncate">
@@ -446,7 +453,7 @@ export default async function DashboardPage() {
               <section aria-labelledby="rak-bacaan-ringkas" className="hidden lg:block pt-2">
                 <h2 id="rak-bacaan-ringkas" className="font-serif text-xl font-medium text-foreground mb-3">Rak bacaan</h2>
                 <Link href={shelf.href} className="flex gap-4 items-start">
-                  <BookSpine title={shelf.title} className="w-14" />
+                  <BookCover title={shelf.title} subtitle={shelf.author} coverUrl={shelf.coverUrl} size="sm" />
                   <span className="min-w-0 pt-1">
                     <span className="block font-serif text-lg font-medium leading-tight text-foreground">{shelf.title}</span>
                     <span className="block text-sm text-muted-foreground">{shelf.author ? `${shelf.author} · ` : ""}{shelf.progress !== null ? `${Math.round(shelf.progress)}% dibaca` : formatAgo(shelf.lastActive)}</span>
