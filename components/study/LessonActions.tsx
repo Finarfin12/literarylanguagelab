@@ -96,7 +96,7 @@ export function LessonFooter({
           </Link>
         ) : (
           <Link href={subjectHref} className="inline-flex items-center gap-2 min-h-[44px] font-semibold text-brand-ink">
-            Kembali ke daftar pelajaran <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            Kembali ke Peta Belajar <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         )}
       </div>

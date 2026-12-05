@@ -5,12 +5,18 @@ import AnimatedPage from "@/components/AnimatedPage";
 import { Badge, Card, CardTitle, EmptyState, Eyebrow } from "@/components/ui/primitives";
 import ExerciseSession from "@/components/exercises/ExerciseSession";
 import LessonMarkdown from "@/components/study/LessonMarkdown";
+import WhyBox from "@/components/learn/WhyBox";
+import StepDiagram from "@/components/learn/StepDiagram";
+import NextLesson from "@/components/learn/NextLesson";
+import CopyLessonButton from "@/components/learn/CopyLessonButton";
 import { LessonCompanion, LessonFooter, TaskBox } from "@/components/study/LessonActions";
 import StudyDisclaimer from "@/components/study/StudyDisclaimer";
 import { getRequestUser } from "@/utils/supabase/get-user";
 import { getStudyAccess } from "@/lib/study-access";
 import { countLessonExercises, loadCompletedLessons, loadLesson, loadStudyIndex, loadTask } from "@/lib/study-server";
 import { lessonsOf, nextLesson } from "@/lib/study";
+import { parseLessonMarkup, lessonPlainText } from "@/lib/lesson-markup";
+import { subjectCode } from "@/lib/learning-path";
 import { resolveItem } from "@/lib/rooms";
 import { MENU_GROUPS } from "@/lib/menu-config";
 
@@ -50,19 +56,30 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
   const menu = MENU_GROUPS.flatMap((g) => g.items);
   const tools = lesson.tool_paths.map((p) => resolveItem(p, menu));
   const previewOnly = access.isAdmin && lesson.status === "draft";
+  // v6 A4: markup konten (Istilah, Diagram bertahap, Kenapa ini penting) dan waktu baca
+  const parsed = parseLessonMarkup(lesson.body_md);
+  const code = subjectCode(index.subjects, subjectSlug);
+  const nextSubject = next ? index.subjects.find((s) => s.slug === next.subject_slug) : null;
 
   return (
     <AnimatedPage className="mx-auto w-full max-w-[860px] px-4 md:px-6 pt-6 pb-24 lg:pb-12">
-      <Link href={`/modul/${subjectSlug}`} className="inline-flex items-center gap-2 min-h-[44px] text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="w-4 h-4" aria-hidden="true" /> {subject.title}
-      </Link>
+      <nav aria-label="Posisi" className="flex items-center gap-x-4 flex-wrap text-sm text-muted-foreground">
+        <Link href="/belajar" className="inline-flex items-center gap-2 min-h-[44px] hover:text-foreground">
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Peta
+        </Link>
+        <Link href={`/modul/${subjectSlug}`} className="inline-flex items-center min-h-[44px] hover:text-foreground">{subject.title}</Link>
+      </nav>
 
       <header className="mt-1 mb-6">
         <div className="flex items-center gap-2 flex-wrap">
-          <Eyebrow>Pelajaran {position} dari {total}</Eyebrow>
+          <Eyebrow>{code ? `${code} · ` : ""}Pelajaran {position} dari {total}</Eyebrow>
+          <span className="text-xs font-semibold text-muted-foreground nums">· {parsed.minutes} menit baca</span>
           {previewOnly && <Badge tone="muted">Draf (pratinjau admin)</Badge>}
         </div>
         <h1 className="font-serif text-[28px] md:text-[38px] font-medium leading-[1.15] text-foreground mt-1">{lesson.title}</h1>
+        <div className="mt-3">
+          <CopyLessonButton text={lessonPlainText(lesson.title, lesson.body_md)} />
+        </div>
       </header>
 
       {lesson.objectives.length > 0 && (
@@ -74,8 +91,10 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
         </Card>
       )}
 
+      {parsed.why && <WhyBox>{parsed.why}</WhyBox>}
+
       <article aria-label="Isi pelajaran">
-        <LessonMarkdown>{lesson.body_md}</LessonMarkdown>
+        {parsed.blocks.map((b, i) => (b.type === "md" ? <LessonMarkdown key={i}>{b.text}</LessonMarkdown> : <StepDiagram key={i} steps={b.steps} />))}
       </article>
 
       <div className="mt-10 space-y-6">
@@ -141,9 +160,11 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
         <LessonFooter
           lessonSlug={lesson.slug}
           completed={completedSet.has(lesson.slug)}
-          next={next ? { href: `/modul/${next.subject_slug}/${next.slug}`, title: next.title } : null}
-          subjectHref={`/modul/${subjectSlug}`}
+          next={null}
+          subjectHref="/belajar"
         />
+
+        {next && <NextLesson href={`/modul/${next.subject_slug}/${next.slug}`} title={next.title} where={nextSubject?.title} code={nextSubject ? subjectCode(index.subjects, nextSubject.slug) ?? undefined : undefined} />}
       </div>
 
       <StudyDisclaimer />

@@ -370,6 +370,22 @@ export function buildLearningPath(input: PathInput): LearningPath {
   };
 }
 
+/** Kode mata pelajaran ("F.2") tanpa membangun seluruh peta; selaras dengan kode di buildLearningPath. */
+export function subjectCode(subjects: readonly PathSubject[], slug: string): string | null {
+  const subject = subjects.find((s) => s.slug === slug);
+  if (!subject || !(STAGES as readonly string[]).includes(subject.stage)) return null;
+  const own = orderSubjects(subjects.filter((s) => s.stage === subject.stage));
+  return `${STAGE_CODE[subject.stage as Stage]}.${own.findIndex((s) => s.slug === slug) + 1}`;
+}
+
+/** Kode unit kursus ("A1.3") tanpa membangun seluruh peta; selaras dengan kode di buildLearningPath. */
+export function unitCode(units: readonly PathUnit[], slug: string): string | null {
+  const unit = units.find((u) => u.slug === slug);
+  if (!unit) return null;
+  const own = units.filter((u) => u.cefr_level === unit.cefr_level).sort((a, b) => a.sort_order - b.sort_order);
+  return `${unit.cefr_level}.${own.findIndex((u) => u.slug === slug) + 1}`;
+}
+
 /** Cari modul berdasarkan jenis dan slug (dipakai halaman pelajaran untuk menampilkan kode modul). */
 export function findPathItem(path: LearningPath, kind: PathItem["kind"], slug: string): PathItem | null {
   for (const g of [...path.levels, ...path.stages]) {
