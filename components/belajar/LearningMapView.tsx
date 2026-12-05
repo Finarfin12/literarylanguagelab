@@ -122,7 +122,7 @@ export default function LearningMapView({ path, previewOnly = false }: { path: L
         {cur && (
           <div className="mt-5">
             <ButtonLink href={cur.continueHref} className="w-full sm:w-auto" tour="lanjutkan">
-              {cur.started ? "Lanjutkan" : "Mulai"} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              Lanjutkan <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </ButtonLink>
           </div>
         )}

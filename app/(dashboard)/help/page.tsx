@@ -92,6 +92,7 @@ const FAQ_ITEMS = [
   { q: "Bagaimana cara memakai Translation Workspace dengan benar?", a: "Buat proyek, tempel teks sumber, lalu terjemahkan per segmen. Di tiap segmen ada saran penyuntingan bahasa Indonesia dari AI (kalimat efektif, ejaan, pilihan kata): AI hanya mengusulkan, dan teksmu baru berubah setelah kamu menekan Terapkan (bisa diurungkan). Kartu Ringkasan statistik proyek menampilkan angka beserta rumus dan data yang dikecualikan, sebagai bahan tinjauan, bukan nilai resmi." },
   { q: "Apa saja latihan khusus penutur Indonesia?", a: "Kesalahan Umum membahas kekeliruan khas penutur Indonesia (kalimat salah, perbaikan, penjelasan, latihan). Pasangan Bunyi melatih dengar dan ucap kata yang bunyinya mirip, seperti ship dan sheep. Frasa Harian berisi kalimat siap pakai per situasi, dengan audio dan arti kata per kata." },
   { q: "Apakah Grammar hanya sampai level pemula?", a: "Tidak. Selain topik dasar A1-B1, ada topik lanjutan bertema sastra di level B2-C1: inversi untuk penekanan, subjunctive, dan klausa partisipel. Latihannya ditinjau admin sebelum diterbitkan, jadi topik atau soal baru bisa muncul bertahap." },
+  { q: "Apa itu Peta Belajar, dan bagaimana mengulang tutorial awal?", a: "Peta Belajar (/belajar) adalah satu jalur belajar: modul bernomor dari A0 di Kursus Dasar, lalu tahap Modul Belajar. Kamu selalu melihat posisimu (Modul N dari M), persen menuju level berikutnya, dan tombol Lanjutkan. Tidak ada yang dikunci. Tutorial awal bersama Kala (5 langkah) muncul sekali setelah onboarding; ulangi kapan saja lewat tombol 'Ulangi tutorial awal' di halaman ini. Di Ctrl+K ada mode 'Cari di materi' untuk mencari judul dan isi pelajaran." },
   { q: "Kenapa ada pesan kecil yang muncul di pojok layar?", a: "Itu pemberitahuan singkat (toast) untuk hasil aksi, misalnya 'Tersimpan' atau pesan galat. Pesan hilang sendiri; galat bertahan sedikit lebih lama. Konfirmasi tindakan berisiko seperti menghapus memakai kotak dialog yang meminta persetujuanmu dulu." },
 ];
 
@@ -261,6 +262,9 @@ export default function HelpPage() {
             <button type="button" onClick={openFeatureSearch} className="min-h-[44px] px-4 rounded-control border border-border bg-card text-sm font-semibold text-foreground hover:bg-muted">
               Cari fitur (Ctrl+K)
             </button>
+            <Link href="/belajar?tur=1" className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-control border border-border bg-card text-sm font-semibold text-foreground hover:bg-muted">
+              Ulangi tutorial awal
+            </Link>
           </div>
           {faqItems.length === 0 && (
             <p className="text-sm text-muted-foreground mb-3">Tidak ada pertanyaan yang cocok. Coba kata lain, atau tanya Liter AI lewat tombol di pojok kanan bawah.</p>

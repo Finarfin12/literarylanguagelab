@@ -140,7 +140,8 @@ test("onboarding 'Baru mulai dari nol': disimpan sebagai A1 dan tujuan sesuai ak
   assert.equal(goals.onboardingDestination({ level: "zero", courseVisible: true }), "/belajar"); // v6: Peta Belajar, tempat tutorial dimulai
   assert.equal(goals.onboardingDestination({ level: "zero", courseVisible: false }), "/dashboard");
   assert.equal(goals.onboardingDestination({ level: "unknown", courseVisible: true }), "/english-lab/placement-test");
-  assert.equal(goals.onboardingDestination({ level: "B1", courseVisible: true }), "/dashboard");
+  assert.equal(goals.onboardingDestination({ level: "B1", courseVisible: true }), "/belajar"); // v6: semua level yang dipilih menuju Peta Belajar
+  assert.equal(goals.onboardingDestination({ level: "B1", courseVisible: false }), "/dashboard");
   assert.equal(goals.onboardingDestination({ level: "zero", skipped: true, courseVisible: true }), "/dashboard");
   assert.equal(goals.onboardingDestination({ level: "unknown", skipped: true, courseVisible: true }), "/dashboard");
 });
