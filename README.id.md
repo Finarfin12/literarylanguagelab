@@ -27,7 +27,7 @@ Alih-alih menggunakan kurikulum buku teks biasa, platform ini menggunakan pendek
 
 ### 1. Public Domain Books & Text Library
 - Terintegrasi langsung dengan perpustakaan domain publik untuk akses instan ke 70.000+ buku sastra klasik secara gratis.
-- Tiga sumber pencarian (tab bergaris bawah) di halaman Buku klasik, dengan punggung buku sebagai cadangan bila sampul gagal dimuat: **OpenLibrary**, **Gutendex**, dan **Internet Archive** (v6). Internet Archive hanya menampilkan buku berbahasa Inggris yang aman hak cipta (koleksi Gutenberg atau berstatus bebas hak cipta, tanpa koleksi pinjaman), memilih berkas teks yang bersih lebih dulu, dan membersihkan teks hasil pindaian (OCR) dengan pemberitahuan "Teks hasil pindaian, mungkin ada salah ketik."
+- Tiga sumber pencarian (tab bergaris bawah) di halaman Buku klasik, dengan punggung buku sebagai cadangan bila sampul gagal dimuat: **OpenLibrary**, **Gutendex**, dan **Internet Archive** (v6). Internet Archive hanya menampilkan buku berbahasa Inggris yang aman hak cipta (koleksi Gutenberg atau berstatus bebas hak cipta, tanpa koleksi pinjaman), memilih berkas teks yang bersih lebih dulu, dan membersihkan teks hasil pindaian (OCR; baris pindaian digabung menjadi paragraf biasa, spasi sebelum tanda baca dirapikan, puisi asli di teks bersih tetap bait) dengan pemberitahuan "Teks hasil pindaian, mungkin ada salah ketik."
 - Memiliki sistem fallback pencarian agar ketersediaan buku selalu terjamin.
 - Fitur membaca luring (offline) untuk teks yang sudah pernah dibuka.
 - Mendukung pemindaian teks dari buku fisik menggunakan teknologi OCR (mengubah foto halaman buku fisik menjadi teks digital).

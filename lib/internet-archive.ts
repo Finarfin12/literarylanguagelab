@@ -151,7 +151,48 @@ export function cleanOcrText(input: string): string {
   out = out.replace(/[ \t]{2,}/g, " ").replace(/[ \t]+\n/g, "\n");
   out = out.replace(/\n{3,}/g, "\n\n");
   out = mergeDropCaps(out);
+  out = joinOcrLines(out);
+  out = tidyOcrPunctuation(out);
   return out.trim();
+}
+
+const HEADING_LINE = /^(?:chapter|book|part|volume|vol|letter|act|scene|canto|section|stave)\s+[0-9ivxlcdm]+\.?$/i;
+
+/**
+ * Baris hasil pindaian digabung menjadi prosa (O1): baris tunggal di dalam satu paragraf menjadi spasi, baris kosong tetap
+ * pemisah paragraf. Tanpa ini baris pendek hasil OCR dibaca sebagai puisi oleh pemecah blok. Judul bab ("CHAPTER II.")
+ * tetap paragraf sendiri. Hanya dipakai untuk teks OCR; teks bersih (.txt) tidak lewat sini sehingga puisinya utuh.
+ */
+export function joinOcrLines(text: string): string {
+  return text
+    .split(/\n{2,}/)
+    .flatMap((para) => {
+      const out: string[] = [];
+      let buf: string[] = [];
+      const flush = () => {
+        if (buf.length) out.push(buf.join(" "));
+        buf = [];
+      };
+      for (const raw of para.split("\n")) {
+        const line = raw.trim();
+        if (!line) continue;
+        if (HEADING_LINE.test(line)) {
+          flush();
+          out.push(line);
+        } else buf.push(line);
+      }
+      flush();
+      return out;
+    })
+    .join("\n\n");
+}
+
+/** Rapikan spasi sebelum tanda baca ("go ;" → "go;") dan di dalam tanda kutip (`" I hope` → `"I hope`) (O2). */
+export function tidyOcrPunctuation(text: string): string {
+  return text
+    .replace(/[ \t]+([;:,.!?])/g, "$1")
+    .replace(/(^|[\s(\[])(["“])[ \t]+(?=[A-Za-z0-9'‘])/gm, "$1$2")
+    .replace(/([\w.,;:!?])[ \t]+(["”])(?=[\s.,;:!?)\]]|$)/gm, "$1$2");
 }
 
 export interface IaDoc {

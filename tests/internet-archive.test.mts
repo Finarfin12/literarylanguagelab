@@ -79,7 +79,7 @@ test("T-IA1 cleanOcrText: kata terpotong digabung, nomor halaman dan judul halam
   assert.equal(ia.cleanOcrText("Awal.\n\nxvii PREFACE.\n\nLanjut."), "Awal.\n\nLanjut.");
   assert.equal(ia.cleanOcrText("Awal.\n\n  42  \n\nLanjut."), "Awal.\n\nLanjut.");
   assert.equal(ia.cleanOcrText("Kata   dengan    spasi   ganda"), "Kata dengan spasi ganda");
-  assert.equal(ia.cleanOcrText("a\r\nb"), "a\nb");
+  assert.equal(ia.cleanOcrText("a\r\nb"), "a b"); // O1: baris tunggal digabung jadi prosa
   // judul bab tidak dibuang (pemecah bab mengandalkannya)
   assert.ok(ia.cleanOcrText("CHAPTER 12\n\nIsi bab.").includes("CHAPTER 12"));
   assert.ok(ia.cleanOcrText("CHAPTER XII\n\nIsi.").includes("CHAPTER XII"));

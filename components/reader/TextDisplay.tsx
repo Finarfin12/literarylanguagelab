@@ -1,5 +1,6 @@
 "use client";
 
+import { formatReadingTime } from "@/lib/reading-time";
 import Markdown from "@/components/ui/Markdown";
 import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { MessageSquareQuote, Clock, Keyboard, BrainCircuit, Loader2, CheckCircle2, XCircle, BookOpen, Mic, Square, Play, Headphones, Wand2, X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
@@ -806,10 +807,10 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
               </select>
             )}
             {displayPrefs.show_reading_time !== false && (
-              <span className="hidden sm:flex items-center gap-1 shrink-0"><Clock className="w-4 h-4" /> Est: {readingTimeMinutes} mnt</span>
+              <span className="hidden sm:flex items-center gap-1 shrink-0"><Clock className="w-4 h-4" /> {formatReadingTime(readingTimeMinutes)}</span>
             )}
             {displayPrefs.keyboard_shortcuts !== false && (
-              <span className="hidden md:flex items-center gap-1 opacity-50"><Keyboard className="w-4 h-4" /> Ctrl+1: AI, Esc: Tutup</span>
+              <span className="hidden md:flex items-center gap-1 opacity-50"><Keyboard className="w-4 h-4" /> Ctrl+1: tanya, Esc: tutup</span>
             )}
           </div>
           <button 
@@ -817,8 +818,8 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
             className="shrink-0 min-h-[44px] px-4 py-2 bg-brand-solid hover:bg-brand-hover text-on-brand rounded-full font-medium flex items-center gap-2 text-sm"
           >
             <MessageSquareQuote className="w-4 h-4" />
-            <span className="hidden md:inline">Ask AI Companion</span>
-            <span className="md:hidden">AI</span>
+            <span className="hidden md:inline">Tanya soal bacaan</span>
+            <span className="md:hidden">Tanya</span>
           </button>
         </div>
 
