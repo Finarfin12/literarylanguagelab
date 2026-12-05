@@ -1,16 +1,19 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { BookOpen, Search, Loader2, Database, Archive } from "lucide-react";
+import { BookOpen, Search, Loader2, Database, Archive, ExternalLink } from "lucide-react";
 import Tabs from "@/components/ui/Tabs";
 import Kala from "@/components/illustrations/Kala";
-import { BookSpine, Button, ButtonLink } from "@/components/ui/primitives";
+import { BookSpine, Button, ButtonLink, buttonClasses } from "@/components/ui/primitives";
 import FocusCard from "@/components/learn/FocusCard";
 import PageTitle from "@/components/PageTitle";
+import { LENDING_EMPTY_MESSAGE, LENDING_ERROR_MESSAGE, LENDING_LOADING_MESSAGE, LENDING_NOTE, type LendingBook } from "@/lib/ia-lending";
 
 // "internetarchive" = Internet Archive lewat /api/ia/search (v6 A6, menggantikan tab Gutenberg lewat server);
 // OpenLibrary & Gutendex tetap memanggil sumbernya langsung dan perilakunya tidak berubah.
 type SearchProvider = "openlibrary" | "gutendex" | "internetarchive";
+// Di tab Internet Archive: "baca" = buku domain publik yang dibuka di pembaca; "pinjam" = buku modern yang dipinjam di archive.org (spek 08).
+type IaMode = "baca" | "pinjam";
 
 type BookResult = {
   id: string;
@@ -19,6 +22,9 @@ type BookResult = {
   subjects: string[];
   coverUrl?: string;
   provider: SearchProvider;
+  /** Hanya untuk hasil Pinjam: tautan ke halaman buku di archive.org. Buku pinjaman tidak pernah dibuka di pembaca (P6). */
+  borrowUrl?: string;
+  year?: number | null;
 };
 
 type GutenbergBook = {
@@ -33,6 +39,15 @@ type IaSearchResponse = {
   items?: BookResult[];
   hasMore?: boolean;
 };
+
+type LendingResponse = {
+  items?: LendingBook[];
+  hasMore?: boolean;
+};
+
+function mapLending(b: LendingBook): BookResult {
+  return { id: b.id, title: b.title, author: b.author, subjects: [], coverUrl: b.coverUrl ?? undefined, provider: "internetarchive", borrowUrl: b.borrowUrl, year: b.year };
+}
 
 type GutendexSearchResponse = {
   results?: GutenbergBook[];
@@ -90,6 +105,7 @@ function BookCover({ book }: { book: BookResult }) {
 /** Pencarian buku (halaman Baca). `shelf` = Rak bacaan dari server, ditaruh di bawah judul. */
 export default function BookSearch({ shelf }: { shelf?: React.ReactNode }) {
   const [provider, setProvider] = useState<SearchProvider>("openlibrary");
+  const [iaMode, setIaMode] = useState<IaMode>("baca");
   const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState("");
   const [books, setBooks] = useState<BookResult[]>([]);
@@ -107,12 +123,31 @@ export default function BookSearch({ shelf }: { shelf?: React.ReactNode }) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- preferensi sumber hanya terbaca dari localStorage setelah mount
     if (saved === "server" || saved === "internetarchive") setProvider("internetarchive");
     else if (saved === "openlibrary" || saved === "gutendex") setProvider(saved);
+    if (localStorage.getItem("gutenberg-ia-mode") === "pinjam") setIaMode("pinjam");
     setMounted(true);
   }, []);
 
   useEffect(() => {
     if (mounted) localStorage.setItem("gutenberg-provider", provider);
   }, [provider, mounted]);
+
+  useEffect(() => {
+    if (mounted) localStorage.setItem("gutenberg-ia-mode", iaMode);
+  }, [iaMode, mounted]);
+
+  const borrow = provider === "internetarchive" && iaMode === "pinjam";
+
+  // Hasil Baca di sini dan Pinjam berbeda jenis: ganti segmen mengosongkan hasil supaya tidak tercampur
+  const changeIaMode = (m: IaMode) => {
+    if (m === iaMode) return;
+    abortRef.current?.abort();
+    setIaMode(m);
+    setBooks([]);
+    setHasSearched(false);
+    setHasMore(false);
+    setError("");
+    setPage(1);
+  };
 
   const searchBooks = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
@@ -153,6 +188,16 @@ export default function BookSearch({ shelf }: { shelf?: React.ReactNode }) {
           .map(mapGutendex);
         setBooks(results);
         setHasMore(!!data.results?.length && data.results.length >= 32);
+      } else if (borrow) {
+        // Pinjam: OpenLibrary borrowable lewat server (lib/ia-lending.ts). Hanya tautan ke archive.org, tanpa isi buku.
+        const res = await fetch(`/api/ia/lending?q=${encodeURIComponent(query)}&page=1`, { signal: controller.signal });
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(typeof body.error === "string" ? body.error : "OpenLibrary sedang bermasalah. Coba lagi sebentar lagi.");
+        }
+        const data = (await res.json()) as LendingResponse;
+        setBooks((data.items || []).map(mapLending));
+        setHasMore(!!data.hasMore);
       } else {
         // Internet Archive: server sudah menyaring hak cipta dan memetakan hasil (lib/internet-archive.ts)
         const res = await fetch(`/api/ia/search?q=${encodeURIComponent(query)}&page=1`, { signal: controller.signal });
@@ -167,7 +212,8 @@ export default function BookSearch({ shelf }: { shelf?: React.ReactNode }) {
     } catch (err: unknown) {
       if (err instanceof DOMException && err.name === "AbortError") return;
       console.error(err);
-      setError(err instanceof Error ? err.message : "Gagal mencari buku.");
+      // Pinjam: jaringan terputus (TypeError) diberi pesan P7 yang ramah, bukan "Failed to fetch"
+      setError(err instanceof Error && !(borrow && err instanceof TypeError) ? err.message : borrow ? LENDING_ERROR_MESSAGE : "Gagal mencari buku.");
     } finally {
       setLoading(false);
     }
@@ -204,6 +250,12 @@ export default function BookSearch({ shelf }: { shelf?: React.ReactNode }) {
           .map(mapGutendex);
         setBooks((prev) => [...prev, ...results]);
         setHasMore(!!data.results?.length && data.results.length >= 32);
+      } else if (borrow) {
+        const res = await fetch(`/api/ia/lending?q=${encodeURIComponent(query)}&page=${nextPage}`, { signal: controller.signal });
+        if (!res.ok) throw new Error("Gagal memuat lebih banyak.");
+        const data = (await res.json()) as LendingResponse;
+        setBooks((prev) => [...prev, ...(data.items || []).map(mapLending)]);
+        setHasMore(!!data.hasMore);
       } else {
         const res = await fetch(`/api/ia/search?q=${encodeURIComponent(query)}&page=${nextPage}`, { signal: controller.signal });
         if (!res.ok) throw new Error("Gagal memuat lebih banyak.");
@@ -251,7 +303,7 @@ export default function BookSearch({ shelf }: { shelf?: React.ReactNode }) {
           { value: "internetarchive", label: SOURCE_LABEL.internetarchive, icon: <Archive className="w-4 h-4" aria-hidden="true" /> },
         ]}
       />
-      <p className="text-sm text-muted-foreground mt-3 mb-5">{SOURCE_NOTE[provider]}</p>
+      <p className="text-sm text-muted-foreground mt-3 mb-5">{borrow ? LENDING_NOTE : SOURCE_NOTE[provider]}</p>
 
       <FocusCard className="mb-10 max-w-3xl w-full !p-3 md:!p-4">
       <form onSubmit={searchBooks} className="flex gap-2" role="search">
@@ -270,9 +322,24 @@ export default function BookSearch({ shelf }: { shelf?: React.ReactNode }) {
       </form>
       </FocusCard>
 
+      {provider === "internetarchive" && (
+        <div className="mb-8 -mt-4 max-w-3xl">
+          <Tabs<IaMode>
+            label="Cara memakai Internet Archive"
+            value={iaMode}
+            onChange={changeIaMode}
+            items={[
+              { value: "baca", label: "Baca di sini" },
+              { value: "pinjam", label: "Pinjam" },
+            ]}
+          />
+        </div>
+      )}
+
       {loading && (
-        <div className="flex justify-center items-center py-20" role="status" aria-label="Mencari buku">
-          <Loader2 className="w-10 h-10 text-muted-foreground animate-spin" />
+        <div className="flex flex-col items-center gap-3 py-20" role="status" aria-label={borrow ? LENDING_LOADING_MESSAGE : "Mencari buku"}>
+          <Loader2 className="w-10 h-10 text-muted-foreground animate-spin" aria-hidden="true" />
+          {borrow && <p className="text-muted-foreground">{LENDING_LOADING_MESSAGE}</p>}
         </div>
       )}
 
@@ -299,7 +366,7 @@ export default function BookSearch({ shelf }: { shelf?: React.ReactNode }) {
       {!loading && !error && hasSearched && books.length === 0 && (
         <div className="py-12 max-w-2xl flex items-start gap-4">
           <Kala pose="berpikir" size={72} />
-          <p className="text-lg font-serif text-foreground">Tidak ada buku yang cocok dengan pencarianmu. Coba judul lain atau sumber lain.</p>
+          <p className="text-lg font-serif text-foreground">{borrow ? LENDING_EMPTY_MESSAGE : "Tidak ada buku yang cocok dengan pencarianmu. Coba judul lain atau sumber lain."}</p>
         </div>
       )}
 
@@ -312,13 +379,26 @@ export default function BookSearch({ shelf }: { shelf?: React.ReactNode }) {
                   <BookCover book={book} />
                   <div className="min-w-0 flex-1">
                     <h2 className="font-serif font-medium text-lg leading-tight mb-1 line-clamp-3">{book.title}</h2>
-                    <p className="text-sm text-muted-foreground line-clamp-2">{book.author}</p>
+                    <p className="text-sm text-muted-foreground line-clamp-2">{book.author}{book.year ? ` · ${book.year}` : ""}</p>
                     {book.subjects.length > 0 && (
                       <p className="mt-2 text-xs text-muted-foreground line-clamp-1">{book.subjects.slice(0, 2).map((s) => s.split("--")[0].trim()).join(", ")}</p>
                     )}
                   </div>
                 </div>
-                <ButtonLink href={getBookUrl(book)} variant="secondary" className="w-full">Baca</ButtonLink>
+                {book.borrowUrl ? (
+                  <a
+                    href={book.borrowUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonClasses("secondary", "w-full")}
+                  >
+                    Pinjam di Internet Archive
+                    <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    <span className="sr-only"> (buka di tab baru)</span>
+                  </a>
+                ) : (
+                  <ButtonLink href={getBookUrl(book)} variant="secondary" className="w-full">Baca</ButtonLink>
+                )}
               </li>
             ))}
           </ul>

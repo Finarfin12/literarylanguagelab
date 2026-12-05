@@ -1,17 +1,8 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { loadLevelContext, syncSkillLevels } from "@/lib/skill-evidence";
-import { SKILLS, SKILL_LABELS, canTakeLevelTest, levelUpReadiness, type Skill } from "@/lib/levels";
-
-const SOURCE_LABELS: Record<string, string> = {
-  reader_quiz: "Kuis bacaan",
-  grammar_clinic: "Grammar Clinic",
-  writing_eval: "Latihan menulis",
-  dialogue: "Dialogue Simulator",
-  listening_test: "Listening Test",
-  listening_challenge: "Listening Challenge",
-  level_test: "Tes Naik Level",
-};
+import { SKILLS, SKILL_LABELS, canTakeLevelTest, levelTestAccess, levelUpReadiness, type Skill } from "@/lib/levels";
+import { evidenceLabel } from "@/lib/evidence-labels";
 
 /** Ringkasan level per keterampilan, syarat naik level, dan status Tes Naik Level untuk profil. */
 export async function GET() {
@@ -34,11 +25,12 @@ export async function GET() {
         skill,
         label: SKILL_LABELS[skill],
         level: levels?.[skill] ?? ctx.level,
-        lastSource: last ? SOURCE_LABELS[last.source] ?? last.source : null,
+        lastSource: last ? evidenceLabel(last.source, skill) : null,
         lastAt: last?.created_at ?? null,
       };
     });
 
+    const access = levelTestAccess(readiness, cooldown);
     return NextResponse.json({
       schemaReady: ctx.schemaReady,
       level: ctx.level,
@@ -48,7 +40,10 @@ export async function GET() {
         allowed: cooldown.allowed,
         daysLeft: cooldown.daysLeft,
         nextAt: cooldown.nextAt?.toISOString() ?? null,
-        canStart: ctx.schemaReady && readiness.ready && cooldown.allowed,
+        // Tes selalu bisa diambil; kesiapan hanya informasi, penghalangnya hanya masa jeda (spek 15, R4)
+        canStart: ctx.schemaReady && access.canStart,
+        ready: access.ready,
+        nextText: access.nextText,
       },
     });
   } catch (error) {

@@ -1,5 +1,13 @@
 # Literary Language Lab
 
+## Versi 0.3.2: profil, kata hari ini, dan pinjam buku modern
+
+**Profil** mengikuti desain buku cerita: kepala hijau bergelombang, satu kartu **Rapor level** yang menggabungkan level sekarang, lima keterampilan (tiap baris punya bilah kemajuan, bukti dalam bahasa Indonesia, dan satu tautan langkah berikutnya) serta Tes Naik Level, lalu ringkasan belajar dan aktivitas terakhir berbahasa Indonesia. Lencana, hitungan Idiom, dan jumlah pengikut di kepala dihapus (pengikut muncul di baris Komunitas kecil hanya bila ada). **Tes Naik Level selalu bisa diambil**: tanda kesiapan hanya informasi, yang menahan hanya masa jeda antar-tes dengan tanggal yang jujur.
+
+**Kata hari ini** kini satu sumber untuk kartu di sidebar dan panelnya: kata baru dari Kosakata Inti sesuai levelmu yang belum kamu simpan (cadangan: kata tersimpan paling lemah, lalu daftar tetap), dengan arti singkat bahasa Indonesia. Membuka buku dari Rak bacaan menampilkan judul dan penulis aslinya walau Gutendex mati (tautan rak membawa keduanya, header teks Project Gutenberg jadi cadangan).
+
+**Pinjam**: di Baca > Internet Archive ada segmen "Pinjam" berisi buku modern yang ditandai OpenLibrary bisa dipinjam. Tombolnya membuka buku di archive.org pada tab baru; butuh akun archive.org, buku dibaca di situs mereka, dan buku pinjaman tidak pernah dibuka di pembaca aplikasi.
+
 ## Versi 0.3.0: buku cerita, rak belajar, dan kaitan CEFR
 
 Beranda memakai kertas hangat, pita bergelombang, sapaan Kala singkat, satu bab berikutnya sebagai fokus, dan jalur belajar berliku. Review kata tetap tersedia. Peta Belajar menampilkan rak level Kursus Dasar dan tahap Modul Belajar; daftar lengkap tetap dapat dibuka. Buku dapat dipilih dengan Tab, Enter, atau Spasi. Tema terang dan gelap mendukung reduced-motion, dan area membaca bebas tekstur.

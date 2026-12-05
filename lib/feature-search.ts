@@ -18,7 +18,7 @@ const KEYWORDS: Record<string, string> = {
   "/tools/a-z-dictionary": "kamus arti kata dictionary cari kata",
   "/review": "ulangan hafalan flashcard spaced repetition srs ingat kata",
   "/vocabulary": "kosakata kosa kata bank kata simpan kata",
-  "/baca": "buku novel baca gratis gutenberg gutendex openlibrary internet archive perpustakaan rak bacaan cari buku",
+  "/baca": "buku novel baca gratis gutenberg gutendex openlibrary internet archive perpustakaan rak bacaan cari buku pinjam buku modern borrow",
   "/kata/teks": "library teks bacaan koleksi berjenjang tambah teks buat teks ocr lens",
   "/kata/lab": "vocab lab latihan kosakata kartu flashcard pilihan ganda pasangkan ketik kalimat dikte terjemah srs",
   "/latihan-membaca": "skimming scanning membaca cepat ide pokok timer",
