@@ -41,6 +41,8 @@ const routes = staticRoutes("app/(dashboard)");
 const CHROME = new Set(["/menu", "/ruang", "/tools", "/settings", "/help", "/onboarding", "/profile", "/messages", "/belajar", "/kata", "/library", "/gutenberg", "/english-lab/grammar", "/english-lab/flashcard"]);
 // Sub-halaman yang dibuka dari halaman induknya (tombol di dalam halaman)
 const SUBPAGES = new Set(["/forum/create", "/vocabulary/review"]);
+// Alias shares the existing reachable Tanya Kala page, retaining query parameters.
+const ALIASES = new Map([["/tanya-kala", "/lingowise"]]);
 
 test("setiap path di menu lama muncul di minimal satu ruang", () => {
   const missing = menuPaths.filter((p) => !covered.has(p));
@@ -54,7 +56,7 @@ test("setiap alat dinamis di tools-config muncul di minimal satu ruang", () => {
 
 test("setiap halaman statis (selain admin & kerangka global) terjangkau lewat ruang", () => {
   const missing = routes.filter(
-    (r) => !r.startsWith("/admin") && !CHROME.has(r) && !SUBPAGES.has(r) && !covered.has(r) && r !== "/dashboard"
+    (r) => !r.startsWith("/admin") && !CHROME.has(r) && !SUBPAGES.has(r) && !covered.has(ALIASES.get(r) || r) && r !== "/dashboard"
   );
   assert.deepEqual(missing, []);
 });

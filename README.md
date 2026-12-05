@@ -20,6 +20,12 @@
 
 ## About
 
+### Version 0.4.0: conversations with Kala
+
+**Ask Kala** now opens a conversation by default, with the eight existing analysis tools in a separate tab. The tutor uses your CEFR level and optional lesson, reading, or vocabulary context. It offers four starter questions, safe Markdown, answer copying and stopping the wait. Kala changes pose while listening, thinking, answering or encountering an error; motion respects reduced-motion preferences, the display setting and tab visibility.
+
+History belongs to each account, with session-only fallback before migration 0032 is applied. The migration is included for review only; apply it separately, then configure `kala-chat` in AI routing. Stopping the wait does not guarantee provider cancellation. Help's Liter AI remains separate. Curated idioms have level filters, Indonesian meanings and dictionary sources alongside personal idioms; migration 0031 matches the coordinator's supplied file. Reading shelves use original covers with a spine fallback, and placeholder titles are neither displayed nor saved. See the [A4 verification report](docs/v6/A4-REPORT.md) for evidence and limits.
+
 ### Version 0.3.2: profile, word of the day, and borrowing modern books
 
 The **profile** follows the storybook design: a wavy green header, one **level report** card that merges the current level, five skills (each with a progress bar, plain-language evidence and one next-step link) and the level-up test, then a learning summary and recent activity in Indonesian. Badges, the idiom counter and the followers count in the header are gone (followers appear in a small community line only when there are any). The **level-up test can always be taken**: the readiness marks are information only, and the only thing that holds it back is the cool-down between tests, shown with an honest date.

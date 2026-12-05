@@ -1,5 +1,11 @@
 # Literary Language Lab
 
+## Versi 0.4.0: percakapan dengan Kala
+
+Tanya Kala membuka tab Ngobrol, dengan delapan alat lama tetap di tab Alat analisis. Tutor mengikuti level CEFR akun dan konteks dari pelajaran, bacaan, atau kata. Ada empat contoh pertanyaan, Markdown aman, salin jawaban, dan Berhenti. Pose Kala berubah mengikuti keadaan; gerak mengikuti reduced-motion, pengaturan tampilan, dan visibilitas tab.
+
+Riwayat terpisah per akun. Migrasi 0032 hanya ditulis untuk review; sebelum dipasang, chat tetap dapat dipakai selama halaman terbuka. Sesudah migrasi, atur fitur kala-chat di Routing AI. Berhenti menghentikan penantian di halaman, tetapi pemrosesan penyedia mungkin masih berlangsung. Liter AI di Bantuan tetap terpisah. Idiom kurasi punya filter level, arti Indonesia dan sumber kamus; Idiom milikku tetap tersedia. Migrasi 0031 sama dengan berkas koordinator. Rak memakai sampul asli dengan cadangan punggung buku; judul placeholder tidak disimpan atau ditampilkan. Bukti dan batas uji ada di [laporan A4](docs/v6/A4-REPORT.md).
+
 ## Versi 0.3.2: profil, kata hari ini, dan pinjam buku modern
 
 **Profil** mengikuti desain buku cerita: kepala hijau bergelombang, satu kartu **Rapor level** yang menggabungkan level sekarang, lima keterampilan (tiap baris punya bilah kemajuan, bukti dalam bahasa Indonesia, dan satu tautan langkah berikutnya) serta Tes Naik Level, lalu ringkasan belajar dan aktivitas terakhir berbahasa Indonesia. Lencana, hitungan Idiom, dan jumlah pengikut di kepala dihapus (pengikut muncul di baris Komunitas kecil hanya bila ada). **Tes Naik Level selalu bisa diambil**: tanda kesiapan hanya informasi, yang menahan hanya masa jeda antar-tes dengan tanggal yang jujur.

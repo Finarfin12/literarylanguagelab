@@ -4,7 +4,7 @@ import Link from "next/link";
 import { BookOpen, BookMarked, Clock, CheckCircle2, TrendingUp, ChevronRight, Library, Camera, Wrench, Languages, GraduationCap } from "lucide-react";
 import VocabChart from "@/components/dashboard/VocabChart";
 import AnimatedPage from "@/components/AnimatedPage";
-import { Badge, BookSpine, ButtonLink, Card, CardTitle, EmptyState, ProgressBar, SectionHeading } from "@/components/ui/primitives";
+import { Badge, ButtonLink, Card, CardTitle, EmptyState, ProgressBar, SectionHeading } from "@/components/ui/primitives";
 import { LEARNING_ROOMS, homeShortcuts } from "@/lib/rooms";
 import WotdCard from "@/components/wotd/WotdCard";
 import { getNextStep, isBeginnerHome } from "@/lib/next-step";

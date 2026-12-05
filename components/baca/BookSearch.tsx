@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { BookOpen, Search, Loader2, Database, Archive, ExternalLink } from "lucide-react";
 import Tabs from "@/components/ui/Tabs";
 import Kala from "@/components/illustrations/Kala";
-import { BookSpine, Button, ButtonLink, buttonClasses } from "@/components/ui/primitives";
+import { Button, ButtonLink, buttonClasses } from "@/components/ui/primitives";
 import FocusCard from "@/components/learn/FocusCard";
 import PageTitle from "@/components/PageTitle";
 import BookCover from "@/components/baca/BookCover";
