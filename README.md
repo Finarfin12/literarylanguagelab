@@ -20,6 +20,14 @@
 
 ## About
 
+### Version 0.3.2: profile, word of the day, and borrowing modern books
+
+The **profile** follows the storybook design: a wavy green header, one **level report** card that merges the current level, five skills (each with a progress bar, plain-language evidence and one next-step link) and the level-up test, then a learning summary and recent activity in Indonesian. Badges, the idiom counter and the followers count in the header are gone (followers appear in a small community line only when there are any). The **level-up test can always be taken**: the readiness marks are information only, and the only thing that holds it back is the cool-down between tests, shown with an honest date.
+
+**Word of the day** now has a single source for the sidebar card and its panel: a new word from Core Vocabulary at your level that you have not saved yet (falling back to your weakest saved word, then a fixed list), with a short Indonesian meaning. Opening a book from the reading shelf shows its real title and author even when Gutendex is down (the shelf link carries them, and the Project Gutenberg text header is a fallback).
+
+**Borrowing**: under Read > Internet Archive a new "Pinjam" segment lists modern books that OpenLibrary marks as borrowable. The button opens the book on archive.org in a new tab; an archive.org account is required, the book is read on their site, and borrowed books are never opened in the app's reader.
+
 ### Version 0.3.0: storybook learning paths and CEFR references
 
 The dashboard now uses warm paper surfaces, Kala's brief greeting, a focused next chapter, and a winding learning path. The learning map offers book shelves for course levels and study stages, with the complete list still available. Keyboard users can select books with Enter or Space. Both themes support reduced motion, and reading surfaces stay free of the paper pattern.
