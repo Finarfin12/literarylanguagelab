@@ -21,6 +21,19 @@ export interface ShelfBook {
 }
 
 /**
+ * Tautan pembuka satu bacaan. Buku Gutenberg membawa ?title= dan ?author= (dari rak) supaya pembaca tidak bergantung pada
+ * Gutendex untuk judulnya; teks Library dibuka lewat /read/[id] yang memuat judulnya sendiri.
+ */
+export function shelfHref(gutenbergId: string | null, textId: string | null, title: string, author: string | null): string {
+  if (gutenbergId) {
+    const q = [`title=${encodeURIComponent(title)}`];
+    if (author) q.push(`author=${encodeURIComponent(author)}`);
+    return `/gutenberg/${gutenbergId}?${q.join("&")}`;
+  }
+  return `/read/${textId}`;
+}
+
+/**
  * Satu entri per bacaan, yang terakhir dibuka lebih dulu. Buku Gutenberg membuka /gutenberg/[id]
  * (pembaca buku tidak berubah), teks Library membuka /read/[id]. Yang sudah selesai (100%) tidak ikut: rak ini untuk "lanjut".
  */
@@ -38,11 +51,13 @@ export function buildReadingShelf(rows: ShelfSessionRow[] | null | undefined, li
     const source = s.source_key ?? "";
     const book = source.startsWith("gutenberg_") ? source.slice("gutenberg_".length) : null;
     if (!book && !s.text_id) continue; // kunci sumber tak dikenal: tidak ada pembaca yang bisa dibuka
+    const title = text?.title || s.source_title || "Teks tanpa judul";
+    const author = text?.author || s.source_author || null;
     out.push({
       id: key,
-      href: book ? `/gutenberg/${book}` : `/read/${s.text_id}`,
-      title: text?.title || s.source_title || "Teks tanpa judul",
-      author: text?.author || s.source_author || null,
+      href: shelfHref(book, s.text_id ?? null, title, author),
+      title,
+      author,
       lastActive: s.last_active_at ?? null,
       progress,
     });

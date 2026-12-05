@@ -12,6 +12,7 @@ import SentenceAnalysisSidebar from "@/components/reader/SentenceAnalysisSidebar
 import TopActions from "@/components/TopActions";
 import VocabFlashcardModal from "@/components/reader/VocabFlashcardModal";
 import { IA_NOTICE_OCR, iaIdFromReaderId } from "@/lib/internet-archive";
+import { isPlaceholderMeta } from "@/lib/book-blocks";
 
 /** Id dari URL bisa berbentuk "ia%3Anama"; samakan agar kunci penyimpanan dan penanda bacaan konsisten. */
 function decodeReaderId(raw: string): string {
@@ -85,7 +86,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
 
   useEffect(() => {
     // Judul/penulis yang tidak berguna (placeholder atau sisa cache lama yang tersimpan salah) dianggap belum ada
-    const isPlaceholder = (v?: string | null) => !v || ["Unknown", "Unknown Title", "Unknown Author", "Loading...", "Project Gutenberg"].includes(v);
+    const isPlaceholder = isPlaceholderMeta;
 
     async function fetchMeta(): Promise<BookMeta | null> {
       try {
@@ -102,6 +103,22 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
     }
 
     const iaIdent = iaIdFromReaderId(gutenbergId); // buku Internet Archive (A6): "ia:<identifier>"
+    const pgTextUrl = `https://www.gutenberg.org/cache/epub/${gutenbergId}/pg${gutenbergId}.txt`;
+
+    // Cadangan tanpa Gutendex: judul dan penulis dari header teks Project Gutenberg ("Title:", "Author:")
+    async function fetchMetaFromHeader(): Promise<BookMeta | null> {
+      if (iaIdent || !/^d+$/.test(gutenbergId)) return null;
+      try {
+        const r = await fetch(`/api/gutenberg/text?url=${encodeURIComponent(pgTextUrl)}&meta=1`);
+        if (!r.ok) return null;
+        const h = await r.json();
+        if (isPlaceholder(h.title)) return null;
+        return { title: h.title as string, author: isPlaceholder(h.author) ? "Unknown Author" : (h.author as string) };
+      } catch {
+        return null;
+      }
+    }
+    const resolveMeta = async (): Promise<BookMeta | null> => (await fetchMeta()) ?? (await fetchMetaFromHeader());
 
     async function loadBook() {
       try {
@@ -113,7 +130,8 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
           let meta: BookMeta = { title: cachedData.title, author: cachedData.author };
           // Cache lama bisa berisi "Unknown" (bug closure basi): pulihkan dari parameter URL atau API metadata
           if (isPlaceholder(meta.title)) {
-            const healed: BookMeta | null = paramTitle ? { title: paramTitle, author: paramAuthor || meta.author } : await fetchMeta();
+            // Urutan pemulihan: parameter URL (dari rak/pencarian), lalu Gutendex, lalu header teks Gutenberg
+            const healed: BookMeta | null = paramTitle ? { title: paramTitle, author: paramAuthor || meta.author } : await resolveMeta();
             if (healed) {
               meta = healed;
               saveBookToCache({ ...cachedData, title: meta.title, author: meta.author });
@@ -134,7 +152,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
         }
 
         // Judul: parameter URL (dari pencarian) → API metadata (mis. dari "Lanjutkan Membaca") → placeholder
-        let meta: BookMeta | null = paramTitle ? { title: paramTitle, author: paramAuthor || "Unknown Author" } : await fetchMeta();
+        let meta: BookMeta | null = paramTitle ? { title: paramTitle, author: paramAuthor || "Unknown Author" } : iaIdent ? await fetchMeta() : await resolveMeta();
         if (meta) setBookMeta(meta);
 
         let textUrl = `https://www.gutenberg.org/cache/epub/${gutenbergId}/pg${gutenbergId}.txt`;
@@ -165,7 +183,8 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
           }
         }
 
-        meta = meta ?? { title: data.title || "Unknown Title", author: "Unknown Author" };
+        // Tanpa meta dari parameter atau Gutendex: pakai header teks yang dikirim route teks, baru placeholder
+        meta = meta ?? { title: isPlaceholder(data.title) ? "Unknown Title" : data.title, author: isPlaceholder(data.author) ? "Unknown Author" : data.author };
         setBookMeta(meta);
         saveBookToCache({
           id: gutenbergId,

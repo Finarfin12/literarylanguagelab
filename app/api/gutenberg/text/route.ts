@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { checkIpRateLimit } from "@/lib/rate-limit";
 import { IA_ERROR_MESSAGE, IA_FORBIDDEN_MESSAGE, IA_USER_AGENT, cleanOcrText, isAllowedIaItem, parseIaDownloadUrl } from "@/lib/internet-archive";
 import { iaMetadataCached } from "@/lib/internet-archive-server";
-import { buildReadableBlocks } from "@/lib/book-blocks";
+import { buildReadableBlocks, parseGutenbergHeader } from "@/lib/book-blocks";
 
 const MAX_TEXT_CHARS = 6_000_000;
 
@@ -75,7 +75,9 @@ export async function GET(req: Request) {
   }
 
   try {
-    const res = await fetchWithRetry(sourceUrl);
+    // meta=1: hanya judul dan penulis dari header teks (cadangan saat Gutendex mati); cukup awal berkas
+    const metaOnly = url.searchParams.get("meta") === "1";
+    const res = await fetchWithRetry(sourceUrl, metaOnly ? { Range: "bytes=0-8191" } : {});
 
     if (!res.ok) {
       return NextResponse.json(
@@ -85,8 +87,12 @@ export async function GET(req: Request) {
     }
 
     const text = await res.text();
+    const header = parseGutenbergHeader(text);
+    if (metaOnly) {
+      return NextResponse.json(header, { headers: { "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800" } });
+    }
     const blocks = buildReadableBlocks(text);
-    return NextResponse.json({ blocks }, {
+    return NextResponse.json({ blocks, title: header.title, author: header.author }, {
       headers: {
         "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
       },

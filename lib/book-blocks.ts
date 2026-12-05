@@ -81,3 +81,32 @@ export function buildReadableBlocks(text: string): BookBlock[] {
     });
 }
 
+
+/** Judul/penulis yang tidak berguna (placeholder atau sisa cache lama yang tersimpan salah). */
+export const PLACEHOLDER_META = ["Unknown", "Unknown Title", "Unknown Author", "Loading...", "Project Gutenberg"];
+export function isPlaceholderMeta(v?: string | null): boolean {
+  return !v || !v.trim() || PLACEHOLDER_META.includes(v.trim());
+}
+
+/**
+ * Judul dan penulis dari header teks Project Gutenberg ("Title:" dan "Author:", sebelum baris START). Dipakai sebagai cadangan
+ * bila Gutendex tidak menjawab. Judul bisa berlanjut ke baris berikutnya yang menjorok. Mengembalikan null bila tidak ada.
+ */
+export function parseGutenbergHeader(text: string): { title: string | null; author: string | null } {
+  const startIdx = text.search(/\*\*\* ?START OF/i);
+  const head = text
+    .slice(0, startIdx > 0 ? startIdx : 8000)
+    .replace(/\r\n?/g, "\n")
+    .slice(0, 8000);
+  const lines = head.split("\n");
+  const field = (name: string): string | null => {
+    const prefix = `${name.toLowerCase()}:`;
+    const i = lines.findIndex((l) => l.toLowerCase().startsWith(prefix) && l.slice(prefix.length).trim() !== "");
+    if (i < 0) return null;
+    let value = lines[i].slice(prefix.length).trim();
+    for (let j = i + 1; j < lines.length && /^\s+\S/.test(lines[j]); j++) value += ` ${lines[j].trim()}`;
+    value = value.replace(/\s+/g, " ").trim();
+    return value || null;
+  };
+  return { title: field("Title"), author: field("Author") };
+}
