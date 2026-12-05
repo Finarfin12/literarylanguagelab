@@ -16,16 +16,17 @@ function test(name: string, fn: () => void) {
 }
 type Card = { key: string; href: string | null; count?: number; badge?: string };
 
-test("S6 daftar ringkas: Tersimpan, Kosakata Inti, Idiom, Kamus, lalu Vocab Lab 'Segera' paling bawah; Review jadi blok fokus", () => {
+test("S6 daftar ringkas tab Kata: Tersimpan, Kosakata Inti, Kamus, Idiom, Glosarium; Review jadi blok fokus; Vocab Lab punya tab sendiri", () => {
   const h = hub.buildVocabHub({ saved: 12, due: 0 });
-  assert.deepEqual(h.cards.map((c: Card) => c.key), ["tersimpan", "inti", "idiom", "kamus", "lab"]);
+  assert.deepEqual(h.cards.map((c: Card) => c.key), ["tersimpan", "inti", "kamus", "idiom", "glosarium"]);
   assert.ok(!h.cards.some((c: Card) => c.key === "review"), "Review bukan baris daftar");
   const href = (k: string) => h.cards.find((c: Card) => c.key === k).href;
   assert.equal(href("tersimpan"), "/vocabulary");
   assert.equal(href("inti"), "/vocabulary/core");
   assert.equal(href("idiom"), "/idioms");
   assert.equal(href("kamus"), "/tools/a-z-dictionary");
-  assert.equal(h.cards[h.cards.length - 1].key, "lab");
+  assert.equal(href("glosarium"), "/glossary");
+  assert.ok(!h.cards.some((c: Card) => c.key === ("lab" as string)), "Vocab Lab bukan baris daftar");
 });
 
 test("S6 blok fokus: ada kata jatuh tempo → angka + tombol 'Ulang N kata' ke /review", () => {
@@ -56,10 +57,19 @@ test("kosong: ajakan menyimpan kata; angka negatif atau rusak dibulatkan ke 0", 
   assert.equal(weird.due, 0);
 });
 
-test("Vocab Lab belum ada: kartu 'Segera' tanpa tautan (jujur soal kemampuan)", () => {
-  const lab = hub.buildVocabHub({ saved: 1, due: 0 }).cards.find((c: Card) => c.key === "lab");
-  assert.equal(lab.href, hub.VOCAB_LAB_HREF);
-  if (hub.VOCAB_LAB_HREF === null) assert.equal(lab.badge, "Segera");
+test("S4 idiom kosong: keterangan jujur (tidak mengarang isi), halaman tetap terbuka; jumlah tidak diketahui atau ada isi: tampil biasa", () => {
+  const find = (h: { cards: Card[] }) => h.cards.find((c) => c.key === "idiom") as Card & { description: string };
+  const empty = find(hub.buildVocabHub({ saved: 1, due: 0, idioms: 0 }));
+  assert.equal(empty.href, "/idioms");
+  assert.match(empty.description, /^Daftar idiom sedang disiapkan./);
+  assert.ok(!/Inggris beserta arti/.test(empty.description));
+  assert.equal(find(hub.buildVocabHub({ saved: 1, due: 0, idioms: 12 })).href, "/idioms");
+  assert.equal(find(hub.buildVocabHub({ saved: 1, due: 0 })).href, "/idioms");
+  assert.equal(find(hub.buildVocabHub({ saved: 1, due: 0, idioms: null })).href, "/idioms");
+});
+
+test("Vocab Lab: tautan ke tab sendiri /kata/lab", () => {
+  assert.equal(hub.VOCAB_LAB_HREF, "/kata/lab");
 });
 
 test("semua tautan kartu menunjuk route yang ada", () => {

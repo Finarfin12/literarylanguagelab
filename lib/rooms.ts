@@ -1,7 +1,9 @@
 // Susunan fitur v4: tiga Ruang + Koleksi + Komunitas (docs/v4/PRD.md §5.2, DESIGN.md §6.3).
-// File ini hanya berisi PATH dan URUTAN (tanpa impor, agar bisa diuji unit). Nama & keterangan item diambil dari
+// File ini hanya berisi PATH dan URUTAN (hanya mengimpor lib/kata-tabs.ts yang murni, agar bisa diuji unit). Nama & keterangan item diambil dari
 // lib/menu-config.ts lewat resolveRoomSections() di bawah; item di luar menu lama didaftarkan di EXTRA_ITEMS.
 // Satu item boleh muncul di beberapa ruang. tests/menu-coverage.test.mts memastikan tidak ada fitur yang hilang.
+import { LEGACY_REDIRECTS } from "./kata-tabs.ts";
+
 
 export type RoomSlug = "belajar-dasar" | "baca-sastra" | "terjemah" | "koleksi" | "komunitas";
 
@@ -41,9 +43,9 @@ export const ROOMS: Room[] = [
       { title: "Kursus Dasar", blurb: "Unit bertema A0–A2: kosakata, grammar, bacaan, dengar, latihan, dan bicara.", paths: [COURSE_PATH] },
       { title: "Frasa harian", blurb: "Kalimat siap pakai per situasi: salam, angka & waktu, belanja, arah, darurat.", paths: ["/frasa-harian"] },
       { title: "Modul Belajar", blurb: "Belajar mandiri bertahap, mulai dari tahap Fondasi.", paths: [STUDY_PATH] },
-      { title: "Grammar & kosakata inti", blurb: "Fondasi yang paling sering dipakai.", paths: ["/english-lab/grammar", "/vocabulary/core"] },
+      { title: "Grammar & kosakata inti", blurb: "Fondasi yang paling sering dipakai.", paths: ["/kata/grammar", "/vocabulary/core"] },
       { title: "Khas penutur Indonesia", blurb: "Kesalahan yang sering muncul dan bunyi yang mirip di telinga kita.", paths: ["/kesalahan-umum", "/pasangan-bunyi"] },
-      { title: "Bacaan berjenjang", blurb: "Teks yang disaring menurut level, dan latihan membaca cepat.", paths: ["/library", "/latihan-membaca"] },
+      { title: "Bacaan berjenjang", blurb: "Teks yang disaring menurut level, dan latihan membaca cepat.", paths: ["/kata/teks", "/latihan-membaca"] },
       {
         title: "Latihan keterampilan",
         blurb: "Menyimak, berbicara, dan grammar dalam praktik.",
@@ -52,7 +54,7 @@ export const ROOMS: Room[] = [
           "/tools/pronunciation-clinic",
           "/english-lab/dialogue-simulator",
           "/english-lab/grammar-clinic",
-          "/english-lab/flashcard",
+          "/kata/lab",
         ],
       },
       {
@@ -69,7 +71,7 @@ export const ROOMS: Room[] = [
     description: "Baca karya klasik, pahami konteksnya, bedah gaya dan maknanya, lalu tulis dan berkreasi dari bacaanmu.",
     goal: "sastra",
     sections: [
-      { title: "Sumber bacaan", blurb: "Koleksi teks, buku klasik, dan teks dari fotomu sendiri.", paths: ["/library", "/gutenberg", "/library/add/ocr", "/library/add"] },
+      { title: "Sumber bacaan", blurb: "Koleksi teks, buku klasik, dan teks dari fotomu sendiri.", paths: ["/kata/teks", "/baca", "/library/add/ocr", "/library/add"] },
       {
         title: "Memahami konteks",
         blurb: "Arti kata, latar budaya, tingkat kesulitan, dan tanya jawab dengan AI.",
@@ -147,8 +149,8 @@ export const ROOMS: Room[] = [
     title: "Koleksi saya",
     description: "Semua yang sudah kamu simpan, ulangi, dan baca.",
     sections: [
-      { title: "Kata & ulangan", paths: ["/vocabulary", "/review", "/english-lab/flashcard", "/idioms", "/glossary", "/tools/lexicon-search"] },
-      { title: "Bacaan & catatan", paths: ["/dashboard", "/library", "/tools/annotations", "/history"] },
+      { title: "Kata & ulangan", paths: ["/vocabulary", "/review", "/kata/lab", "/idioms", "/glossary", "/tools/lexicon-search"] },
+      { title: "Bacaan & catatan", paths: ["/dashboard", "/kata/teks", "/tools/annotations", "/history"] },
     ],
   },
   {
@@ -189,7 +191,10 @@ export const EXTRA_ITEMS: Record<string, { name: string; description: string }> 
   [STUDY_PATH]: { name: "Modul Belajar", description: "Pelajaran lengkap per mata pelajaran: penjelasan, contoh, latihan, rangkuman, dan tugas. Pendamping belajar mandiri, bukan program resmi lembaga mana pun." },
   [COURSE_PATH]: { name: "Kursus Dasar", description: "Unit bertema A0–A2 dengan langkah berurutan; unit berikutnya disarankan, tidak dikunci." },
   "/belajar": { name: "Peta Belajar", description: "Satu jalur belajar: modul bernomor dari A0, posisimu, persen menuju level berikutnya, dan tombol Lanjutkan." },
-  "/kata": { name: "Kata", description: "Hub kosakata: kata tersimpan, review yang jatuh tempo, kosakata inti, idiom, dan kamus." },
+  "/kata": { name: "Kata", description: "Hub kata dengan empat tab: Kata (review, tersimpan, kosakata inti, kamus, idiom, glosarium), Vocab Lab, Grammar, dan Teks." },
+  "/kata/grammar#dasar": { name: "Grammar Dasar", description: "Topik grammar level A1 sampai A2, disusun berurutan." },
+  "/kata/grammar#intermediate": { name: "Grammar Intermediate", description: "Topik grammar level B1 sampai B2." },
+  "/kata/grammar#pro": { name: "Grammar Pro", description: "Topik grammar level C1 sampai C2." },
   "/dashboard": { name: "Rak bacaan", description: "Lanjutkan membaca dari terakhir kamu berhenti." },
   "/library/add": { name: "Tambah Teks", description: "Tulis teks sendiri atau buat teks bacaan dengan AI." },
   "/lingowise": { name: "Tanya Kala", description: "Tanya soal bahasa dan sastra, atau bedah sebuah teks dengan 8 mode analisis." },
@@ -218,7 +223,8 @@ export function visibleSections(room: Room, courseVisible: boolean, studyVisible
 
 /** Semua path yang terjangkau lewat ruang (untuk uji cakupan). */
 export function allRoomPaths(): Set<string> {
-  return new Set(ROOMS.flatMap((r) => r.sections.flatMap((s) => s.paths)));
+  // Rute lama yang kini redirect (Library, Baca Buku, Grammar, Flashcard) tetap sah: pelajaran lama masih menyebutnya di tool_paths.
+  return new Set([...ROOMS.flatMap((r) => r.sections.flatMap((s) => s.paths)), ...Object.keys(LEGACY_REDIRECTS)]);
 }
 
 export interface ResolvedItem {
@@ -228,7 +234,8 @@ export interface ResolvedItem {
 }
 
 /** Cari nama & keterangan tiap path; path yang tak dikenal tetap tampil dengan path-nya agar tidak hilang diam-diam. */
-export function resolveItem(path: string, menu: { name: string; path: string; description: string }[]): ResolvedItem {
+export function resolveItem(rawPath: string, menu: { name: string; path: string; description: string }[]): ResolvedItem {
+  const path = LEGACY_REDIRECTS[rawPath] ?? rawPath; // rute lama dipakai nama dan tautan lokasi barunya
   const hit = menu.find((m) => m.path === path);
   if (hit) return { name: hit.name, path, description: hit.description };
   const extra = EXTRA_ITEMS[path];

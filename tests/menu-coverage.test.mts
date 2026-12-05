@@ -37,7 +37,8 @@ const routes = staticRoutes("app/(dashboard)");
 
 // Rute yang terjangkau dari kerangka global (Sidebar, Menu, TopActions), bukan dari ruang
 // v6: /belajar (Peta Belajar) dan /kata (hub Kata) adalah tujuan utama di bilah bawah dan Sidebar.
-const CHROME = new Set(["/menu", "/ruang", "/tools", "/settings", "/help", "/onboarding", "/profile", "/messages", "/belajar", "/kata"]);
+// Spek 12: rute lama (/library, /gutenberg, /english-lab/grammar, /english-lab/flashcard) kini redirect ke /kata/teks, /baca, /kata/grammar, /kata/lab.
+const CHROME = new Set(["/menu", "/ruang", "/tools", "/settings", "/help", "/onboarding", "/profile", "/messages", "/belajar", "/kata", "/library", "/gutenberg", "/english-lab/grammar", "/english-lab/flashcard"]);
 // Sub-halaman yang dibuka dari halaman induknya (tombol di dalam halaman)
 const SUBPAGES = new Set(["/forum/create", "/vocabulary/review"]);
 
@@ -84,7 +85,10 @@ test("tiga ruang belajar punya tujuan berbeda & LingoWise ada di Ruang II", () =
 });
 
 test("resolveItem: menu, extra, dan path tak dikenal tidak hilang", () => {
-  const menu = [{ name: "Text Library", path: "/library", description: "x" }];
+  const menu = [{ name: "Text Library", path: "/kata/teks", description: "x" }];
+  assert.equal(rooms.resolveItem("/kata/teks", menu).name, "Text Library");
+  // Rute lama dari pelajaran lama (tool_paths) dibaca sebagai lokasi barunya
+  assert.equal(rooms.resolveItem("/library", menu).path, "/kata/teks");
   assert.equal(rooms.resolveItem("/library", menu).name, "Text Library");
   assert.equal(rooms.resolveItem("/messages", menu).name, "Pesan");
   assert.equal(rooms.resolveItem("/zzz", menu).path, "/zzz");

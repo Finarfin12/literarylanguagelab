@@ -6,6 +6,7 @@ import { CheckCircle2, ChevronRight, Circle, RefreshCw } from "lucide-react";
 import { loadGrammarProgressSynced, readDoneSlugs } from "@/lib/grammar-progress";
 import { dueGrammarTopics, mergeDoneSlugs } from "@/lib/exercises/review";
 import { ProgressBar } from "@/components/ui/primitives";
+import { grammarGroupOf, groupGrammarTopics } from "@/lib/kata-tabs";
 import { TOPIC_FILTERS, filterTopics, levelProgressText, topicProgress, type TopicFilter } from "@/lib/topic-filter";
 
 export interface TopicSummary {
@@ -38,7 +39,6 @@ export default function TopicList({ topics }: { topics: TopicSummary[] }) {
     };
   }, [topics]);
 
-  const levels = Array.from(new Set(topics.map((t) => t.cefr_level)));
   const progress = topicProgress(topics, done);
   const visible = filterTopics(topics, done, filter);
 
@@ -69,19 +69,20 @@ export default function TopicList({ topics }: { topics: TopicSummary[] }) {
         </p>
       )}
 
-      {levels.map((level) => {
-        const allInLevel = topics.filter((t) => t.cefr_level === level);
-        const inLevel = visible.filter((t) => t.cefr_level === level);
-        if (inLevel.length === 0) return null;
-        const doneCount = allInLevel.filter((t) => done.has(t.slug)).length;
+      {/* Tiga kelompok dari cefr_level: Dasar (A1-A2), Intermediate (B1-B2), Pro (C1-C2). Kelompok tanpa topik tidak tampil. */}
+      {groupGrammarTopics(topics).map(({ group, topics: allInGroup }) => {
+        const inGroup = visible.filter((t) => (grammarGroupOf(t.cefr_level) ?? "dasar") === group.key);
+        if (inGroup.length === 0) return null;
+        const doneCount = allInGroup.filter((t) => done.has(t.slug)).length;
         return (
-          <section key={level} aria-labelledby={`lvl-${level}`}>
-            <h2 id={`lvl-${level}`} className="flex items-center gap-3 text-lg font-medium font-serif mb-3">
-              Level {level}{" "}
-              <span className="text-xs font-sans font-bold text-muted-foreground">{levelProgressText(doneCount, allInLevel.length)}</span>
+          <section key={group.key} id={group.key} aria-labelledby={`grup-${group.key}`} className="scroll-mt-20">
+            <h2 id={`grup-${group.key}`} className="flex flex-wrap items-baseline gap-x-3 text-xl font-medium font-serif mb-3">
+              {group.title}
+              <span className="text-sm font-sans font-semibold text-muted-foreground">{group.range}</span>
+              <span className="text-sm font-sans font-semibold text-muted-foreground nums">{levelProgressText(doneCount, allInGroup.length)}</span>
             </h2>
             <ul className="divide-y divide-border bg-card border border-border rounded-card overflow-hidden">
-              {inLevel.map((t) => {
+              {inGroup.map((t) => {
                 const isDone = done.has(t.slug);
                 const isDue = isDone && due.has(t.slug);
                 return (
@@ -89,7 +90,7 @@ export default function TopicList({ topics }: { topics: TopicSummary[] }) {
                     <Link href={isDue ? `/english-lab/grammar/${t.slug}?review=1` : `/english-lab/grammar/${t.slug}`} className="flex items-center gap-3 px-4 min-h-[64px] py-2 hover:bg-muted transition-colors">
                       {isDone ? <CheckCircle2 className="w-5 h-5 text-brand-ink shrink-0" aria-label="Selesai" /> : <Circle className="w-5 h-5 text-muted-foreground shrink-0" aria-label="Belum selesai" />}
                       <span className="min-w-0 flex-1">
-                        <span className="block font-bold text-foreground">{t.sort_order}. {t.title}</span>
+                        <span className="block font-bold text-foreground">{t.sort_order}. {t.title} <span className="font-semibold text-xs text-muted-foreground">{t.cefr_level}</span></span>
                         <span className="block text-xs text-muted-foreground line-clamp-1">{t.summary_id}</span>
                       </span>
                       {isDue && (

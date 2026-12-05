@@ -1,0 +1,3012 @@
+{
+  "versi": "2026-12-05",
+  "status": "Revisi CF3 diterapkan; 18 pelajaran Transisi belum diperiksa. Deskriptor tambahan dan teks UI masih memerlukan pemeriksaan independen.",
+  "bank": [
+    {
+      "skala": "Overall reading comprehension",
+      "level": "A1",
+      "ringkasan": "Memahami teks sangat pendek dan sederhana dengan mengenali kata serta frasa yang akrab dan membaca ulang.",
+      "halaman": 54,
+      "halaman_jenis": "cetak",
+      "id": "overall-reading-comprehension-A1-p54-a609c06c9a"
+    },
+    {
+      "skala": "Overall reading comprehension",
+      "level": "A2",
+      "ringkasan": "Memahami teks pendek sederhana tentang hal konkret yang akrab dengan kosakata sehari-hari yang sering digunakan.",
+      "halaman": 54,
+      "halaman_jenis": "cetak",
+      "id": "overall-reading-comprehension-A2-p54-d1c1496dec"
+    },
+    {
+      "skala": "Overall reading comprehension",
+      "level": "B1",
+      "ringkasan": "Membaca teks faktual lugas tentang bidang minat dengan pemahaman yang memadai.",
+      "halaman": 54,
+      "halaman_jenis": "cetak",
+      "id": "overall-reading-comprehension-B1-p54-532a133d7e"
+    },
+    {
+      "skala": "Overall reading comprehension",
+      "level": "B2",
+      "ringkasan": "Membaca cukup mandiri serta menyesuaikan cara dan kecepatan membaca dengan teks dan tujuan.",
+      "halaman": 54,
+      "halaman_jenis": "cetak",
+      "id": "overall-reading-comprehension-B2-p54-e823cc150b"
+    },
+    {
+      "skala": "Reading correspondence",
+      "level": "A1",
+      "ringkasan": "Memahami pesan singkat sederhana melalui kartu pos, media sosial, atau email.",
+      "halaman": 55,
+      "halaman_jenis": "cetak",
+      "id": "reading-correspondence-A1-p55-eb464324bb"
+    },
+    {
+      "skala": "Reading correspondence",
+      "level": "A2",
+      "ringkasan": "Memahami surat atau email pribadi sederhana tentang topik akrab seperti teman dan keluarga.",
+      "halaman": 55,
+      "halaman_jenis": "cetak",
+      "id": "reading-correspondence-A2-p55-28c60ca95c"
+    },
+    {
+      "skala": "Reading correspondence",
+      "level": "B1",
+      "ringkasan": "Memahami surat pribadi yang menguraikan peristiwa, perasaan, dan keinginan.",
+      "halaman": 55,
+      "halaman_jenis": "cetak",
+      "id": "reading-correspondence-B1-p55-12b6768ed1"
+    },
+    {
+      "skala": "Reading correspondence",
+      "level": "B2",
+      "ringkasan": "Menangkap makna utama korespondensi yang berkaitan dengan bidang minatnya.",
+      "halaman": 54,
+      "halaman_jenis": "cetak",
+      "id": "reading-correspondence-B2-p54-85df55d7c2"
+    },
+    {
+      "skala": "Reading for orientation",
+      "level": "A1",
+      "ringkasan": "Menemukan informasi penting yang sederhana dalam iklan, selebaran, atau program kegiatan.",
+      "halaman": 56,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-orientation-A1-p56-a4191e67a4"
+    },
+    {
+      "skala": "Reading for orientation",
+      "level": "A2",
+      "ringkasan": "Menemukan informasi tertentu yang dapat diperkirakan dalam materi sehari-hari seperti menu dan jadwal.",
+      "halaman": 56,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-orientation-A2-p56-942c26f328"
+    },
+    {
+      "skala": "Reading for orientation",
+      "level": "B1",
+      "ringkasan": "Menelusuri teks faktual lugas untuk mengetahui topik dan kegunaan informasinya.",
+      "halaman": 56,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-orientation-B1-p56-c9c9b7a38e"
+    },
+    {
+      "skala": "Reading for orientation",
+      "level": "B2",
+      "ringkasan": "Menelusuri cepat teks panjang dan rumit untuk menemukan rincian yang relevan.",
+      "halaman": 55,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-orientation-B2-p55-27bd95c4a9"
+    },
+    {
+      "skala": "Reading for information and argument",
+      "level": "A1",
+      "ringkasan": "Memahami gambaran isi informasi sederhana, terutama dengan dukungan visual.",
+      "halaman": 57,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-information-and-A1-p57-2187541974"
+    },
+    {
+      "skala": "Reading for information and argument",
+      "level": "A2",
+      "ringkasan": "Menemukan informasi tertentu dalam materi sederhana seperti surat dan berita singkat.",
+      "halaman": 57,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-information-and-A2-p57-539cfc326d"
+    },
+    {
+      "skala": "Reading for information and argument",
+      "level": "B1",
+      "ringkasan": "Memahami teks faktual lugas tentang bidang minat atau studi.",
+      "halaman": 57,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-information-and-B1-p57-913fa7f7bb"
+    },
+    {
+      "skala": "Reading for information and argument",
+      "level": "B2",
+      "ringkasan": "Mengenali perbedaan informasi faktual dan upaya membujuk dalam teks.",
+      "halaman": 57,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-information-and-B2-p57-c6902c65f2"
+    },
+    {
+      "skala": "Reading for information and argument",
+      "level": "C1",
+      "ringkasan": "Memahami teks panjang dan rumit secara rinci, termasuk sikap dan pendapat tersirat.",
+      "halaman": 56,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-information-and-C1-p56-8751d66f4c"
+    },
+    {
+      "skala": "Overall written production",
+      "level": "A1",
+      "ringkasan": "Menulis frasa dan kalimat sederhana yang berdiri sendiri.",
+      "halaman": 66,
+      "halaman_jenis": "cetak",
+      "id": "overall-written-production-A1-p66-9ed0057e15"
+    },
+    {
+      "skala": "Overall written production",
+      "level": "A2",
+      "ringkasan": "Menulis rangkaian frasa dan kalimat sederhana dengan kata penghubung sederhana.",
+      "halaman": 66,
+      "halaman_jenis": "cetak",
+      "id": "overall-written-production-A2-p66-3d0815ab69"
+    },
+    {
+      "skala": "Overall written production",
+      "level": "B1",
+      "ringkasan": "Menulis teks lugas yang saling terhubung tentang topik akrab dalam bidang minat.",
+      "halaman": 66,
+      "halaman_jenis": "cetak",
+      "id": "overall-written-production-B1-p66-887dc210dc"
+    },
+    {
+      "skala": "Overall written production",
+      "level": "B2",
+      "ringkasan": "Menulis teks jelas dan rinci pada berbagai topik minat dengan menyatukan dan menilai informasi beberapa sumber.",
+      "halaman": 66,
+      "halaman_jenis": "cetak",
+      "id": "overall-written-production-B2-p66-c7ff29b655"
+    },
+    {
+      "skala": "Creative writing",
+      "level": "A1",
+      "ringkasan": "Menulis frasa dan kalimat sederhana tentang diri sendiri dan orang rekaan.",
+      "halaman": 67,
+      "halaman_jenis": "cetak",
+      "id": "creative-writing-A1-p67-90cba39655"
+    },
+    {
+      "skala": "Creative writing",
+      "level": "A2",
+      "ringkasan": "Menggambarkan orang dan tempat sehari-hari dalam kalimat yang saling terhubung.",
+      "halaman": 67,
+      "halaman_jenis": "cetak",
+      "id": "creative-writing-A2-p67-92d0528afa"
+    },
+    {
+      "skala": "Creative writing",
+      "level": "B1",
+      "ringkasan": "Mengisahkan pengalaman dan perasaan dalam teks sederhana yang saling terhubung.",
+      "halaman": 67,
+      "halaman_jenis": "cetak",
+      "id": "creative-writing-B1-p67-1bae4520d3"
+    },
+    {
+      "skala": "Creative writing",
+      "level": "B2",
+      "ringkasan": "Menulis deskripsi jelas dan rinci tentang pengalaman nyata atau rekaan dengan hubungan antargagasan yang jelas.",
+      "halaman": 67,
+      "halaman_jenis": "cetak",
+      "id": "creative-writing-B2-p67-a58d4ed07d"
+    },
+    {
+      "skala": "Reports and essays",
+      "level": "A2",
+      "ringkasan": "Menulis teks sederhana tentang topik yang akrab dengan menghubungkan kalimat menggunakan penghubung sederhana.",
+      "halaman": 68,
+      "halaman_jenis": "cetak",
+      "id": "reports-and-essays-A2-p68-dd2a4916c8"
+    },
+    {
+      "skala": "Reports and essays",
+      "level": "B1",
+      "ringkasan": "Menulis esai pendek dan sederhana tentang topik yang diminati.",
+      "halaman": 68,
+      "halaman_jenis": "cetak",
+      "id": "reports-and-essays-B1-p68-efa6a01db0"
+    },
+    {
+      "skala": "Reports and essays",
+      "level": "B2",
+      "ringkasan": "Menulis esai atau laporan yang mengembangkan argumen secara sistematis dengan rincian pendukung.",
+      "halaman": 68,
+      "halaman_jenis": "cetak",
+      "id": "reports-and-essays-B2-p68-96afc1eb44"
+    },
+    {
+      "skala": "Reports and essays",
+      "level": "C1",
+      "ringkasan": "Menulis uraian yang jelas dan terstruktur tentang topik rumit dengan menonjolkan hal penting.",
+      "halaman": 68,
+      "halaman_jenis": "cetak",
+      "id": "reports-and-essays-C1-p68-0fb8b5cdbf"
+    },
+    {
+      "skala": "Correspondence",
+      "level": "A1",
+      "ringkasan": "Menulis pesan sangat pendek dan sederhana untuk memberi informasi atau bertanya kepada teman.",
+      "halaman": 83,
+      "halaman_jenis": "cetak",
+      "id": "correspondence-A1-p83-01c195e9e7"
+    },
+    {
+      "skala": "Correspondence",
+      "level": "A2",
+      "ringkasan": "Menulis surat atau email pribadi yang sangat sederhana untuk berterima kasih atau meminta maaf.",
+      "halaman": 83,
+      "halaman_jenis": "cetak",
+      "id": "correspondence-A2-p83-49aec29daa"
+    },
+    {
+      "skala": "Correspondence",
+      "level": "B1",
+      "ringkasan": "Menulis email atau surat formal dasar, misalnya menyampaikan keluhan dan meminta tindakan.",
+      "halaman": 83,
+      "halaman_jenis": "cetak",
+      "id": "correspondence-B1-p83-c59fb0b2b3"
+    },
+    {
+      "skala": "Correspondence",
+      "level": "B2",
+      "ringkasan": "Menulis korespondensi formal permintaan atau keluhan dengan register, struktur, dan konvensi yang sesuai.",
+      "halaman": 82,
+      "halaman_jenis": "cetak",
+      "sublevel": "B2+",
+      "id": "correspondence-B2-p82-dd0b2b1c05"
+    },
+    {
+      "skala": "Vocabulary range",
+      "level": "A1",
+      "ringkasan": "Memiliki kosakata dasar berupa kata dan frasa untuk situasi konkret tertentu.",
+      "halaman": 131,
+      "halaman_jenis": "cetak",
+      "id": "vocabulary-range-A1-p131-43fe1a175c"
+    },
+    {
+      "skala": "Vocabulary range",
+      "level": "A2",
+      "ringkasan": "Memiliki kosakata yang cukup untuk transaksi rutin pada situasi dan topik akrab.",
+      "halaman": 131,
+      "halaman_jenis": "cetak",
+      "id": "vocabulary-range-A2-p131-43de33bc30"
+    },
+    {
+      "skala": "Vocabulary range",
+      "level": "B1",
+      "ringkasan": "Memiliki rentang kosakata yang baik untuk topik akrab dan situasi sehari-hari.",
+      "halaman": 131,
+      "halaman_jenis": "cetak",
+      "id": "vocabulary-range-B1-p131-fc085c60de"
+    },
+    {
+      "skala": "Vocabulary range",
+      "level": "B2",
+      "ringkasan": "Menggunakan kolokasi yang sesuai untuk banyak kata dalam sebagian besar konteks secara cukup sistematis.",
+      "halaman": 131,
+      "halaman_jenis": "cetak",
+      "id": "vocabulary-range-B2-p131-93701ca371"
+    },
+    {
+      "skala": "Grammatical accuracy",
+      "level": "A1",
+      "ringkasan": "Mengendalikan secara terbatas beberapa struktur sederhana dan pola kalimat yang telah dipelajari.",
+      "halaman": 132,
+      "halaman_jenis": "cetak",
+      "id": "grammatical-accuracy-A1-p132-741d86de0b"
+    },
+    {
+      "skala": "Grammatical accuracy",
+      "level": "A2",
+      "ringkasan": "Menggunakan beberapa struktur sederhana dengan benar meski masih membuat kesalahan dasar yang sistematis.",
+      "halaman": 132,
+      "halaman_jenis": "cetak",
+      "id": "grammatical-accuracy-A2-p132-cc521674c6"
+    },
+    {
+      "skala": "Grammatical accuracy",
+      "level": "B1",
+      "ringkasan": "Menggunakan pola yang sering dipakai dalam situasi yang dapat diperkirakan dengan cukup tepat.",
+      "halaman": 132,
+      "halaman_jenis": "cetak",
+      "id": "grammatical-accuracy-B1-p132-a958966a15"
+    },
+    {
+      "skala": "Grammatical accuracy",
+      "level": "B2",
+      "ringkasan": "Menunjukkan penguasaan tata bahasa yang relatif tinggi tanpa kesalahan yang menimbulkan salah paham.",
+      "halaman": 132,
+      "halaman_jenis": "cetak",
+      "id": "grammatical-accuracy-B2-p132-3ae16612a9"
+    },
+    {
+      "skala": "Overall phonological control",
+      "level": "A1",
+      "ringkasan": "Mengucapkan sejumlah kecil kata dan frasa yang dipelajari sehingga dapat dipahami lawan bicara dengan usaha.",
+      "halaman": 135,
+      "halaman_jenis": "cetak",
+      "id": "overall-phonological-control-A1-p135-c4efc00b6f"
+    },
+    {
+      "skala": "Overall phonological control",
+      "level": "A2",
+      "ringkasan": "Pelafalan umumnya cukup jelas untuk dipahami, meski lawan bicara kadang perlu meminta pengulangan.",
+      "halaman": 135,
+      "halaman_jenis": "cetak",
+      "id": "overall-phonological-control-A2-p135-081cff7249"
+    },
+    {
+      "skala": "Overall phonological control",
+      "level": "B1",
+      "ringkasan": "Pelafalan umumnya dapat dipahami meski dipengaruhi aksen bahasa lain.",
+      "halaman": 134,
+      "halaman_jenis": "cetak",
+      "id": "overall-phonological-control-B1-p134-91909e9315"
+    },
+    {
+      "skala": "Overall phonological control",
+      "level": "B2",
+      "ringkasan": "Umumnya memakai intonasi dan tekanan yang sesuai serta mengartikulasikan bunyi dengan jelas.",
+      "halaman": 134,
+      "halaman_jenis": "cetak",
+      "id": "overall-phonological-control-B2-p134-d90d87d72c"
+    },
+    {
+      "skala": "Conversation",
+      "level": "A1",
+      "ringkasan": "Memperkenalkan diri serta memakai ungkapan dasar untuk menyapa dan berpamitan.",
+      "halaman": 74,
+      "halaman_jenis": "cetak",
+      "id": "conversation-A1-p74-45c00eb50a"
+    },
+    {
+      "skala": "Conversation",
+      "level": "A2",
+      "ringkasan": "Menjalin kontak sosial melalui sapaan, perkenalan, dan ucapan terima kasih.",
+      "halaman": 74,
+      "halaman_jenis": "cetak",
+      "id": "conversation-A2-p74-be920b05e3"
+    },
+    {
+      "skala": "Conversation",
+      "level": "B1",
+      "ringkasan": "Memulai dan mempertahankan percakapan pada topik akrab, termasuk bertanya dan menyampaikan pendapat.",
+      "halaman": 74,
+      "halaman_jenis": "cetak",
+      "id": "conversation-B1-p74-852419916a"
+    },
+    {
+      "skala": "Conversation",
+      "level": "B2",
+      "ringkasan": "Berpartisipasi dalam percakapan panjang tentang sebagian besar topik umum.",
+      "halaman": 73,
+      "halaman_jenis": "cetak",
+      "id": "conversation-B2-p73-700f38c3b0"
+    },
+    {
+      "skala": "Identifying cues and inferring (spoken, signed and written)",
+      "level": "A1",
+      "ringkasan": "Menduga arti kata baru tentang benda atau tindakan konkret dalam teks yang sangat sederhana dan akrab.",
+      "halaman": 60,
+      "halaman_jenis": "cetak",
+      "id": "identifying-cues-and-inferring-A1-p60-e13bd9e6ff"
+    },
+    {
+      "skala": "Identifying cues and inferring (spoken, signed and written)",
+      "level": "A2",
+      "ringkasan": "Menduga arti kata baru dari konteks dengan memanfaatkan gambaran umum teks pendek tentang topik sehari-hari.",
+      "halaman": 60,
+      "halaman_jenis": "cetak",
+      "id": "identifying-cues-and-inferring-A2-p60-556302e03d"
+    },
+    {
+      "skala": "Identifying cues and inferring (spoken, signed and written)",
+      "level": "B1",
+      "ringkasan": "Menduga makna kata baru dalam teks dengan mengenali akar kata, awalan, dan akhiran.",
+      "halaman": 60,
+      "halaman_jenis": "cetak",
+      "id": "identifying-cues-and-inferring-B1-p60-e0da805db9"
+    },
+    {
+      "skala": "Identifying cues and inferring (spoken, signed and written)",
+      "level": "B1",
+      "ringkasan": "Menentukan makna kata yang belum dikenal dari konteks pada topik dalam bidang minat.",
+      "halaman": 60,
+      "halaman_jenis": "cetak",
+      "id": "identifying-cues-and-inferring-B1-p60-5388e4bac9"
+    },
+    {
+      "skala": "Identifying cues and inferring (spoken, signed and written)",
+      "level": "B2",
+      "ringkasan": "Menggunakan beragam strategi pemahaman, termasuk mengamati pokok isi dan memeriksa pemahaman dengan petunjuk konteks.",
+      "halaman": 60,
+      "halaman_jenis": "cetak",
+      "id": "identifying-cues-and-inferring-B2-p60-70347587fd"
+    },
+    {
+      "skala": "Identifying cues and inferring (spoken, signed and written)",
+      "level": "B1",
+      "ringkasan": "Memanfaatkan penghubung yang menandai urutan, waktu, atau logika serta peran paragraf kunci untuk memahami alur argumen.",
+      "halaman": 60,
+      "halaman_jenis": "cetak",
+      "id": "identifying-cues-and-inferring-B1-p60-35575d873e"
+    },
+    {
+      "skala": "Coherence and cohesion",
+      "level": "B1",
+      "ringkasan": "Membentuk kalimat lebih panjang dan menghubungkannya dengan sejumlah kecil perangkat kohesi, misalnya dalam cerita.",
+      "halaman": 141,
+      "halaman_jenis": "cetak",
+      "id": "coherence-and-cohesion-B1-p141-8b2ffb2301"
+    },
+    {
+      "skala": "Grammatical accuracy",
+      "level": "B2",
+      "ringkasan": "Menjaga tata bahasa dengan baik dan biasanya dapat memperbaiki kekeliruan sesekali atau masalah kecil pada struktur kalimat.",
+      "halaman": 132,
+      "halaman_jenis": "cetak",
+      "id": "grammatical-accuracy-B2-p132-9aff68120a"
+    },
+    {
+      "skala": "Coherence and cohesion",
+      "level": "B2",
+      "ringkasan": "Memakai beragam penghubung secara efektif sehingga hubungan antargagasan jelas.",
+      "halaman": 141,
+      "halaman_jenis": "cetak",
+      "id": "coherence-and-cohesion-B2-p141-c20b31adce"
+    },
+    {
+      "skala": "Building on pluricultural repertoire",
+      "level": "B2",
+      "ringkasan": "Menjelaskan cara berkomunikasi di budaya sendiri dan budaya lain serta bagaimana perbedaan itu dapat memicu salah paham.",
+      "halaman": 125,
+      "halaman_jenis": "cetak",
+      "id": "building-on-pluricultural-repertoire-B2-p125-d09f42fda4"
+    },
+    {
+      "skala": "Sociolinguistic appropriateness",
+      "level": "B2",
+      "ringkasan": "Menafsirkan petunjuk sosial dan budaya dalam bahasa lalu menyesuaikan cara bertutur dengan situasinya.",
+      "halaman": 137,
+      "halaman_jenis": "cetak",
+      "id": "sociolinguistic-appropriateness-B2-p137-446d91146e"
+    },
+    {
+      "skala": "Building on pluricultural repertoire",
+      "level": "B2",
+      "ringkasan": "Menafsirkan dan menjelaskan dokumen atau peristiwa dari budaya lain dengan mengaitkannya dengan budaya sendiri atau budaya yang akrab.",
+      "halaman": 125,
+      "halaman_jenis": "cetak",
+      "sublevel": "B2 tinggi*",
+      "id": "building-on-pluricultural-repertoire-B2-p125-8d40000361"
+    },
+    {
+      "skala": "Adapting language",
+      "level": "B2",
+      "ringkasan": "Memperjelas informasi yang rumit di bidang sendiri bagi orang lain dengan mengungkapkannya kembali dalam bahasa yang lebih sederhana.",
+      "halaman": 119,
+      "halaman_jenis": "cetak",
+      "id": "adapting-language-B2-p119-3b68869d16"
+    },
+    {
+      "skala": "Sociolinguistic appropriateness",
+      "level": "B2",
+      "ringkasan": "Berkomunikasi dengan jelas dan sopan menggunakan ragam formal atau informal yang sesuai dengan situasi dan lawan bicara.",
+      "halaman": 137,
+      "halaman_jenis": "cetak",
+      "id": "sociolinguistic-appropriateness-B2-p137-49777f5fc9"
+    },
+    {
+      "skala": "Sociolinguistic appropriateness",
+      "level": "C1",
+      "ringkasan": "Memahami humor, ironi, dan rujukan budaya yang tersirat serta menangkap nuansa maknanya.",
+      "halaman": 137,
+      "halaman_jenis": "cetak",
+      "id": "sociolinguistic-appropriateness-C1-p137-a3b32bc99e"
+    },
+    {
+      "skala": "Building on pluricultural repertoire",
+      "level": "B2",
+      "ringkasan": "Menjelaskan tafsir atas asumsi budaya, prasangka, dan stereotip dalam komunitas sendiri maupun komunitas lain yang dikenal.",
+      "halaman": 125,
+      "halaman_jenis": "cetak",
+      "id": "building-on-pluricultural-repertoire-B2-p125-e7b36e75c4"
+    },
+    {
+      "skala": "Reading for information and argument",
+      "level": "B2",
+      "ringkasan": "Memahami artikel dan laporan tentang persoalan aktual yang mengemukakan suatu pendirian.",
+      "halaman": 57,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-information-and-B2-p57-eba7ff96f3"
+    },
+    {
+      "skala": "Processing text in writing",
+      "level": "B2",
+      "ringkasan": "Merangkum isi utama teks kompleks secara tertulis mengenai topik yang berkaitan dengan minat atau bidang sendiri.",
+      "halaman": 100,
+      "halaman_jenis": "cetak",
+      "id": "processing-text-in-writing-B2-p100-25b22a7cf0"
+    },
+    {
+      "skala": "Reading for information and argument",
+      "level": "B2",
+      "ringkasan": "Mengenali struktur paparan seperti pertentangan argumen, masalah dan solusi, serta sebab dan akibat.",
+      "halaman": 57,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-information-and-B2-p57-706f2a9bd8"
+    },
+    {
+      "skala": "Identifying cues and inferring (spoken, signed and written)",
+      "level": "C1",
+      "ringkasan": "Menafsirkan sikap, suasana, dan maksud dengan menggabungkan petunjuk dari konteks, tata bahasa, dan pilihan kata.",
+      "halaman": 60,
+      "halaman_jenis": "cetak",
+      "id": "identifying-cues-and-inferring-C1-p60-769c4d9202"
+    },
+    {
+      "skala": "Analysis and criticism of creative texts (including literature)",
+      "level": "B2",
+      "ringkasan": "Memberi penilaian beralasan atas karya dengan memperhatikan tema, struktur, dan bentuk, serta merujuk pandangan atau argumen orang lain.",
+      "halaman": 108,
+      "halaman_jenis": "cetak",
+      "id": "analysis-and-criticism-of-B2-p108-3756195aa6"
+    },
+    {
+      "skala": "Expressing a personal response to creative texts (including literature)",
+      "level": "B2",
+      "ringkasan": "Mengembangkan tanggapan terhadap sebuah karya secara jelas dan mendukung gagasan dengan contoh serta alasan.",
+      "halaman": 106,
+      "halaman_jenis": "cetak",
+      "id": "expressing-a-personal-response-B2-p106-9a27713327"
+    },
+    {
+      "skala": "Expressing a personal response to creative texts (including literature)",
+      "level": "B2",
+      "ringkasan": "Menjelaskan tanggapan terhadap gaya, cara pengungkapan, dan isi karya, termasuk bagian yang diapresiasi dan alasannya.",
+      "halaman": 106,
+      "halaman_jenis": "cetak",
+      "id": "expressing-a-personal-response-B2-p106-f95a204c79"
+    },
+    {
+      "skala": "Planning",
+      "level": "B2",
+      "ringkasan": "Merencanakan pesan dan cara menyampaikannya dengan mempertimbangkan dampaknya terhadap penerima.",
+      "halaman": 69,
+      "halaman_jenis": "cetak",
+      "id": "planning-B2-p69-828c944802"
+    },
+    {
+      "skala": "Thematic development",
+      "level": "B2",
+      "ringkasan": "Mengikuti struktur yang lazim untuk tugas komunikasi saat menyampaikan gagasan.",
+      "halaman": 140,
+      "halaman_jenis": "cetak",
+      "id": "thematic-development-B2-p140-27f77905f7"
+    },
+    {
+      "skala": "Reports and essays",
+      "level": "B2",
+      "ringkasan": "Mengembangkan argumen dengan alasan yang mendukung atau menentang suatu pandangan dan menjelaskan kelebihan serta kelemahan berbagai pilihan.",
+      "halaman": 68,
+      "halaman_jenis": "cetak",
+      "id": "reports-and-essays-B2-p68-43ac077691"
+    },
+    {
+      "skala": "Reports and essays",
+      "level": "C1",
+      "ringkasan": "Membuat pembuka dan penutup yang sesuai untuk tulisan panjang bertopik akademik atau profesional yang kompleks, bila topiknya diminati dan ada waktu untuk revisi.",
+      "halaman": 68,
+      "halaman_jenis": "cetak",
+      "id": "reports-and-essays-C1-p68-c1aa142191"
+    },
+    {
+      "skala": "Monitoring and repair",
+      "level": "B2",
+      "ringkasan": "Meninjau kembali dan memperbaiki kekeliruan yang sesekali muncul serta masalah kecil pada struktur kalimat.",
+      "halaman": 70,
+      "halaman_jenis": "cetak",
+      "id": "monitoring-and-repair-B2-p70-6f5a66d3d0"
+    },
+    {
+      "skala": "Processing text in writing",
+      "level": "B1",
+      "ringkasan": "Memparafrasakan bagian teks yang singkat secara sederhana dengan memanfaatkan susunan dan pilihan kata sumber.",
+      "halaman": 101,
+      "halaman_jenis": "cetak",
+      "id": "processing-text-in-writing-B1-p101-e515f03f4a"
+    },
+    {
+      "skala": "Reading as a leisure activity",
+      "level": "B2",
+      "ringkasan": "Membaca secara relatif mandiri dengan menyesuaikan cara dan kecepatan membaca menurut jenis teks serta memilih rujukan seperlunya.",
+      "halaman": 59,
+      "halaman_jenis": "cetak",
+      "id": "reading-as-a-leisure-B2-p59-0650ec4871"
+    },
+    {
+      "skala": "Analysis and criticism of creative texts (including literature)",
+      "level": "B1",
+      "ringkasan": "Menjelaskan tokoh dan tema utama cerita pendek bersituasi akrab yang menggunakan kosakata sehari-hari yang umum.",
+      "halaman": 108,
+      "halaman_jenis": "cetak",
+      "id": "analysis-and-criticism-of-B1-p108-872d9cd35c"
+    },
+    {
+      "skala": "Analysis and criticism of creative texts (including literature)",
+      "level": "B1",
+      "ringkasan": "Menunjukkan peristiwa penting dalam cerita yang runtut dan berbahasa sehari-hari, lalu menjelaskan makna serta hubungan antarperistiwa.",
+      "halaman": 108,
+      "halaman_jenis": "cetak",
+      "id": "analysis-and-criticism-of-B1-p108-1e2cf594a5"
+    },
+    {
+      "skala": "Reading as a leisure activity",
+      "level": "B1",
+      "ringkasan": "Memahami puisi sederhana atau lirik lagu yang memakai bahasa dan gaya lugas.",
+      "halaman": 59,
+      "halaman_jenis": "cetak",
+      "id": "reading-as-a-leisure-B1-p59-80bd425ad2"
+    },
+    {
+      "skala": "Expressing a personal response to creative texts (including literature)",
+      "level": "B2",
+      "ringkasan": "Memberikan tafsiran pribadi atas perkembangan alur, tokoh, dan tema dalam cerita, novel, film, atau drama.",
+      "halaman": 106,
+      "halaman_jenis": "cetak",
+      "id": "expressing-a-personal-response-B2-p106-f4aaf90c74"
+    },
+    {
+      "skala": "Sociolinguistic appropriateness",
+      "level": "C1",
+      "ringkasan": "Mengenali banyak idiom dan ungkapan percakapan serta pergeseran ragam, dengan kemungkinan perlu mengecek detail saat aksen kurang dikenal.",
+      "halaman": 137,
+      "halaman_jenis": "cetak",
+      "id": "sociolinguistic-appropriateness-C1-p137-6a8a071f61"
+    },
+    {
+      "skala": "Sociolinguistic appropriateness",
+      "level": "C1",
+      "ringkasan": "Mengikuti film yang banyak menggunakan slang dan ungkapan idiomatik.",
+      "halaman": 137,
+      "halaman_jenis": "cetak",
+      "id": "sociolinguistic-appropriateness-C1-p137-3a5e5d679a"
+    },
+    {
+      "skala": "General linguistic range",
+      "level": "A2",
+      "ringkasan": "Memakai pola kalimat dasar dan frasa hafalan tentang diri, orang, kegiatan, tempat, dan benda.",
+      "halaman": 130,
+      "halaman_jenis": "cetak",
+      "id": "general-linguistic-range-A2-p130-9215658e7d"
+    },
+    {
+      "skala": "Vocabulary control",
+      "level": "B1",
+      "ringkasan": "Menggunakan beragam kosakata sederhana secara tepat saat membahas topik yang akrab.",
+      "halaman": 133,
+      "halaman_jenis": "cetak",
+      "id": "vocabulary-control-B1-p133-8380e274af"
+    },
+    {
+      "skala": "Processing text in writing",
+      "level": "B1",
+      "ringkasan": "Merangkum secara tertulis pokok teks informasi lugas tentang topik yang menarik atau aktual.",
+      "halaman": 101,
+      "halaman_jenis": "cetak",
+      "id": "processing-text-in-writing-B1-p101-bf58e826b8"
+    },
+    {
+      "skala": "Reading for information and argument",
+      "level": "B1",
+      "ringkasan": "Memahami teks pendek tentang topik akrab atau aktual yang memuat pandangan seseorang.",
+      "halaman": 57,
+      "halaman_jenis": "cetak",
+      "id": "reading-for-information-and-B1-p57-17fb339e09"
+    },
+    {
+      "skala": "Sociolinguistic appropriateness",
+      "level": "A1",
+      "ringkasan": "Menjalin kontak sosial dengan sapaan, perkenalan, dan ungkapan sopan yang paling sederhana.",
+      "halaman": 137,
+      "halaman_jenis": "cetak",
+      "id": "sociolinguistic-appropriateness-A1-p137-e98927ae13"
+    },
+    {
+      "skala": "Information exchange",
+      "level": "A2",
+      "ringkasan": "Memberi dan mengikuti petunjuk arah sederhana, misalnya menjelaskan cara menuju suatu tempat.",
+      "halaman": 79,
+      "halaman_jenis": "cetak",
+      "id": "information-exchange-A2-p79-740e7f956b"
+    },
+    {
+      "skala": "Coherence and cohesion",
+      "level": "B2",
+      "ringkasan": "Menyusun teks panjang dalam paragraf yang jelas dan logis.",
+      "halaman": 141,
+      "halaman_jenis": "cetak",
+      "id": "coherence-and-cohesion-B2-p141-e453ce6226"
+    },
+    {
+      "skala": "Identifying cues and inferring (spoken, signed and written)",
+      "level": "B1",
+      "ringkasan": "Mengikuti urutan kejadian dalam cerita dengan memperhatikan penghubung waktu yang lazim.",
+      "halaman": 60,
+      "halaman_jenis": "cetak",
+      "id": "identifying-cues-and-inferring-B1-p60-eb13d27bcb"
+    },
+    {
+      "skala": "Correspondence",
+      "level": "B1",
+      "ringkasan": "Menulis surat pribadi yang menjelaskan pengalaman, perasaan, dan peristiwa dengan cukup rinci.",
+      "halaman": 83,
+      "halaman_jenis": "cetak",
+      "id": "correspondence-B1-p83-0b39a24005"
+    }
+  ],
+  "lessons": {
+    "keluarga-kata-1-akar-dan-turunan": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "general-linguistic-range-A2-p130-9215658e7d"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: A2 sebagai titik masuk. Tugas membentuk keluarga kata dan menulis contoh, sementara Vocabulary range A2 saat ini bicara transaksi rutin. Pakai Identifying cues and inferring untuk penguraian bentuk hanya sebagai keterampilan terkait, atau General linguistic range A2 pada kalimat sederhana yang dibuat.",
+      "teks_ui": "Berlatih menjelaskan apa itu keluarga kata dan mengapa belajar per keluarga lebih hemat."
+    },
+    "keluarga-kata-2-memilih-bentuk-kata": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "grammatical-accuracy-A2-p132-cc521674c6"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: A2 layak untuk memilih bentuk kata dalam pola kalimat sederhana. Grammatical accuracy terkait dengan pemakaian pola dalam kalimat.",
+      "teks_ui": "Berlatih menentukan kelas kata yang dibutuhkan oleh sebuah celah dalam kalimat."
+    },
+    "keluarga-kata-3-kolokasi-pasangan-alami": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "vocabulary-control-B1-p133-8380e274af"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tugas mencari kolokasi dan memakainya dalam kalimat baru. Pertahankan B1 sebagai sasaran materi, gunakan Vocabulary control B1 untuk pilihan leksikal akrab, dengan batasan topik yang dipahami.",
+      "teks_ui": "Berlatih menjelaskan apa itu kolokasi dan mengapa penutur asli memilih pasangan tertentu."
+    },
+    "keluarga-kata-4-kolokasi-lanjutan": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "vocabulary-control-B1-p133-8380e274af"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Merevisi kombinasi janggal di kalimat sendiri terutama melatih ketepatan pilihan kata. Vocabulary control B1 lebih dekat daripada luas kosakata.",
+      "teks_ui": "Berlatih memakai kolokasi adjective + noun dan adverb + adjective dengan tepat."
+    },
+    "keluarga-kata-5-frasa-verbal-idiom": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "identifying-cues-and-inferring-B1-p60-5388e4bac9"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tugas menyimpulkan arti frasa dan idiom dari contoh autentik. B1 relevan untuk ungkapan umum pada konteks akrab melalui Identifying cues and inferring. Idiom yang jarang tetap pengayaan.",
+      "teks_ui": "Berlatih menjelaskan apa itu frasa verbal (phrasal verb) dan mengapa artinya tidak bisa ditebak dari bagiannya."
+    },
+    "makna-konteks-1-konteks-menentukan-makna": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "identifying-cues-and-inferring-B1-p60-5388e4bac9"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Memilih makna kata yang dipakai dalam konteks lalu memeriksanya di kamus cocok dengan strategi inferensi B1 pada topik akrab.",
+      "teks_ui": "Berlatih menjelaskan bahwa satu kata bisa punya beberapa makna dan konteks yang memilihnya."
+    },
+    "makna-konteks-2-petunjuk-dari-konteks": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "identifying-cues-and-inferring-B1-p60-5388e4bac9"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Menebak enam kata asing dengan petunjuk kontekstual, lalu memeriksa tafsirnya, melatih langsung strategi B1.",
+      "teks_ui": "Berlatih mengenali lima jenis petunjuk konteks: definisi, sinonim, kontras, contoh, dan sebab-akibat."
+    },
+    "makna-konteks-3-awalan-akhiran-akar-kata": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "identifying-cues-and-inferring-B1-p60-e0da805db9"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Level B1 dan skalanya tepat. Pilih baris B1 yang secara langsung menyebut penarikan makna lewat akar, awalan, dan akhiran.",
+      "teks_ui": "Berlatih memisahkan sebuah kata menjadi akar, awalan, dan akhiran."
+    },
+    "makna-konteks-4-makna-tersirat-inferensi": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "identifying-cues-and-inferring-B1-p60-eb13d27bcb"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tugas menafsirkan perasaan dan kejadian dalam narasi. Gunakan Expressing a personal response B1 untuk menjelaskan perasaan tokoh, atau inferensi B1 untuk prediksi alur sederhana.",
+      "teks_ui": "Berlatih membedakan informasi yang dinyatakan langsung dari yang harus disimpulkan."
+    },
+    "makna-konteks-5-denotasi-konotasi-nada": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "reading-for-information-and-B1-p57-17fb339e09"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tugas menilai sikap dan nada melalui diksi serta mengubah kesannya. Batasi klaim B1 pada membaca pendirian dalam teks pendek yang familier; kaitkan inferensi sikap C1 hanya sebagai arah lanjut.",
+      "teks_ui": "Berlatih membedakan makna dasar (denotasi) dari kesan yang dibawa kata (konotasi)."
+    },
+    "membaca-cepat-1-membaca-dengan-tujuan": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "reading-for-orientation-B1-p56-c9c9b7a38e"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: B1 masuk akal sebagai rujukan penelusuran artikel faktual dan pemilihan strategi. Kecepatan kata per menit adalah latihan lokal yang tidak ditentukan skala.",
+      "teks_ui": "Berlatih menjelaskan mengapa cara membaca harus mengikuti tujuan membaca."
+    },
+    "membaca-cepat-2-skimming": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "reading-for-orientation-B1-p56-c9c9b7a38e"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tugas menangkap isi dan pendirian dua artikel. Reading for orientation B1 tepat jika artikelnya lugas. Batas waktu merupakan aturan kegiatan.",
+      "teks_ui": "Berlatih menjelaskan apa itu skimming dan kapan memakainya."
+    },
+    "membaca-cepat-3-scanning": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "reading-for-orientation-A2-p56-942c26f328"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tugas utama mencari angka, jadwal, dan nama pada menu, brosur, atau halaman praktis. Gunakan Reading for orientation A2; B1 relevan ketika harus melacak informasi di teks yang lebih panjang.",
+      "teks_ui": "Berlatih menjelaskan apa itu scanning dan membedakannya dari skimming."
+    },
+    "membaca-cepat-4-ide-pokok-kalimat-topik": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "reading-for-information-and-B1-p57-913fa7f7bb"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Memilih gagasan utama dan bukti pendukung dalam artikel lugas sejalan dengan membaca informasi dan argumen B1.",
+      "teks_ui": "Berlatih membedakan topik, ide pokok, kalimat topik, dan kalimat pendukung."
+    },
+    "membaca-cepat-5-merangkum-bacaan": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "processing-text-in-writing-B1-p101-bf58e826b8"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Hasil akhirnya ringkasan tulisan. Gunakan Processing text in writing B1 untuk pokok teks lugas; jelaskan bahasa sumber dan bahasa hasil bila berbeda.",
+      "teks_ui": "Berlatih menyusun ringkasan pendek dari bacaan beberapa paragraf berdasarkan ide pokok tiap paragraf."
+    },
+    "menulis-paragraf-1-struktur-paragraf": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "overall-written-production-A2-p66-3d0815ab69"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Paragraf pendek bertopik akrab cocok sebagai latihan A2, terutama pengaitan kalimat sederhana; struktur paragraf eksplisit menjadi penyangga menuju B1.",
+      "teks_ui": "Berlatih menjelaskan fungsi kalimat topik, kalimat pendukung, dan kalimat penutup."
+    },
+    "menulis-paragraf-2-paragraf-deskriptif": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "creative-writing-A2-p67-92d0528afa"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Deskripsi pendek tentang tempat akrab memakai bahasa sederhana cocok sebagai Creative writing A2. Detail indera dan urutan ruang merupakan target lokal.",
+      "teks_ui": "Berlatih menjelaskan tujuan paragraf deskriptif dan perbedaannya dengan paragraf biasa."
+    },
+    "menulis-paragraf-3-paragraf-naratif": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "creative-writing-A2-p67-92d0528afa"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Cerita singkat tentang pengalaman yang akrab cocok sebagai Creative writing A2. Empat penanda waktu dan past continuous adalah target materi.",
+      "teks_ui": "Berlatih menjelaskan unsur dasar narasi: tokoh, tempat, waktu, kejadian, dan akhir."
+    },
+    "menulis-paragraf-4-surat-email-informal": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "correspondence-B1-p83-0b39a24005"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tugas meminta kabar, kejadian, pertanyaan balik, dua paragraf isi, dan register konsisten. Pilih Correspondence B1 tentang berita/pikiran atau rincian pengalaman. Panjang kata hanya petunjuk pendukung.",
+      "teks_ui": "Berlatih menyusun surat atau email informal dengan salam, isi, dan penutup yang wajar."
+    },
+    "menulis-paragraf-5-surat-email-formal": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "correspondence-B1-p83-c59fb0b2b3"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Correspondence B1 memuat email formal dasar, permintaan informasi, dan lamaran elementer. Model berfrasa baku menopang tugas; keluhan bernuansa bisa menjadi lanjutan.",
+      "teks_ui": "Berlatih menyusun surat atau email formal dengan format yang benar."
+    },
+    "struktur-kalimat-1-kelas-kata": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "general-linguistic-range-A2-p130-9215658e7d"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tugas utama menggolongkan kata dan membandingkan fungsi. Pakai General linguistic range A2 hanya untuk latihan membuat kalimat sederhana, atau beri label pengetahuan tata bahasa tingkat pengantar pada bagian klasifikasi.",
+      "teks_ui": "Berlatih menyebutkan kelas kata utama bahasa inggris dan fungsi masing-masing."
+    },
+    "struktur-kalimat-2-subjek-dan-kata-kerja": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "grammatical-accuracy-A2-p132-cc521674c6"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Membuat kalimat rutinitas dengan beragam subjek dan mencocokkan verba memakai struktur yang sering muncul pada A2.",
+      "teks_ui": "Berlatih menyusun kalimat dasar dengan pola subjek + kata kerja (+ objek)."
+    },
+    "struktur-kalimat-3-kala-sederhana": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "grammatical-accuracy-A2-p132-cc521674c6"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Kalimat pendek tentang kebiasaan, akhir pekan lalu, dan rencana dekat memakai struktur sederhana yang bisa dilatih di A2.",
+      "teks_ui": "Berlatih menjelaskan mengapa bahasa inggris menandai waktu pada kata kerja, tidak seperti bahasa indonesia."
+    },
+    "struktur-kalimat-4-kata-kerja-bantu-modal": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "grammatical-accuracy-A2-p132-cc521674c6"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Menulis aturan dekat keseharian serta tanya-jawab singkat memakai modal rutin cocok sebagai sasaran tata bahasa A2.",
+      "teks_ui": "Berlatih menjelaskan tugas kata kerja bantu (do, does, did, be, have) dalam kalimat negatif dan pertanyaan."
+    },
+    "struktur-kalimat-5-perbandingan": {
+      "jenis": "capaian",
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "grammatical-accuracy-A2-p132-cc521674c6"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Menyusun perbandingan sederhana tentang kota, makanan atau orang yang dikenal cocok sebagai latihan A2. CEFR CV memberi contoh ketepatan struktur umum, bukan daftar bentuk per level.",
+      "teks_ui": "Berlatih membentuk comparative dan superlative untuk adjective pendek dan panjang, termasuk yang tak beraturan."
+    },
+    "kalimat-panjang-1-klausa-bebas-terikat": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "grammatical-accuracy-B1-p132-a958966a15"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Menandai subjek, verba dan hubungan klausa dalam lima kalimat adalah latihan struktur. B1 tetap baik sebagai jembatan. Deskriptor inferensi argumen B1 butuh alur wacana dan peran paragraf. Tautkan Grammatical accuracy B1 sebagai rujukan terbatas pada latihan menghasilkan/merevisi kalimat; klasifikasi sendiri diberi label pengetahuan tata bahasa.",
+      "teks_ui": "Berlatih menjelaskan apa itu klausa dan membedakannya dari frasa."
+    },
+    "kalimat-panjang-2-kalimat-majemuk-setara": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "coherence-and-cohesion-B1-p141-8b2ffb2301"
+        },
+        {
+          "id": "grammatical-accuracy-B1-p132-a958966a15"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Menggabungkan sepuluh pasang kalimat dengan penghubung setara melatih hubungan gagasan dan pemakaian pola yang lazim.",
+      "teks_ui": "Berlatih menggabungkan dua klausa bebas dengan kata hubung setara (for, and, nor, but, or, yet, so)."
+    },
+    "kalimat-panjang-3-kalimat-kompleks": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "coherence-and-cohesion-B1-p141-8b2ffb2301"
+        },
+        {
+          "id": "grammatical-accuracy-B1-p132-a958966a15"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Latihan menggabungkan kalimat tentang waktu, sebab, syarat, dan pertentangan melatih keterhubungan gagasan serta kendali pola subordinasi.",
+      "teks_ui": "Berlatih menjelaskan perbedaan koordinasi (setara) dan subordinasi (bertingkat)."
+    },
+    "kalimat-panjang-4-klausa-relatif": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "grammatical-accuracy-B1-p132-a958966a15"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Menggabungkan kalimat pendek tentang orang/benda sekitar dan memeriksa koma cocok dengan kontrol struktur familier B1. B2 menilai kontrol yang lebih stabil dalam penggunaan lebih luas. Hapus klaim B2 atau jadikan pengayaan.",
+      "teks_ui": "Berlatih menjelaskan fungsi klausa relatif dan kata ganti relatif (who, whom, whose, which, that)."
+    },
+    "kalimat-panjang-5-membedah-dan-menata": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "identifying-cues-and-inferring-B2-p60-70347587fd"
+        },
+        {
+          "id": "coherence-and-cohesion-B2-p141-c20b31adce"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Memilah inti dari keterangan lalu menulis ulang sambil menjaga hubungan sebab dan pertentangan melatih pemahaman serta penyampaian relasi makna.",
+      "teks_ui": "Berlatih membedah kalimat panjang menjadi inti dan lapisan keterangan dengan langkah yang terstruktur."
+    },
+    "lintas-budaya-1-bahasa-dan-budaya": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "building-on-pluricultural-repertoire-B2-p125-d09f42fda4"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Menafsirkan tiga kutipan dan membandingkan implikasi lintas budaya mendukung B2 Building on pluricultural repertoire. Jadikan tunggal atau tandai Sociolinguistic appropriateness sebagai terkait; tugas tertulis belum memperlihatkan penyesuaian ujaran saat berinteraksi.",
+      "teks_ui": "Berlatih menjelaskan mengapa kata-kata tidak membawa makna lengkap tanpa konteks budaya."
+    },
+    "lintas-budaya-2-rujukan-budaya-dalam-teks": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "building-on-pluricultural-repertoire-B2-p125-8d40000361"
+        },
+        {
+          "id": "adapting-language-B2-p119-3b68869d16"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Menjelaskan alusi dan istilah khas dari teks Inggris kepada pembaca Indonesia melatih penafsiran lintas budaya dan pemilihan penjelasan yang sesuai audiens.",
+      "teks_ui": "Berlatih mengenali rujukan budaya dalam teks: nama, peristiwa, tradisi, dan benda khas."
+    },
+    "lintas-budaya-3-kesopanan-tindak-tutur": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "sociolinguistic-appropriateness-B2-p137-446d91146e"
+        },
+        {
+          "id": "sociolinguistic-appropriateness-B2-p137-49777f5fc9"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Membandingkan tindak tutur dan menulis email kepada dosen dengan sapaan dan pelunak yang sesuai melatih penyesuaian ragam.",
+      "teks_ui": "Berlatih menjelaskan bahwa kesopanan diungkapkan dengan cara berbeda antarbahasa."
+    },
+    "lintas-budaya-4-humor-idiom-simbol": {
+      "jenis": "capaian",
+      "level": "B2–C1",
+      "descriptors": [
+        {
+          "id": "building-on-pluricultural-repertoire-B2-p125-8d40000361"
+        },
+        {
+          "id": "sociolinguistic-appropriateness-C1-p137-a3b32bc99e"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tugas menafsirkan isyarat, humor, dan idiom dari sumber autentik serta menjelaskan rujukan Indonesia. B2 mencakup penjelasan lintas budaya dan C1 menjangkau humor/ironi tersirat. Pada B2 tinggi, pertahankan catatan asterisk untuk baris dokumen/peristiwa.",
+      "teks_ui": "Berlatih menjelaskan mengapa humor sering sulit dipahami lintas budaya."
+    },
+    "lintas-budaya-5-stereotip-sensitivitas-penjelasan": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "building-on-pluricultural-repertoire-B2-p125-e7b36e75c4"
+        },
+        {
+          "id": "building-on-pluricultural-repertoire-B2-p125-8d40000361"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Tugas mengaitkan reaksi pribadi dengan konteks budaya dan meminta dua cara menjelaskan rujukan yang sama kepada pembaca Indonesia.",
+      "teks_ui": "Berlatih membedakan generalisasi yang berguna dari stereotip yang merugikan."
+    },
+    "membaca-kritis-1-bertanya-pada-teks": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "reading-for-information-and-B2-p57-c6902c65f2"
+        },
+        {
+          "id": "reading-for-information-and-B2-p57-eba7ff96f3"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Membedakan fakta, pendirian, dan upaya meyakinkan pembaca dalam artikel opini, lalu memberi bukti, sesuai tujuan membaca B2.",
+      "teks_ui": "Berlatih menjelaskan perbedaan membaca untuk memahami dan membaca secara kritis."
+    },
+    "membaca-kritis-2-membuat-anotasi": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "identifying-cues-and-inferring-B2-p60-70347587fd"
+        },
+        {
+          "id": "processing-text-in-writing-B2-p100-25b22a7cf0"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Mencatat klaim dan bukti, lalu mengubah catatan menjadi ringkasan, melatih pemantauan pemahaman dan pengolahan isi secara tertulis.",
+      "teks_ui": "Berlatih menjelaskan tujuan anotasi dan perbedaannya dari sekadar menggarisbawahi."
+    },
+    "membaca-kritis-3-memetakan-argumen": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "reading-for-information-and-B2-p57-706f2a9bd8"
+        },
+        {
+          "id": "identifying-cues-and-inferring-B2-p60-70347587fd"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Diagram klaim, alasan, bukti, dan sanggahan melatih pengenalan susunan argumen. Pemberian skor bukti memakai kriteria tambahan dari pelajaran.",
+      "teks_ui": "Berlatih menyebut komponen argumen: klaim, alasan, bukti, dan asumsi."
+    },
+    "membaca-kritis-4-strategi-retorika": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "reading-for-information-and-B2-p57-c6902c65f2"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Pidato pendek, iklan, atau esai yang dipilih sendiri cukup untuk pengenalan persuasi pada B2. Inferensi sikap/maksud C1 sesuai sebagai pengayaan pada teks yang benar-benar implisit dan kompleks.",
+      "teks_ui": "Berlatih menjelaskan ethos, pathos, dan logos serta mengenali masing-masing dalam teks."
+    },
+    "membaca-kritis-5-bias-penalaran-sumber": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "reading-for-information-and-B2-p57-eba7ff96f3"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Evaluasi klaim dan banding sumber melatih membaca B2, sementara satu iklan/opini pilihan sendiri tidak menjamin bacaan panjang dan kompleks pada baris C1.",
+      "teks_ui": "Berlatih mengenali bias penulis dan bias diri pembaca."
+    },
+    "analisis-sastra-1-dari-ringkasan-ke-analisis": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "expressing-a-personal-response-B2-p106-9a27713327"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tiga kalimat dan pertanyaan how/why mendukung latihan tanggapan/tafsir beralasan menuju B2. Pakai tanggapan personal B2 sebagai rujukan utama; penilaian kritik B2 yang juga merujuk argumen orang lain menjadi lanjutan.",
+      "teks_ui": "Berlatih membedakan ringkasan, tafsir, dan analisis."
+    },
+    "analisis-sastra-2-pembacaan-dekat-bukti": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "expressing-a-personal-response-B2-p106-f95a204c79"
+        },
+        {
+          "id": "analysis-and-criticism-of-B2-p108-3756195aa6"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Klaim kecil, kutipan, dan efek pada prosa atau puisi pendek melatih tanggapan atas bentuk dan gaya berdasarkan bukti.",
+      "teks_ui": "Berlatih melakukan pembacaan dekat (close reading) dengan langkah yang jelas."
+    },
+    "analisis-sastra-3-tesis-analitis": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "planning-B2-p69-828c944802"
+        },
+        {
+          "id": "analysis-and-criticism-of-B2-p108-3756195aa6"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Tiga calon tesis tentang teknik dan efek, pengujiannya, serta kerangka berbukti menyiapkan penilaian sastra yang terencana.",
+      "teks_ui": "Berlatih membedakan tesis analitis dari pernyataan tema dan ringkasan."
+    },
+    "analisis-sastra-4-memadukan-kutipan": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "reports-and-essays-B2-p68-96afc1eb44"
+        },
+        {
+          "id": "analysis-and-criticism-of-B2-p108-3756195aa6"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Dua paragraf mengembangkan klaim sastra dengan bukti kutipan dan penjelasan efek. Format sitasi mengikuti kaidah yang diajarkan di modul.",
+      "teks_ui": "Berlatih menulis paragraf analisis dengan pola klaim, kutipan, analisis, dan kaitan."
+    },
+    "analisis-sastra-5-lensa-kritis-dasar": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "analysis-and-criticism-of-B2-p108-3756195aa6"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Dua lensa, bukti, dan tesis memberi latihan analisis beralasan menuju B2. Pertahankan Analysis and criticism B2 dengan konteks latihan parsial, dan jadikan referensi pendapat orang lain sebagai batas deskriptor. Lepas tanggapan personal bila tidak dipakai di tugas.",
+      "teks_ui": "Berlatih menjelaskan apa itu lensa kritis dan mengapa satu teks bisa dibaca dengan banyak lensa."
+    },
+    "menulis-esai-1-pola-dan-jenis-esai": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "thematic-development-B2-p140-27f77905f7"
+        },
+        {
+          "id": "planning-B2-p69-828c944802"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Membaca perintah esai dan memilih struktur, tesis, bukti, serta arah penutup melatih perencanaan sesuai jenis tulisan.",
+      "teks_ui": "Berlatih menjelaskan tiga bagian esai dan fungsi masing-masing."
+    },
+    "menulis-esai-2-tesis-dan-kerangka": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "planning-B2-p69-828c944802"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Kerangka tesis, bukti dan sanggahan menunjukkan perencanaan B2. Pakai Planning B2 sebagai rujukan utama. Reports and essays B2 bisa menjadi terkait setelah pelajar mengembangkan esai utuh.",
+      "teks_ui": "Berlatih membedakan topik, pertanyaan, dan tesis."
+    },
+    "menulis-esai-3-paragraf-isi-berbukti": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "reports-and-essays-B2-p68-96afc1eb44"
+        },
+        {
+          "id": "coherence-and-cohesion-B2-p141-c20b31adce"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Paragraf pola poin, bukti, penjelasan, dan kaitan melatih pengembangan argumen serta penandaan hubungan antargagasan.",
+      "teks_ui": "Berlatih menyusun paragraf isi dengan pola poin, bukti, penjelasan, dan kaitan."
+    },
+    "menulis-esai-4-pendahuluan-penutup-kohesi": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "coherence-and-cohesion-B2-p141-c20b31adce"
+        },
+        {
+          "id": "coherence-and-cohesion-B2-p141-e453ce6226"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Merevisi transisi dan menulis pembuka/penutup esai sendiri cocok untuk kohesi B2. Tugas tidak mensyaratkan naskah panjang dengan pokok akademik/profesional kompleks seperti pada baris C1.",
+      "teks_ui": "Berlatih menulis pendahuluan dengan pembuka, latar, dan tesis."
+    },
+    "menulis-esai-5-merevisi-integritas-akademik": {
+      "jenis": "capaian",
+      "level": "B1–B2",
+      "descriptors": [
+        {
+          "id": "processing-text-in-writing-B1-p101-e515f03f4a"
+        },
+        {
+          "id": "coherence-and-cohesion-B2-p141-c20b31adce"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Pertahankan B1–B2 sebagai latihan gabungan. Parafrasa singkat cocok dengan Processing text in writing B1. Untuk revisi kerangka esai, gunakan Coherence and cohesion B2. Monitoring and repair B2 mengacu pada membetulkan kekeliruan kecil secara retrospektif, hanya satu bagian dari tugas.",
+      "teks_ui": "Berlatih merevisi esai dalam tiga tingkat: isi dan struktur, kalimat, lalu ketikan."
+    },
+    "pengantar-sastra-1-tiga-genre-besar": {
+      "jenis": "capaian",
+      "level": "B1–B2",
+      "descriptors": [
+        {
+          "id": "overall-reading-comprehension-B1-p54-532a133d7e"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tugas mengelompokkan genre dan ciri tiga cuplikan. Reading as a leisure activity B2 memang ada, tetapi kemandirian membaca dalam skala melampaui klasifikasi. Jembatani di B1–B2 dengan rujukan membaca B1 untuk teks lugas dan label sasaran lokal mengenali genre.",
+      "teks_ui": "Berlatih membedakan prosa, puisi, dan drama dari bentuk dan caranya disajikan."
+    },
+    "pengantar-sastra-2-unsur-intrinsik-prosa": {
+      "jenis": "capaian",
+      "level": "B1",
+      "descriptors": [
+        {
+          "id": "analysis-and-criticism-of-B1-p108-872d9cd35c"
+        },
+        {
+          "id": "analysis-and-criticism-of-B1-p108-1e2cf594a5"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Memetakan tokoh, tema, dan alur sesuai B1 bila cerita pilihan singkat, runtut, serta memakai bahasa sehari-hari. Kajian efek sudut pandang memperluas latihan. Pada skala ini, narasi hlm. 107 menyebut tidak ada A2, tetapi tabel hlm. 108 mencantumkan A2. Pemetaan ini memakai baris B1.",
+      "teks_ui": "Berlatih menyebut dan menjelaskan lima unsur intrinsik prosa fiksi."
+    },
+    "pengantar-sastra-3-bahasa-figuratif-citraan": {
+      "jenis": "capaian",
+      "level": "B1–B2",
+      "descriptors": [
+        {
+          "id": "expressing-a-personal-response-B2-p106-f95a204c79"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Menjelaskan efek citraan dan pilihan bahasa pada suasana lebih dekat ke tanggapan atas gaya B2. Lepas baris B1 menebak kata asing dari konteks sebagai capaian karena tugas menuntut tafsir perangkat sastra.",
+      "teks_ui": "Berlatih membedakan makna harfiah dari makna figuratif."
+    },
+    "pengantar-sastra-4-dasar-membaca-puisi": {
+      "jenis": "capaian",
+      "level": "B1–B2",
+      "descriptors": [
+        {
+          "id": "reading-as-a-leisure-B1-p59-80bd425ad2"
+        },
+        {
+          "id": "expressing-a-personal-response-B2-p106-9a27713327"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Membaca puisi lugas dapat mulai di B1. Bukti untuk kesan, bentuk, dan tafsir memberi jalur ke B2. Rima/enjambemen adalah keterampilan sastra setempat.",
+      "teks_ui": "Berlatih menyebut bagian bentuk puisi: larik, bait, rima, dan irama."
+    },
+    "pengantar-sastra-5-drama-catatan-baca": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "expressing-a-personal-response-B2-p106-f4aaf90c74"
+        },
+        {
+          "id": "identifying-cues-and-inferring-B2-p60-70347587fd"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Catatan adegan mengaitkan tokoh, konflik, dan subteks dengan petunjuk dialog. Kaitan terutama meliputi tafsir adegan.",
+      "teks_ui": "Berlatih menjelaskan struktur drama: babak, adegan, dialog, monolog, dan arahan panggung."
+    },
+    "variasi-bahasa-1-bahasa-tidak-seragam": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "sociolinguistic-appropriateness-B2-p137-446d91146e"
+        },
+        {
+          "id": "expressing-a-personal-response-B2-p106-f95a204c79"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Membaca tiga kutipan beragam dan menjelaskan kesan serta fungsi ragam melatih penafsiran isyarat sosial dan tanggapan atas gaya.",
+      "teks_ui": "Berlatih menjelaskan mengapa setiap bahasa hidup memiliki variasi."
+    },
+    "variasi-bahasa-2-dialek-aksen-inggris": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "sociolinguistic-appropriateness-B2-p137-446d91146e"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Membandingkan ciri dua ragam dan menulis ulang satu kutipan cocok untuk B2. Tugas mengizinkan sumber tertulis, jadi klaim memahami banyak idiom atau menangani aksen tak akrab pada C1 terlalu luas.",
+      "teks_ui": "Berlatih menyebut perbedaan utama antara bahasa inggris britania dan amerika (ejaan, kosakata, tata bahasa, bunyi)."
+    },
+    "variasi-bahasa-3-sosiolek-code-switching": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "sociolinguistic-appropriateness-B2-p137-446d91146e"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Menelusuri jargon, pergantian ragam, dan nada dialog melatih penafsiran hubungan sosial. Penyesuaian ekspresi dilatih lewat contoh, tanpa syarat interaksi spontan.",
+      "teks_ui": "Berlatih menjelaskan sosiolek dan faktor sosial yang memengaruhi cara berbicara (usia, kelompok, pendidikan, profesi)."
+    },
+    "variasi-bahasa-4-register-formalitas": {
+      "jenis": "capaian",
+      "level": "B2",
+      "descriptors": [
+        {
+          "id": "sociolinguistic-appropriateness-B2-p137-49777f5fc9"
+        },
+        {
+          "id": "sociolinguistic-appropriateness-B2-p137-446d91146e"
+        }
+      ],
+      "perlu_tinjau": true,
+      "catatan": "Menulis satu pesan dalam tiga tingkat formalitas melatih pilihan bahasa menurut penerima dan situasi.",
+      "teks_ui": "Berlatih menjelaskan register dan tiga penentunya: ranah, hubungan, dan sarana."
+    },
+    "variasi-bahasa-5-slang-bahasa-informal": {
+      "jenis": "capaian",
+      "level": "B2–C1",
+      "descriptors": [
+        {
+          "id": "sociolinguistic-appropriateness-B2-p137-446d91146e"
+        },
+        {
+          "id": "sociolinguistic-appropriateness-C1-p137-6a8a071f61"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Memaknai lima ungkapan dan mempertahankan register bisa menjadi B2–C1 dengan C1 sebagai pengayaan. Ganti indikator mengikuti film yang kaya slang dengan baris C1 tentang mengenali idiom/ungkapan percakapan dan perubahan register, dikerucutkan sebagai rujukan parsial.",
+      "teks_ui": "Berlatih menjelaskan apa itu slang, bagaimana ia terbentuk, dan mengapa cepat berubah."
+    },
+    "analisis-teks-sumber-1-tujuan-pembaca-dan-pemesan": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Processing text in writing",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menganalisis register, kohesi, dan nada teks sumber Inggris menuntut bacaan B2."
+    },
+    "analisis-teks-sumber-2-jenis-teks-dan-register": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Processing text in writing",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menganalisis register, kohesi, dan nada teks sumber Inggris menuntut bacaan B2."
+    },
+    "analisis-teks-sumber-3-kohesi-dan-struktur-argumen": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Processing text in writing",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menganalisis register, kohesi, dan nada teks sumber Inggris menuntut bacaan B2."
+    },
+    "analisis-teks-sumber-4-nada-idiom-dan-bahasa-kiasan": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Processing text in writing",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menganalisis register, kohesi, dan nada teks sumber Inggris menuntut bacaan B2."
+    },
+    "analisis-teks-sumber-5-lembar-analisis-dan-rencana": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Processing text in writing",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menganalisis register, kohesi, dan nada teks sumber Inggris menuntut bacaan B2."
+    },
+    "bahasa-indonesia-penerjemah-1-kalimat-efektif": {
+      "jenis": "tidak_berlaku",
+      "level": null,
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Materi bahasa Indonesia sebagai bahasa sasaran; tidak diukur dengan CEFR bahasa Inggris."
+    },
+    "bahasa-indonesia-penerjemah-2-afiksasi": {
+      "jenis": "tidak_berlaku",
+      "level": null,
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Materi bahasa Indonesia sebagai bahasa sasaran; tidak diukur dengan CEFR bahasa Inggris."
+    },
+    "bahasa-indonesia-penerjemah-3-ejaan-dan-tanda-baca": {
+      "jenis": "tidak_berlaku",
+      "level": null,
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Materi bahasa Indonesia sebagai bahasa sasaran; tidak diukur dengan CEFR bahasa Inggris."
+    },
+    "bahasa-indonesia-penerjemah-4-pilihan-kata-baku-dan-wajar": {
+      "jenis": "tidak_berlaku",
+      "level": null,
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Materi bahasa Indonesia sebagai bahasa sasaran; tidak diukur dengan CEFR bahasa Inggris."
+    },
+    "bahasa-indonesia-penerjemah-5-menyunting-kalimat-terjemahan": {
+      "jenis": "tidak_berlaku",
+      "level": null,
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Materi bahasa Indonesia sebagai bahasa sasaran; tidak diukur dengan CEFR bahasa Inggris."
+    },
+    "bunyi-bahasa-1-fonetik-fonologi-dan-fonem": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Phonological control",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Pengantar fonetik; contoh berbahasa Inggris mudah diikuti dari B1."
+    },
+    "bunyi-bahasa-2-konsonan-inggris": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Phonological control",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Pengantar fonetik; contoh berbahasa Inggris mudah diikuti dari B1."
+    },
+    "bunyi-bahasa-3-vokal-dan-diftong": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Phonological control",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Pengantar fonetik; contoh berbahasa Inggris mudah diikuti dari B1."
+    },
+    "bunyi-bahasa-4-tekanan-ritme-dan-bentuk-lemah": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Phonological control",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Pengantar fonetik; contoh berbahasa Inggris mudah diikuti dari B1."
+    },
+    "bunyi-bahasa-5-intonasi-dan-bunyi-dalam-sastra": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Phonological control",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Pengantar fonetik; contoh berbahasa Inggris mudah diikuti dari B1."
+    },
+    "cara-kerja-bahasa-1-peta-tingkat-analisis-bahasa": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Pengantar linguistik berbahasa Indonesia dengan contoh Inggris; cukup B1."
+    },
+    "cara-kerja-bahasa-2-morfologi-kata-dan-morfem": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Pengantar linguistik berbahasa Indonesia dengan contoh Inggris; cukup B1."
+    },
+    "cara-kerja-bahasa-3-sintaksis-konstituen-dan-ambiguitas": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Pengantar linguistik berbahasa Indonesia dengan contoh Inggris; cukup B1."
+    },
+    "cara-kerja-bahasa-4-semantik-dan-pragmatik": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Pengantar linguistik berbahasa Indonesia dengan contoh Inggris; cukup B1."
+    },
+    "cara-kerja-bahasa-5-bahasa-dalam-masyarakat-dan-perubahan": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Pengantar linguistik berbahasa Indonesia dengan contoh Inggris; cukup B1."
+    },
+    "dasar-penerjemahan-1-apa-itu-menerjemahkan": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menerjemahkan teks Inggris sederhana menuntut pemahaman bacaan B1."
+    },
+    "dasar-penerjemahan-2-padanan-kata-frasa": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menerjemahkan teks Inggris sederhana menuntut pemahaman bacaan B1."
+    },
+    "dasar-penerjemahan-3-register-nada-konteks": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menerjemahkan teks Inggris sederhana menuntut pemahaman bacaan B1."
+    },
+    "dasar-penerjemahan-4-alur-kerja-alat-bantu": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menerjemahkan teks Inggris sederhana menuntut pemahaman bacaan B1."
+    },
+    "dasar-penerjemahan-5-terjemahan-balik-penilaian-mutu": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menerjemahkan teks Inggris sederhana menuntut pemahaman bacaan B1."
+    },
+    "makna-dan-nuansa-1-jenis-makna-dan-polisemi": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Vocabulary range",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Sociolinguistic appropriateness",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Konotasi, register, dan kata semu menuntut kosakata B2."
+    },
+    "makna-dan-nuansa-2-relasi-makna-dan-medan-makna": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Vocabulary range",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Sociolinguistic appropriateness",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Konotasi, register, dan kata semu menuntut kosakata B2."
+    },
+    "makna-dan-nuansa-3-nuansa-konotasi-register-dan-eufemisme": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Vocabulary range",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Sociolinguistic appropriateness",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Konotasi, register, dan kata semu menuntut kosakata B2."
+    },
+    "makna-dan-nuansa-4-perubahan-makna-dan-kata-semu": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Vocabulary range",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Sociolinguistic appropriateness",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Konotasi, register, dan kata semu menuntut kosakata B2."
+    },
+    "makna-dan-nuansa-5-memilih-padanan-dengan-peta-makna": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Vocabulary range",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Sociolinguistic appropriateness",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Konotasi, register, dan kata semu menuntut kosakata B2."
+    },
+    "meneliti-terjemahan-1-pertanyaan-dan-jenis-penelitian": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 (merancang pertanyaan dan metode); C1 bila memakai literatur akademik Inggris yang kompleks. Revisi QA CF3."
+    },
+    "meneliti-terjemahan-2-desain-dan-metode": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 (merancang pertanyaan dan metode); C1 bila memakai literatur akademik Inggris yang kompleks. Revisi QA CF3."
+    },
+    "meneliti-terjemahan-3-penilaian-kualitas-terjemahan": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 (merancang pertanyaan dan metode); C1 bila memakai literatur akademik Inggris yang kompleks. Revisi QA CF3."
+    },
+    "meneliti-terjemahan-4-ringkasan-statistik-dan-reliabilitas": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 (merancang pertanyaan dan metode); C1 bila memakai literatur akademik Inggris yang kompleks. Revisi QA CF3."
+    },
+    "meneliti-terjemahan-5-laporan-dan-etika-penelitian": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 (merancang pertanyaan dan metode); C1 bila memakai literatur akademik Inggris yang kompleks. Revisi QA CF3."
+    },
+    "menerjemahkan-karya-fiksi-1-hakikat-terjemahan-sastra": {
+      "jenis": "prasyarat",
+      "level": "C1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Analysis and criticism of creative texts",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Suara, dialog, puisi, dan permainan kata menuntut kepekaan bahasa C1."
+    },
+    "menerjemahkan-karya-fiksi-2-prosa-suara-dialog-dan-irama": {
+      "jenis": "prasyarat",
+      "level": "C1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Analysis and criticism of creative texts",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Suara, dialog, puisi, dan permainan kata menuntut kepekaan bahasa C1."
+    },
+    "menerjemahkan-karya-fiksi-3-puisi-bentuk-citra-dan-bunyi": {
+      "jenis": "prasyarat",
+      "level": "C1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Analysis and criticism of creative texts",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Suara, dialog, puisi, dan permainan kata menuntut kepekaan bahasa C1."
+    },
+    "menerjemahkan-karya-fiksi-4-permainan-kata-nama-dan-ketakterjemahan": {
+      "jenis": "prasyarat",
+      "level": "C1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Analysis and criticism of creative texts",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Suara, dialog, puisi, dan permainan kata menuntut kepekaan bahasa C1."
+    },
+    "menerjemahkan-karya-fiksi-5-proyek-terjemahan-fiksi": {
+      "jenis": "prasyarat",
+      "level": "C1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Analysis and criticism of creative texts",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Suara, dialog, puisi, dan permainan kata menuntut kepekaan bahasa C1."
+    },
+    "menerjemahkan-teks-informatif-1-prinsip-teks-informatif": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Teks opini, sejarah, dan akademik populer setara bacaan B2."
+    },
+    "menerjemahkan-teks-informatif-2-istilah-dan-kolokasi": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Teks opini, sejarah, dan akademik populer setara bacaan B2."
+    },
+    "menerjemahkan-teks-informatif-3-teks-opini": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Teks opini, sejarah, dan akademik populer setara bacaan B2."
+    },
+    "menerjemahkan-teks-informatif-4-teks-sejarah": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Teks opini, sejarah, dan akademik populer setara bacaan B2."
+    },
+    "menerjemahkan-teks-informatif-5-akademik-populer-dan-alur-kerja": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        },
+        {
+          "skala": "Reading for information and argument",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Teks opini, sejarah, dan akademik populer setara bacaan B2."
+    },
+    "merangkum-1-ringkasan-parafrasa-kutipan": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Processing text in writing",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Merangkum teks Inggris dan lintas bahasa butuh pemahaman bacaan B2."
+    },
+    "merangkum-2-menemukan-inti-teks": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Processing text in writing",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Merangkum teks Inggris dan lintas bahasa butuh pemahaman bacaan B2."
+    },
+    "merangkum-3-menulis-ringkasan": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Processing text in writing",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Merangkum teks Inggris dan lintas bahasa butuh pemahaman bacaan B2."
+    },
+    "merangkum-4-merangkum-lintas-bahasa": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Processing text in writing",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Merangkum teks Inggris dan lintas bahasa butuh pemahaman bacaan B2."
+    },
+    "merangkum-5-abstrak-sinopsis-dan-menilai": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Processing text in writing",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Merangkum teks Inggris dan lintas bahasa butuh pemahaman bacaan B2."
+    },
+    "morfologi-sintaksis-indonesia-1-kata-morfem-dan-kelas-kata": {
+      "jenis": "tidak_berlaku",
+      "level": null,
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Materi tata bahasa Indonesia; perbandingan Inggris di pelajaran 5 memakai contoh sederhana."
+    },
+    "morfologi-sintaksis-indonesia-2-proses-pembentukan-kata": {
+      "jenis": "tidak_berlaku",
+      "level": null,
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Materi tata bahasa Indonesia; perbandingan Inggris di pelajaran 5 memakai contoh sederhana."
+    },
+    "morfologi-sintaksis-indonesia-3-frasa": {
+      "jenis": "tidak_berlaku",
+      "level": null,
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Materi tata bahasa Indonesia; perbandingan Inggris di pelajaran 5 memakai contoh sederhana."
+    },
+    "morfologi-sintaksis-indonesia-4-fungsi-kalimat-dan-pasif": {
+      "jenis": "tidak_berlaku",
+      "level": null,
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Materi tata bahasa Indonesia; perbandingan Inggris di pelajaran 5 memakai contoh sederhana."
+    },
+    "morfologi-sintaksis-indonesia-5-kalimat-kompleks-dan-perbandingan": {
+      "jenis": "tidak_berlaku",
+      "level": null,
+      "terkait": [],
+      "perlu_tinjau": false,
+      "catatan": "Materi tata bahasa Indonesia; perbandingan Inggris di pelajaran 5 memakai contoh sederhana."
+    },
+    "pemikiran-teori-kritis-1-peta-pendekatan-dan-garis-waktu": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Analysis and criticism of creative texts",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 (contoh menguji sudut pandang pada teks pendek); C1 bila memilih bacaan teori atau sastra Inggris yang padat. Revisi QA CF3."
+    },
+    "pemikiran-teori-kritis-2-formalisme-kritik-baru-dan-strukturalisme": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Analysis and criticism of creative texts",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 (contoh menguji sudut pandang pada teks pendek); C1 bila memilih bacaan teori atau sastra Inggris yang padat. Revisi QA CF3."
+    },
+    "pemikiran-teori-kritis-3-pembaca-dekonstruksi-dan-pengarang": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Analysis and criticism of creative texts",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 (contoh menguji sudut pandang pada teks pendek); C1 bila memilih bacaan teori atau sastra Inggris yang padat. Revisi QA CF3."
+    },
+    "pemikiran-teori-kritis-4-teori-berbasis-konteks-sosial": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Analysis and criticism of creative texts",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 (contoh menguji sudut pandang pada teks pendek); C1 bila memilih bacaan teori atau sastra Inggris yang padat. Revisi QA CF3."
+    },
+    "pemikiran-teori-kritis-5-memilih-lensa-dan-menulis-kritik": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Analysis and criticism of creative texts",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 (contoh menguji sudut pandang pada teks pendek); C1 bila memilih bacaan teori atau sastra Inggris yang padat. Revisi QA CF3."
+    },
+    "penyuntingan-terjemahan-1-peran-dan-urutan-penyuntingan": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menyunting substansi perlu membandingkan dengan sumber Inggris tingkat B2."
+    },
+    "penyuntingan-terjemahan-2-menyunting-substansi": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menyunting substansi perlu membandingkan dengan sumber Inggris tingkat B2."
+    },
+    "penyuntingan-terjemahan-3-menyunting-bahasa": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menyunting substansi perlu membandingkan dengan sumber Inggris tingkat B2."
+    },
+    "penyuntingan-terjemahan-4-ketikan-konsistensi-dan-panduan-gaya": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menyunting substansi perlu membandingkan dengan sumber Inggris tingkat B2."
+    },
+    "penyuntingan-terjemahan-5-menilai-umpan-balik-dan-catatan-revisi": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Menyunting substansi perlu membandingkan dengan sumber Inggris tingkat B2."
+    },
+    "proyek-akhir-1-merancang-proyek-akhir": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 untuk teks Inggris lugas; C1 untuk proyek berbasis teks Inggris kompleks. Revisi QA CF3."
+    },
+    "proyek-akhir-2-terjemahan-beranotasi": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 untuk teks Inggris lugas; C1 untuk proyek berbasis teks Inggris kompleks. Revisi QA CF3."
+    },
+    "proyek-akhir-3-studi-kasus-penelitian-kecil": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 untuk teks Inggris lugas; C1 untuk proyek berbasis teks Inggris kompleks. Revisi QA CF3."
+    },
+    "proyek-akhir-4-menyusun-portofolio": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 untuk teks Inggris lugas; C1 untuk proyek berbasis teks Inggris kompleks. Revisi QA CF3."
+    },
+    "proyek-akhir-5-refleksi-presentasi-dan-langkah-lanjut": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Disarankan mulai B2 untuk teks Inggris lugas; C1 untuk proyek berbasis teks Inggris kompleks. Revisi QA CF3."
+    },
+    "struktur-inggris-indonesia-1-urutan-kata-frasa-benda": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Grammatical accuracy",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Membandingkan struktur mengandaikan penguasaan kala, pasif, dan klausa dasar (B1)."
+    },
+    "struktur-inggris-indonesia-2-waktu-dan-aspek": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Grammatical accuracy",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Membandingkan struktur mengandaikan penguasaan kala, pasif, dan klausa dasar (B1)."
+    },
+    "struktur-inggris-indonesia-3-jumlah-penentu-kata-ganti": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Grammatical accuracy",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Membandingkan struktur mengandaikan penguasaan kala, pasif, dan klausa dasar (B1)."
+    },
+    "struktur-inggris-indonesia-4-pasif-kopula-klausa": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Grammatical accuracy",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Membandingkan struktur mengandaikan penguasaan kala, pasif, dan klausa dasar (B1)."
+    },
+    "struktur-inggris-indonesia-5-pergeseran-terjemahan": {
+      "jenis": "prasyarat",
+      "level": "B1",
+      "terkait": [
+        {
+          "skala": "Grammatical accuracy",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Membandingkan struktur mengandaikan penguasaan kala, pasif, dan klausa dasar (B1)."
+    },
+    "struktur-kata-kalimat-inggris-1-morfologi-pembentukan-kata": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Grammatical accuracy",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Analisis sintaksis lanjut atas kalimat panjang Inggris; disarankan B2."
+    },
+    "struktur-kata-kalimat-inggris-2-frasa-benda-dan-frasa-kerja": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Grammatical accuracy",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Analisis sintaksis lanjut atas kalimat panjang Inggris; disarankan B2."
+    },
+    "struktur-kata-kalimat-inggris-3-pola-klausa-valensi-dan-klausa-tak-terbatas": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Grammatical accuracy",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Analisis sintaksis lanjut atas kalimat panjang Inggris; disarankan B2."
+    },
+    "struktur-kata-kalimat-inggris-4-pasif-pertanyaan-relatif-dan-pembelahan": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Grammatical accuracy",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Analisis sintaksis lanjut atas kalimat panjang Inggris; disarankan B2."
+    },
+    "struktur-kata-kalimat-inggris-5-menganalisis-kalimat-panjang": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Grammatical accuracy",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Analisis sintaksis lanjut atas kalimat panjang Inggris; disarankan B2."
+    },
+    "teori-penerjemahan-1-apa-itu-penerjemahan-dan-perdebatan-lama": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Konsep teori diterapkan pada contoh kalimat Inggris berkiasan; disarankan B2."
+    },
+    "teori-penerjemahan-2-ekuivalensi": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Konsep teori diterapkan pada contoh kalimat Inggris berkiasan; disarankan B2."
+    },
+    "teori-penerjemahan-3-domestikasi-dan-forenisasi": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Konsep teori diterapkan pada contoh kalimat Inggris berkiasan; disarankan B2."
+    },
+    "teori-penerjemahan-4-prosedur-dan-pergeseran": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Konsep teori diterapkan pada contoh kalimat Inggris berkiasan; disarankan B2."
+    },
+    "teori-penerjemahan-5-memadukan-teori-untuk-keputusan": {
+      "jenis": "prasyarat",
+      "level": "B2",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Konsep teori diterapkan pada contoh kalimat Inggris berkiasan; disarankan B2."
+    },
+    "terjemahan-domain-khusus-1-prinsip-kerja-domain-berisiko": {
+      "jenis": "prasyarat",
+      "level": "C1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Teks hukum, kesehatan, dan sains Inggris umumnya setara C1."
+    },
+    "terjemahan-domain-khusus-2-terjemahan-hukum": {
+      "jenis": "prasyarat",
+      "level": "C1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Teks hukum, kesehatan, dan sains Inggris umumnya setara C1."
+    },
+    "terjemahan-domain-khusus-3-terjemahan-kesehatan": {
+      "jenis": "prasyarat",
+      "level": "C1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Teks hukum, kesehatan, dan sains Inggris umumnya setara C1."
+    },
+    "terjemahan-domain-khusus-4-terjemahan-sains": {
+      "jenis": "prasyarat",
+      "level": "C1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Teks hukum, kesehatan, dan sains Inggris umumnya setara C1."
+    },
+    "terjemahan-domain-khusus-5-alur-kerja-dan-pengendalian-mutu": {
+      "jenis": "prasyarat",
+      "level": "C1",
+      "terkait": [
+        {
+          "skala": "Translating a written text",
+          "sumber": "CEFR CV 2020"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "Teks hukum, kesehatan, dan sains Inggris umumnya setara C1."
+    }
+  },
+  "units": {
+    "bunyi-huruf": {
+      "level": "A1",
+      "descriptors": [
+        {
+          "id": "overall-phonological-control-A1-p135-c4efc00b6f"
+        }
+      ],
+      "vocab_flags": [
+        {
+          "word": "ferry",
+          "oxford_level": null,
+          "catatan": "Tidak tercantum di daftar alfabetis Oxford 3000; bukan berarti tidak memiliki level CEFR."
+        },
+        {
+          "word": "ship",
+          "oxford_level": "A2"
+        },
+        {
+          "word": "knee",
+          "oxford_level": "A2"
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Tahap mulai dari nol bisa tetap menjadi label produk. Sasaran terbimbingnya berupa artikulasi bunyi, mengeja nama dan mengucapkan frasa yang dilatih, yang cocok ditautkan ke A1. Jika yang ditampilkan adalah level masuk, gunakan label Pre-A1 secara terpisah. A0 bukan label CV 2020. Label A0 adalah jalur masuk produk; sasaran latihan A1.",
+      "jenis": "capaian",
+      "label_jalur": "A0",
+      "teks_ui": "Berlatih bunyi huruf."
+    },
+    "salam-perkenalan": {
+      "level": "A1",
+      "descriptors": [
+        {
+          "id": "sociolinguistic-appropriateness-A1-p137-e98927ae13"
+        }
+      ],
+      "vocab_flags": [
+        {
+          "word": "thank you",
+          "oxford_level": null,
+          "catatan": "Frasa tidak tercantum sebagai entri Oxford 3000; Oxford Phrase List mencatatnya pada A2."
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Pertahankan A1. Untuk salam, perkenalan, dan pamit berpola, Sociolinguistic appropriateness A1 cocok lebih langsung. Percakapan A1 dapat dicantumkan jika yang dituju pertukaran fakta sederhana tentang asal/sekolah.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih salam perkenalan."
+    },
+    "angka-waktu-tanggal": {
+      "level": "A1",
+      "descriptors": [
+        {
+          "id": "overall-reading-comprehension-A1-p54-a609c06c9a"
+        }
+      ],
+      "vocab_flags": [],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Pertahankan A1. Murid membaca jam di cerita, mendengar jam, lalu menyebut jam dan ulang tahun. Pakai Overall reading comprehension A1 untuk bacaan sederhana atau rujukan angka/waktu A1 pada Obtaining goods and services untuk aspek praktis.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih angka waktu tanggal."
+    },
+    "keluarga-orang": {
+      "level": "A1",
+      "descriptors": [
+        {
+          "id": "overall-reading-comprehension-A1-p54-a609c06c9a"
+        }
+      ],
+      "vocab_flags": [],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Pertahankan A1. Isi didominasi bacaan tentang keluarga/teman dan pengucapan contoh. Overall reading comprehension A1 lebih langsung daripada klaim menulis bebas.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih keluarga orang."
+    },
+    "rumah-benda": {
+      "level": "A1",
+      "descriptors": [
+        {
+          "id": "overall-reading-comprehension-A1-p54-a609c06c9a"
+        }
+      ],
+      "vocab_flags": [],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Pertahankan A1. Membaca/menyebut letak dan jumlah benda lewat there is/are. Overall reading comprehension A1 sesuai bagi bacaan, atau gunakan rujukan produksi lisan A1 bila menekankan pengucapan.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih rumah benda."
+    },
+    "rutinitas-harian": {
+      "level": "A1",
+      "descriptors": [
+        {
+          "id": "overall-reading-comprehension-A1-p54-a609c06c9a"
+        }
+      ],
+      "vocab_flags": [],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Pertahankan A1. Langkah meminta mengikuti bacaan sehari-hari lalu meniru kalimat present simple. Utamakan Overall reading comprehension A1; Creative writing mengandaikan produksi tertulis yang lebih terbuka.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih rutinitas harian."
+    },
+    "makanan-restoran": {
+      "level": "A1",
+      "descriptors": [
+        {
+          "id": "overall-reading-comprehension-A1-p54-a609c06c9a"
+        }
+      ],
+      "vocab_flags": [],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Bacaan sederhana tentang makan dan keluarga mendukung pemahaman A1. Rujukan kedua yang juga relevan adalah meminta makanan/minuman dengan ungkapan dasar untuk bagian ucap.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih makanan restoran."
+    },
+    "belanja": {
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "overall-reading-comprehension-A2-p54-d1c1496dec"
+        }
+      ],
+      "vocab_flags": [],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: A2 masuk akal untuk membandingkan barang, mendengar harga, dan berlatih transaksi. Rujukan mencari informasi dalam menu/jadwal kurang tepat untuk tugas utama. Gunakan Obtaining goods and services A2 untuk simulasi belanja atau Overall reading comprehension A2 untuk bacaan cerita.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih belanja."
+    },
+    "arah-tempat": {
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "information-exchange-A2-p79-740e7f956b"
+        }
+      ],
+      "vocab_flags": [],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: A2 dipertahankan. Bertanya di mana bank dan memberi petunjuk jalan lebih dekat ke Information exchange A2. Reading for orientation bisa menyertai hanya bila ada tugas mencari informasi dalam rambu/peta/jadwal.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih arah tempat."
+    },
+    "cerita-masa-lalu": {
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "overall-reading-comprehension-A2-p54-d1c1496dec"
+        }
+      ],
+      "vocab_flags": [
+        {
+          "word": "took",
+          "oxford_level": null,
+          "catatan": "Bentuk lampau tidak tercantum sebagai entri tersendiri; lema take ada pada A1."
+        },
+        {
+          "word": "went",
+          "oxford_level": null,
+          "catatan": "Bentuk lampau tidak tercantum sebagai entri tersendiri; lema go ada pada A1."
+        },
+        {
+          "word": "ate",
+          "oxford_level": null,
+          "catatan": "Bentuk lampau tidak tercantum sebagai entri tersendiri; lema eat ada pada A1."
+        },
+        {
+          "word": "got",
+          "oxford_level": null,
+          "catatan": "Bentuk lampau tidak tercantum sebagai entri tersendiri; lema get ada pada A1."
+        },
+        {
+          "word": "saw",
+          "oxford_level": null,
+          "catatan": "Bentuk lampau tidak tercantum sebagai entri tersendiri; lema see ada pada A1."
+        },
+        {
+          "word": "stayed",
+          "oxford_level": null,
+          "catatan": "Bentuk lampau tidak tercantum sebagai entri tersendiri; lema stay ada pada A1."
+        }
+      ],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Pertahankan A2. Tugas membaca dan melafalkan kejadian lampau. Untuk Creative writing, pilih baris A2 tentang uraian singkat aktivitas lampau/pengalaman pribadi jika digunakan untuk latihan susun narasi. Untuk seed sekarang, Overall reading comprehension A2 lebih langsung.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih cerita masa lalu."
+    },
+    "rencana-masa-depan": {
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "overall-reading-comprehension-A2-p54-d1c1496dec"
+        }
+      ],
+      "vocab_flags": [],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Dua bacaan konkret tentang rencana dan kegiatan pribadi masuk pemahaman A2. Bentuk going to/will adalah target latihan setempat.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih rencana masa depan."
+    },
+    "pekerjaan-kampus": {
+      "level": "A2",
+      "descriptors": [
+        {
+          "id": "overall-reading-comprehension-A2-p54-d1c1496dec"
+        }
+      ],
+      "vocab_flags": [],
+      "perlu_tinjau": false,
+      "catatan": "QA CF3: Dua bacaan faktual sederhana tentang pekerjaan/kampus sesuai pemahaman A2. Tingkat setiap kata dan modal memerlukan acuan tersendiri.",
+      "jenis": "capaian",
+      "teks_ui": "Berlatih pekerjaan kampus."
+    }
+  },
+  "subjects": {
+    "analisis-teks-sumber": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "bahasa-indonesia-penerjemah": {
+      "rentang": null,
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "bunyi-bahasa": {
+      "rentang": "B1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "cara-kerja-bahasa": {
+      "rentang": "B1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "dasar-penerjemahan": {
+      "rentang": "B1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "kalimat-panjang": {
+      "rentang": "B1–B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "keluarga-kata-kolokasi": {
+      "rentang": "A2–B1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "makna-dan-nuansa": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "memahami-lintas-budaya": {
+      "rentang": "B2–C1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "memahami-makna-konteks": {
+      "rentang": "B1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "membaca-cepat-ide-pokok": {
+      "rentang": "A2–B1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "membaca-kritis": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "meneliti-terjemahan": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "menerjemahkan-karya-fiksi": {
+      "rentang": "C1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "menerjemahkan-teks-informatif": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "menulis-analisis-sastra": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "menulis-esai": {
+      "rentang": "B1–B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "menulis-paragraf-surat": {
+      "rentang": "A2–B1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "merangkum": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "morfologi-sintaksis-indonesia": {
+      "rentang": null,
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "pemikiran-teori-kritis": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "pengantar-sastra-inggris": {
+      "rentang": "B1–B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "penyuntingan-terjemahan": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "proyek-akhir": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "struktur-inggris-vs-indonesia": {
+      "rentang": "B1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "struktur-kalimat-dasar": {
+      "rentang": "A2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "struktur-kata-kalimat-inggris": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "teori-penerjemahan": {
+      "rentang": "B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "terjemahan-domain-khusus": {
+      "rentang": "C1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "variasi-bahasa": {
+      "rentang": "B2–C1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    }
+  },
+  "stages": {
+    "pendalaman": {
+      "rentang": "B1–B2",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "transisi": {
+      "rentang": "B1–C1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "fondasi": {
+      "rentang": "A2–B1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    },
+    "lanjut": {
+      "rentang": "B2–C1",
+      "catatan": "Rentang memuat capaian dan/atau prasyarat; bukan sertifikasi."
+    }
+  },
+  "sumber": [
+    {
+      "judul": "CEFR Companion Volume",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "edisi": "Council of Europe 2020",
+      "diakses": "2026-12-05"
+    },
+    {
+      "judul": "Common European Framework of Reference for Languages: Learning, Teaching, Assessment – Companion Volume",
+      "url": "https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4",
+      "edisi": "Council of Europe Publishing, April 2020",
+      "diakses": "2026-12-05"
+    },
+    {
+      "judul": "Oxford 3000",
+      "url": "https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/The_Oxford_3000.pdf",
+      "edisi": "Oxford 3000",
+      "diakses": "2026-12-05"
+    },
+    {
+      "judul": "Oxford Phrase List",
+      "url": "https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-phrase-list/Oxford%20Phrase%20List.pdf",
+      "edisi": "Oxford University Press",
+      "diakses": "2026-12-05"
+    }
+  ]
+}

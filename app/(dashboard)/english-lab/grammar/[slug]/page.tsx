@@ -55,7 +55,7 @@ export default async function GrammarTopicPage({ params }: { params: Promise<{ s
 
   return (
     <AnimatedPage className="p-4 lg:p-8 max-w-3xl mx-auto pb-24">
-      <Link href="/english-lab/grammar" className="inline-flex items-center gap-2 min-h-[44px] text-sm text-muted-foreground hover:text-foreground">
+      <Link href="/kata/grammar" className="inline-flex items-center gap-2 min-h-[44px] text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="w-4 h-4" /> Semua topik
       </Link>
 

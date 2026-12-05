@@ -18,8 +18,13 @@ function test(name: string, fn: () => void) {
 const SCREENS = [
   "components/Sidebar.tsx",
   "app/(dashboard)/menu/page.tsx",
+  "components/baca/RakBacaan.tsx",
+  "components/library/TextLibrary.tsx",
+  "components/kata/KataTabs.tsx",
+  "app/(dashboard)/kata/grammar/page.tsx",
+  "app/(dashboard)/kata/teks/page.tsx",
   "app/(dashboard)/dashboard/page.tsx",
-  "app/(dashboard)/gutenberg/page.tsx",
+  "components/baca/BookSearch.tsx",
   "app/(dashboard)/gutenberg/[id]/page.tsx",
   "app/(dashboard)/onboarding/page.tsx",
   "components/kata/VocabHubView.tsx",
@@ -58,7 +63,12 @@ test("S3 tidak ada label kapital renggang di layar pengguna PR A", () => {
 });
 
 test("S11 'LingoWise' tidak tampil di teks UI pengguna (rute dan API tetap)", () => {
-  for (const f of ["components/Sidebar.tsx", "app/(dashboard)/menu/page.tsx", "lib/rooms.ts", "app/(dashboard)/help/page.tsx", "app/(dashboard)/lingowise/page.tsx", "components/lingowise/LingoWiseClient.tsx", "app/(dashboard)/history/page.tsx"]) {
+  for (const f of ["components/Sidebar.tsx", "app/(dashboard)/menu/page.tsx",
+  "components/baca/RakBacaan.tsx",
+  "components/library/TextLibrary.tsx",
+  "components/kata/KataTabs.tsx",
+  "app/(dashboard)/kata/grammar/page.tsx",
+  "app/(dashboard)/kata/teks/page.tsx", "lib/rooms.ts", "app/(dashboard)/help/page.tsx", "app/(dashboard)/lingowise/page.tsx", "components/lingowise/LingoWiseClient.tsx", "app/(dashboard)/history/page.tsx"]) {
     const src = read(f).replace(/import[^\n]*LingoWise[^\n]*\n/g, "").replace(/export default function LingoWise\w*/g, "").replace(/<LingoWiseClient \/>/g, "");
     assert.ok(!/LingoWise/.test(src), `${f} masih menyebut LingoWise`);
   }
@@ -68,7 +78,7 @@ test("S11 'LingoWise' tidak tampil di teks UI pengguna (rute dan API tetap)", ()
 });
 
 test("S2 sampul gagal/kosong → BookSpine berjudul di semua tab, tanpa teks alt 'Cover'", () => {
-  const page = read("app/(dashboard)/gutenberg/page.tsx");
+  const page = read("components/baca/BookSearch.tsx");
   assert.match(page, /function BookCover/);
   assert.match(page, /onError=\{\(\) => setFailed\(true\)\}/);
   assert.match(page, /<BookSpine title=\{book\.title\}/);
@@ -77,7 +87,7 @@ test("S2 sampul gagal/kosong → BookSpine berjudul di semua tab, tanpa teks alt
 });
 
 test("S7-S9 Baca Buku: header rata kiri, Tabs bergaris bawah, tanpa slogan/badge/'Search'/'Anda'", () => {
-  const page = read("app/(dashboard)/gutenberg/page.tsx");
+  const page = read("components/baca/BookSearch.tsx");
   assert.match(page, /<Tabs<SearchProvider>/);
   assert.ok(!/rounded-full/.test(page.split("return (")[page.split("return (").length - 1]), "tidak ada pill di tampilan utama");
   assert.ok(!/text-center/.test(page.split("if (!mounted)")[1]), "header tidak di tengah");
@@ -102,18 +112,19 @@ test("S13 ikon level/tahap di Peta berukuran 48 px (w-12 h-12)", () => {
   assert.match(map, /<StageIcon stage=\{st\.stage\} size=\{48\} className="w-12 h-12" \/>/);
 });
 
-test("S14 satu gaya status: StatusMark dipakai di Peta dan Beranda, tanpa Badge 'Sekarang'", () => {
+test("S14 satu gaya status (A2): jalur berliku yang sama di Beranda dan panel Peta; daftar memakai StatusMark; tanpa Badge 'Sekarang'", () => {
+  assert.match(read("components/belajar/PetaRak.tsx"), /<LearningPath/);
+  assert.match(read("app/(dashboard)/dashboard/page.tsx"), /<LearningPath/);
   assert.match(read("components/belajar/LearningMapView.tsx"), /StatusMark/);
-  assert.match(read("app/(dashboard)/dashboard/page.tsx"), /StatusMark/);
   assert.ok(!/<Badge>Sekarang<\/Badge>/.test(read("components/belajar/LearningMapView.tsx")));
 });
 
 test("S12 Beranda pemula: kartu Peta setengah lebar diganti daftar ringkas dari data + tautan teks", () => {
   const dash = read("app/(dashboard)/dashboard/page.tsx");
   assert.ok(!/title: "Lihat jalur belajarmu"/.test(dash));
-  assert.match(dash, /Di Peta Belajar/);
+  assert.match(dash, /Jalurmu di/);
   assert.match(dash, /Lihat Peta Belajar/);
-  assert.match(dash, /\.slice\(0, 3\)/);
+  assert.match(dash, /pathWindow\(loaded\.path, 4\)/);
 });
 
 test("S15 Sidebar: 'Kata hari ini' dan tombol Pelajari memakai Button secondary", () => {
@@ -127,9 +138,8 @@ test("S16 pose Kala per konteks: Beranda menyapa, Kata membaca (berpikir bila ko
   assert.match(read("app/(dashboard)/dashboard/page.tsx"), /<Kala pose="menyapa"/);
   assert.match(read("components/kata/VocabHubView.tsx"), /"berpikir" : "membaca"/);
   assert.match(read("app/(dashboard)/onboarding/page.tsx"), /<Kala pose="menyapa"/);
-  const map = read("components/belajar/LearningMapView.tsx");
-  assert.match(map, /"merayakan" : "membaca"/);
-  assert.match(map, /<Kala pose="berpikir"/);
+  assert.match(read("components/belajar/PetaRak.tsx"), /"merayakan" : "membaca"/);
+  assert.match(read("components/belajar/LearningMapView.tsx"), /<Kala pose="berpikir"/);
 });
 
 test("teks UI baru: tanpa em dash, tanpa 'opsional'/'default'", () => {

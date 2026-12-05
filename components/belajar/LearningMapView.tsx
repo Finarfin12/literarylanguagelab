@@ -1,13 +1,14 @@
 import Link from "next/link";
-import { CheckCircle2, Circle, CircleDot, Flag } from "lucide-react";
+import { Flag } from "lucide-react";
 import Kala from "@/components/illustrations/Kala";
 import { LevelIcon, StageIcon } from "@/components/illustrations/Icons";
-import { Badge, ButtonLink, Card, EmptyState, ProgressBar } from "@/components/ui/primitives";
+import { Badge, ButtonLink, Card, EmptyState } from "@/components/ui/primitives";
+import PageTitle from "@/components/PageTitle";
+import PetaRak, { type RakGroup } from "@/components/belajar/PetaRak";
 import StatusMark from "@/components/belajar/StatusMark";
 import MaterialSearchButton from "@/components/belajar/MaterialSearchButton";
-import type { LearningPath, PathItem } from "@/lib/learning-path";
+import { LEVEL_NAMES, type LearningPath, type PathItem } from "@/lib/learning-path";
 
-const LEVEL_NAMES: Record<string, string> = { A0: "Pra-pemula", A1: "Pemula", A2: "Dasar", B1: "Menengah", B2: "Menengah atas", C1: "Mahir" };
 
 function ModuleRow({ item }: { item: PathItem }) {
   const isCurrent = item.state === "current";
@@ -37,15 +38,77 @@ function ModuleRow({ item }: { item: PathItem }) {
   );
 }
 
-/** Peta Belajar (K2-K3): ringkasan + Lanjutkan, pencarian materi, level A0-A2, gerbang tes, lalu tahap Modul. Murni presentasi. */
+/** Daftar level dan tahap (tampilan lama, tetap tersedia lewat "Lihat sebagai daftar" untuk yang lebih suka membaca berurutan). */
+function ListView({ path }: { path: LearningPath }) {
+  return (
+    <div>
+      {path.levels.length > 0 && (
+        <div className="space-y-3">
+          {path.levels.map((lv, idx) => (
+            <div key={lv.code}>
+              <details open={lv.open} className="group rounded-card border border-border bg-card overflow-hidden">
+                <summary className="flex items-center gap-3 min-h-[64px] px-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  <LevelIcon level={lv.code} size={48} className="w-12 h-12" />
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-serif text-xl font-medium leading-tight text-foreground">{lv.code} <span className="text-muted-foreground text-base font-normal">{LEVEL_NAMES[lv.code] ?? ""}</span></span>
+                    {lv.range && <span className="block text-xs text-muted-foreground">Mengacu CEFR {lv.range}</span>}
+                  </span>
+                  <span className="text-sm font-semibold text-muted-foreground nums">{lv.done}/{lv.total}</span>
+                </summary>
+                <ul className="border-t border-rule">
+                  {lv.items.map((item) => <ModuleRow key={item.code} item={item} />)}
+                </ul>
+              </details>
+              {idx === path.levels.length - 1 && path.gates.map((g) => (
+                <div key={g.after} className={`mt-3 flex items-center gap-3 rounded-card border border-dashed p-4 ${g.ready ? "border-brand-solid bg-brand-tint/40" : "border-border"}`}>
+                  <Flag className="w-5 h-5 text-muted-foreground shrink-0" aria-hidden="true" />
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-foreground">Gerbang: Tes Naik Level ke {g.target}</p>
+                    <p className="text-sm text-muted-foreground">{g.note}</p>
+                  </div>
+                  <Link href={g.href} className="inline-flex items-center min-h-[44px] px-3 font-semibold text-brand-ink">Buka tes</Link>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {path.stages.length > 0 && (
+        <section className="mt-10" aria-labelledby="tahap-modul">
+          <h2 id="tahap-modul" className="font-serif text-2xl font-medium text-foreground">Tahap Modul Belajar</h2>
+          <div className="mt-4 space-y-3">
+            {path.stages.map((st) => (
+              <details key={st.stage} open={st.open} className="group rounded-card border border-border bg-card overflow-hidden">
+                <summary className="flex items-center gap-3 min-h-[64px] px-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  <StageIcon stage={st.stage} size={48} className="w-12 h-12" />
+                  <span className="flex-1 min-w-0">
+                    <span className="block font-serif text-xl font-medium leading-tight text-foreground">{st.label}</span>
+                    <span className="block text-xs text-muted-foreground line-clamp-1">{st.range ? `Mengacu CEFR ${st.range} · ` : ""}{st.blurb}</span>
+                  </span>
+                  <span className="text-sm font-semibold text-muted-foreground nums">{st.done}/{st.total}</span>
+                </summary>
+                <ul className="border-t border-rule">
+                  {st.items.map((item) => <ModuleRow key={item.code} item={item} />)}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+/** Peta Belajar (K2-K3, D3): judul + garis ganda, rak buku dan panel jalur, pencarian materi. Murni presentasi. */
 export default function LearningMapView({ path, previewOnly = false }: { path: LearningPath; previewOnly?: boolean }) {
   const { summary } = path;
 
   if (path.fallback) {
     return (
-      <div className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 lg:pt-16 pb-24 lg:pb-12">
+      <div className="mx-auto w-full max-w-[1040px] px-4 md:px-6 pt-6 lg:pt-16 pb-24 lg:pb-12">
         <div data-tour="peta">
-          <h1 className="font-serif text-[28px] md:text-4xl font-medium leading-[1.15] text-foreground">Peta Belajar</h1>
+          <PageTitle title="Peta Belajar" />
           <Card className="mt-6">
             <EmptyState
               icon={<Kala pose="berpikir" size={96} />}
@@ -59,125 +122,55 @@ export default function LearningMapView({ path, previewOnly = false }: { path: L
     );
   }
 
-  const cur = summary.current;
-  const mascot = summary.allDone ? "merayakan" : "membaca";
+  const hasCurrent = (items: PathItem[]) => items.some((i) => i.state === "current");
+  const course: RakGroup[] = path.levels.map((lv, idx) => ({
+    key: lv.code,
+    kind: "level",
+    label: `${lv.code} ${LEVEL_NAMES[lv.code] ?? ""}`.trim(),
+    range: lv.range,
+    done: lv.done,
+    total: lv.total,
+    running: hasCurrent(lv.items),
+    tone: lv.code.toLowerCase(),
+    items: lv.items,
+    nextLabel: path.levels[idx + 1]?.code ?? (path.gates.length ? "Tes Naik Level" : path.stages[0] ? `tahap ${path.stages[0].label}` : null),
+    gate: idx === path.levels.length - 1 ? path.gates[0] ?? null : null,
+  }));
+  const study: RakGroup[] = path.stages.map((st, idx) => ({
+    key: st.stage,
+    kind: "stage",
+    label: st.label,
+    range: st.range,
+    done: st.done,
+    total: st.total,
+    running: hasCurrent(st.items),
+    tone: st.stage,
+    items: st.items,
+    nextLabel: path.stages[idx + 1] ? `tahap ${path.stages[idx + 1].label}` : null,
+    gate: null,
+  }));
+  const initialKey = [...course, ...study].find((g) => g.running)?.key ?? course[0]?.key ?? study[0]?.key ?? "";
+  const subtitle = summary.allDone
+    ? "Semua modul selesai. Tidak ada yang terkunci, kamu boleh membuka ulang modul mana pun."
+    : summary.indexOf && summary.indexOf.n > 0
+      ? `Modul ${summary.indexOf.n} dari ${summary.indexOf.m} · tidak ada yang terkunci, kamu boleh membuka modul mana pun`
+      : `${summary.indexOf?.m ?? 0} modul · tidak ada yang terkunci`;
 
   return (
-    <div className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 lg:pt-16 pb-24 lg:pb-12">
-      <header className="mb-4 flex items-center gap-2 flex-wrap empty:hidden">
-        {previewOnly && <Badge tone="muted">Pratinjau admin</Badge>}
-      </header>
+    <div className="mx-auto w-full max-w-[1040px] px-4 md:px-6 pt-6 lg:pt-16 pb-24 lg:pb-12">
+      <PageTitle title="Peta Belajar">{subtitle}</PageTitle>
+      {previewOnly && <p className="-mt-3 mb-4"><Badge tone="muted">Pratinjau admin</Badge></p>}
 
-      {/* Ringkasan: posisi, persen, Selesai · Sekarang · Berikutnya, Lanjutkan */}
-      <Card className="border-brand-solid/40 bg-brand-tint/40" data-tour="peta">
-        <div className="flex items-start gap-4">
-          <Kala pose={mascot} size={88} className="hidden sm:inline-block" />
-          <div className="min-w-0 flex-1">
-            <h1 className="font-serif text-[26px] md:text-[34px] font-medium leading-[1.15] text-foreground">
-              {summary.allDone ? "Semua modul selesai" : summary.indexOf && summary.indexOf.n > 0 ? `Modul ${summary.indexOf.n} dari ${summary.indexOf.m}` : `${summary.indexOf?.m ?? 0} modul`}
-            </h1>
-            {summary.groupLabel && (
-              <p className="text-sm md:text-base text-muted-foreground mt-1 nums">
-                {summary.groupLabel} · {summary.percentToNext}% {summary.nextLabel ? `menuju ${summary.nextLabel}` : "selesai"}
-              </p>
-            )}
-            {summary.groupLabel && <ProgressBar value={summary.percentToNext} label={`Kemajuan ${summary.groupLabel}`} className="mt-3 max-w-md" />}
-          </div>
-        </div>
-
-        <ol className="mt-5 space-y-2 text-sm" aria-label="Selesai, sekarang, berikutnya">
-          {summary.done && (
-            <li className="flex items-center gap-2 text-muted-foreground">
-              <CheckCircle2 className="w-4 h-4 text-brand-ink shrink-0" aria-hidden="true" />
-              <span><span className="font-semibold">Selesai:</span> {summary.done.title}</span>
-            </li>
-          )}
-          {cur && (
-            <li className="flex items-center gap-2 text-foreground">
-              <CircleDot className="w-4 h-4 text-brand-ink shrink-0" aria-hidden="true" />
-              <span><span className="font-semibold">Sekarang:</span> {cur.title}</span>
-            </li>
-          )}
-          {summary.next && (
-            <li className="flex items-center gap-2 text-muted-foreground">
-              <Circle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span><span className="font-semibold">Berikutnya:</span> {summary.next.title}</span>
-            </li>
-          )}
-        </ol>
-
-        {cur && (
-          <div className="mt-5">
-            <ButtonLink href={cur.continueHref} className="w-full sm:w-auto" tour="lanjutkan">
-              Lanjutkan
-            </ButtonLink>
-          </div>
-        )}
-      </Card>
-
-      <div className="mt-4">
+      <div className="mb-6">
         <MaterialSearchButton />
       </div>
 
-      {/* Level A0-A2 dari Kursus Dasar */}
-      {path.levels.length > 0 && (
-        <div className="mt-8 space-y-3">
-          {path.levels.map((lv, idx) => (
-            <div key={lv.code}>
-              <details open={lv.open} className="group rounded-card border border-border bg-card overflow-hidden">
-                <summary className="flex items-center gap-3 min-h-[64px] px-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <LevelIcon level={lv.code} size={48} className="w-12 h-12" />
-                  <span className="flex-1 min-w-0">
-                    <span className="block font-serif text-xl font-medium leading-tight text-foreground">{lv.code} <span className="text-muted-foreground text-base font-normal">{LEVEL_NAMES[lv.code] ?? ""}</span></span>
-                  </span>
-                  <span className="text-sm font-semibold text-muted-foreground nums">{lv.done}/{lv.total}</span>
-                </summary>
-                <ul className="border-t border-rule">
-                  {lv.items.map((item) => <ModuleRow key={item.code} item={item} />)}
-                </ul>
-              </details>
-              {idx === path.levels.length - 1 && path.gates.map((g) => (
-                <div key={g.after} className={`mt-3 flex items-center gap-3 rounded-card border border-dashed p-4 ${g.ready ? "border-brand-solid bg-brand-tint/40" : "border-border"}`}>
-                  <Flag className="w-5 h-5 text-muted-foreground shrink-0" aria-hidden="true" />
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-foreground">Gerbang: Tes Naik Level → {g.target}</p>
-                    <p className="text-sm text-muted-foreground">{g.note}</p>
-                  </div>
-                  <Link href={g.href} className="inline-flex items-center min-h-[44px] px-3 font-semibold text-brand-ink">Buka tes</Link>
-                </div>
-              ))}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Tahap Modul Belajar */}
-      {path.stages.length > 0 && (
-        <section className="mt-10" aria-labelledby="tahap-modul">
-          <h2 id="tahap-modul" className="font-serif text-2xl font-medium text-foreground">Tahap Modul Belajar</h2>
-          <p className="text-sm text-muted-foreground mt-1">Pelajaran lengkap per mata pelajaran. Nama tahap saja, tanpa klaim level.</p>
-          <div className="mt-4 space-y-3">
-            {path.stages.map((st) => (
-              <details key={st.stage} open={st.open} className="group rounded-card border border-border bg-card overflow-hidden">
-                <summary className="flex items-center gap-3 min-h-[64px] px-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <StageIcon stage={st.stage} size={48} className="w-12 h-12" />
-                  <span className="flex-1 min-w-0">
-                    <span className="block font-serif text-xl font-medium leading-tight text-foreground">{st.label}</span>
-                    <span className="block text-xs text-muted-foreground line-clamp-1">{st.blurb}</span>
-                  </span>
-                  <span className="text-sm font-semibold text-muted-foreground nums">{st.done}/{st.total}</span>
-                </summary>
-                <ul className="border-t border-rule">
-                  {st.items.map((item) => <ModuleRow key={item.code} item={item} />)}
-                </ul>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
+      <PetaRak course={course} study={study} initialKey={initialKey} allDone={summary.allDone}>
+        <ListView path={path} />
+      </PetaRak>
 
       <p className="mt-8 text-sm text-muted-foreground">
-        Tidak ada yang dikunci: kamu boleh membuka modul mana pun. Mau melihat semua alat belajar? Buka{" "}
+        Mengacu CEFR, bukan sertifikasi. Tidak ada yang dikunci. Mau melihat semua alat belajar? Buka{" "}
         <Link href="/ruang/belajar-dasar?semua=1" className="underline underline-offset-2 text-brand-ink font-semibold">Ruang I</Link>.
       </p>
     </div>

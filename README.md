@@ -20,6 +20,18 @@
 
 ## About
 
+### Version 0.3.0: storybook learning paths and CEFR references
+
+The dashboard now uses warm paper surfaces, Kala's brief greeting, a focused next chapter, and a winding learning path. The learning map offers book shelves for course levels and study stages, with the complete list still available. Keyboard users can select books with Enter or Space. Both themes support reduced motion, and reading surfaces stay free of the paper pattern.
+
+Lessons show three distinct CEFR relationships: learning outcomes, recommended prerequisites, or not applicable to Indonesian lessons. Course units keep their existing A0/A1/A2 grouping; `cefr_ref_level` stores the separate CEFR reference. Descriptor links open the official 2020 Companion Volume at the printed page. Existing lesson bodies, objectives, summaries, tasks and sources are preserved.
+
+Reading and words are reorganised as well. **Read** (`/baca`) is book search (OpenLibrary, Gutendex, Internet Archive) with a "Rak bacaan" shelf of the books you are reading. **Words** (`/kata`) became a hub with four URL-based tabs: **Kata** (review, saved words, core vocabulary, dictionary, idioms, glossary, and a short list of word tools), **Vocab Lab**, **Grammar** (Dasar A1 to A2, Intermediate B1 to B2, Pro C1 to C2, from `grammar_topics.cefr_level`; empty groups are hidden), and **Teks** (the leveled text library, "Buat & Tambah Teks", and OCR Lens). The old routes `/library`, `/gutenberg`, `/english-lab/grammar` and `/english-lab/flashcard` still work and redirect to the new places; the menu, sidebar and Ctrl+K point to the new locations. The idiom table is empty in production, so the Idiom card says so honestly instead of inventing content.
+
+**Vocab Lab** (`/kata/lab`) is a 10-word, five-minute practice with no AI, points, streaks or confetti. It has seven formats: Kartu, Pilihan ganda, Pasangkan, Ketik kata, Isi kalimat, Dikte (browser text-to-speech) and Terjemahkan (a short sentence, graded loosely by normalising case and punctuation). Words come from your saved words (due first, then weakest; any shortfall is filled from Core Vocabulary with a note) or from Core Vocabulary at your level. The format is chosen per word from how well you know it, and distractors come from `core_words` of the same part of speech and level. Results update the spaced-repetition schedule of saved words through the **same SM-2 function as Review** (`lib/srs-review.ts`); core words only enter the schedule if you choose "Simpan ke Kata". No migration is needed. The old Flashcard SRS page redirects to Vocab Lab.
+
+Migration `0029_cefr_mapping.sql` and the reviewed mapping (150 lessons, 12 units, 94 descriptors) are supplied for a separate operator review. They have **not** been applied to production. Until the migration is installed, readers fall back to the previous queries and hide CEFR details. `node scripts/apply-cefr-mapping.mts` only prints a dry run. Writing requires `--apply --confirm-host <target-host>` and environment credentials; do not commit credentials or environment files. See [the A2 report](docs/v6/A2-REPORT.md) for validation and installation notes.
+
 Literary Language Lab is an e-learning app that helps people learn, understand, and master English by dissecting classic literature.
 
 Instead of an ordinary textbook curriculum, it uses immersive reading and AI-powered analysis. Learners can read tens of thousands of free books, break down any word with AI, collect vocabulary in a Vocabulary Bank, and memorize it for good with spaced repetition.
@@ -72,7 +84,7 @@ One clear path for beginners, with no games, streaks, points, or locked features
 - **Beginner home** (level A2 or below, or no level): one Next Step card, at most two secondary cards, and everything else under "Explore more". B1 and above keep the classic home.
 - **Onboarding** with three choices on the first screen: starting from zero, knowing a little (take a test first), or already fluent (pick a level).
 - **Lesson pages**: estimated reading time, a "Why this matters" box (only when the content provides it), touchable glossary terms (`{{term|explanation}}`), step-by-step diagrams (```` ```langkah ```` blocks), normal and slow audio for English sentences, a Copy button, and a Next link.
-- **Words hub (`/kata`)**: one focus block for review (the number of due words and an "Ulang N kata" button, or an honest "nothing to review" note), then a compact list: Saved, Core Vocabulary, Idioms, Dictionary, and Vocab Lab (coming soon) at the bottom.
+- **Words hub (`/kata`)**: one focus block for review (the number of due words and an "Ulang N kata" button, or an honest "nothing to review" note), then a compact list: Saved, Core Vocabulary, Dictionary, Idioms and Glossary, plus the word tools. Vocab Lab, Grammar and Teks are tabs of the same hub.
 - **Search in lessons**: Ctrl+K has a mode that searches lesson and unit titles and bodies.
 - **Mascot Kala**: hand-made SVG illustrations in `public/illustrations/` (animations stop under `prefers-reduced-motion`), plus a **five-step first-run tour** that is saved per account and can be replayed from the Help Center.
 
@@ -126,7 +138,7 @@ One clear path for beginners, with no games, streaks, points, or locked features
 - **Profile (`/profile`)**: avatar, CEFR level per skill, vocabulary count, public portfolio.
 
 ### 11. English Lab (general English)
-- **Everyday Grammar Clinic**, **Writing Challenge**, **Interactive Flashcards**, **Dialogue Simulator** (8 real-world scenarios with scoring), **Listening Comprehension Test** (CEFR A1–B2, your own audio files), and **Modern Slang Decoder**.
+- **Everyday Grammar Clinic**, **Writing Challenge**, **Interactive Flashcards (now the Kartu format of Vocab Lab)**, **Dialogue Simulator** (8 real-world scenarios with scoring), **Listening Comprehension Test** (CEFR A1–B2, your own audio files), and **Modern Slang Decoder**.
 
 ### 12. Placement test and level-up test
 - **Placement Test**: a short adaptive test (reading, listening, grammar, vocabulary) that recommends a CEFR level.

@@ -2,6 +2,10 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import Kala from "@/components/illustrations/Kala";
 import { ButtonLink } from "@/components/ui/primitives";
+import FocusCard from "@/components/learn/FocusCard";
+import PageTitle from "@/components/PageTitle";
+import KataTabs from "@/components/kata/KataTabs";
+import { KATA_TOOLS } from "@/lib/kata-tabs";
 import type { VocabHub } from "@/lib/vocab-hub";
 
 /** Tampilan hub Kata. Murni presentasi: data dari lib/vocab-hub.ts. Review jadi fokus, pintu lain daftar ringkas (S6). */
@@ -9,15 +13,10 @@ export default function VocabHubView({ hub }: { hub: VocabHub }) {
   const { focus } = hub;
   return (
     <div className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 pb-24 lg:pb-12">
-      <header className="mb-6 flex items-center gap-4">
-        <Kala pose={hub.saved === 0 ? "berpikir" : "membaca"} size={88} />
-        <div className="min-w-0 flex-1">
-          <h1 className="font-serif text-[28px] md:text-4xl font-medium leading-[1.15] text-foreground">Kata</h1>
-          <p className="text-muted-foreground mt-2 max-w-xl">{hub.summary}</p>
-        </div>
-      </header>
+      <PageTitle title="Kata" kala={<Kala pose={hub.saved === 0 ? "berpikir" : "membaca"} size={88} />}>{hub.summary}</PageTitle>
+      <KataTabs active="kata" />
 
-      <section aria-labelledby="fokus-review" className="rounded-card border border-border bg-card p-5 md:p-6 mb-8">
+      <FocusCard role="region" aria-labelledby="fokus-review" className="mb-8">
         <h2 id="fokus-review" className="sr-only">Review</h2>
         {focus.cta ? (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -36,7 +35,7 @@ export default function VocabHubView({ hub }: { hub: VocabHub }) {
             )}
           </div>
         )}
-      </section>
+      </FocusCard>
 
       <ul className="border-t border-rule">
         {hub.cards.map((c) => {
@@ -58,12 +57,30 @@ export default function VocabHubView({ hub }: { hub: VocabHub }) {
                   <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" aria-hidden="true" />
                 </Link>
               ) : (
-                <div className="flex items-center gap-3 min-h-[64px] py-3 px-1 opacity-70" aria-disabled="true">{body}</div>
+                <div className="flex items-center gap-3 min-h-[64px] py-3 px-1 text-muted-foreground">{body}</div>
               )}
             </li>
           );
         })}
       </ul>
+
+      <section aria-labelledby="alat-kata" className="mt-10">
+        <h2 id="alat-kata" className="font-serif text-2xl font-medium text-foreground">Alat kata</h2>
+        <p className="text-muted-foreground mt-1">Untuk mencari padanan, nuansa, dan asal-usul sebuah kata.</p>
+        <ul className="mt-3 border-t border-rule">
+          {KATA_TOOLS.map((t) => (
+            <li key={t.path} className="border-b border-rule">
+              <Link href={t.path} className="flex items-center gap-3 min-h-[56px] py-2 px-1 hover:bg-muted/60 transition-colors">
+                <span className="flex-1 min-w-0">
+                  <span className="block font-semibold text-foreground">{t.name}</span>
+                  <span className="block text-sm text-muted-foreground leading-snug">{t.description}</span>
+                </span>
+                <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

@@ -12,6 +12,8 @@ interface KalaProps {
   /** Beri nama bila gambarnya bermakna; tanpa nama, gambar dianggap hiasan dan disembunyikan dari pembaca layar. */
   label?: string;
   className?: string;
+  /** Animasi (kedip, lambai) berjalan sekali lalu berhenti di pose diam (D7). Bawaan: ya. */
+  playOnce?: boolean;
 }
 
 /**
@@ -20,25 +22,37 @@ interface KalaProps {
  * prefers-reduced-motion. Mode gelap: garis tinta tenggelam di latar gelap, jadi Kala duduk di atas medali krem
  * #EDE6D6 bersudut 28px.
  */
-export default function Kala({ pose, size = 120, label, className = "" }: KalaProps) {
+export default function Kala({ pose, size = 120, label, className = "", playOnce = true }: KalaProps) {
   const host = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const svg = host.current?.querySelector("svg");
     if (!svg || typeof window.matchMedia !== "function") return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let stop: ReturnType<typeof setTimeout> | undefined;
     const apply = () => {
+      clearTimeout(stop);
       if (mq.matches) {
         svg.setCurrentTime(0);
         svg.pauseAnimations();
       } else {
         svg.unpauseAnimations();
+        // Satu putaran lambai (3 detik) lalu diam; tidak ada gerak berulang tanpa henti
+        if (playOnce) {
+          stop = setTimeout(() => {
+            svg.setCurrentTime(0);
+            svg.pauseAnimations();
+          }, 3100);
+        }
       }
     };
     apply();
     mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, [pose]);
+    return () => {
+      clearTimeout(stop);
+      mq.removeEventListener("change", apply);
+    };
+  }, [pose, playOnce]);
 
   return (
     <span

@@ -18,7 +18,7 @@ const read = (p: string) => fs.readFileSync(path.join(repo, p), "utf8");
 
 test("U1: lima item berurutan Beranda · Belajar · Baca · Kata · Menu", () => {
   assert.deepEqual(nav.PRIMARY_NAV.map((i: { label: string }) => i.label), ["Beranda", "Belajar", "Baca", "Kata", "Menu"]);
-  assert.deepEqual(nav.PRIMARY_NAV.map((i: { href: string }) => i.href), ["/dashboard", "/belajar", "/library", "/kata", "/menu"]);
+  assert.deepEqual(nav.PRIMARY_NAV.map((i: { href: string }) => i.href), ["/dashboard", "/belajar", "/baca", "/kata", "/menu"]);
   assert.equal(nav.PRIMARY_DESTINATIONS.length, 4);
 });
 
@@ -26,15 +26,26 @@ test("U1: path memetakan ke tujuan yang benar", () => {
   const cases: [string, string][] = [
     ["/dashboard", "beranda"],
     ["/read/abc", "baca"],
-    ["/library", "baca"],
+    ["/baca", "baca"],
+    ["/gutenberg", "baca"],
     ["/gutenberg/123", "baca"],
     ["/vocabulary/review", "kata"],
     ["/vocabulary", "kata"],
     ["/review", "kata"],
     ["/kata", "kata"],
     ["/tools/a-z-dictionary", "kata"],
-    ["/english-lab/grammar", "belajar"],
-    ["/english-lab/grammar/present-simple", "belajar"],
+    // Spek 12: Library teks, Grammar, dan Vocab Lab ada di Kata
+    ["/library", "kata"],
+    ["/library/add/ocr", "kata"],
+    ["/kata/teks", "kata"],
+    ["/kata/lab", "kata"],
+    ["/kata/grammar", "kata"],
+    ["/english-lab/grammar", "kata"],
+    ["/english-lab/grammar/present-simple", "kata"],
+    ["/english-lab/grammar-clinic", "kata"],
+    ["/english-lab/flashcard", "kata"],
+    ["/glossary", "kata"],
+    ["/english-lab/placement-test", "belajar"],
     ["/belajar", "belajar"],
     ["/kursus/bunyi-huruf", "belajar"],
     ["/modul/membaca/pelajaran-1", "belajar"],

@@ -2,13 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, ArrowLeft, ExternalLink, Wrench } from "lucide-react";
 import AnimatedPage from "@/components/AnimatedPage";
-import { Badge, Card, CardTitle, EmptyState, Eyebrow } from "@/components/ui/primitives";
+import { Badge, Card, CardTitle, EmptyState } from "@/components/ui/primitives";
 import ExerciseSession from "@/components/exercises/ExerciseSession";
 import LessonMarkdown from "@/components/study/LessonMarkdown";
 import WhyBox from "@/components/learn/WhyBox";
 import StepDiagram from "@/components/learn/StepDiagram";
 import NextLesson from "@/components/learn/NextLesson";
 import CopyLessonButton from "@/components/learn/CopyLessonButton";
+import CefrBlock, { ReviewedAt } from "@/components/learn/CefrBlock";
+import Kala from "@/components/illustrations/Kala";
 import { LessonCompanion, LessonFooter, TaskBox } from "@/components/study/LessonActions";
 import StudyDisclaimer from "@/components/study/StudyDisclaimer";
 import { getRequestUser } from "@/utils/supabase/get-user";
@@ -72,15 +74,21 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
 
       <header className="mt-1 mb-6">
         <div className="flex items-center gap-2 flex-wrap">
-          <Eyebrow>{code ? `${code} · ` : ""}Pelajaran {position} dari {total}</Eyebrow>
+          <span className="text-sm font-semibold text-muted-foreground">{code ? `${code} · ` : ""}Pelajaran {position} dari {total}</span>
           <span className="text-xs font-semibold text-muted-foreground nums">· {parsed.minutes} menit baca</span>
           {previewOnly && <Badge tone="muted">Draf (pratinjau admin)</Badge>}
         </div>
-        <h1 className="font-serif text-[28px] md:text-[38px] font-medium leading-[1.15] text-foreground mt-1">{lesson.title}</h1>
+        <div className="flex items-center gap-3">
+          <h1 className="flex-1 font-serif text-[34px] md:text-[44px] font-medium leading-[1.1] text-foreground mt-1">{lesson.title}</h1>
+          <Kala pose="membaca" size={64} />
+        </div>
         <div className="mt-3">
           <CopyLessonButton text={lessonPlainText(lesson.title, lesson.body_md)} />
         </div>
+        <div className="mt-4 h-[5px] border-y border-foreground/70" aria-hidden="true" />
       </header>
+
+      <CefrBlock info={lesson.cefr} />
 
       {lesson.objectives.length > 0 && (
         <Card className="mb-8">
@@ -93,7 +101,7 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
 
       {parsed.why && <WhyBox>{parsed.why}</WhyBox>}
 
-      <article aria-label="Isi pelajaran">
+      <article aria-label="Isi pelajaran" className="bg-background rounded-card">
         {parsed.blocks.map((b, i) => (b.type === "md" ? <LessonMarkdown key={i}>{b.text}</LessonMarkdown> : <StepDiagram key={i} steps={b.steps} />))}
       </article>
 
@@ -167,6 +175,7 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
         {next && <NextLesson href={`/modul/${next.subject_slug}/${next.slug}`} title={next.title} where={nextSubject?.title} code={nextSubject ? subjectCode(index.subjects, nextSubject.slug) ?? undefined : undefined} />}
       </div>
 
+      <ReviewedAt iso={lesson.reviewed_at} />
       <StudyDisclaimer />
     </AnimatedPage>
   );

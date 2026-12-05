@@ -9,6 +9,9 @@ import { useCourseVisible, useStudyVisible } from "@/components/CourseVisibility
 import { User, Settings, LogOut, ChevronRight, ChevronDown, HelpCircle, MessageSquare, Sun, Moon, Search, Home, ShieldAlert, GraduationCap, BookOpen, Languages, BookMarked, Users, type LucideIcon } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import AnimatedPage from "@/components/AnimatedPage";
+import FocusCard from "@/components/learn/FocusCard";
+import PageTitle from "@/components/PageTitle";
+import Kala from "@/components/illustrations/Kala";
 import { useUnreadMessages } from "@/hooks/useUnreadMessages";
 
 // Halaman inti yang tidak termasuk grup tujuan belajar
@@ -19,8 +22,8 @@ const CORE_GROUP: MenuGroup = {
   items: [
     { name: "Beranda", path: "/dashboard", description: "Langkah berikutnya dan ringkasan belajarmu." },
     { name: "Peta Belajar", path: "/belajar", description: "Satu jalur belajar: modul bernomor, posisimu, dan langkah berikutnya." },
-    { name: "Baca", path: "/library", description: "Teks berjenjang dan buku klasik, dengan arti kata saat membaca." },
-    { name: "Kata", path: "/kata", description: "Kata tersimpan, review, kosakata inti, idiom, dan kamus." },
+    { name: "Baca", path: "/baca", description: "Cari buku klasik gratis, dan lanjutkan dari rak bacaanmu." },
+    { name: "Kata", path: "/kata", description: "Review, Vocab Lab, grammar, teks berjenjang, kosakata inti, idiom, dan kamus." },
     { name: "Terjemahkan", path: "/ruang/terjemah", description: "Latihan menerjemahkan, memori terjemahan, dan glosarium." },
     { name: "Kotak alat", path: "/tools", description: "Daftar lengkap alat bantu belajar." },
     { name: "Tanya Kala", path: "/lingowise", description: "Tanya soal bahasa dan sastra." },
@@ -128,9 +131,10 @@ export default function MobileMenuPage() {
   };
 
   return (
-    <AnimatedPage className="pb-24 pt-4 px-4 bg-background min-h-screen">
+    <AnimatedPage className="pb-24 pt-4 px-4 min-h-screen">
       {/* Profile Header section */}
-      <div className="bg-card border border-border rounded-card p-5 mb-8 flex items-center justify-between">
+      <PageTitle title="Menu" kala={<Kala pose="berpikir" size={72} />}>Semua tujuan, pengaturan, dan bantuan.</PageTitle>
+      <FocusCard className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-full bg-brand-tint border-2 border-brand/20 overflow-hidden flex items-center justify-center shrink-0">
             {userProfile?.avatar ? (
@@ -166,7 +170,7 @@ export default function MobileMenuPage() {
         <Link href="/profile" className="p-3 bg-muted rounded-full text-foreground hover:bg-brand-tint hover:text-brand-ink transition-colors">
           <ChevronRight className="w-5 h-5" />
         </Link>
-      </div>
+      </FocusCard>
 
       {/* Pencarian fitur */}
       <div className="relative mb-6">

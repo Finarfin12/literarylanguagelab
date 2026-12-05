@@ -17,7 +17,7 @@ function FaqAnswer({ text }: { text: string }) {
   const menuMap: Record<string, { label: string; href: string }> = {
     "/vocabulary": { label: "Vocabulary Bank", href: "/vocabulary" },
     "/review": { label: "Spaced Repetition", href: "/review" },
-    "/gutenberg": { label: "Public Domain Books", href: "/gutenberg" },
+    "/baca": { label: "Baca Buku", href: "/baca" },
     "/translation-workshop": { label: "Translation Workshop", href: "/translation-workshop" },
     "/lingowise": { label: "Tanya Kala", href: "/lingowise" },
     "/tools/alter-ego": { label: "Alter Ego Chat", href: "/tools/alter-ego" },
@@ -27,7 +27,7 @@ function FaqAnswer({ text }: { text: string }) {
     "/settings": { label: "Pengaturan", href: "/settings" },
     "/forum": { label: "Forum & Community", href: "/forum" },
     "/english-lab/grammar-clinic": { label: "Grammar Clinic", href: "/english-lab/grammar-clinic" },
-    "/english-lab/flashcard": { label: "English Lab Flashcard", href: "/english-lab/flashcard" },
+    "/kata/lab": { label: "Vocab Lab", href: "/kata/lab" },
     "/english-lab/dialogue-simulator": { label: "Dialogue Simulator", href: "/english-lab/dialogue-simulator" },
     "/english-lab/listening-test": { label: "Listening Test", href: "/english-lab/listening-test" },
     "/english-lab/slang-decoder": { label: "Slang Decoder", href: "/english-lab/slang-decoder" },
@@ -292,7 +292,7 @@ export default function HelpPage() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3">
             {[
-              { icon: BookOpen, label: "Public Domain Books", desc: "70.000+ buku klasik gratis dari Project Gutenberg", href: "/gutenberg", color: "text-foreground" },
+              { icon: BookOpen, label: "Baca Buku", desc: "Buku klasik gratis dari OpenLibrary, Gutendex, dan Internet Archive", href: "/baca", color: "text-foreground" },
               { icon: BrainCircuit, label: "Tanya Kala", desc: "8 mode analisis teks sastra dengan kecerdasan buatan", href: "/lingowise", color: "text-brand-ink" },
               { icon: MessageCircle, label: "Forum & Community", desc: "Diskusi forum, klub baca, dan anotasi bersama", href: "/forum", color: "text-foreground" },
               { icon: GraduationCap, label: "Translation Workshop", desc: "Latihan terjemahan English→Indonesia dengan evaluasi AI", href: "/translation-workshop", color: "text-foreground" },
