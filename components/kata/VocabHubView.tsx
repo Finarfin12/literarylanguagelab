@@ -9,12 +9,12 @@ export default function VocabHubView({ hub }: { hub: VocabHub }) {
   return (
     <div className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 pb-24 lg:pb-12">
       <header className="mb-6 flex items-center gap-4">
+        <Kala pose={hub.saved === 0 ? "tidur" : hub.due > 0 ? "menyapa" : "membaca"} size={88} />
         <div className="min-w-0 flex-1">
           <Eyebrow>Kata</Eyebrow>
           <h1 className="font-serif text-[28px] md:text-4xl font-medium leading-[1.15] text-foreground mt-1">Kata</h1>
           <p className="text-muted-foreground mt-2 max-w-xl">{hub.summary}</p>
         </div>
-        <Kala pose={hub.saved === 0 ? "tidur" : hub.due > 0 ? "menyapa" : "membaca"} size={88} />
       </header>
 
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
