@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { BookOpen, Search, Loader2, ArrowRight, Sparkles, Database, Server } from "lucide-react";
+import { BookOpen, Search, Loader2, ArrowRight, Sparkles, Database, Archive } from "lucide-react";
 import Link from "next/link";
 
-// "server" = Gutenberg lewat /api/gutenberg/search (opsi ketiga, Fase 14f); OpenLibrary & Gutendex tetap memanggil sumbernya langsung
-type SearchProvider = "openlibrary" | "gutendex" | "server";
+// "internetarchive" = Internet Archive lewat /api/ia/search (v6 A6, menggantikan tab Gutenberg lewat server);
+// OpenLibrary & Gutendex tetap memanggil sumbernya langsung dan perilakunya tidak berubah.
+type SearchProvider = "openlibrary" | "gutendex" | "internetarchive";
 
 type BookResult = {
   id: string;
@@ -22,6 +23,11 @@ type GutenbergBook = {
   authors: { name: string }[];
   subjects: string[];
   formats: Record<string, string>;
+};
+
+type IaSearchResponse = {
+  items?: BookResult[];
+  hasMore?: boolean;
 };
 
 type GutendexSearchResponse = {
@@ -83,8 +89,10 @@ export default function GutenbergSearchPage() {
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem("gutenberg-provider") as SearchProvider | null;
-    if (saved === "openlibrary" || saved === "gutendex" || saved === "server") setProvider(saved);
+    const saved = localStorage.getItem("gutenberg-provider");
+    // Pilihan lama "server" (Gutenberg lewat server) dipetakan ke Internet Archive (IA1)
+    if (saved === "server" || saved === "internetarchive") setProvider("internetarchive");
+    else if (saved === "openlibrary" || saved === "gutendex") setProvider(saved);
     setMounted(true);
   }, []);
 
@@ -132,18 +140,15 @@ export default function GutenbergSearchPage() {
         setBooks(results);
         setHasMore(!!data.results?.length && data.results.length >= 32);
       } else {
-        // Gutenberg (server): respons berbentuk sama dengan Gutendex, jadi pemetaan yang ada dipakai ulang
-        const res = await fetch(`/api/gutenberg/search?q=${encodeURIComponent(query)}&page=1`, { signal: controller.signal });
+        // Internet Archive: server sudah menyaring hak cipta dan memetakan hasil (lib/internet-archive.ts)
+        const res = await fetch(`/api/ia/search?q=${encodeURIComponent(query)}&page=1`, { signal: controller.signal });
         if (!res.ok) {
           const body = await res.json().catch(() => ({}));
-          throw new Error(typeof body.error === "string" ? body.error : "Server pencarian gagal merespons. Coba lewat OpenLibrary atau Gutendex.");
+          throw new Error(typeof body.error === "string" ? body.error : "Internet Archive sedang bermasalah. Coba OpenLibrary atau Gutendex.");
         }
-        const data = (await res.json()) as GutendexSearchResponse;
-        const results = (data.results || [])
-          .filter((book) => Object.keys(book.formats).some((k) => k.startsWith("text/plain")))
-          .map(mapGutendex);
-        setBooks(results);
-        setHasMore(!!data.results?.length && data.results.length >= 32);
+        const data = (await res.json()) as IaSearchResponse;
+        setBooks(data.items || []);
+        setHasMore(!!data.hasMore);
       }
     } catch (err: unknown) {
       if (err instanceof DOMException && err.name === "AbortError") return;
@@ -186,14 +191,11 @@ export default function GutenbergSearchPage() {
         setBooks((prev) => [...prev, ...results]);
         setHasMore(!!data.results?.length && data.results.length >= 32);
       } else {
-        const res = await fetch(`/api/gutenberg/search?q=${encodeURIComponent(query)}&page=${nextPage}`, { signal: controller.signal });
+        const res = await fetch(`/api/ia/search?q=${encodeURIComponent(query)}&page=${nextPage}`, { signal: controller.signal });
         if (!res.ok) throw new Error("Gagal memuat lebih banyak.");
-        const data = (await res.json()) as GutendexSearchResponse;
-        const results = (data.results || [])
-          .filter((book) => Object.keys(book.formats).some((k) => k.startsWith("text/plain")))
-          .map(mapGutendex);
-        setBooks((prev) => [...prev, ...results]);
-        setHasMore(!!data.results?.length && data.results.length >= 32);
+        const data = (await res.json()) as IaSearchResponse;
+        setBooks((prev) => [...prev, ...(data.items || [])]);
+        setHasMore(!!data.hasMore);
       }
       setPage(nextPage);
     } catch {
@@ -207,7 +209,7 @@ export default function GutenbergSearchPage() {
     const params = new URLSearchParams();
     params.set("title", book.title);
     params.set("author", book.author);
-    return `/gutenberg/${book.id}?${params.toString()}`;
+    return `/gutenberg/${encodeURIComponent(book.id)}?${params.toString()}`;
   };
 
   if (!mounted) return null;
@@ -220,7 +222,7 @@ export default function GutenbergSearchPage() {
         </div>
         <h1 className="text-[28px] md:text-4xl leading-[1.15] font-serif font-medium text-foreground">Baca Buku</h1>
         <p className="text-muted-foreground mt-4 text-lg max-w-2xl mx-auto">
-          Cari dan baca lebih dari 70.000+ buku sastra klasik secara gratis langsung dari arsip Project Gutenberg. Baca secara utuh, tanpa gangguan.
+          Cari dan baca buku sastra klasik domain publik secara gratis dari Project Gutenberg (OpenLibrary, Gutendex) dan Internet Archive. Baca secara utuh, tanpa gangguan.
         </p>
       </div>
 
@@ -250,15 +252,15 @@ export default function GutenbergSearchPage() {
             Gutendex
           </button>
           <button
-            onClick={() => setProvider("server")}
+            onClick={() => setProvider("internetarchive")}
             className={`px-5 py-2 min-h-[44px] rounded-full text-sm font-bold transition-all flex items-center gap-1.5 ${
-              provider === "server"
+              provider === "internetarchive"
                 ? "bg-brand-solid text-on-brand "
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Server className="w-3.5 h-3.5" />
-            Gutenberg (server)
+            <Archive className="w-3.5 h-3.5" />
+            Internet Archive
           </button>
         </div>
       </div>
@@ -267,7 +269,7 @@ export default function GutenbergSearchPage() {
           ? "OpenLibrary: lebih cepat · jutaan buku · cover HD"
           : provider === "gutendex"
             ? "Gutendex: ringan · 70.000+ buku klasik"
-            : "Gutenberg (server): lewat server aplikasi · lebih stabil · ada cache"}
+            : "Internet Archive: buku domain publik berbahasa Inggris · lewat server aplikasi · ada cache · sebagian teks hasil pindaian"}
       </p>
 
       <form onSubmit={searchBooks} className="mb-12 max-w-3xl mx-auto w-full relative">
@@ -279,7 +281,7 @@ export default function GutenbergSearchPage() {
             ? "Cari judul buku atau nama penulis via OpenLibrary..."
             : provider === "gutendex"
               ? "Cari judul buku atau nama penulis via Gutendex..."
-              : "Cari judul buku atau nama penulis via Gutenberg (server)..."}
+              : "Cari judul buku atau nama penulis via Internet Archive..."}
           className="w-full bg-card border-2 border-border rounded-full py-4 pl-14 pr-32 text-lg focus:outline-none focus:border-border transition-colors "
         />
         <Search className="w-6 h-6 text-muted-foreground absolute left-5 top-1/2 -translate-y-1/2" />
@@ -302,7 +304,7 @@ export default function GutenbergSearchPage() {
         <div className="text-center py-20 text-muted-foreground">
           <p className="text-xl font-serif text-foreground">{error}</p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {(["openlibrary", "gutendex", "server"] as SearchProvider[])
+            {(["openlibrary", "gutendex", "internetarchive"] as SearchProvider[])
               .filter((p) => p !== provider)
               .map((p) => (
                 <button
@@ -310,7 +312,7 @@ export default function GutenbergSearchPage() {
                   onClick={() => { setProvider(p); setError(""); }}
                   className="px-6 py-2 min-h-[44px] bg-brand-solid text-on-brand font-bold rounded-full hover:bg-brand-hover transition-colors"
                 >
-                  Coba lewat {p === "openlibrary" ? "OpenLibrary" : p === "gutendex" ? "Gutendex" : "Gutenberg (server)"} →
+                  Coba lewat {p === "openlibrary" ? "OpenLibrary" : p === "gutendex" ? "Gutendex" : "Internet Archive"} →
                 </button>
               ))}
           </div>
@@ -357,6 +359,9 @@ export default function GutenbergSearchPage() {
                     {book.provider === "openlibrary" && (
                       <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-muted text-brand-ink rounded-full">OL</span>
                     )}
+                    {book.provider === "internetarchive" && (
+                      <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-muted text-brand-ink rounded-full">IA</span>
+                    )}
                   </div>
                 </div>
 
@@ -387,7 +392,7 @@ export default function GutenbergSearchPage() {
 
       {!hasSearched && (
         <div className="text-center py-10 opacity-50">
-          <p className="text-muted-foreground font-serif text-lg">Pustaka lebih dari 70.000 mahakarya sastra dunia berada di ujung jari Anda.</p>
+          <p className="text-muted-foreground font-serif text-lg">Pustaka mahakarya sastra dunia berada di ujung jari Anda.</p>
         </div>
       )}
     </div>
