@@ -4,40 +4,54 @@ import { requireUser } from "@/lib/auth";
 import { createClient } from "@/utils/supabase/server";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { extractJsonObject } from "@/lib/ai/json";
-import { FALLBACK_WORDS, pickWordOfTheDay, validateWotd, type WotdCandidate } from "@/lib/wotd";
+import { cleanWordParam, selectWordOfTheDay, validateWotd, type WotdBrief } from "@/lib/wotd";
 
-// Mini-lesson + kuis 1 soal untuk Word of the Day. Dipanggil hanya saat pengguna menekan "Pelajari" (bukan saat halaman dibuka).
-// Kata deterministik per pengguna per hari: kosakata pengguna → core_words A1–A2 (bila tabel ada) → daftar cadangan.
-export async function GET() {
+type Supa = Awaited<ReturnType<typeof createClient>>;
+
+/** Satu sumber kata hari ini untuk kartu dan panel (spek A3): kata baru sesuai level → tersimpan paling lemah → cadangan. */
+async function loadBrief(supabase: Supa, userId: string): Promise<WotdBrief> {
+  const today = new Date().toISOString().slice(0, 10);
+  const [profile, vocab] = await Promise.all([
+    supabase.from("profiles").select("cefr_level").eq("id", userId).maybeSingle(),
+    supabase.from("vocabulary").select("word, mastery_level, definition, context_sentence").eq("user_id", userId).limit(1000),
+  ]);
+  const level = (profile.data?.cefr_level as string | null | undefined) ?? null;
+  const L = ["A1", "A2", "B1", "B2", "C1", "C2"];
+  const cur = Math.max(0, L.indexOf((level ?? "").toUpperCase()));
+  const levels = L.filter((_, i) => Math.abs(i - cur) <= 1);
+  // translation_id (arti Indonesia, migrasi 0022) diutamakan; tanpa kolomnya pakai definition_en
+  let coreRes = await supabase.from("core_words").select("word, cefr_estimate, example, translation_id, definition_en").in("cefr_estimate", levels).limit(900);
+  if (coreRes.error) coreRes = (await supabase.from("core_words").select("word, cefr_estimate, example, definition_en").in("cefr_estimate", levels).limit(900)) as typeof coreRes;
+  return selectWordOfTheDay({
+    userId,
+    dateKey: today,
+    level,
+    saved: (vocab.data ?? []).map((v) => ({ word: v.word, mastery: v.mastery_level, meaning: v.definition, context: v.context_sentence })),
+    core: (coreRes.data ?? []) as never,
+  });
+}
+
+// GET ?ringkas=1: kata ringkas untuk kartu (tanpa AI). Tanpa parameter: mini-lesson + kuis 1 soal (AI), hanya saat pengguna menekan
+// "Pelajari". ?word= mengajarkan kata yang sama dengan yang tampil di kartu, walau kosakata pengguna berubah sesudahnya.
+export async function GET(req: Request) {
   try {
     const authResult = await requireUser();
     if (authResult instanceof NextResponse) return authResult;
     const { user } = authResult;
 
+    const supabase = await createClient();
+    const params = new URL(req.url).searchParams;
+    const brief = await loadBrief(supabase, user.id);
+    if (params.get("ringkas") === "1") {
+      return NextResponse.json({ uid: user.id, word: brief.word, meaning_id: brief.meaning, level: brief.level, source: brief.source }, { headers: { "Cache-Control": "private, no-store" } });
+    }
+
     const rateLimitRes = await checkRateLimit(user.id, "wotd");
     if (rateLimitRes) return rateLimitRes;
 
-    const supabase = await createClient();
-    const today = new Date().toISOString().slice(0, 10);
-
-    const { data: vocab } = await supabase
-      .from("vocabulary")
-      .select("word, context_sentence, definition")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false })
-      .limit(200);
-    let pool: WotdCandidate[] = (vocab ?? []).map((v) => ({ word: v.word, context: v.context_sentence || v.definition }));
-
-    if (pool.length === 0) {
-      // Kosakata kosong: kata inti level awal (band ≤ 1000). Error tabel/kolom tidak ada → lewati ke daftar cadangan.
-      const { data: core, error } = await supabase.from("core_words").select("word, example").lte("band", 1000).limit(300);
-      if (!error && core) pool = core.map((c) => ({ word: c.word, context: c.example }));
-    }
-    if (pool.length === 0) pool = FALLBACK_WORDS;
-
-    const picked = pickWordOfTheDay(pool, user.id, today) ?? FALLBACK_WORDS[0];
-    const wordToTeach = picked.word;
-    const context = picked.context ?? "";
+    const asked = cleanWordParam(params.get("word"));
+    const wordToTeach = asked ?? brief.word;
+    const context = (asked && asked.toLowerCase() !== brief.word.toLowerCase() ? "" : brief.context ?? brief.meaning) ?? "";
 
     const prompt = `You are a lively English tutor. The "Word of the Day" for the user is "${wordToTeach}".
 Context/Definition: "${context}"

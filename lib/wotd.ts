@@ -22,30 +22,95 @@ export function pickWordOfTheDay<T extends WotdCandidate>(words: T[], userId: st
   return usable[hashString(`${userId}:${dateKey}`) % usable.length];
 }
 
-/** Cadangan bila pengguna belum punya kosakata dan tabel core_words tidak tersedia. */
-export const FALLBACK_WORDS: WotdCandidate[] = [
-  { word: "serendipity" },
-  { word: "mellifluous" },
-  { word: "epiphany" },
-  { word: "eloquence" },
-  { word: "luminous" },
-  { word: "ephemeral" },
-  { word: "solitude" },
+/** Cadangan bila pengguna belum punya kosakata dan tabel core_words tidak tersedia. `meaning` = arti singkat bahasa Indonesia. */
+export const FALLBACK_WORDS: (WotdCandidate & { meaning: string })[] = [
+  { word: "serendipity", meaning: "kebetulan yang membawa keberuntungan" },
+  { word: "mellifluous", meaning: "merdu dan enak didengar" },
+  { word: "epiphany", meaning: "pencerahan yang datang tiba-tiba" },
+  { word: "eloquence", meaning: "kefasihan berbicara atau menulis" },
+  { word: "luminous", meaning: "bercahaya, terang" },
+  { word: "ephemeral", meaning: "sebentar, cepat berlalu" },
+  { word: "solitude", meaning: "keadaan menyendiri" },
 ];
 
-/** Kata lokal yang tampil di kartu Word of the Day (tanpa panggilan AI). Berganti per tanggal kalender perangkat. */
-export const LOCAL_WORDS: { word: string; def: string }[] = [
-  { word: "Mellifluous", def: "Sweet or musical; pleasant to hear." },
-  { word: "Serendipity", def: "The occurrence of events by chance in a happy or beneficial way." },
-  { word: "Epiphany", def: "A moment of sudden revelation or insight." },
-  { word: "Petrichor", def: "A pleasant smell that frequently accompanies the first rain after a long period of warm, dry weather." },
-  { word: "Luminous", def: "Full of or shedding light; bright or shining, especially in the dark." },
-  { word: "Eloquence", def: "Fluent or persuasive speaking or writing." },
-  { word: "Ineffable", def: "Too great or extreme to be expressed or described in words." },
-];
+/**
+ * Kata ringkas untuk kartu: satu sumber untuk kartu dan panel (GET /api/wotd?ringkas=1). `source`: "baru" = kata baru dari
+ * Kosakata Inti sesuai level, "lemah" = kata tersimpan yang paling lemah, "cadangan" = daftar cadangan.
+ */
+export interface WotdBrief {
+  word: string;
+  meaning: string;
+  level: string | null;
+  source: "baru" | "lemah" | "cadangan";
+  context: string | null;
+}
 
-export function localWordOfTheDay(date: Date): { word: string; def: string } {
-  return LOCAL_WORDS[date.getDate() % LOCAL_WORDS.length];
+export interface WotdSavedWord {
+  word: string;
+  mastery?: number | null;
+  meaning?: string | null;
+  context?: string | null;
+}
+
+export interface WotdCoreWord {
+  word: string;
+  cefr_estimate?: string | null;
+  translation_id?: string | null;
+  definition_en?: string | null;
+  example?: string | null;
+}
+
+const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+/** Level yang dipakai untuk memilih kata baru: level profil (A0 dihitung A1); tanpa profil A1. */
+export function wotdLevel(level: string | null | undefined): string {
+  const l = (level ?? "").trim().toUpperCase();
+  return LEVELS.includes(l) ? l : "A1";
+}
+
+const wkey = (w: string) => w.trim().toLowerCase();
+
+/**
+ * Urutan pemilihan (keputusan koordinator), deterministik per pengguna per hari:
+ * 1. kata BARU dari core_words sesuai level yang belum ada di vocabulary pengguna (arti: translation_id, selain itu definisi Inggris);
+ * 2. bila tidak ada, kata tersimpan yang paling lemah;
+ * 3. bila tidak ada, FALLBACK_WORDS.
+ */
+export function selectWordOfTheDay(input: { userId: string; dateKey: string; level?: string | null; saved: WotdSavedWord[]; core: WotdCoreWord[] }): WotdBrief {
+  const seed = `${input.userId}:${input.dateKey}`;
+  const level = wotdLevel(input.level);
+  const owned = new Set(input.saved.map((s) => wkey(s.word)));
+  const usable = input.core.filter((c) => c.word && c.word.trim() && (c.translation_id?.trim() || c.definition_en?.trim()) && !owned.has(wkey(c.word)));
+  const atLevel = usable.filter((c) => (c.cefr_estimate ?? "").toUpperCase() === level);
+  // Level kamu habis atau kosong: level terdekat supaya kartu tetap menawarkan kata baru
+  const idx = LEVELS.indexOf(level);
+  const pool = atLevel.length > 0 ? atLevel : [...usable].sort((a, b) => Math.abs(LEVELS.indexOf((a.cefr_estimate ?? "").toUpperCase()) - idx) - Math.abs(LEVELS.indexOf((b.cefr_estimate ?? "").toUpperCase()) - idx));
+  if (pool.length > 0) {
+    const nearest = atLevel.length > 0 ? pool : pool.filter((c) => c.cefr_estimate === pool[0].cefr_estimate);
+    const sorted = [...nearest].sort((a, b) => a.word.localeCompare(b.word));
+    const c = sorted[hashString(seed) % sorted.length];
+    return { word: c.word.trim(), meaning: (c.translation_id?.trim() || c.definition_en?.trim()) as string, level: c.cefr_estimate ?? null, source: "baru", context: c.example ?? null };
+  }
+  const saved = input.saved.filter((s) => s.word && s.word.trim());
+  if (saved.length > 0) {
+    const min = Math.min(...saved.map((s) => s.mastery ?? 0));
+    const weakest = saved.filter((s) => (s.mastery ?? 0) === min).sort((a, b) => a.word.localeCompare(b.word));
+    const s = weakest[hashString(seed) % weakest.length];
+    return { word: s.word.trim(), meaning: s.meaning?.trim() || "kata yang kamu simpan", level: null, source: "lemah", context: s.context ?? null };
+  }
+  return fallbackBrief(input.userId, input.dateKey);
+}
+
+/** Cadangan konsisten (kartu dan panel memakai kata yang sama) saat API gagal atau semua sumber kosong. */
+export function fallbackBrief(userId: string, dateKey: string): WotdBrief {
+  const f = FALLBACK_WORDS[hashString(`${userId}:${dateKey}`) % FALLBACK_WORDS.length];
+  return { word: f.word, meaning: f.meaning, level: null, source: "cadangan", context: null };
+}
+
+/** Kata dari parameter ?word= harus berupa satu kata biasa agar aman masuk ke prompt. */
+export function cleanWordParam(raw: string | null | undefined): string | null {
+  const w = (raw ?? "").trim();
+  return /^[A-Za-z][A-Za-z'-]{1,39}$/.test(w) ? w : null;
 }
 
 export interface WotdLesson {

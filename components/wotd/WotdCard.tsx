@@ -1,7 +1,8 @@
 "use client";
 
-// Kartu Word of the Day: kata lokal (tanpa AI saat halaman dibuka) + tombol "Pelajari" yang memuat /api/wotd saat diklik
-// (mini-lesson, kolokasi, kuis 1 soal, simpan kata). Hasil di-cache di localStorage `wotd:<tanggal>` agar AI tidak dipanggil dua kali sehari.
+// Kartu Word of the Day: kata ringkas dari GET /api/wotd?ringkas=1 (tanpa AI) + tombol "Pelajari" yang memuat mini-lesson, kolokasi,
+// kuis 1 soal, dan simpan kata untuk kata yang SAMA (/api/wotd?word=). Satu sumber untuk kartu dan panel. Hasil di-cache di
+// localStorage `wotd:<tanggal>:<pengguna>` agar AI tidak dipanggil dua kali sehari. Cadangan konsisten bila API gagal.
 // Dipakai di Sidebar (desktop) dan Beranda (HP & desktop).
 
 import { Button } from "@/components/ui/primitives";
@@ -10,37 +11,47 @@ import { createPortal } from "react-dom";
 import { Check, GraduationCap, Loader2, X, XCircle, BookmarkPlus } from "lucide-react";
 import ResponsivePanel from "@/components/ui/ResponsivePanel";
 import Markdown from "@/components/ui/Markdown";
-import { localWordOfTheDay, type WotdLesson } from "@/lib/wotd";
+import { createClient } from "@/utils/supabase/client";
+import { fallbackBrief, type WotdBrief, type WotdLesson } from "@/lib/wotd";
+
+interface WotdCache {
+  brief: WotdBrief;
+  lesson?: WotdLesson;
+}
 
 function todayKey(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-function readCache(key: string): WotdLesson | null {
+function readCache(key: string): WotdCache | null {
   try {
     const raw = localStorage.getItem(`wotd:${key}`);
-    return raw ? (JSON.parse(raw) as WotdLesson) : null;
+    if (!raw) return null;
+    const v = JSON.parse(raw) as Partial<WotdCache> & { word?: string };
+    // Format lama (hanya pelajaran) tidak membawa kata ringkas: abaikan
+    return v.brief && typeof v.brief.word === "string" ? (v as WotdCache) : null;
   } catch {
     return null;
   }
 }
 
-function writeCache(key: string, lesson: WotdLesson) {
+function writeCache(key: string, value: WotdCache) {
   try {
-    // hanya simpan satu hari: buang kunci hari lain
+    // hanya simpan satu hari dan satu pengguna: buang kunci lain
     for (let i = localStorage.length - 1; i >= 0; i--) {
       const k = localStorage.key(i);
       if (k && k.startsWith("wotd:") && k !== `wotd:${key}`) localStorage.removeItem(k);
     }
-    localStorage.setItem(`wotd:${key}`, JSON.stringify(lesson));
+    localStorage.setItem(`wotd:${key}`, JSON.stringify(value));
   } catch {
     // localStorage bisa diblokir: pelajaran tetap tampil, hanya tidak di-cache
   }
 }
 
 export default function WotdCard({ className = "" }: { className?: string }) {
-  const [mounted, setMounted] = useState(false);
+  const [brief, setBrief] = useState<WotdBrief | null>(null);
+  const [cacheKey, setCacheKey] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [lesson, setLesson] = useState<WotdLesson | null>(null);
   const [loading, setLoading] = useState(false);
@@ -49,23 +60,54 @@ export default function WotdCard({ className = "" }: { className?: string }) {
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  // eslint-disable-next-line react-hooks/set-state-in-effect -- tanggal perangkat hanya tersedia setelah mount
-  useEffect(() => setMounted(true), []);
+  // Kata ringkas dimuat sekali per hari per pengguna (cache localStorage). API gagal: cadangan yang sama untuk kartu dan panel.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const date = todayKey();
+      let uid = "anon";
+      try {
+        const { data } = await createClient().auth.getSession();
+        uid = data.session?.user.id ?? "anon";
+      } catch {
+        // tanpa sesi terbaca: kunci anon
+      }
+      const key = `${date}:${uid}`;
+      if (cancelled) return;
+      setCacheKey(key);
+      const cached = readCache(key);
+      if (cached) {
+        setBrief(cached.brief);
+        if (cached.lesson) setLesson(cached.lesson);
+        return;
+      }
+      try {
+        const res = await fetch("/api/wotd?ringkas=1");
+        const d = await res.json();
+        if (!res.ok || typeof d.word !== "string") throw new Error("ringkas gagal");
+        const b: WotdBrief = { word: d.word, meaning: d.meaning_id ?? "", level: d.level ?? null, source: d.source ?? "baru", context: null };
+        if (cancelled) return;
+        setBrief(b);
+        writeCache(key, { brief: b });
+      } catch {
+        if (!cancelled) setBrief(fallbackBrief(uid, date));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const load = async () => {
-    const key = todayKey();
-    const cached = readCache(key);
-    if (cached) {
-      setLesson(cached);
-      return;
-    }
+    if (!brief) return;
+    if (lesson) return;
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("/api/wotd");
+      const res = await fetch(`/api/wotd?word=${encodeURIComponent(brief.word)}`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "Gagal memuat pelajaran.");
-      writeCache(key, data as WotdLesson);
+      if (cacheKey) writeCache(cacheKey, { brief, lesson: data as WotdLesson });
       setLesson(data as WotdLesson);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Gagal memuat pelajaran.");
@@ -94,15 +136,14 @@ export default function WotdCard({ className = "" }: { className?: string }) {
     }
   };
 
-  if (!mounted) return null;
-  const w = localWordOfTheDay(new Date());
+  if (!brief) return null;
 
   return (
     <>
       <div className={`bg-card border border-border p-4 rounded-card ${className}`}>
         <p className="text-xs font-semibold text-muted-foreground mb-1">Kata hari ini</p>
-        <p className="text-lg font-serif font-medium text-foreground">{w.word}</p>
-        <p className="text-sm text-muted-foreground italic mt-1">&ldquo;{w.def}&rdquo;</p>
+        <p className="text-lg font-serif font-medium text-foreground">{brief.word}</p>
+        <p className="text-sm text-muted-foreground mt-1">{brief.meaning}</p>
         <Button type="button" variant="secondary" onClick={openPanel} className="mt-3 w-full">
           <GraduationCap className="w-4 h-4" aria-hidden="true" /> Pelajari
         </Button>
@@ -113,7 +154,7 @@ export default function WotdCard({ className = "" }: { className?: string }) {
           <div className="flex items-center justify-between p-4 border-b border-border shrink-0">
             <div>
               <p className="text-xs font-semibold text-muted-foreground">Kata hari ini</p>
-              <h2 className="font-serif text-xl font-medium text-foreground">{lesson?.word ?? "Pelajari kata hari ini"}</h2>
+              <h2 className="font-serif text-xl font-medium text-foreground">{brief.word}</h2>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Tutup" className="w-11 h-11 flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
               <X className="w-5 h-5" />
