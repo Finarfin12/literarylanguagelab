@@ -23,7 +23,10 @@ const top = (q: string, opts = {}) => fsr.searchFeatures(q, index, opts).map((e:
 test("indeks memuat semua path ruang, satu entri per path, dan tiap entri bernama", () => {
   const paths = index.map((e: { path: string }) => e.path);
   assert.equal(new Set(paths).size, paths.length, "path tidak boleh ganda");
-  for (const p of rooms.allRoomPaths()) assert.ok(paths.includes(p), `hilang dari indeks: ${p}`);
+  // Rute lama yang kini redirect (spek 12) tetap sah di allRoomPaths tetapi diganti lokasi barunya di indeks.
+  const legacy = new Set(["/library", "/gutenberg", "/english-lab/grammar", "/english-lab/flashcard"]);
+  for (const p of rooms.allRoomPaths()) assert.ok(paths.includes(p) || legacy.has(p), `hilang dari indeks: ${p}`);
+  for (const p of ["/baca", "/kata/teks", "/kata/grammar", "/kata/lab", "/kata/grammar#dasar", "/kata/grammar#intermediate", "/kata/grammar#pro"]) assert.ok(paths.includes(p), `lokasi baru hilang dari indeks: ${p}`);
   for (const r of rooms.ROOMS) assert.ok(paths.includes(`/ruang/${r.slug}`), r.slug);
   for (const e of index) {
     assert.ok(e.name && e.name !== e.path, `nama kosong/mentah: ${e.path}`);

@@ -9,9 +9,9 @@ const realRequire = createRequire(path.join(repo, "package.json"));
 function load(name: string): Record<string, (...args: unknown[]) => Promise<unknown>> {
   const filename = path.join(repo, name + ".ts");
   const code = ts.transpileModule(fs.readFileSync(filename, "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
-  const module = { exports: {} };
-  new Function("require", "module", "exports", code)((id: string) => id === "server-only" ? {} : id.startsWith("@/") ? load(id.slice(2)) : realRequire(id), module, module.exports);
-  return module.exports as ReturnType<typeof load>;
+  const mod = { exports: {} as unknown };
+  new Function("require", "module", "exports", code)((id: string) => id === "server-only" ? {} : id.startsWith("@/") ? load(id.slice(2)) : realRequire(id), mod, mod.exports);
+  return mod.exports as ReturnType<typeof load>;
 }
 const study = load("lib/study-server");
 const course = load("lib/course-server");

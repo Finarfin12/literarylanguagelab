@@ -28,3 +28,14 @@ Sebelum migrasi terpasang, kueri kembali ke versi lama dan blok CEFR tersembunyi
 | Lencana netral gelap (`foreground` di `muted`) | 12,12 |
 
 Semua di atas 4,5. Punggung tidak berubah antara tema, jadi sama di mode gelap.
+
+## T7 dan T8: Baca, Kata bertab, Vocab Lab (spek 12)
+
+- Baca `/baca`: pencarian buku (OpenLibrary, Gutendex, Internet Archive) dengan Rak bacaan dari `reading_sessions`. `/gutenberg` mengalihkan ke sini; pembaca `/gutenberg/[id]` tidak berubah.
+- Kata `/kata` bertab: Kata, Vocab Lab, Grammar (Dasar A1-A2, Intermediate B1-B2, Pro C1-C2, kelompok kosong disembunyikan), Teks (Library teks, Buat & Tambah Teks, OCR Lens), plus daftar Alat kata. `/library`, `/english-lab/grammar`, `/english-lab/flashcard` mengalihkan (diuji langsung, query `?q=&level=` ikut). Menu, Sidebar, Ctrl+K, dan rooms menunjuk lokasi baru; rute lama tetap sah di `allRoomPaths` karena pelajaran lama menyebutnya di `tool_paths`.
+- Idiom: tabel kosong di produksi, kartu menulis "Daftar idiom sedang disiapkan. Kamu bisa menambah idiom sendiri." dan tetap tertaut ke `/idioms` (halaman itu punya formulir tambah). Isi tidak dikarang.
+- Vocab Lab `/kata/lab`, API `/api/vocab-lab`: tanpa AI, tanpa migrasi. SRS lewat `lib/srs-review.ts`, dipakai juga oleh `/api/review` (satu algoritma). Kosakata Inti memakai `translation_id`, jatuh ke `definition_en` bila kolom belum ada.
+- Tes baru: `vocab-lab` (19), `kata-tabs` (9); tes lama diperbarui: `vocab-hub`, `primary-nav`, `menu-coverage`, `feature-search`, `tool-categories`, `next-step`, `antislop-a7`, `internet-archive` (jalur berkas dan lokasi baru).
+- Terjemahkan (V2): data hanya punya kalimat contoh Inggris, jadi pengguna menulis arti kata yang ditebalkan, dinilai longgar (huruf, tanda baca, alternatif arti). Belum ada pasangan kalimat Inggris-Indonesia.
+- SRS dikirim sekali di akhir sesi pertama; "Ulang yang salah" hanya latihan tambahan.
+- Tidak ada tabel `vocab_lab_sessions` (V8 opsional).

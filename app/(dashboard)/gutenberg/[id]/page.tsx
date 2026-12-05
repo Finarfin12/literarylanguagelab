@@ -285,7 +285,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
       <div className="p-4 md:p-8 max-w-4xl mx-auto text-center py-20">
         <h2 className="text-2xl font-bold text-foreground mb-2">Error</h2>
         <p className="text-muted-foreground">{error}</p>
-        <Link href="/gutenberg" className="mt-6 inline-flex items-center gap-2 text-foreground hover:underline">
+        <Link href="/baca" className="mt-6 inline-flex items-center gap-2 text-foreground hover:underline">
           <ArrowLeft className="w-4 h-4" /> Kembali ke Pencarian
         </Link>
       </div>
@@ -295,7 +295,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
   return (
     <div className="max-w-4xl mx-auto bg-card min-h-screen lg:border-x border-border relative">
       <div className="sticky top-0 bg-card border-b border-border px-3 py-2 md:p-4 pr-24 sm:pr-32 flex items-center justify-between z-10">
-        <Link href="/gutenberg" aria-label="Kembali ke pencarian" className="p-2.5 bg-muted hover:bg-brand-solid hover:text-on-brand rounded-full transition-colors shrink-0">
+        <Link href="/baca" aria-label="Kembali ke pencarian" className="p-2.5 bg-muted hover:bg-brand-solid hover:text-on-brand rounded-full transition-colors shrink-0">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div className="flex-1 text-center truncate px-4">

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
-import { calculateSM2 } from "@/lib/spaced-repetition";
+import { computeReviewUpdate, nextReviewDate } from "@/lib/srs-review";
 
 export async function POST(req: Request) {
   try {
@@ -19,43 +19,27 @@ export async function POST(req: Request) {
 
     // Fetch current vocabulary details for Phase 12
     const { data: vocab } = await supabase.from('vocabulary').select('error_modifier, consecutive_correct').eq('id', vocabId).single();
-    let error_modifier = vocab?.error_modifier ?? 1.0;
-    let consecutive_correct = vocab?.consecutive_correct ?? 0;
-
-    if (quality >= 4) {
-      consecutive_correct += 1;
-      if (consecutive_correct >= 3) {
-        error_modifier = 1.0;
-      }
-    } else {
-      consecutive_correct = 0;
-    }
-
-    // Calculate next review using SM-2
-    let { interval, repetition, easeFactor } = calculateSM2(
-      quality, 
-      lastInterval || 0, 
-      lastRepetition || 0, 
-      lastEaseFactor || 2.5
-    );
-
-    // Apply error_modifier to interval
-    interval = Math.max(1, Math.round(interval * error_modifier));
-
-    const nextReview = new Date();
-    nextReview.setDate(nextReview.getDate() + interval);
+    // Satu algoritma SRS untuk Review dan Vocab Lab: lib/srs-review.ts (SM-2 + pengubah kesalahan)
+    const update = computeReviewUpdate(Number(quality), {
+      lastInterval,
+      lastRepetition,
+      lastEaseFactor,
+      errorModifier: vocab?.error_modifier,
+      consecutiveCorrect: vocab?.consecutive_correct,
+    });
+    const nextReview = nextReviewDate(new Date(), update.nextInDays);
 
     // Update vocabulary in DB
     const { error } = await supabase
       .from("vocabulary")
       .update({
-        mastery_level: Math.min(5, repetition), // Use repetition for mastery visual
+        mastery_level: update.mastery_level, // pakai jumlah pengulangan untuk tampilan penguasaan
         next_review_at: nextReview.toISOString(),
-        interval: interval,
-        repetition_count: repetition,
-        efactor: easeFactor,
-        error_modifier: error_modifier,
-        consecutive_correct: consecutive_correct
+        interval: update.interval,
+        repetition_count: update.repetition_count,
+        efactor: update.efactor,
+        error_modifier: update.error_modifier,
+        consecutive_correct: update.consecutive_correct
       })
       .eq("id", vocabId)
       .eq("user_id", user.id);

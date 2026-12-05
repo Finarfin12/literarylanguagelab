@@ -17,7 +17,7 @@ export interface MenuItem {
 }
 
 /** Halaman utama yang tampil sebagai tombol tersendiri di atas Sidebar dan grup "Utama" di HP. */
-export const PINNED_PATHS = ["/library", "/gutenberg", "/tools/a-z-dictionary"];
+export const PINNED_PATHS = ["/kata/teks", "/baca", "/tools/a-z-dictionary"];
 
 export interface MenuGroup {
   title: string;
@@ -34,8 +34,8 @@ export const MENU_GROUPS: MenuGroup[] = [
     icon: BookOpen,
     color: "text-foreground",
     items: [
-      { name: "Text Library", path: "/library", description: "Koleksi teks bacaan dengan filter level.", goals: ["umum", "sastra", "penerjemahan"] },
-      { name: "Baca Buku", path: "/gutenberg", description: "Ribuan karya sastra domain publik dari Project Gutenberg.", goals: ["sastra"] },
+      { name: "Text Library", path: "/kata/teks", description: "Koleksi teks bacaan dengan filter level, di tab Teks pada Kata.", goals: ["umum", "sastra", "penerjemahan"] },
+      { name: "Baca Buku", path: "/baca", description: "Cari karya sastra domain publik dari OpenLibrary, Gutendex, dan Internet Archive.", goals: ["sastra"] },
       { name: "OCR Lens", path: "/library/add/ocr", description: "Foto halaman buku, ubah jadi teks yang bisa dibaca." },
       { name: "Word Lookup (A-Z)", path: "/tools/a-z-dictionary", description: "Cari arti dan contoh kata dengan cepat.", goals: ["umum"] },
       { name: "Cultural Context", path: "/tools/cultural-context", description: "Referensi mitologi dan sejarah di balik sebuah teks.", goals: ["sastra"] },
@@ -52,7 +52,7 @@ export const MENU_GROUPS: MenuGroup[] = [
       { name: "Vocabulary Bank", path: "/vocabulary", description: "Semua kata yang kamu simpan dari bacaan.", goals: ["umum", "sastra", "penerjemahan"] },
       { name: "Kosakata Inti", path: "/vocabulary/core", description: "Kata paling sering dipakai, dari level A1, siap ditambah ke Review.", goals: ["umum"] },
       { name: "Review (SRS)", path: "/review", description: "Ulangi kata pada waktu yang tepat agar tidak lupa.", goals: ["umum", "sastra", "penerjemahan"] },
-      { name: "Flashcard SRS", path: "/english-lab/flashcard", description: "Latihan kartu kosakata bergaya flashcard.", goals: ["umum"] },
+      { name: "Vocab Lab", path: "/kata/lab", description: "Latihan 10 kata dengan kartu, pilihan ganda, pasangkan, ketik, isi kalimat, dikte, dan terjemahkan.", goals: ["umum"] },
       { name: "Idiom Library", path: "/idioms", description: "Daftar idiom Inggris beserta arti dan terjemahannya.", goals: ["umum"] },
       { name: "Glossary Builder", path: "/glossary", description: "Susun glosarium istilah per buku atau proyek.", goals: ["penerjemahan"] },
       { name: "Lexicon Search", path: "/tools/lexicon-search", description: "Cari kata dan padanannya di seluruh koleksimu." },
@@ -69,7 +69,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     items: [
       { name: "Placement Test", path: "/english-lab/placement-test", description: "Tes singkat untuk mengetahui level CEFR kamu.", goals: ["umum"] },
       { name: "Tes Naik Level", path: "/english-lab/level-test", description: "Tes singkat untuk naik ke level CEFR berikutnya.", goals: ["umum"] },
-      { name: "Grammar Dasar", path: "/english-lab/grammar", description: "Topik grammar yang disusun berurutan, dari A1 sampai lanjutan bertema sastra.", goals: ["umum"] },
+      { name: "Grammar", path: "/kata/grammar", description: "Grammar Dasar (A1 sampai A2), Intermediate (B1 sampai B2), dan Pro (C1 sampai C2).", goals: ["umum"] },
       { name: "Grammar Clinic", path: "/english-lab/grammar-clinic", description: "Latihan dan penjelasan tata bahasa.", goals: ["umum", "penerjemahan"] },
       { name: "Dialogue Simulator", path: "/english-lab/dialogue-simulator", description: "Latihan percakapan dengan lawan bicara AI.", goals: ["umum"] },
       { name: "Listening Test", path: "/english-lab/listening-test", description: "Latihan menyimak dengan soal pemahaman.", goals: ["umum"] },

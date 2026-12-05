@@ -80,7 +80,7 @@ test("level belum diketahui: arahkan ke Placement Test", () => {
 
 test("saran per tujuan", () => {
   assert.equal(getNextStep({ goal: "umum", cefr: "A1", dueCount: 0 }).href, "/english-lab/grammar-clinic");
-  assert.equal(getNextStep({ goal: "sastra", cefr: "B2", dueCount: 0 }).href, "/gutenberg");
+  assert.equal(getNextStep({ goal: "sastra", cefr: "B2", dueCount: 0 }).href, "/baca");
   assert.equal(getNextStep({ goal: "penerjemahan", cefr: "B2", dueCount: 0 }).href, "/translation-workshop");
 });
 

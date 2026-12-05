@@ -144,8 +144,11 @@ test("filter dan progres topik Grammar", () => {
   const list = read("app/(dashboard)/english-lab/grammar/TopicList.tsx");
   assert.ok(!/\{doneCount\}\/\{inLevel\.length\}/.test(list), "teks '3/10' diganti kalimat lengkap");
   assert.match(list, /aria-pressed/);
-  // spasi antara judul level dan badge supaya pembaca layar tidak membaca "Level A10 dari 2"
-  assert.ok(list.includes('Level {level}{" "}'));
+  // Spek 12: tiga kelompok (Dasar, Intermediate, Pro); judul, rentang level, dan progres terpisah elemen dengan gap supaya
+  // pembaca layar tidak membaca "Grammar DasarA1 sampai A20 dari 15".
+  assert.ok(list.includes("groupGrammarTopics(topics)"));
+  assert.ok(list.includes("{group.title}"));
+  assert.match(list, /gap-x-3/);
 });
 
 console.log(`\n${passed} lulus, 0 gagal`);

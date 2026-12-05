@@ -20,7 +20,7 @@ export function openFeatureSearch(mode?: unknown) {
   window.dispatchEvent(new CustomEvent(OPEN_SEARCH_EVENT, { detail: { mode: mode === "materi" ? "materi" : "fitur" } }));
 }
 
-const SUGGESTED_PATHS = ["/belajar", "/kata", "/gutenberg", "/tools/a-z-dictionary", "/review", "/kursus", "/modul", "/translation-workspace", "/latihan-membaca", "/help"];
+const SUGGESTED_PATHS = ["/belajar", "/kata", "/baca", "/tools/a-z-dictionary", "/review", "/kursus", "/modul", "/translation-workspace", "/latihan-membaca", "/help"];
 
 function isTypingTarget(t: EventTarget | null) {
   const el = t as HTMLElement | null;

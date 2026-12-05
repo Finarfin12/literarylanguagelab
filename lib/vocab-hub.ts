@@ -1,10 +1,10 @@
 // Hub Kata (K10, S6): satu blok fokus (Review) lalu daftar ringkas pintu lain. Fungsi murni, tanpa akses database.
 
 export interface VocabHubCard {
-  key: "tersimpan" | "review" | "lab" | "inti" | "idiom" | "kamus";
+  key: "tersimpan" | "review" | "inti" | "kamus" | "idiom" | "glosarium";
   title: string;
   description: string;
-  /** null = belum tersedia (tampil sebagai "Segera", bukan tautan). */
+  /** null = belum ada isinya (tampil sebagai keterangan jujur, bukan tautan). */
   href: string | null;
   /** Angka kecil di baris (mis. jumlah kata); tidak ada = tanpa angka. */
   count?: number;
@@ -30,16 +30,21 @@ export interface VocabHub {
   /** Kalimat ringkas di bawah judul. */
   summary: string;
   focus: VocabHubFocus;
-  /** Daftar ringkas pintu lain; Vocab Lab "Segera" selalu paling bawah. */
+  /** Daftar ringkas pintu lain di tab Kata. Vocab Lab punya tab sendiri. */
   cards: VocabHubCard[];
 }
 
-/** Vocab Lab dikerjakan di PR B (K29); sampai ada, barisnya tampil "Segera" tanpa tautan. */
-export const VOCAB_LAB_HREF: string | null = null;
+/** Vocab Lab ada di tab sendiri (spek 12, T8). */
+export const VOCAB_LAB_HREF = "/kata/lab";
 
-export function buildVocabHub(input: { saved: number; due: number }): VocabHub {
+/** Keterangan jujur bila tabel idiom kosong (spek 12, S4): jangan mengarang isi. Halaman /idioms tetap terbuka karena pengguna bisa menambah idiom sendiri. */
+export const IDIOM_EMPTY_NOTE = "Daftar idiom sedang disiapkan.";
+
+export function buildVocabHub(input: { saved: number; due: number; idioms?: number | null }): VocabHub {
   const saved = Math.max(0, Math.floor(input.saved || 0));
   const due = Math.max(0, Math.floor(input.due || 0));
+  // idioms === undefined/null berarti jumlahnya tidak diketahui (kueri gagal): tampil seperti biasa, tidak dianggap kosong.
+  const idiomsEmpty = typeof input.idioms === "number" && input.idioms <= 0;
   const summary =
     saved === 0
       ? "Belum ada kata tersimpan. Simpan kata dari bacaan, atau mulai dari Kosakata Inti."
@@ -69,15 +74,11 @@ export function buildVocabHub(input: { saved: number; due: number }): VocabHub {
   const cards: VocabHubCard[] = [
     { key: "tersimpan", title: "Tersimpan", description: "Semua kata yang kamu simpan dari bacaan.", href: "/vocabulary", count: saved, countLabel: "kata" },
     { key: "inti", title: "Kosakata Inti", description: "Kata paling sering dipakai, dari level A1.", href: "/vocabulary/core" },
-    { key: "idiom", title: "Idiom", description: "Idiom Inggris beserta arti dan terjemahannya.", href: "/idioms" },
     { key: "kamus", title: "Kamus", description: "Cari arti dan contoh kata dengan cepat.", href: "/tools/a-z-dictionary" },
-    {
-      key: "lab",
-      title: "Vocab Lab",
-      description: "Latihan kata dengan kartu, pilihan ganda, pasangkan, dan ketik.",
-      href: VOCAB_LAB_HREF,
-      badge: VOCAB_LAB_HREF ? undefined : "Segera",
-    },
+    idiomsEmpty
+      ? { key: "idiom", title: "Idiom", description: `${IDIOM_EMPTY_NOTE} Kamu bisa menambah idiom sendiri.`, href: "/idioms" }
+      : { key: "idiom", title: "Idiom", description: "Idiom Inggris beserta arti dan terjemahannya.", href: "/idioms" },
+    { key: "glosarium", title: "Glosarium", description: "Susun glosarium istilah per buku atau proyek.", href: "/glossary" },
   ];
   return { saved, due, summary, focus, cards };
 }

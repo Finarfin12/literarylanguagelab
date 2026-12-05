@@ -258,7 +258,7 @@ export default async function DashboardPage() {
         <section className="mb-10" aria-labelledby="rak-bacaan">
           <SectionHeading
             action={
-              <Link href="/library" className="font-semibold text-brand-ink flex items-center gap-1 min-h-[44px]">
+              <Link href="/kata/teks" className="font-semibold text-brand-ink flex items-center gap-1 min-h-[44px]">
                 Library <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             }
@@ -296,8 +296,8 @@ export default async function DashboardPage() {
                 description="Pilih teks dari Library atau buku klasik dari Public Domain Books."
                 action={
                   <div className="flex flex-wrap gap-2 justify-center">
-                    <ButtonLink href="/library">Buka Library</ButtonLink>
-                    <ButtonLink href="/gutenberg" variant="secondary">Baca Buku</ButtonLink>
+                    <ButtonLink href="/kata/teks">Buka Library</ButtonLink>
+                    <ButtonLink href="/baca" variant="secondary">Baca Buku</ButtonLink>
                   </div>
                 }
               />
@@ -377,7 +377,7 @@ export default async function DashboardPage() {
         {/* Pintasan */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 md:mt-6">
           {[
-            { href: "/gutenberg", label: "Baca Buku", icon: BookOpen },
+            { href: "/baca", label: "Baca Buku", icon: BookOpen },
             { href: "/library/add/ocr", label: "Scan Halaman", icon: Camera },
             { href: "/vocabulary", label: "Bank Kosakata", icon: BookMarked },
             { href: "/tools", label: "Kotak alat", icon: Wrench },

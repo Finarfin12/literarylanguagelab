@@ -184,7 +184,7 @@ test("T-IA2 route IA: rate limit, timeout 8 detik, cache, User-Agent generik tan
 });
 
 test("IA1/IA8/T-IA4 halaman Buku klasik: tab Internet Archive menggantikan Gutenberg (server); OpenLibrary dan Gutendex tidak berubah", () => {
-  const page = read("app/(dashboard)/gutenberg/page.tsx");
+  const page = read("components/baca/BookSearch.tsx");
   assert.ok(!page.includes("Gutenberg (server)"), "teks lama masih ada");
   assert.ok(!/"server"\s*\)/.test(page.replace('saved === "server"', "")), "tab server masih ada");
   assert.match(page, /type SearchProvider = "openlibrary" \| "gutendex" \| "internetarchive"/);

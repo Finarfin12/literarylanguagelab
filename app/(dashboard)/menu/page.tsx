@@ -22,8 +22,8 @@ const CORE_GROUP: MenuGroup = {
   items: [
     { name: "Beranda", path: "/dashboard", description: "Langkah berikutnya dan ringkasan belajarmu." },
     { name: "Peta Belajar", path: "/belajar", description: "Satu jalur belajar: modul bernomor, posisimu, dan langkah berikutnya." },
-    { name: "Baca", path: "/library", description: "Teks berjenjang dan buku klasik, dengan arti kata saat membaca." },
-    { name: "Kata", path: "/kata", description: "Kata tersimpan, review, kosakata inti, idiom, dan kamus." },
+    { name: "Baca", path: "/baca", description: "Cari buku klasik gratis, dan lanjutkan dari rak bacaanmu." },
+    { name: "Kata", path: "/kata", description: "Review, Vocab Lab, grammar, teks berjenjang, kosakata inti, idiom, dan kamus." },
     { name: "Terjemahkan", path: "/ruang/terjemah", description: "Latihan menerjemahkan, memori terjemahan, dan glosarium." },
     { name: "Kotak alat", path: "/tools", description: "Daftar lengkap alat bantu belajar." },
     { name: "Tanya Kala", path: "/lingowise", description: "Tanya soal bahasa dan sastra." },

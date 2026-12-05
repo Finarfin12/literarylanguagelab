@@ -56,7 +56,7 @@ const GOAL_FALLBACK: Record<LearningGoal, NextStep> = {
   },
   sastra: {
     title: "Pilih satu karya di Buku Klasik",
-    href: "/gutenberg",
+    href: "/baca",
     reason: "Mulai dari bab pendek, lalu simpan kata yang belum kamu kenal.",
   },
   penerjemahan: {

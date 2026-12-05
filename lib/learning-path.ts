@@ -157,6 +157,7 @@ export const SUPPORT_LABELS: Record<string, string> = {
   "/idioms": "Idiom",
   "/latihan-membaca": "Latihan Skimming & Scanning",
   "/english-lab/grammar": "Grammar Dasar",
+  "/kata/grammar": "Grammar",
   "/english-lab/grammar-clinic": "Grammar Clinic",
   "/english-lab/dialogue-simulator": "Dialogue Simulator",
   "/english-lab/listening-test": "Listening Test",
