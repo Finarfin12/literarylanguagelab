@@ -21,6 +21,7 @@ export default async function ProfilePage() {
   if (!user) return <div className="flex-1 flex items-center justify-center p-8"><p>Kamu belum masuk.</p></div>;
 
   const now = new Date().toISOString();
+  // eslint-disable-next-line react-hooks/purity -- komponen server: waktu permintaan, bukan render ulang klien
   const weekAgo = new Date(Date.now() - 7 * 86400000).toISOString();
   const [profileRes, savedRes, dueRes, sessionsRes, reviewsRes, logsRes, followersRes, followingRes] = await Promise.all([
     supabase.from("profiles").select("cefr_level").eq("id", user.id).maybeSingle(),

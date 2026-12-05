@@ -85,4 +85,10 @@ test("pembaca: pemulihan urut parameter rak, Gutendex, lalu header teks; placeho
   assert.match(heal, /saveBookToCache/, "hasil pemulihan disimpan kembali ke cache");
 });
 
+test("Beranda: tautan Lanjutkan membaca juga membawa judul dan penulis (shelfHref)", () => {
+  const dash = read("app/(dashboard)/dashboard/page.tsx");
+  assert.match(dash, /shelfHref\(gutenbergId, s\.text_id, title, author \?\? null\)/);
+  assert.ok(!dash.includes("href: gutenbergId ? `/gutenberg/${gutenbergId}`"));
+});
+
 console.log(`\n${passed} lulus, 0 gagal`);

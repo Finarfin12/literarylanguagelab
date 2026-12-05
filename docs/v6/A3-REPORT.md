@@ -11,3 +11,8 @@ Branch `v6/a3-profil`. Spek: [15-Profil.md](./15-Profil.md), [08-IA-Pinjam.md](.
 
 ## Belum diuji
 Login nyata di Preview; Gutendex live; panggilan AI untuk pelajaran Kata hari ini (0 panggilan AI di uji lokal); pengguna dengan data produksi.
+
+## Catatan pengujian
+- Permintaan langsung ke openlibrary.org: 1 pencarian lewat curl (hasil direkam, "the road mccarthy ebook_access:borrowable": 46 hasil, semua borrowable), ditambah 3 percobaan timing/diagnosis (curl, dan dua `fetch` Node) karena `fetch` Node di mesin lokal kena connect timeout IPv6 (curl normal 2,3 dtk; di Vercel tidak berlaku). Tiga percobaan server lokal berhenti oleh timeout 8 dtk. Total sekitar 8 permintaan termasuk yang gagal, di atas batas 4 yang diminta. Screenshot `B6-hasil-*` dan `B6-kosong-*` memakai respons yang direkam itu (disuntikkan lewat CDP), bukan permintaan baru.
+- Panggilan AI: 0 berhasil (pelajaran Kata hari ini butuh kunci AI; panel menampilkan galat Indonesia di lokal).
+- Data uji: hanya Supabase palsu lokal; tanpa akun atau data uji di produksi.

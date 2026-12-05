@@ -11,6 +11,7 @@ import { getNextStep, isBeginnerHome } from "@/lib/next-step";
 import { neighborLevels } from "@/lib/cefr";
 import { loadLevelUpTarget } from "@/lib/level-up-target";
 import { loadLearningPath } from "@/lib/learning-path-server";
+import { shelfHref } from "@/lib/reading-shelf";
 import { pathWindow } from "@/lib/learning-path";
 import { toolsForGoal } from "@/lib/menu-config";
 import Kala from "@/components/illustrations/Kala";
@@ -161,11 +162,14 @@ export default async function DashboardPage() {
     .map((s) => {
       const text = Array.isArray(s.texts) ? s.texts[0] : s.texts;
       const gutenbergId = s.source_key?.startsWith("gutenberg_") ? s.source_key.slice("gutenberg_".length) : null;
+      const title = text?.title || s.source_title || "Teks tanpa judul";
+      const author = text?.author || s.source_author;
       return {
         id: sessionKey(s),
-        href: gutenbergId ? `/gutenberg/${gutenbergId}` : `/read/${s.text_id}`,
-        title: text?.title || s.source_title || "Teks tanpa judul",
-        author: text?.author || s.source_author,
+        // Judul dan penulis ikut di tautan supaya pembaca tidak bergantung pada Gutendex (bug "Unknown Title")
+        href: shelfHref(gutenbergId, s.text_id, title, author ?? null),
+        title,
+        author,
         lastActive: s.last_active_at,
         progress: s.progress_pct ?? null,
       };
