@@ -5,7 +5,8 @@ import ModelManager, { type ModelView, type ProviderOption } from "./ModelManage
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminModelsPage() {
+export default async function AdminModelsPage({ searchParams }: { searchParams: Promise<{ import?: string }> }) {
+  const { import: importId } = await searchParams;
   const { supabase } = await requireAdminPage();
 
   const baseColumns = "id, provider_id, model_id, label, capabilities, default_temperature, default_max_tokens, is_active";
@@ -53,7 +54,7 @@ export default async function AdminModelsPage() {
         title="Model"
         description="Daftar model per provider beserta kemampuannya. Kemampuan dipakai untuk menyaring pilihan di Routing Fitur (mis. OCR hanya model vision)."
       />
-      {error ? <MissingMigrationNotice message={error.message} /> : <ModelManager providers={providers} models={models} pricingReady={pricingReady} />}
+      {error ? <MissingMigrationNotice message={error.message} /> : <ModelManager providers={providers} models={models} pricingReady={pricingReady} autoImportId={importId} />}
     </div>
   );
 }

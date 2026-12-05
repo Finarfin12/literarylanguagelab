@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Users, Server, Cpu, Route, BarChart3, ToggleRight, ScrollText, Library } from "lucide-react";
+import { LayoutDashboard, Users, Server, Cpu, Route, BarChart3, ToggleRight, ScrollText, Library, Plug } from "lucide-react";
 
 const TABS = [
   { href: "/admin", label: "Ringkasan", icon: LayoutDashboard, exact: true },
@@ -13,6 +13,7 @@ const TABS = [
   { href: "/admin/usage", label: "Pemakaian", icon: BarChart3 },
   { href: "/admin/content", label: "Konten", icon: Library },
   { href: "/admin/features", label: "Fitur", icon: ToggleRight },
+  { href: "/admin/mcp", label: "MCP", icon: Plug },
   { href: "/admin/audit", label: "Audit Log", icon: ScrollText },
 ];
 

@@ -20,6 +20,14 @@
 
 ## About
 
+### Version 0.5.0: admin MCP and AI providers without hard-coded models
+
+**Admin MCP.** Administrators can manage the app from an AI client (Claude Desktop, Claude Code, Codex) over MCP (Streamable HTTP, JSON-RPC 2.0) at `POST /api/mcp`. In **Admin > MCP** an admin creates a personal access token (shown once, stored only as a SHA-256 hash, 7 days to 1 year, revocable, with a last-used time) and copies ready-made client configuration. Tools cover content (lessons, units, grammar topics, texts, curated idioms, core words), AI (providers, models, model sync, feature routing, usage summary) and users/data. Safety rules: no tool can read or write an API key, no account deletion, deletes are drafts/archives except `delete_text` with `confirm: true`, every call is audited (last 100 shown in the page and written to `admin_mcp_audit`), requests are rate limited per token, and non-admin tokens get 403.
+
+**AI providers without hard-coded models.** Adding a provider needs only a preset (OpenAI, Anthropic, Gemini, OpenRouter, Groq, Mistral, DeepSeek, Together, Ollama, LM Studio, or custom) and an API key. After saving, the connection is tested and the model list is fetched automatically, with capabilities (text, vision, tools, speech, embedding) and prices filled from provider metadata where available (OpenRouter, Mistral, Together) or guessed from the model name, and editable. "Sync models" marks models that disappeared at the provider as inactive (routes fall back to their fallback model, with a warning). Routing only offers active models with the needed capability, supports bulk actions per capability or group, and each feature can be tested. The hard-coded vision model in `lib/ai/resolve.ts` is gone: OCR uses its route or the first active vision model, otherwise the admin sees a clear error. **OpenRouter** can be connected with OAuth PKCE, without copying an API key.
+
+Migration `0033_admin_mcp.sql` adds the token and audit tables (written only; apply it manually).
+
 ### Version 0.4.0: conversations with Kala
 
 **Ask Kala** now opens a conversation by default, with the eight existing analysis tools in a separate tab. The tutor uses your CEFR level and optional lesson, reading, or vocabulary context. It offers four starter questions, safe Markdown, answer copying and stopping the wait. Kala changes pose while listening, thinking, answering or encountering an error; motion respects reduced-motion preferences, the display setting and tab visibility.
@@ -211,6 +219,24 @@ You need Node.js installed (22.18+, 24, or 26; TypeScript test files run nativel
    ```
 
 ---
+
+## Admin MCP
+
+Endpoint: `POST /api/mcp` (Streamable HTTP, JSON-RPC 2.0; `GET` answers 405). Create a token in **Admin > MCP**, then:
+
+```bash
+# Claude Code
+claude mcp add --transport http lll-admin https://YOUR-HOST/api/mcp --header "Authorization: Bearer lllmcp_YOUR_TOKEN"
+```
+
+```toml
+# Codex: ~/.codex/config.toml (export LLL_MCP_TOKEN first)
+[mcp_servers.lll-admin]
+url = "https://YOUR-HOST/api/mcp"
+bearer_token_env_var = "LLL_MCP_TOKEN"
+```
+
+Claude Desktop connects through the `mcp-remote` bridge; the exact JSON is shown on the page. Tools: `list_lessons`, `get_lesson`, `update_lesson`, `list_subjects`, `list_units`, `update_unit`, `list_grammar_topics`, `upsert_grammar_topic`, `list_texts`, `get_text`, `create_text`, `update_text`, `set_text_status`, `delete_text`, `list_idioms`, `upsert_idioms`, `search_core_words`, `list_providers`, `list_models`, `sync_provider_models`, `set_model_active`, `update_model`, `list_feature_routes`, `set_feature_route`, `ai_usage_summary`, `list_users`, `set_user_role`, `usage_overview`, `lesson_feedback_list`. Requires `SUPABASE_SERVICE_ROLE_KEY` on the server and migration `0033_admin_mcp.sql`.
 
 ## Security and performance
 

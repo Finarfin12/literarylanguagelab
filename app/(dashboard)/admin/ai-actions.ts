@@ -7,12 +7,15 @@ import { revalidatePath } from "next/cache";
 import { assertAdmin, toErrorMessage, type ActionResult } from "./_lib/guard";
 import { encryptSecret, maskSecret } from "@/lib/ai/crypto";
 import { getFeature, type AICapability } from "@/lib/ai/features";
-import { chat, listModels } from "@/lib/ai/providers/openai-compatible";
+import { chat, listModels, listModelCatalog } from "@/lib/ai/providers/openai-compatible";
+import type { CatalogModel } from "@/lib/ai/capabilities";
+import { applyRoutes, applySync, previewSync, type SyncPreview, type SyncResult } from "@/lib/ai/registry-ops";
+import { featuresForScope, type BulkScope } from "@/lib/ai/routing-rules";
 import { invalidateAIRegistryCache, resolveProviderKey } from "@/lib/ai/resolve";
 import { assertSafeBaseUrl } from "@/lib/ai/url-guard";
 import { logAdminAction } from "@/lib/admin-audit";
 
-const CAPABILITIES: AICapability[] = ["text", "vision", "tools", "stt", "tts"];
+const CAPABILITIES: AICapability[] = ["text", "vision", "tools", "stt", "tts", "embedding"];
 const TEST_TIMEOUT_MS = 15 * 1000;
 
 function refresh() {
@@ -40,7 +43,7 @@ function pricing(formData: FormData): { price_in?: number | null; price_out?: nu
 
 // ---------- Provider ----------
 
-export async function saveProvider(formData: FormData): Promise<ActionResult> {
+export async function saveProvider(formData: FormData): Promise<ActionResult<{ id: string }>> {
   try {
     const { supabase, user } = await assertAdmin();
     const id = String(formData.get("id") || "");
@@ -69,10 +72,15 @@ export async function saveProvider(formData: FormData): Promise<ActionResult> {
     const { data: before } = id
       ? await supabase.from("ai_providers").select("name, base_url, allow_private_network, is_active, api_key_hint").eq("id", id).maybeSingle()
       : { data: null };
-    const { error } = id
-      ? await supabase.from("ai_providers").update(row).eq("id", id)
-      : await supabase.from("ai_providers").insert(row);
-    if (error) return { ok: false, error: error.message };
+    let savedId = id;
+    if (id) {
+      const { error } = await supabase.from("ai_providers").update(row).eq("id", id);
+      if (error) return { ok: false, error: error.message };
+    } else {
+      const { data: created, error } = await supabase.from("ai_providers").insert(row).select("id").single();
+      if (error || !created) return { ok: false, error: error?.message || "Gagal menyimpan provider." };
+      savedId = created.id;
+    }
 
     await logAdminAction({
       actorId: user.id,
@@ -82,7 +90,7 @@ export async function saveProvider(formData: FormData): Promise<ActionResult> {
       after: { ...row, api_key_encrypted: undefined, api_key_changed: Boolean(apiKey) },
     });
     refresh();
-    return { ok: true };
+    return { ok: true, data: { id: savedId } };
   } catch (error) {
     return { ok: false, error: toErrorMessage(error) };
   }
@@ -157,6 +165,77 @@ export async function testProvider(
     }
 
     return { ok: true, data: { modelCount: models.length, testedModel: textModel, latencyMs: Date.now() - started, reply } };
+  } catch (error) {
+    return { ok: false, error: toErrorMessage(error) };
+  }
+}
+
+export interface CatalogEntryView extends CatalogModel {
+  /** Sudah terdaftar di tab Model. */
+  registered: boolean;
+}
+
+/** Uji koneksi + ambil daftar model (kemampuan dan harga ditebak otomatis). Dipakai setelah menyimpan provider. */
+export async function fetchProviderCatalog(id: string): Promise<ActionResult<{ models: CatalogEntryView[]; registeredCount: number }>> {
+  try {
+    const { supabase, provider, apiKey } = await loadProviderForCall(id);
+    const catalog = await listModelCatalog(provider.base_url, apiKey, AbortSignal.timeout(TEST_TIMEOUT_MS));
+    const { data: existing } = await supabase.from("ai_models").select("model_id").eq("provider_id", id);
+    const known = new Set((existing || []).map((m) => m.model_id as string));
+    return { ok: true, data: { models: catalog.map((m) => ({ ...m, registered: known.has(m.id) })), registeredCount: known.size } };
+  } catch (error) {
+    return { ok: false, error: toErrorMessage(error) };
+  }
+}
+
+/** Impor model terpilih. Kemampuan/harga dihitung ulang di server dari katalog provider, bukan dari klien. */
+export async function importCatalogModels(providerId: string, modelIds: string[]): Promise<ActionResult<number>> {
+  try {
+    const { supabase, user } = await assertAdmin();
+    const { provider, apiKey } = await loadProviderForCall(providerId);
+    const result = await applySync(supabase, provider, apiKey, { importIds: modelIds, signal: AbortSignal.timeout(TEST_TIMEOUT_MS) });
+    if (result.imported.length === 0) return { ok: false, error: "Tidak ada model baru yang dipilih (mungkin sudah terdaftar)." };
+    await logAdminAction({ actorId: user.id, action: "model.import", target: providerId, after: { models: result.imported } });
+    refresh();
+    return { ok: true, data: result.imported.length };
+  } catch (error) {
+    return { ok: false, error: toErrorMessage(error) };
+  }
+}
+
+/** Pratinjau sinkron: model baru di provider dan model terdaftar yang sudah hilang. Tidak menulis. */
+export async function previewProviderSync(providerId: string): Promise<ActionResult<SyncPreview>> {
+  try {
+    const { supabase, provider, apiKey } = await loadProviderForCall(providerId);
+    const { preview } = await previewSync(supabase, provider, apiKey, AbortSignal.timeout(TEST_TIMEOUT_MS));
+    return { ok: true, data: preview };
+  } catch (error) {
+    return { ok: false, error: toErrorMessage(error) };
+  }
+}
+
+/** Sinkronkan: tandai model yang hilang di provider sebagai nonaktif (rute tidak dihapus; jatuh ke model cadangan). */
+export async function syncProviderModels(providerId: string): Promise<ActionResult<SyncResult>> {
+  try {
+    const { supabase, user } = await assertAdmin();
+    const { provider, apiKey } = await loadProviderForCall(providerId);
+    const result = await applySync(supabase, provider, apiKey, { deactivateMissing: true, signal: AbortSignal.timeout(TEST_TIMEOUT_MS) });
+    await logAdminAction({ actorId: user.id, action: "model.sync", target: providerId, after: { deactivated: result.deactivated, routes_affected: result.routesAffected } });
+    refresh();
+    return { ok: true, data: result };
+  } catch (error) {
+    return { ok: false, error: toErrorMessage(error) };
+  }
+}
+
+export async function setModelActive(id: string, active: boolean): Promise<ActionResult> {
+  try {
+    const { supabase, user } = await assertAdmin();
+    const { error } = await supabase.from("ai_models").update({ is_active: active }).eq("id", id);
+    if (error) return { ok: false, error: error.message };
+    await logAdminAction({ actorId: user.id, action: active ? "model.activate" : "model.deactivate", target: id });
+    refresh();
+    return { ok: true };
   } catch (error) {
     return { ok: false, error: toErrorMessage(error) };
   }
@@ -289,6 +368,38 @@ export async function saveRoute(formData: FormData): Promise<ActionResult> {
 
     refresh();
     return { ok: true };
+  } catch (error) {
+    return { ok: false, error: toErrorMessage(error) };
+  }
+}
+
+/** Aksi massal: pakai model X (+ cadangan) untuk semua fitur di cakupan (grup / kemampuan / daftar kunci). */
+export async function bulkSetRoute(scope: BulkScope, modelId: string | null, fallbackModelId: string | null): Promise<ActionResult<{ updated: number; skipped: { feature_key: string; reason: string }[] }>> {
+  try {
+    const { supabase, user } = await assertAdmin();
+    const features = featuresForScope(scope);
+    if (features.length === 0) return { ok: false, error: "Tidak ada fitur di cakupan itu." };
+    const result = await applyRoutes(supabase, features, { modelId, fallbackModelId });
+    await logAdminAction({ actorId: user.id, action: "route.bulk", target: JSON.stringify(scope), after: { model_id: modelId, fallback_model_id: fallbackModelId, updated: result.updated.length, skipped: result.skipped.length } });
+    refresh();
+    return { ok: true, data: { updated: result.updated.length, skipped: result.skipped } };
+  } catch (error) {
+    return { ok: false, error: toErrorMessage(error) };
+  }
+}
+
+/** Uji satu fitur: panggil model utama (lalu cadangan bila perlu) lewat jalur yang sama seperti pemakaian nyata. */
+export async function testFeatureRoute(featureKey: string): Promise<ActionResult<{ model: string; provider: string; usedFallback: boolean; reply: string; latencyMs: number }>> {
+  try {
+    await assertAdmin();
+    const feature = getFeature(featureKey);
+    if (!feature) return { ok: false, error: "Fitur tidak dikenal." };
+    if (feature.requires === "vision") return { ok: false, error: "Uji otomatis belum mendukung fitur vision (butuh gambar). Pakai OCR Lens untuk mencoba." };
+    invalidateAIRegistryCache();
+    const started = Date.now();
+    const { runAI } = await import("@/lib/ai/run");
+    const result = await runAI(featureKey, { messages: [{ role: "user", content: "Reply with the single word: OK" }], max_tokens: 200 }, { timeoutMs: TEST_TIMEOUT_MS });
+    return { ok: true, data: { model: result.model, provider: result.provider, usedFallback: result.usedFallback, reply: result.content.trim().slice(0, 80), latencyMs: Date.now() - started } };
   } catch (error) {
     return { ok: false, error: toErrorMessage(error) };
   }

@@ -6,7 +6,8 @@ import ProviderManager, { type ProviderView } from "./ProviderManager";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminProvidersPage() {
+export default async function AdminProvidersPage({ searchParams }: { searchParams: Promise<{ oauth_error?: string }> }) {
+  const { oauth_error: oauthError } = await searchParams;
   const { supabase } = await requireAdminPage();
 
   // api_key_encrypted tidak pernah di-select di sini; UI cukup memakai api_key_hint.
@@ -30,9 +31,15 @@ export default async function AdminProvidersPage() {
       <AdminPageHeader
         icon={<Server className="w-7 h-7" />}
         title="Provider AI"
-        description="Tambahkan endpoint OpenAI-compatible (Groq, OpenRouter, Together, DeepSeek, Mistral, OpenAI, Ollama) lewat base URL + API key."
+        description="Tambah provider cukup dengan memilih preset (atau isi endpoint) dan API key. Model diambil otomatis setelah disimpan; kunci tersimpan terenkripsi dan tidak pernah dikirim ke browser."
       />
 
+      {oauthError && (
+        <Notice tone="error">
+          <p className="font-bold">Hubungkan OpenRouter gagal.</p>
+          <p>{oauthError.slice(0, 300)}</p>
+        </Notice>
+      )}
       {error && <MissingMigrationNotice message={error.message} />}
       {!isSecretsKeyConfigured() && (
         <Notice>

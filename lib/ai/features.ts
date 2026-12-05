@@ -2,7 +2,7 @@
 // Daftar fitur AI yang bisa diatur model-nya di tab admin "Routing Fitur".
 // Harus sama dengan seed di supabase/migrations/0003_ai_registry.sql.
 
-export type AICapability = "text" | "vision" | "tools" | "stt" | "tts";
+export type AICapability = "text" | "vision" | "tools" | "stt" | "tts" | "embedding";
 
 export interface AIFeature {
   key: string;

@@ -2,6 +2,8 @@
 // Klien untuk provider ber-API OpenAI-compatible (Groq, OpenRouter, Together, DeepSeek,
 // Mistral, OpenAI, Ollama/LM Studio) memakai fetch biasa, tanpa SDK tambahan.
 
+import { parseModelCatalog, type CatalogModel } from "../capabilities";
+
 export type ChatContentPart =
   | { type: "text"; text: string }
   | { type: "image_url"; image_url: { url: string } };
@@ -30,9 +32,12 @@ export interface ChatResult {
 }
 
 export class ProviderError extends Error {
-  constructor(message: string, public status?: number) {
+  status?: number;
+
+  constructor(message: string, status?: number) {
     super(message);
     this.name = "ProviderError";
+    this.status = status;
   }
 
   /** 5xx, 429, timeout, dan error jaringan layak dicoba ulang dengan model cadangan. */
@@ -120,4 +125,32 @@ export async function listModels(baseUrl: string, apiKey?: string | null, signal
   const data = await res.json();
   const list: { id?: string }[] = Array.isArray(data?.data) ? data.data : [];
   return list.map((m) => m.id).filter((id): id is string => typeof id === "string").sort();
+}
+
+/** Daftar model beserta kemampuan/harga yang bisa ditebak (metadata provider lebih dulu, lalu nama model). */
+export async function listModelCatalog(baseUrl: string, apiKey?: string | null, signal?: AbortSignal): Promise<CatalogModel[]> {
+  let res: Response;
+  try {
+    res = await fetch(endpoint(baseUrl, "/models"), { headers: headers(apiKey), signal, redirect: "error", cache: "no-store" });
+  } catch {
+    throw new ProviderError("Gagal menghubungi provider");
+  }
+  if (!res.ok) {
+    throw new ProviderError(`${res.status}: ${await readError(res)}`, res.status);
+  }
+  let json: unknown;
+  try {
+    json = await res.json();
+  } catch {
+    throw new ProviderError("Provider tidak mengembalikan daftar model berformat JSON.");
+  }
+  let host = "";
+  try {
+    host = new URL(baseUrl).hostname;
+  } catch {
+    /* base URL sudah divalidasi url-guard sebelum sampai di sini */
+  }
+  const catalog = parseModelCatalog(json, host);
+  if (catalog.length === 0) throw new ProviderError("Provider tidak mengembalikan model apa pun (endpoint /models kosong atau formatnya tidak dikenal).");
+  return catalog;
 }

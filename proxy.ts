@@ -5,6 +5,8 @@ import { ONBOARDED_COOKIE, isOnboardedCookie, onboardedCookieOptions } from "@/l
 const PUBLIC_API_ROUTES = [
   "/api/gutenberg",
   "/api/wotd",
+  // MCP admin: diautentikasi dengan token Bearer di dalam route-nya sendiri (bukan sesi browser).
+  "/api/mcp",
 ];
 
 function isPublicRoute(pathname: string): boolean {

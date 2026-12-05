@@ -14,6 +14,7 @@ const CATEGORIES = [
   { value: "route", label: "Routing" },
   { value: "feature", label: "Fitur" },
   { value: "quota", label: "Kuota" },
+  { value: "mcp", label: "MCP" },
 ];
 
 const ACTION_LABELS: Record<string, string> = {
@@ -31,6 +32,14 @@ const ACTION_LABELS: Record<string, string> = {
   "route.update": "Mengubah routing fitur",
   "feature.toggle": "Mengubah status fitur",
   "quota.update": "Mengubah kuota",
+  "model.sync": "Menyinkronkan model dengan provider",
+  "model.activate": "Mengaktifkan model",
+  "model.deactivate": "Menonaktifkan model",
+  "route.bulk": "Mengubah routing banyak fitur",
+  "provider.oauth_connect": "Menghubungkan provider lewat OAuth",
+  "provider.oauth_reconnect": "Menyambung ulang provider lewat OAuth",
+  "mcp.token_create": "Membuat token MCP",
+  "mcp.token_revoke": "Mencabut token MCP",
 };
 
 type AuditRow = {

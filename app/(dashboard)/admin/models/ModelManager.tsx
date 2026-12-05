@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";
-import { Plus, Pencil, Trash2, Loader2, DownloadCloud } from "lucide-react";
-import { deleteModel, fetchProviderModels, importModels, saveModel } from "../ai-actions";
+import { Plus, Pencil, Trash2, Loader2, DownloadCloud, RefreshCw, Power } from "lucide-react";
+import { deleteModel, previewProviderSync, saveModel, setModelActive, syncProviderModels } from "../ai-actions";
+import ImportPanel from "./ImportPanel";
 import { buttonClass, inputClass } from "../_lib/ui";
 
 export interface ProviderOption {
@@ -31,6 +32,7 @@ const CAPABILITIES = [
   { key: "tools", label: "Tool use" },
   { key: "stt", label: "Speech-to-text" },
   { key: "tts", label: "Text-to-speech" },
+  { key: "embedding", label: "Embedding" },
 ];
 
 function ModelForm({ providerId, model, pricingReady, onDone }: { providerId: string; model?: ModelView; pricingReady: boolean; onDone: () => void }) {
@@ -136,6 +138,12 @@ function ModelRow({ model, pricingReady }: { model: ModelView; pricingReady: boo
     else router.refresh();
   };
 
+  const toggleActive = async () => {
+    const res = await setModelActive(model.id, !model.isActive);
+    if (!res.ok) Swal.fire("Gagal", res.error, "error");
+    else router.refresh();
+  };
+
   if (editing) {
     return (
       <div className="p-4 border-t border-border">
@@ -165,6 +173,15 @@ function ModelRow({ model, pricingReady }: { model: ModelView; pricingReady: boo
         </div>
       </div>
       <div className="flex gap-2">
+        <button
+          onClick={toggleActive}
+          className={`${buttonClass} bg-muted hover:bg-muted/80 text-foreground`}
+          aria-label={model.isActive ? "Nonaktifkan model" : "Aktifkan model"}
+          aria-pressed={model.isActive}
+          title={model.isActive ? "Nonaktifkan" : "Aktifkan"}
+        >
+          <Power className={`w-4 h-4 ${model.isActive ? "text-brand-ink" : "text-muted-foreground"}`} />
+        </button>
         <button onClick={() => setEditing(true)} className={`${buttonClass} bg-muted hover:bg-muted/80 text-foreground`} aria-label="Edit">
           <Pencil className="w-4 h-4" />
         </button>
@@ -176,92 +193,40 @@ function ModelRow({ model, pricingReady }: { model: ModelView; pricingReady: boo
   );
 }
 
-function ImportPanel({ provider, existing, onDone }: { provider: ProviderOption; existing: Set<string>; onDone: () => void }) {
-  const [loading, setLoading] = useState(true);
-  const [available, setAvailable] = useState<string[]>([]);
-  const [selected, setSelected] = useState<Set<string>>(new Set());
-  const [filter, setFilter] = useState("");
-  const [saving, setSaving] = useState(false);
+function ProviderSection({ provider, models, pricingReady, autoImport }: { provider: ProviderOption; models: ModelView[]; pricingReady: boolean; autoImport: boolean }) {
+  const [mode, setMode] = useState<"idle" | "add" | "import">(autoImport ? "import" : "idle");
+  const [syncing, setSyncing] = useState(false);
   const router = useRouter();
 
-  useEffect(() => {
-    let cancelled = false;
-    fetchProviderModels(provider.id).then((res) => {
-      if (cancelled) return;
-      setLoading(false);
-      if (!res.ok) {
-        Swal.fire("Gagal mengambil model", res.error, "error");
-        onDone();
-        return;
-      }
-      setAvailable((res.data || []).filter((m) => !existing.has(m)));
-    });
-    return () => {
-      cancelled = true;
-    };
-    // Hanya sekali saat panel dibuka
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [provider.id]);
-
-  const toggle = (id: string) => {
-    const next = new Set(selected);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
-    setSelected(next);
-  };
-
-  const save = async () => {
-    setSaving(true);
-    const res = await importModels(provider.id, [...selected]);
-    setSaving(false);
-    if (!res.ok) {
-      Swal.fire("Gagal", res.error, "error");
+  const sync = async () => {
+    setSyncing(true);
+    const prev = await previewProviderSync(provider.id);
+    setSyncing(false);
+    if (!prev.ok) {
+      Swal.fire("Gagal mengambil model", prev.error, "error");
       return;
     }
-    Swal.fire({ icon: "success", title: `${res.data} model ditambahkan`, text: "Atur kemampuan (vision, tools) lewat tombol edit.", timer: 2500, showConfirmButton: false });
-    onDone();
-    router.refresh();
+    const { missing, newModels } = prev.data!;
+    const list = missing.length > 0 ? `<ul style="text-align:left">${missing.slice(0, 15).map((m) => `<li>${m.model_id.replace(/[<>&"']/g, "")}</li>`).join("")}</ul>` : "";
+    const ask = await Swal.fire({
+      title: missing.length > 0 ? `${missing.length} model hilang di provider` : "Semua model masih ada",
+      html: `${newModels.length} model baru tersedia di provider (impor lewat Ambil dari provider).<br/>${missing.length > 0 ? "Tandai yang hilang sebagai nonaktif? Rute fitur tidak dihapus; fitur memakai model cadangannya." + list : ""}`,
+      icon: missing.length > 0 ? "warning" : "info",
+      showCancelButton: missing.length > 0,
+      confirmButtonText: missing.length > 0 ? "Nonaktifkan yang hilang" : "Tutup",
+      cancelButtonText: "Batal",
+    });
+    if (!ask.isConfirmed || missing.length === 0) return;
+    setSyncing(true);
+    const res = await syncProviderModels(provider.id);
+    setSyncing(false);
+    if (!res.ok) Swal.fire("Gagal", res.error, "error");
+    else {
+      const affected = res.data!.routesAffected;
+      Swal.fire({ icon: "success", title: `${res.data!.deactivated.length} model dinonaktifkan`, text: affected.length > 0 ? `Rute terdampak (jatuh ke cadangan): ${affected.join(", ")}` : "Tidak ada rute yang terdampak.", timer: 3500, showConfirmButton: false });
+      router.refresh();
+    }
   };
-
-  const shown = available.filter((m) => m.toLowerCase().includes(filter.toLowerCase()));
-
-  return (
-    <div className="p-4 border-t border-border space-y-3">
-      {loading ? (
-        <p className="text-sm text-muted-foreground flex items-center gap-2">
-          <Loader2 className="w-4 h-4 animate-spin" /> Mengambil daftar model...
-        </p>
-      ) : available.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Semua model dari provider ini sudah terdaftar.</p>
-      ) : (
-        <>
-          <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Cari model..." className={inputClass} />
-          <div className="max-h-64 overflow-y-auto border border-border rounded-control divide-y divide-border">
-            {shown.map((m) => (
-              <label key={m} className="flex items-center gap-3 px-3 min-h-[44px] text-sm cursor-pointer hover:bg-muted/40">
-                <input type="checkbox" checked={selected.has(m)} onChange={() => toggle(m)} className="w-4 h-4 accent-brand" />
-                <span className="break-all">{m}</span>
-              </label>
-            ))}
-          </div>
-        </>
-      )}
-      <div className="flex gap-2 justify-end">
-        <button type="button" onClick={onDone} className={`${buttonClass} bg-muted text-foreground hover:bg-muted/80`}>
-          Tutup
-        </button>
-        {available.length > 0 && (
-          <button onClick={save} disabled={saving || selected.size === 0} className={`${buttonClass} bg-brand-solid text-on-brand`}>
-            {saving && <Loader2 className="w-4 h-4 animate-spin" />} Tambahkan {selected.size || ""}
-          </button>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function ProviderSection({ provider, models, pricingReady }: { provider: ProviderOption; models: ModelView[]; pricingReady: boolean }) {
-  const [mode, setMode] = useState<"idle" | "add" | "import">("idle");
 
   return (
     <section className="bg-card border border-border rounded-card overflow-hidden">
@@ -272,6 +237,9 @@ function ProviderSection({ provider, models, pricingReady }: { provider: Provide
         <div className="flex gap-2 flex-wrap">
           <button onClick={() => setMode("import")} className={`${buttonClass} bg-muted hover:bg-muted/80 text-foreground`}>
             <DownloadCloud className="w-4 h-4" /> Ambil dari provider
+          </button>
+          <button onClick={sync} disabled={syncing} className={`${buttonClass} bg-muted hover:bg-muted/80 text-foreground`}>
+            {syncing ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />} Sinkronkan model
           </button>
           <button onClick={() => setMode("add")} className={`${buttonClass} bg-brand-solid text-on-brand`}>
             <Plus className="w-4 h-4" /> Model
@@ -284,7 +252,7 @@ function ProviderSection({ provider, models, pricingReady }: { provider: Provide
         </div>
       )}
       {mode === "import" && (
-        <ImportPanel provider={provider} existing={new Set(models.map((m) => m.modelId))} onDone={() => setMode("idle")} />
+        <ImportPanel providerId={provider.id} providerName={provider.name} onDone={() => setMode("idle")} />
       )}
       {models.map((m) => (
         <ModelRow key={m.id} model={m} pricingReady={pricingReady} />
@@ -293,14 +261,14 @@ function ProviderSection({ provider, models, pricingReady }: { provider: Provide
   );
 }
 
-export default function ModelManager({ providers, models, pricingReady }: { providers: ProviderOption[]; models: ModelView[]; pricingReady: boolean }) {
+export default function ModelManager({ providers, models, pricingReady, autoImportId }: { providers: ProviderOption[]; models: ModelView[]; pricingReady: boolean; autoImportId?: string }) {
   if (providers.length === 0) {
     return <p className="text-muted-foreground text-sm">Tambahkan provider terlebih dahulu di tab Provider AI.</p>;
   }
   return (
     <div className="space-y-6">
       {providers.map((p) => (
-        <ProviderSection key={p.id} provider={p} models={models.filter((m) => m.providerId === p.id)} pricingReady={pricingReady} />
+        <ProviderSection key={p.id} provider={p} models={models.filter((m) => m.providerId === p.id)} pricingReady={pricingReady} autoImport={p.id === autoImportId} />
       ))}
     </div>
   );
