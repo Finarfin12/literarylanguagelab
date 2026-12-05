@@ -192,7 +192,7 @@ export default function Tour({ eligible }: { eligible: boolean }) {
         <div className="flex items-start gap-3">
           <Kala pose="menyapa" size={56} />
           <div className="min-w-0 flex-1">
-            <p id={`${uid}-judul`} className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground nums">
+            <p id={`${uid}-judul`} className="text-xs font-semibold text-muted-foreground nums">
               Kala · Langkah {i + 1} dari {steps!.length}
             </p>
             <p id={`${uid}-teks`} aria-live="polite" className="mt-1 text-base leading-snug">

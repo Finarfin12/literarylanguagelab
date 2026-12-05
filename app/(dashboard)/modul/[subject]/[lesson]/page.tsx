@@ -143,7 +143,7 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
 
         {tools.length > 0 && (
           <Card>
-            <CardTitle icon={<Wrench className="w-5 h-5 text-brand-ink" />}>Praktikkan (opsional)</CardTitle>
+            <CardTitle icon={<Wrench className="w-5 h-5 text-brand-ink" />}>Praktikkan</CardTitle>
             <p className="text-sm text-muted-foreground -mt-2 mb-3">Pelajaran ini sudah lengkap tanpa alat. Alat di bawah hanya untuk berlatih lebih jauh.</p>
             <ul className="flex flex-wrap gap-2">
               {tools.map((t) => (

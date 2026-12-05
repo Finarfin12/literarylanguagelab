@@ -1,22 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Circle, CircleDot, Flag } from "lucide-react";
+import { CheckCircle2, Circle, CircleDot, Flag } from "lucide-react";
 import Kala from "@/components/illustrations/Kala";
 import { LevelIcon, StageIcon } from "@/components/illustrations/Icons";
-import { Badge, ButtonLink, Card, EmptyState, Eyebrow, ProgressBar } from "@/components/ui/primitives";
+import { Badge, ButtonLink, Card, EmptyState, ProgressBar } from "@/components/ui/primitives";
+import StatusMark from "@/components/belajar/StatusMark";
 import MaterialSearchButton from "@/components/belajar/MaterialSearchButton";
 import type { LearningPath, PathItem } from "@/lib/learning-path";
 
 const LEVEL_NAMES: Record<string, string> = { A0: "Pra-pemula", A1: "Pemula", A2: "Dasar", B1: "Menengah", B2: "Menengah atas", C1: "Mahir" };
-
-function StateIcon({ item }: { item: PathItem }) {
-  if (item.state === "done") return <CheckCircle2 className="w-5 h-5 text-brand-ink shrink-0" aria-hidden="true" />;
-  if (item.state === "current") return <CircleDot className="w-5 h-5 text-brand-ink shrink-0" aria-hidden="true" />;
-  return <Circle className="w-5 h-5 text-muted-foreground shrink-0" aria-hidden="true" />;
-}
-
-function stateText(item: PathItem): string {
-  return item.state === "done" ? "Selesai" : item.state === "current" ? "Sekarang" : "Berikutnya";
-}
 
 function ModuleRow({ item }: { item: PathItem }) {
   const isCurrent = item.state === "current";
@@ -24,17 +15,15 @@ function ModuleRow({ item }: { item: PathItem }) {
   return (
     <li className={`border-b border-rule last:border-b-0 ${isCurrent ? "bg-brand-tint/50" : ""}`}>
       <Link href={item.href} className="flex items-center gap-3 min-h-[56px] py-2 px-3 hover:bg-muted/60 transition-colors">
-        <StateIcon item={item} />
+        <StatusMark state={item.state} showLabel={false} />
         <span className="font-serif text-base text-muted-foreground w-10 shrink-0 nums" aria-label={`Kode modul ${item.code}`}>{item.code}</span>
         <span className="flex-1 min-w-0">
           <span className="block font-semibold text-foreground leading-snug">{item.title}</span>
           <span className="block text-xs text-muted-foreground nums">
-            <span className="sr-only">{stateText(item)}. </span>
             {item.empty ? "Segera hadir" : item.progress.total > 0 ? `${item.progress.done} dari ${item.progress.total} ${unit}` : ""}
           </span>
         </span>
-        {isCurrent && <Badge>Sekarang</Badge>}
-        {item.state === "done" && <span className="text-xs font-semibold text-brand-ink hidden sm:inline">Selesai</span>}
+        {(isCurrent || item.state === "done") && <StatusMark state={item.state} className="shrink-0 [&>svg]:hidden" />}
       </Link>
       {item.support.length > 0 && (
         <p className="px-3 pb-2 pl-[4.75rem] text-xs text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -54,13 +43,12 @@ export default function LearningMapView({ path, previewOnly = false }: { path: L
 
   if (path.fallback) {
     return (
-      <div className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 pb-24 lg:pb-12">
+      <div className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 lg:pt-16 pb-24 lg:pb-12">
         <div data-tour="peta">
-          <Eyebrow>Peta Belajar</Eyebrow>
-          <h1 className="font-serif text-[28px] md:text-4xl font-medium leading-[1.15] text-foreground mt-1">Peta Belajar</h1>
+          <h1 className="font-serif text-[28px] md:text-4xl font-medium leading-[1.15] text-foreground">Peta Belajar</h1>
           <Card className="mt-6">
             <EmptyState
-              icon={<Kala pose="tidur" size={96} />}
+              icon={<Kala pose="berpikir" size={96} />}
               title="Peta belajar belum tersedia"
               description="Kursus Dasar dan Modul Belajar sedang disiapkan. Sementara itu, buka Ruang I untuk grammar, kosakata inti, dan bacaan berjenjang."
               action={<ButtonLink href="/ruang/belajar-dasar?semua=1" variant="secondary">Buka Ruang I</ButtonLink>}
@@ -72,12 +60,11 @@ export default function LearningMapView({ path, previewOnly = false }: { path: L
   }
 
   const cur = summary.current;
-  const mascot = summary.allDone ? "merayakan" : cur?.started ? "membaca" : "menyapa";
+  const mascot = summary.allDone ? "merayakan" : "membaca";
 
   return (
-    <div className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 pb-24 lg:pb-12">
-      <header className="mb-6 flex items-center gap-2 flex-wrap">
-        <Eyebrow>Peta Belajar</Eyebrow>
+    <div className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 lg:pt-16 pb-24 lg:pb-12">
+      <header className="mb-4 flex items-center gap-2 flex-wrap empty:hidden">
         {previewOnly && <Badge tone="muted">Pratinjau admin</Badge>}
       </header>
 
@@ -122,7 +109,7 @@ export default function LearningMapView({ path, previewOnly = false }: { path: L
         {cur && (
           <div className="mt-5">
             <ButtonLink href={cur.continueHref} className="w-full sm:w-auto" tour="lanjutkan">
-              Lanjutkan <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              Lanjutkan
             </ButtonLink>
           </div>
         )}
@@ -139,7 +126,7 @@ export default function LearningMapView({ path, previewOnly = false }: { path: L
             <div key={lv.code}>
               <details open={lv.open} className="group rounded-card border border-border bg-card overflow-hidden">
                 <summary className="flex items-center gap-3 min-h-[64px] px-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <LevelIcon level={lv.code} size={44} />
+                  <LevelIcon level={lv.code} size={48} className="w-12 h-12" />
                   <span className="flex-1 min-w-0">
                     <span className="block font-serif text-xl font-medium leading-tight text-foreground">{lv.code} <span className="text-muted-foreground text-base font-normal">{LEVEL_NAMES[lv.code] ?? ""}</span></span>
                   </span>
@@ -167,14 +154,13 @@ export default function LearningMapView({ path, previewOnly = false }: { path: L
       {/* Tahap Modul Belajar */}
       {path.stages.length > 0 && (
         <section className="mt-10" aria-labelledby="tahap-modul">
-          <Eyebrow>Modul Belajar</Eyebrow>
-          <h2 id="tahap-modul" className="font-serif text-2xl font-medium text-foreground mt-1">Tahap Modul Belajar</h2>
+          <h2 id="tahap-modul" className="font-serif text-2xl font-medium text-foreground">Tahap Modul Belajar</h2>
           <p className="text-sm text-muted-foreground mt-1">Pelajaran lengkap per mata pelajaran. Nama tahap saja, tanpa klaim level.</p>
           <div className="mt-4 space-y-3">
             {path.stages.map((st) => (
               <details key={st.stage} open={st.open} className="group rounded-card border border-border bg-card overflow-hidden">
                 <summary className="flex items-center gap-3 min-h-[64px] px-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <StageIcon stage={st.stage} size={44} />
+                  <StageIcon stage={st.stage} size={48} className="w-12 h-12" />
                   <span className="flex-1 min-w-0">
                     <span className="block font-serif text-xl font-medium leading-tight text-foreground">{st.label}</span>
                     <span className="block text-xs text-muted-foreground line-clamp-1">{st.blurb}</span>

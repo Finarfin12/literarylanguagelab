@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, use, useRef, useCallback } from "react";
-import { Loader2, ArrowLeft, Book, BookmarkPlus, Highlighter, Download, Check, Sparkles, BrainCircuit } from "lucide-react";
+import { Loader2, ArrowLeft, Book, BookmarkPlus, Highlighter, Download, Check, ScanSearch, BrainCircuit } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { saveBookToCache, getCachedBook } from "@/utils/indexeddb";
@@ -300,7 +300,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
         </Link>
         <div className="flex-1 text-center truncate px-4">
           <h1 className="font-serif font-bold text-base md:text-lg truncate">{bookMeta.title}</h1>
-          <p className="text-xs text-muted-foreground uppercase tracking-widest truncate">{bookMeta.author}</p>
+          <p className="text-xs text-muted-foreground truncate">{bookMeta.author}</p>
         </div>
         <div className="flex items-center gap-1 shrink-0">
           <TopActions className="hidden sm:flex items-center gap-1 mr-2" />
@@ -347,7 +347,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
             </button>
             <div className="w-px h-6 bg-border mx-1"></div>
             <button onClick={openAnalysis} className="p-2 hover:bg-muted text-brand-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" title="Analisis">
-              <Sparkles className="w-4 h-4" /> <span className="hidden sm:inline">Analisis</span>
+              <ScanSearch className="w-4 h-4" /> <span className="hidden sm:inline">Analisis</span>
             </button>
           </div>
         )}

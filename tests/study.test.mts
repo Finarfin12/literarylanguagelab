@@ -282,7 +282,7 @@ test("mata pelajaran percobaan bisa dituntaskan tanpa AI dan tanpa alat: tidak a
   const all = [...trial.lessons.map((l: { file: string }) => read(`content/modules/membaca-cepat-ide-pokok/${l.file}`)), read("content/modules/membaca-cepat-ide-pokok/_kuis.md")].join("\n");
   assert.ok(!/runAI|openai|groq|chatgpt/i.test(all));
   const page = read("app/(dashboard)/modul/[subject]/[lesson]/page.tsx");
-  assert.match(page, /Praktikkan \(opsional\)/);
+  assert.match(page, /Praktikkan<\/CardTitle>/); // A7: tanpa kata "opsional" di label; keterangan di bawahnya tetap menyatakan alat tidak wajib
   assert.match(page, /sudah lengkap tanpa alat/);
 });
 

@@ -1,7 +1,7 @@
 import { createClient } from "@/utils/supabase/server";
 import { getRequestUser } from "@/utils/supabase/get-user";
 import Link from "next/link";
-import { BookOpen, BookMarked, Clock, CheckCircle2, TrendingUp, ChevronRight, Library, Camera, Sparkles, Languages, GraduationCap } from "lucide-react";
+import { BookOpen, BookMarked, Clock, CheckCircle2, TrendingUp, ChevronRight, Library, Camera, Wrench, Languages, GraduationCap } from "lucide-react";
 import VocabChart from "@/components/dashboard/VocabChart";
 import AnimatedPage from "@/components/AnimatedPage";
 import { Badge, BookSpine, ButtonLink, Card, CardTitle, EmptyState, Eyebrow, ProgressBar, SectionHeading } from "@/components/ui/primitives";
@@ -13,6 +13,7 @@ import { loadLevelUpTarget } from "@/lib/level-up-target";
 import { loadLearningPath } from "@/lib/learning-path-server";
 import { toolsForGoal } from "@/lib/menu-config";
 import Kala from "@/components/illustrations/Kala";
+import StatusMark from "@/components/belajar/StatusMark";
 
 import { GOAL_LABELS, isLearningGoal, type LearningGoal } from "@/lib/learning-goals";
 
@@ -200,13 +201,16 @@ export default async function DashboardPage() {
   const recommendedTools = toolsForGoal(goalForTools, 6);
 
 
-  // Kartu sekunder Beranda pemula: paling banyak dua, urutan: review, lanjutkan membaca, Peta Belajar
-  const secondaryCards: { key: string; eyebrow: string; title: string; detail: string; href: string }[] = [];
-  if (dueCount > 0) secondaryCards.push({ key: "review", eyebrow: "Review hari ini", title: `${dueCount} kata menunggu`, detail: "Ulangi sekarang supaya awet.", href: "/review" });
-  else if (grammarDue) secondaryCards.push({ key: "grammar", eyebrow: "Review grammar", title: `${grammarDue.count} topik menunggu`, detail: grammarDue.title, href: `/english-lab/grammar/${grammarDue.slug}?review=1` });
-  if (openReading) secondaryCards.push({ key: "baca", eyebrow: "Lanjutkan membaca", title: openReading.title, detail: openReading.author ?? "Kamu berhenti di tengah bacaan ini.", href: openReading.href });
-  secondaryCards.push({ key: "peta", eyebrow: "Peta Belajar", title: "Lihat jalur belajarmu", detail: "Modul bernomor dan posisimu sekarang.", href: "/belajar" });
+  // Kartu sekunder Beranda pemula: paling banyak dua, urutan: review, lanjutkan membaca. Peta Belajar tampil sebagai daftar ringkas (S12).
+  const secondaryCards: { key: string; label: string; title: string; detail: string; href: string }[] = [];
+  if (dueCount > 0 && nextStep.href !== "/review") secondaryCards.push({ key: "review", label: "Review hari ini", title: `${dueCount} kata menunggu`, detail: "Ulangi sekarang supaya awet.", href: "/review" });
+  else if (grammarDue && dueCount === 0 && !nextStep.href.startsWith("/english-lab/grammar/")) secondaryCards.push({ key: "grammar", label: "Review grammar", title: `${grammarDue.count} topik menunggu`, detail: grammarDue.title, href: `/english-lab/grammar/${grammarDue.slug}?review=1` });
+  if (openReading && nextStep.href !== openReading.href) secondaryCards.push({ key: "baca", label: "Lanjutkan membaca", title: openReading.title, detail: openReading.author ?? "Kamu berhenti di tengah bacaan ini.", href: openReading.href });
   secondaryCards.length = Math.min(secondaryCards.length, 2);
+
+  // Cuplikan Peta Belajar: tiga modul berikutnya dari data yang sama dengan halaman /belajar (S12)
+  const upcoming = [...loaded.path.levels.flatMap((l) => l.items), ...loaded.path.stages.flatMap((g) => g.items)].filter((i) => i.state === "todo" && !i.empty).slice(0, 3);
+  const currentItem = loaded.path.summary.current;
 
   const chartData = [];
   for (let i = 6; i >= 0; i--) {
@@ -232,8 +236,7 @@ export default async function DashboardPage() {
       <header className="mb-8 flex items-center gap-4">
         {beginnerHome && <Kala pose="menyapa" size={96} className="shrink-0" />}
         <div className="min-w-0 flex-1">
-          <Eyebrow>Ruang belajar</Eyebrow>
-          <h1 className="font-serif text-[32px] md:text-[44px] font-medium leading-[1.1] text-foreground mt-1">Halo, {displayName}</h1>
+          <h1 className="font-serif text-[32px] md:text-[44px] font-medium leading-[1.1] text-foreground">Halo, {displayName}</h1>
           <p className="text-muted-foreground mt-2 md:text-lg">
             {beginnerHome ? "Cukup satu langkah kecil hari ini." : "Lanjutkan bacaan dan ulangi kosa kata yang sudah waktunya."}
           </p>
@@ -258,7 +261,7 @@ export default async function DashboardPage() {
           {secondaryCards.map((c) => (
             <Link key={c.key} href={c.href} className="flex items-center gap-3 p-4 min-h-[72px] rounded-card border border-border bg-card hover:border-brand-solid transition-colors">
               <span className="flex-1 min-w-0">
-                <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{c.eyebrow}</span>
+                <span className="block text-xs font-semibold text-muted-foreground">{c.label}</span>
                 <span className="block font-semibold text-foreground">{c.title}</span>
                 <span className="block text-sm text-muted-foreground truncate">{c.detail}</span>
               </span>
@@ -266,6 +269,27 @@ export default async function DashboardPage() {
             </Link>
           ))}
         </div>
+      )}
+
+      {(currentItem || upcoming.length > 0) && (
+        <section className="mb-6" aria-labelledby="peta-ringkas">
+          <h2 id="peta-ringkas" className="font-serif text-xl font-medium text-foreground mb-2">Di Peta Belajar</h2>
+          <ol className="border-t border-rule">
+            {[...(currentItem ? [currentItem] : []), ...upcoming].map((item) => (
+              <li key={item.code} className="border-b border-rule">
+                <Link href={item.href} className="flex items-center gap-3 min-h-[48px] py-2 hover:bg-muted/60 transition-colors">
+                  <StatusMark state={item.state} showLabel={false} />
+                  <span className="font-serif text-base text-muted-foreground w-10 shrink-0 nums">{item.code}</span>
+                  <span className="flex-1 min-w-0 truncate text-foreground">{item.title}</span>
+                  {item.state === "current" && <span className="text-sm font-semibold text-brand-ink shrink-0">Sekarang</span>}
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <Link href="/belajar" className="inline-flex items-center gap-1 min-h-[44px] mt-1 font-semibold text-brand-ink">
+            Lihat Peta Belajar <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </section>
       )}
 
       <details className="mt-8 group">
@@ -355,7 +379,7 @@ export default async function DashboardPage() {
               <li key={room.slug}>
                 <Link href={`/ruang/${room.slug}`} className="block h-full p-5 rounded-card border border-border bg-card hover:border-brand-solid transition-colors">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <Eyebrow active={room.goal === personal.goal}>{room.eyebrow}</Eyebrow>
+                    <span className={`text-xs font-semibold ${room.goal === personal.goal ? "text-brand-ink" : "text-muted-foreground"}`}>{room.eyebrow}</span>
                     {room.goal === personal.goal && <Badge>Tujuanmu</Badge>}
                   </div>
                   <p className="font-serif text-xl font-medium leading-tight text-foreground mt-1">{room.title}</p>
@@ -366,8 +390,8 @@ export default async function DashboardPage() {
           </ul>
         </section>
 
-        {/* Word of the Day: kata lokal + tombol Pelajari (AI hanya dipanggil saat ditekan) */}
-        <section className="mb-10 max-w-md" aria-label="Word of the Day">
+        {/* Kata hari ini: kata lokal + tombol Pelajari (AI hanya dipanggil saat ditekan) */}
+        <section className="mb-10 max-w-md" aria-label="Kata hari ini">
           <WotdCard />
         </section>
 
@@ -394,7 +418,7 @@ export default async function DashboardPage() {
 
         {/* Alat untuk kamu */}
         <Card className="mt-4 md:mt-6">
-          <CardTitle icon={<Sparkles className="w-5 h-5 text-brand-ink" />}>Alat untuk kamu</CardTitle>
+          <CardTitle icon={<Wrench className="w-5 h-5 text-brand-ink" />}>Alat untuk kamu</CardTitle>
           <p className="text-sm text-muted-foreground -mt-2 mb-4">Dipilih untuk tujuan: {GOAL_LABELS[goalForTools].title.toLowerCase()}. Ubah di Pengaturan.</p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {recommendedTools.map((t) => (
@@ -414,7 +438,7 @@ export default async function DashboardPage() {
             { href: "/gutenberg", label: "Baca Buku", icon: BookOpen },
             { href: "/library/add/ocr", label: "Scan Halaman", icon: Camera },
             { href: "/vocabulary", label: "Bank Kosakata", icon: BookMarked },
-            { href: "/tools", label: "Semua Alat", icon: Sparkles },
+            { href: "/tools", label: "Kotak alat", icon: Wrench },
           ].map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href} className="flex items-center gap-2 p-3 min-h-[48px] rounded-control border border-border bg-card hover:bg-muted text-sm font-semibold text-foreground transition-colors">
               <Icon className="w-4 h-4 text-brand-ink shrink-0" aria-hidden="true" /> {label}
@@ -441,7 +465,7 @@ export default async function DashboardPage() {
 
         {/* Kosakata Jatuh Tempo */}
         <Card className="flex flex-col">
-          <Eyebrow className="mb-2">Review Hari Ini</Eyebrow>
+          <p className="text-sm font-semibold text-muted-foreground mb-2">Review hari ini</p>
           <p className="font-serif text-[32px] md:text-[40px] font-medium leading-none text-foreground nums">
             {dueCount} <span className="text-sm font-sans font-normal text-muted-foreground">kata menunggu review</span>
           </p>
@@ -558,7 +582,7 @@ export default async function DashboardPage() {
             <li key={room.slug}>
               <Link href={`/ruang/${room.slug}`} className="block h-full p-5 rounded-card border border-border bg-card hover:border-brand-solid transition-colors">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Eyebrow active={room.goal === personal.goal}>{room.eyebrow}</Eyebrow>
+                  <span className={`text-xs font-semibold ${room.goal === personal.goal ? "text-brand-ink" : "text-muted-foreground"}`}>{room.eyebrow}</span>
                   {room.goal === personal.goal && <Badge>Tujuanmu</Badge>}
                 </div>
                 <p className="font-serif text-xl font-medium leading-tight text-foreground mt-1">{room.title}</p>
@@ -569,8 +593,8 @@ export default async function DashboardPage() {
         </ul>
       </section>
 
-      {/* Word of the Day: kata lokal + tombol Pelajari (AI hanya dipanggil saat ditekan) */}
-      <section className="mb-10 max-w-md" aria-label="Word of the Day">
+      {/* Kata hari ini: kata lokal + tombol Pelajari (AI hanya dipanggil saat ditekan) */}
+      <section className="mb-10 max-w-md" aria-label="Kata hari ini">
         <WotdCard />
       </section>
 
@@ -597,7 +621,7 @@ export default async function DashboardPage() {
 
       {/* Alat untuk kamu */}
       <Card className="mt-4 md:mt-6">
-        <CardTitle icon={<Sparkles className="w-5 h-5 text-brand-ink" />}>Alat untuk kamu</CardTitle>
+        <CardTitle icon={<Wrench className="w-5 h-5 text-brand-ink" />}>Alat untuk kamu</CardTitle>
         <p className="text-sm text-muted-foreground -mt-2 mb-4">Dipilih untuk tujuan: {GOAL_LABELS[goalForTools].title.toLowerCase()}. Ubah di Pengaturan.</p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {recommendedTools.map((t) => (
@@ -617,7 +641,7 @@ export default async function DashboardPage() {
           { href: "/gutenberg", label: "Baca Buku", icon: BookOpen },
           { href: "/library/add/ocr", label: "Scan Halaman", icon: Camera },
           { href: "/vocabulary", label: "Bank Kosakata", icon: BookMarked },
-          { href: "/tools", label: "Semua Alat", icon: Sparkles },
+          { href: "/tools", label: "Kotak alat", icon: Wrench },
         ].map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} className="flex items-center gap-2 p-3 min-h-[48px] rounded-control border border-border bg-card hover:bg-muted text-sm font-semibold text-foreground transition-colors">
             <Icon className="w-4 h-4 text-brand-ink shrink-0" aria-hidden="true" /> {label}

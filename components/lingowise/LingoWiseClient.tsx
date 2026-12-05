@@ -88,7 +88,7 @@ export default function LingoWiseClient() {
         </div>
 
         <div>
-          <h2 className="text-xl font-serif font-medium text-foreground mb-4 px-2">Pilih LingoWise Tool</h2>
+          <h2 className="text-xl font-serif font-medium text-foreground mb-4 px-2">Pilih alat analisis</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {TOOLS.map((tool) => {
               const Icon = tool.icon;

@@ -192,7 +192,7 @@ export const EXTRA_ITEMS: Record<string, { name: string; description: string }> 
   "/kata": { name: "Kata", description: "Hub kosakata: kata tersimpan, review yang jatuh tempo, kosakata inti, idiom, dan kamus." },
   "/dashboard": { name: "Rak bacaan", description: "Lanjutkan membaca dari terakhir kamu berhenti." },
   "/library/add": { name: "Tambah Teks", description: "Tulis teks sendiri atau buat teks bacaan dengan AI." },
-  "/lingowise": { name: "LingoWise AI", description: "Asisten AI untuk bertanya soal bahasa dan sastra." },
+  "/lingowise": { name: "Tanya Kala", description: "Tanya soal bahasa dan sastra, atau bedah sebuah teks dengan 8 mode analisis." },
   "/profile": { name: "Tahap penerjemah", description: "Tahap dan progres penerjemahmu di profil." },
   "/messages": { name: "Pesan", description: "Kotak masuk pesan dari pengguna lain." },
   "/tools/essay-auditor": { name: "Essay Auditor", description: "Audit kekuatan argumen dan kohesi paragraf esai." },

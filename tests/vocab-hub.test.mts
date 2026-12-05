@@ -16,26 +16,36 @@ function test(name: string, fn: () => void) {
 }
 type Card = { key: string; href: string | null; count?: number; badge?: string };
 
-test("enam kartu: Tersimpan, Review, Vocab Lab, Kosakata Inti, Idiom, Kamus", () => {
+test("S6 daftar ringkas: Tersimpan, Kosakata Inti, Idiom, Kamus, lalu Vocab Lab 'Segera' paling bawah; Review jadi blok fokus", () => {
   const h = hub.buildVocabHub({ saved: 12, due: 0 });
-  assert.deepEqual(h.cards.map((c: Card) => c.key).sort(), ["idiom", "inti", "kamus", "lab", "review", "tersimpan"]);
+  assert.deepEqual(h.cards.map((c: Card) => c.key), ["tersimpan", "inti", "idiom", "kamus", "lab"]);
+  assert.ok(!h.cards.some((c: Card) => c.key === "review"), "Review bukan baris daftar");
   const href = (k: string) => h.cards.find((c: Card) => c.key === k).href;
   assert.equal(href("tersimpan"), "/vocabulary");
-  assert.equal(href("review"), "/review");
   assert.equal(href("inti"), "/vocabulary/core");
   assert.equal(href("idiom"), "/idioms");
   assert.equal(href("kamus"), "/tools/a-z-dictionary");
+  assert.equal(h.cards[h.cards.length - 1].key, "lab");
 });
 
-test("jumlah tersimpan dan jatuh tempo muncul; review didahulukan bila ada yang jatuh tempo", () => {
+test("S6 blok fokus: ada kata jatuh tempo → angka + tombol 'Ulang N kata' ke /review", () => {
   const h = hub.buildVocabHub({ saved: 40, due: 7 });
-  assert.equal(h.cards[0].key, "review");
+  assert.equal(h.focus.cta, "Ulang 7 kata");
+  assert.equal(h.focus.href, "/review");
+  assert.equal(h.focus.headline, "7");
+  assert.equal(h.focus.fallback, null);
   assert.equal(h.cards.find((c: Card) => c.key === "tersimpan").count, 40);
-  assert.equal(h.cards.find((c: Card) => c.key === "review").count, 7);
   assert.match(h.summary, /40 kata tersimpan, 7 sudah waktunya/);
+});
+
+test("S6 keadaan 0 jatuh tempo: 'Belum ada kata untuk diulang' + tautan ke Tersimpan (atau Kosakata Inti bila belum menyimpan)", () => {
   const calm = hub.buildVocabHub({ saved: 40, due: 0 });
-  assert.equal(calm.cards[0].key, "tersimpan");
+  assert.equal(calm.focus.cta, null);
+  assert.equal(calm.focus.headline, "Belum ada kata untuk diulang");
+  assert.deepEqual(calm.focus.fallback, { label: "Lihat kata tersimpan", href: "/vocabulary" });
   assert.match(calm.summary, /tidak ada yang menunggu/);
+  const empty = hub.buildVocabHub({ saved: 0, due: 0 });
+  assert.deepEqual(empty.focus.fallback, { label: "Mulai dari Kosakata Inti", href: "/vocabulary/core" });
 });
 
 test("kosong: ajakan menyimpan kata; angka negatif atau rusak dibulatkan ke 0", () => {

@@ -84,7 +84,6 @@ export default function OnboardingPage() {
       <div className="mb-6 flex items-center gap-4">
         <Kala pose="menyapa" size={96} />
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] md:text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground mb-1">Selamat datang</p>
           <h1 className="font-serif text-[28px] md:text-4xl font-medium leading-[1.15] text-foreground">Halo, aku Kala</h1>
           <p className="text-muted-foreground mt-1">Aku menemanimu belajar. Tiga pertanyaan singkat supaya langkah pertamamu pas. Bisa diubah kapan saja di Pengaturan.</p>
         </div>

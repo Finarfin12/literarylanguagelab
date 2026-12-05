@@ -126,7 +126,7 @@ export function BookSpine({ title, subtitle, className }: { title: string; subti
       )}
     >
       <span className="font-serif text-[13px] leading-tight font-medium line-clamp-4">{title}</span>
-      {subtitle && <span className="text-[10px] font-bold uppercase tracking-[0.12em] line-clamp-2">{subtitle}</span>}
+      {subtitle && <span className="text-[11px] leading-tight line-clamp-2 opacity-80">{subtitle}</span>}
     </div>
   );
 }

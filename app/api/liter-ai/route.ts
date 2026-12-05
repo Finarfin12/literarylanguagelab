@@ -40,7 +40,7 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - Sistem menghitung kapan kamu harus review lagi berdasarkan performa
 - Level kesulitan: Lupa Total, Hampir Lupa, Ingat Ragu, Sangat Mudah
 
-### 5. LingoWise AI (/lingowise)
+### 5. Tanya Kala (/lingowise)
 - Analisis teks sastra dengan 8 mode AI:
   - Dialect Diver: deteksi dialek & variasi bahasa
   - Tone & Grammar: analisis struktur grammar + level CEFR

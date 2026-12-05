@@ -31,7 +31,7 @@ const KEYWORDS: Record<string, string> = {
   "/kesalahan-umum": "salah umum koreksi kalimat penutur indonesia",
   "/pasangan-bunyi": "bunyi lafal pelafalan dengar ucap ship sheep",
   "/frasa-harian": "frasa kalimat siap pakai percakapan audio",
-  "/lingowise": "tanya ai asisten bedah teks analisis sastra",
+  "/lingowise": "tanya kala lingowise ai asisten bedah teks analisis sastra",
   "/tools/alter-ego": "chat penulis persona shakespeare austen",
   "/english-lab/grammar": "tata bahasa grammar topik b2 c1 inversi subjunctive",
   "/english-lab/placement-test": "tes level cefr penempatan",

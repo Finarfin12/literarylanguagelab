@@ -27,7 +27,7 @@ Alih-alih menggunakan kurikulum buku teks biasa, platform ini menggunakan pendek
 
 ### 1. Public Domain Books & Text Library
 - Terintegrasi langsung dengan perpustakaan domain publik untuk akses instan ke 70.000+ buku sastra klasik secara gratis.
-- Tiga sumber pencarian di halaman Buku klasik: **OpenLibrary**, **Gutendex**, dan **Internet Archive** (v6). Internet Archive hanya menampilkan buku berbahasa Inggris yang aman hak cipta (koleksi Gutenberg atau berstatus bebas hak cipta, tanpa koleksi pinjaman), memilih berkas teks yang bersih lebih dulu, dan membersihkan teks hasil pindaian (OCR) dengan pemberitahuan "Teks hasil pindaian, mungkin ada salah ketik."
+- Tiga sumber pencarian (tab bergaris bawah) di halaman Buku klasik, dengan punggung buku sebagai cadangan bila sampul gagal dimuat: **OpenLibrary**, **Gutendex**, dan **Internet Archive** (v6). Internet Archive hanya menampilkan buku berbahasa Inggris yang aman hak cipta (koleksi Gutenberg atau berstatus bebas hak cipta, tanpa koleksi pinjaman), memilih berkas teks yang bersih lebih dulu, dan membersihkan teks hasil pindaian (OCR) dengan pemberitahuan "Teks hasil pindaian, mungkin ada salah ketik."
 - Memiliki sistem fallback pencarian agar ketersediaan buku selalu terjamin.
 - Fitur membaca luring (offline) untuk teks yang sudah pernah dibuka.
 - Mendukung pemindaian teks dari buku fisik menggunakan teknologi OCR (mengubah foto halaman buku fisik menjadi teks digital).
@@ -67,7 +67,7 @@ Satu alur yang jelas untuk pemula, tanpa game, streak, poin, atau fitur terkunci
 - **Beranda pemula** (level A2 ke bawah atau tanpa level): satu kartu Langkah berikutnya, paling banyak dua kartu sekunder, sisanya di "Jelajahi lainnya". B1 ke atas melihat Beranda lama.
 - **Onboarding** dengan tiga pilihan di layar pertama: Baru mulai dari nol, Sudah bisa sedikit (tes dulu), atau Sudah lancar (pilih level).
 - **Halaman pelajaran**: perkiraan waktu baca, kotak "Kenapa ini penting?" (hanya bila ada datanya), istilah yang bisa disentuh (`{{istilah|penjelasan}}`), diagram bertahap (blok ```langkah), audio normal dan pelan untuk kalimat Inggris, tombol Salin, dan tautan Berikutnya.
-- **Hub Kata (/kata)**: jumlah kata tersimpan dan jatuh tempo, pintu ke Tersimpan, Review, Kosakata Inti, Idiom, dan Kamus (Vocab Lab menyusul).
+- **Hub Kata (/kata)**: satu blok fokus untuk review (jumlah kata jatuh tempo dan tombol "Ulang N kata", atau catatan jujur bila belum ada), lalu daftar ringkas: Tersimpan, Kosakata Inti, Idiom, Kamus, dan Vocab Lab (menyusul) di paling bawah.
 - **Cari di materi**: Ctrl+K punya mode untuk mencari judul dan isi unit dan pelajaran.
 - **Maskot Kala** (SVG manual di `public/illustrations/`, animasi mati saat *reduced motion*) dan **tutorial awal 5 langkah**, tersimpan per akun dan bisa diulang dari Pusat Bantuan.
 

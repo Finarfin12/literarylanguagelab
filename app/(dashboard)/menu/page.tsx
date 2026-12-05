@@ -23,7 +23,7 @@ const CORE_GROUP: MenuGroup = {
     { name: "Kata", path: "/kata", description: "Kata tersimpan, review, kosakata inti, idiom, dan kamus." },
     { name: "Terjemahkan", path: "/ruang/terjemah", description: "Latihan menerjemahkan, memori terjemahan, dan glosarium." },
     { name: "Kotak alat", path: "/tools", description: "Daftar lengkap alat bantu belajar." },
-    { name: "Tanya Kala", path: "/lingowise", description: "LingoWise AI: tanya soal bahasa dan sastra." },
+    { name: "Tanya Kala", path: "/lingowise", description: "Tanya soal bahasa dan sastra." },
     { name: "Ruang belajar", path: "/ruang", description: "Tiga ruang belajar dan Koleksi saya." },
     { name: "Pesan", path: "/messages", description: "Kotak masuk pesan dari pengguna lain." },
     { name: "Profil", path: "/profile", description: "Profil dan progres belajarmu." },

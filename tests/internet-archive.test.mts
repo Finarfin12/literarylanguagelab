@@ -91,6 +91,23 @@ test("T-IA1 cleanOcrText: kata terpotong digabung, nomor halaman dan judul halam
   assert.equal(ia.cleanOcrText(""), "");
 });
 
+test("S1 huruf awal hias tidak hilang: 'M' + 'R. BENNET' → 'MR. BENNET'; penanda halaman satu huruf tetap dibuang", () => {
+  assert.equal(ia.cleanOcrText("CHAPTER II.\n\nM\n\nR. BENNET was among the earliest."), "CHAPTER II.\n\nMR. BENNET was among the earliest.");
+  assert.equal(ia.cleanOcrText("T\n\nHE sun rose over the hill."), "THE sun rose over the hill.");
+  assert.equal(ia.cleanOcrText("I\n\nt is a truth universally acknowledged."), "It is a truth universally acknowledged.");
+  // penanda halaman "I" sebelum judul bab atau kalimat berhuruf campur tidak digabung
+  assert.equal(ia.cleanOcrText("Akhir halaman.\n\nI\n\nCHAPTER III.\n\nIsi bab."), "Akhir halaman.\n\nCHAPTER III.\n\nIsi bab.");
+  assert.equal(ia.cleanOcrText("Akhir halaman.\n\nI\n\nThe next page begins here."), "Akhir halaman.\n\nThe next page begins here.");
+  // angka satu digit tetap nomor halaman
+  assert.equal(ia.cleanOcrText("Awal.\n\n7\n\nLanjut."), "Awal.\n\nLanjut.");
+  // titik yatim di awal paragraf (huruf hias yang hilang di pindaian) dibuang
+  assert.equal(ia.cleanOcrText("CHAPTER II.\n\n.   BENNET    was    among"), "CHAPTER II.\n\nBENNET was among");
+  // ...kecuali teks sendiri memuat "Mr. Bennet": "MR" yang hilang dipulihkan
+  assert.equal(ia.cleanOcrText("said Mr. Bennet once.\n\nCHAPTER II.\n\n.   BENNET    was    among"), "said Mr. Bennet once.\n\nCHAPTER II.\n\nMR. BENNET was among");
+  // kalimat biasa yang diawali satu huruf kapital 'A' di dalam paragraf tidak tersentuh
+  assert.equal(ia.cleanOcrText("A man came in.\n\nThen A stood up."), "A man came in.\n\nThen A stood up.");
+});
+
 test("mapIaDoc: kartu buku dengan id ia:, sampul services/img, penulis dan subjek dari larik atau teks", () => {
   const b = ia.mapIaDoc({ identifier: "prideandprejudic01342gut", title: "Pride and Prejudice", creator: ["Jane Austen"], subject: ["Fiction", "Love", "x", "y", "z", "w"] });
   assert.equal(b.id, "ia:prideandprejudic01342gut");

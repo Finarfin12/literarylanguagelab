@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, CheckCircle2, Loader2, MessageCircle, Send, Sparkles } from "lucide-react";
+import { Check, CheckCircle2, Loader2, MessageCircle, Send, LifeBuoy, BookOpenText } from "lucide-react";
 import { Button, Card, CardTitle } from "@/components/ui/primitives";
 import Markdown from "@/components/ui/Markdown";
 import { smallButtonClass } from "@/components/exercises/shared";
@@ -92,11 +92,11 @@ export function LessonFooter({
         </Button>
         {next ? (
           <Link href={next.href} className="inline-flex items-center gap-2 min-h-[44px] font-semibold text-brand-ink">
-            Pelajaran berikutnya: {next.title} <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            Pelajaran berikutnya: {next.title}
           </Link>
         ) : (
           <Link href={subjectHref} className="inline-flex items-center gap-2 min-h-[44px] font-semibold text-brand-ink">
-            Kembali ke Peta Belajar <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            Kembali ke Peta Belajar
           </Link>
         )}
       </div>
@@ -110,7 +110,7 @@ interface ChatMessage {
   content: string;
 }
 
-/** Pendamping AI (opsional): versi sederhana (dibuat sekali, disimpan) dan tanya jawab. Pelajaran utuh tanpa ini. */
+/** Pendamping AI: versi sederhana (dibuat sekali, disimpan) dan tanya jawab. Pelajaran utuh tanpa ini. */
 export function LessonCompanion({ lessonSlug }: { lessonSlug: string }) {
   const [simple, setSimple] = useState<string | null>(null);
   const [simpleState, setSimpleState] = useState<"idle" | "loading" | "error">("idle");
@@ -160,19 +160,19 @@ export function LessonCompanion({ lessonSlug }: { lessonSlug: string }) {
 
   return (
     <Card>
-      <CardTitle icon={<Sparkles className="w-5 h-5 text-brand-ink" />}>Butuh bantuan memahami?</CardTitle>
-      <p className="text-sm text-muted-foreground -mt-2 mb-4">Opsional. Dibuat AI, jadi periksa kembali dengan isi pelajaran di atas.</p>
+      <CardTitle icon={<LifeBuoy className="w-5 h-5 text-brand-ink" />}>Butuh bantuan memahami?</CardTitle>
+      <p className="text-sm text-muted-foreground -mt-2 mb-4">Dibuat AI, jadi periksa kembali dengan isi pelajaran di atas.</p>
 
       <div className="space-y-5">
         <div>
           {simple ? (
             <div className="rounded-control border border-border bg-muted/40 p-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground mb-2">Penjelasan lebih sederhana · Dibuat AI, periksa kembali</p>
+              <p className="text-xs font-semibold text-muted-foreground mb-2">Penjelasan lebih sederhana. Dibuat AI, periksa kembali.</p>
               <div className="text-foreground leading-relaxed"><Markdown>{simple}</Markdown></div>
             </div>
           ) : (
             <button type="button" onClick={loadSimple} disabled={simpleState === "loading"} className={smallButtonClass}>
-              {simpleState === "loading" ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <Sparkles className="w-4 h-4" aria-hidden="true" />}
+              {simpleState === "loading" ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <BookOpenText className="w-4 h-4" aria-hidden="true" />}
               {simpleState === "loading" ? "Menyusun..." : simpleState === "error" ? "Coba lagi" : "Jelaskan lebih sederhana"}
             </button>
           )}

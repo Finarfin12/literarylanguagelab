@@ -90,11 +90,43 @@ const STRUCTURE_WORD = /^(?:chapter|book|part|volume|vol|letter|act|scene|canto|
 function isPageNoise(line: string): boolean {
   const t = line.trim();
   if (!t) return false;
-  if (ROMAN_OR_NUM.test(t.replace(/[.\s]/g, "")) && t.length <= 8) return true; // nomor halaman
+  // Nomor halaman. Satu huruf kapital sendirian BUKAN nomor halaman: bisa huruf awal hias ("M" dari "MR. BENNET"), ditangani mergeDropCaps.
+  if (t.length >= 2 && ROMAN_OR_NUM.test(t.replace(/[.\s]/g, "")) && t.length <= 8) return true;
+  if (/^\d{1,4}$/.test(t)) return true;
   // "PREFACE. xvii" / "xvii PREFACE." / "12 THE TITLE": judul berjalan huruf kapital + nomor halaman
   if (/^[A-Z][A-Z .,'’-]{2,40}\s+(?:[ivxlcdm]{1,8}|\d{1,4})$/.test(t) && !STRUCTURE_WORD.test(t)) return true;
   if (/^(?:[ivxlcdm]{1,8}|\d{1,4})\s+[A-Z][A-Z .,'’-]{2,40}$/.test(t) && !STRUCTURE_WORD.test(t)) return true;
   return false;
+}
+
+/**
+ * Huruf awal hias yang terpisah baris ("M" lalu "R. BENNET was among") digabung kembali ("MR. BENNET was among").
+ * Syarat gabung: baris berisi satu huruf kapital dan paragraf berikutnya diawali kata kapital semua atau huruf kecil
+ * (bukan judul bab). Satu huruf yang tidak bisa digabung (mis. penanda halaman "I") dibuang. Titik/koma yatim di awal
+ * paragraf (huruf hias yang sudah hilang di pindaian, mis. ". BENNET") dibuang supaya tidak tampil sebagai kotoran;
+ * hurufnya sendiri tidak bisa dipulihkan dari teks.
+ */
+export function mergeDropCaps(text: string): string {
+  const paras = text.split(/\n{2,}/);
+  const out: string[] = [];
+  for (let i = 0; i < paras.length; i++) {
+    const p = paras[i];
+    if (/^[A-Z]$/.test(p.trim())) {
+      const next = paras[i + 1] ?? "";
+      const first = next.trim().split(/\s+/)[0] ?? "";
+      const lead = /^[A-Z][A-Z.,'’-]*$/.test(first) || /^[a-z]/.test(first);
+      if (next && lead && !STRUCTURE_WORD.test(next.trim())) paras[i + 1] = p.trim() + next.trimStart();
+      continue;
+    }
+    // Huruf hias "MR" yang hilang dan menyisakan titik (". BENNET"): dipulihkan hanya bila teks sendiri memuat "Mr. Bennet"
+    const lost = p.match(/^\s*\.\s+([A-Z]{2,})\b/);
+    if (lost && new RegExp(`\\bMr\\. ${lost[1]}\\b`, "i").test(text)) {
+      out.push(p.replace(/^\s*\.\s+/, "MR. "));
+      continue;
+    }
+    out.push(p.replace(/^\s*[.,;:]\s+(?=[A-Z]{2,})/, ""));
+  }
+  return out.join("\n\n");
 }
 
 /**
@@ -118,6 +150,7 @@ export function cleanOcrText(input: string): string {
   out = out.replace(/([A-Za-z])-[ \t]*\n[ \t]*([a-z])/g, "$1$2"); // kata terpotong tanda hubung
   out = out.replace(/[ \t]{2,}/g, " ").replace(/[ \t]+\n/g, "\n");
   out = out.replace(/\n{3,}/g, "\n\n");
+  out = mergeDropCaps(out);
   return out.trim();
 }
 

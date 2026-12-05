@@ -32,7 +32,7 @@ The interface is in Indonesian (the main audience is Indonesian speakers learnin
 
 ### 1. Public domain books and the Text Library
 - Direct integration with public domain libraries: instant, free access to 70,000+ classic books.
-- **Three search sources** on the Classic Books page: **OpenLibrary**, **Gutendex**, and **Internet Archive** (v6). Internet Archive only lists English books that are safe to read in terms of copyright (Gutenberg collection or not-in-copyright status, never lending-library collections), prefers clean `.txt` files over scanned `_djvu.txt` text, cleans OCR output, and shows a "scanned text, possible typos" notice for scanned books. All Internet Archive requests go through server routes with rate limits, an 8-second timeout, caching, and a generic User-Agent.
+- **Three search sources** (underlined tabs) on the Classic Books page, with a book-spine fallback when a cover fails to load: **OpenLibrary**, **Gutendex**, and **Internet Archive** (v6). Internet Archive only lists English books that are safe to read in terms of copyright (Gutenberg collection or not-in-copyright status, never lending-library collections), prefers clean `.txt` files over scanned `_djvu.txt` text, cleans OCR output, and shows a "scanned text, possible typos" notice for scanned books. All Internet Archive requests go through server routes with rate limits, an 8-second timeout, caching, and a generic User-Agent.
 - Search fallbacks keep books available when one source is down.
 - Offline reading for texts you have opened before.
 - OCR scanning: turn a photo of a physical book page into digital text.
@@ -72,7 +72,7 @@ One clear path for beginners, with no games, streaks, points, or locked features
 - **Beginner home** (level A2 or below, or no level): one Next Step card, at most two secondary cards, and everything else under "Explore more". B1 and above keep the classic home.
 - **Onboarding** with three choices on the first screen: starting from zero, knowing a little (take a test first), or already fluent (pick a level).
 - **Lesson pages**: estimated reading time, a "Why this matters" box (only when the content provides it), touchable glossary terms (`{{term|explanation}}`), step-by-step diagrams (```` ```langkah ```` blocks), normal and slow audio for English sentences, a Copy button, and a Next link.
-- **Words hub (`/kata`)**: saved and due-for-review counts, with doors to Saved, Review, Core Vocabulary, Idioms, and the Dictionary (Vocab Lab is coming).
+- **Words hub (`/kata`)**: one focus block for review (the number of due words and an "Ulang N kata" button, or an honest "nothing to review" note), then a compact list: Saved, Core Vocabulary, Idioms, Dictionary, and Vocab Lab (coming soon) at the bottom.
 - **Search in lessons**: Ctrl+K has a mode that searches lesson and unit titles and bodies.
 - **Mascot Kala**: hand-made SVG illustrations in `public/illustrations/` (animations stop under `prefers-reduced-motion`), plus a **five-step first-run tour** that is saved per account and can be replayed from the Help Center.
 

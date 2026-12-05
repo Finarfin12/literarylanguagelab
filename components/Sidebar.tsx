@@ -7,7 +7,7 @@ import { useTheme } from "next-themes";
 import { createClient } from "@/utils/supabase/client";
 import {
   ChevronDown, ChevronRight, LogOut,
-  Sun, Moon, Sparkles, Settings, BookOpen, BookMarked, Languages, Map, Users,
+  Sun, Moon, Wrench, Settings, BookOpen, BookMarked, Languages, Map, Users,
   Menu, PanelLeftClose, LayoutDashboard, ShieldAlert, BrainCircuit, MessageSquareText, Search,
   type LucideIcon,
 } from "lucide-react";
@@ -136,16 +136,18 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
       <div className="flex-1 overflow-y-auto px-4 custom-scrollbar">
         <div className="space-y-2 pb-8">
 
-          {/* Pencarian fitur (Ctrl+K) */}
-          <button
-            type="button"
-            onClick={openFeatureSearch}
-            className="w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control border border-border bg-card text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <Search className="w-5 h-5" aria-hidden="true" />
-            <span className="font-semibold flex-1 text-left">Cari fitur</span>
-            <kbd className="text-[11px] border border-border rounded px-1.5 py-0.5">Ctrl K</kbd>
-          </button>
+          {/* Pencarian fitur (Ctrl+K). Di Peta Belajar hanya "Cari di materi" yang tampil (S10); Ctrl+K tetap bekerja. */}
+          {pathname !== "/belajar" && (
+            <button
+              type="button"
+              onClick={openFeatureSearch}
+              className="w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control border border-border bg-card text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Search className="w-5 h-5" aria-hidden="true" />
+              <span className="font-semibold flex-1 text-left">Cari fitur</span>
+              <kbd className="text-[11px] border border-border rounded px-1.5 py-0.5">Ctrl K</kbd>
+            </button>
+          )}
 
           {/* Empat tujuan utama v6 (lib/primary-nav.ts): Beranda · Belajar · Baca · Kata */}
           {PRIMARY_DESTINATIONS.map((item) => {
@@ -167,7 +169,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
             );
           })}
 
-          <p className="px-4 pt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Alat</p>
+          <p className="px-4 pt-4 text-xs font-semibold text-muted-foreground">Alat</p>
 
           <Link
             href="/ruang/terjemah"
@@ -187,11 +189,11 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
               pathname === "/tools" ? "bg-brand-tint text-brand-ink" : "text-foreground hover:bg-card"
             }`}
           >
-            <Sparkles className="w-5 h-5" aria-hidden="true" />
+            <Wrench className="w-5 h-5" aria-hidden="true" />
             <span className="font-semibold">Kotak alat</span>
           </Link>
 
-          {/* Pintu masuk LingoWise AI, dinamai Tanya Kala */}
+          {/* Pintu masuk asisten AI (rute /lingowise), dinamai Tanya Kala */}
           <Link
             href="/lingowise"
             data-tour="tanya-kala"
@@ -203,7 +205,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
             <MessageSquareText className="w-5 h-5 text-brand-ink" aria-hidden="true" />
             <span className="flex flex-col">
               <span className="font-semibold text-foreground">Tanya Kala</span>
-              <span className="text-xs font-normal text-muted-foreground leading-snug">LingoWise AI: tanya soal bahasa dan sastra.</span>
+              <span className="text-xs font-normal text-muted-foreground leading-snug">Tanya soal bahasa dan sastra.</span>
             </span>
           </Link>
 
@@ -214,7 +216,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
             aria-expanded={moreOpenEffective}
             className="w-full flex items-center gap-3 px-4 pt-4 min-h-[48px] text-left"
           >
-            <span className="flex-1 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Lainnya</span>
+            <span className="flex-1 text-xs font-semibold text-muted-foreground">Lainnya</span>
             {moreOpenEffective ? <ChevronDown className="w-4 h-4 text-muted-foreground" aria-hidden="true" /> : <ChevronRight className="w-4 h-4 text-muted-foreground" aria-hidden="true" />}
           </button>
 
@@ -231,7 +233,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
                 <span className="font-semibold">Komunitas</span>
               </Link>
 
-              <p className="px-4 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Ruang belajar</p>
+              <p className="px-4 pt-2 text-xs font-semibold text-muted-foreground">Ruang belajar</p>
 
               {ROOMS.filter((r) => r.slug !== "komunitas").map((room) => {
                 const paths = Array.from(new Set(room.sections.flatMap((s) => s.paths))).filter((p) => isPathVisible(p, courseVisible, studyVisible));
@@ -248,7 +250,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
                           isRoomActive ? "bg-brand-tint" : "hover:bg-card"
                         }`}
                       >
-                        <span className={`text-[11px] font-bold uppercase tracking-[0.14em] ${isRoomActive ? "text-brand-ink" : "text-muted-foreground"}`}>{room.eyebrow}</span>
+                        <span className={`text-xs font-semibold ${isRoomActive ? "text-brand-ink" : "text-muted-foreground"}`}>{room.eyebrow}</span>
                         <span className={`font-serif text-base leading-tight ${hasActiveChild || isRoomActive ? "text-foreground font-medium" : "text-foreground"}`}>{room.title}</span>
                       </Link>
                       <button
