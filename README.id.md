@@ -1,5 +1,9 @@
 # Literary Language Lab
 
+## Versi 0.5.2: Ruang tampil di sidebar desktop
+
+Di desktop, sidebar kini menampilkan **Ruang I, II, III dan Koleksi saya langsung**, tidak lagi tersembunyi di bawah "Lainnya" yang tertutup. Tiap ruang bisa dibuka/ditutup beserta jumlah alatnya, isinya per seksi sama dengan `/menu` di HP (keduanya memakai satu helper, jadi angkanya selalu sama), pilihan buka/tutup diingat per perangkat, dan ruang yang memuat halaman aktif selalu terbuka. "Lainnya" hanya berisi isi Komunitas seperti di HP, dan Kotak alat tidak berubah. Saat sidebar diciutkan menjadi rel ikon: tiap ruang berupa ikon ber-tooltip yang membuka `/ruang/<slug>`.
+
 ## Versi 0.5.1: ketuk kata untuk melihat arti di HP
 
 Di pembaca, **satu ketukan pada kata kini membuka panel arti kata di HP dan desktop**. Sebelumnya arti hanya muncul bila ada seleksi teks saat mouseup/touchend, sehingga ketukan di HP tidak melakukan apa-apa. Ketukan dibedakan dari gulir dan tekan lama (gerak lebih dari 10 px atau sentuhan lebih dari 500 ms bukan ketukan), tautan, tombol, dan tooltip idiom/budaya tetap menjalankan aksinya sendiri, dan saat Tongkat Ajaib aktif ketukan tetap menganalisis kalimat. Frasa (2 sampai 5 kata) lewat seleksi teks: panel terbuka setelah seleksi stabil 400 ms, tidak lagi bergantung pada touchend (di Chrome Android tekan lama berakhir dengan touchcancel). Kata yang dicari disorot sampai panel ditutup. Di HP panel arti kata bisa dibesarkan ke layar penuh dan ditutup dengan geser ke bawah, 16 lensa dan tombol simpan tetap terjangkau, dan ada petunjuk sekali "Ketuk kata untuk melihat artinya".

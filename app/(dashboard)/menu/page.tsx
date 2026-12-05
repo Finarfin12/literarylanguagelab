@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { MENU_GROUPS, type MenuGroup } from "@/lib/menu-config";
-import { ROOMS, isPathVisible, resolveItem } from "@/lib/rooms";
+import { learningRoomNav, moreItems } from "@/lib/room-nav";
 import { useCourseVisible, useStudyVisible } from "@/components/CourseVisibility";
 import { User, Settings, LogOut, ChevronRight, ChevronDown, HelpCircle, MessageSquare, Sun, Moon, Search, Home, ShieldAlert, GraduationCap, BookOpen, Languages, BookMarked, Users, type LucideIcon } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
@@ -41,27 +41,26 @@ const ROOM_ICONS: Record<string, LucideIcon> = {
   komunitas: Users,
 };
 
-/** Ruang → grup menu HP (semua item, urutan ruang). Pencarian mencari di semua grup ini. */
+/** Ruang → grup menu HP (semua item, urutan ruang). Pencarian mencari di semua grup ini. Hitungan memakai helper yang sama dengan Sidebar desktop. */
 function roomGroups(courseVisible: boolean, studyVisible: boolean): MenuGroup[] {
   const menu = MENU_GROUPS.flatMap((g) => g.items);
-  return ROOMS.filter((room) => room.slug !== "komunitas").map((room) => ({
-    title: `${room.eyebrow === room.title ? "" : room.eyebrow + " · "}${room.title}`,
+  return learningRoomNav(menu, courseVisible, studyVisible).map((room) => ({
+    title: room.groupTitle,
     icon: ROOM_ICONS[room.slug] ?? Home,
     color: "text-foreground",
-    items: Array.from(new Set(room.sections.flatMap((s) => s.paths))).filter((p) => isPathVisible(p, courseVisible, studyVisible)).map((p) => resolveItem(p, menu)),
+    items: room.items,
   }));
 }
 
 /** Komunitas dipindah ke Menu → Lainnya (Q4): 6 akun, 0 aktif; ruang kosong membuat aplikasi terasa sepi bagi pemula. */
 function moreGroup(courseVisible: boolean, studyVisible: boolean): MenuGroup {
   const menu = MENU_GROUPS.flatMap((g) => g.items);
-  const room = ROOMS.find((r) => r.slug === "komunitas");
   return {
     title: "Lainnya",
     icon: Users,
     color: "text-muted-foreground",
     collapsedByDefault: true,
-    items: Array.from(new Set((room?.sections ?? []).flatMap((s) => s.paths))).filter((p) => isPathVisible(p, courseVisible, studyVisible)).map((p) => resolveItem(p, menu)),
+    items: moreItems(menu, courseVisible, studyVisible),
   };
 }
 

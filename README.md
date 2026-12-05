@@ -20,6 +20,10 @@
 
 ## About
 
+### Version 0.5.2: rooms visible in the desktop sidebar
+
+On desktop the sidebar now shows **Room I, II and III and "My collection" directly**, instead of hiding them under a closed "More" group. Each room opens and closes with its tool count, its sections list the same links as the phone `/menu` (both use one shared helper, so the numbers always match), the open/closed choice is remembered per device, and the room that holds the current page is always open. "More" now holds only the Community items, like on phones, and the Toolbox is unchanged. When the sidebar is collapsed it becomes an icon rail: each room is an icon with a tooltip that opens `/ruang/<slug>`.
+
 ### Version 0.5.1: tap a word to see its meaning on phones
 
 In the reader, **a single tap on a word now opens the word panel on phones and desktop**. Before, the meaning only appeared when text was selected on mouse-up/touch-end, so a tap did nothing on a phone. Taps are told apart from scrolling and long presses (movement over 10 px or a touch longer than 500 ms is not a tap), links, buttons and idiom/culture tooltips keep their own action, and with the Magic Wand on a tap still analyses the sentence. Phrases (2 to 5 words) work by selecting text: the panel opens once the selection has been stable for 400 ms, no longer depending on touch-end (on Chrome Android a long press ends with touch-cancel). The looked-up word is highlighted until the panel closes. On phones the word panel can be enlarged to full screen and closed by swiping down, the 16 lenses and the save button stay reachable, and a one-time hint says "Ketuk kata untuk melihat artinya".
