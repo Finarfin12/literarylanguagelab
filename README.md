@@ -20,6 +20,10 @@
 
 ## About
 
+### Version 0.5.1: tap a word to see its meaning on phones
+
+In the reader, **a single tap on a word now opens the word panel on phones and desktop**. Before, the meaning only appeared when text was selected on mouse-up/touch-end, so a tap did nothing on a phone. Taps are told apart from scrolling and long presses (movement over 10 px or a touch longer than 500 ms is not a tap), links, buttons and idiom/culture tooltips keep their own action, and with the Magic Wand on a tap still analyses the sentence. Phrases (2 to 5 words) work by selecting text: the panel opens once the selection has been stable for 400 ms, no longer depending on touch-end (on Chrome Android a long press ends with touch-cancel). The looked-up word is highlighted until the panel closes. On phones the word panel can be enlarged to full screen and closed by swiping down, the 16 lenses and the save button stay reachable, and a one-time hint says "Ketuk kata untuk melihat artinya".
+
 ### Version 0.5.0: admin MCP and AI providers without hard-coded models
 
 **Admin MCP.** Administrators can manage the app from an AI client (Claude Desktop, Claude Code, Codex) over MCP (Streamable HTTP, JSON-RPC 2.0) at `POST /api/mcp`. In **Admin > MCP** an admin creates a personal access token (shown once, stored only as a SHA-256 hash, 7 days to 1 year, revocable, with a last-used time) and copies ready-made client configuration. Tools cover content (lessons, units, grammar topics, texts, curated idioms, core words), AI (providers, models, model sync, feature routing, usage summary) and users/data. Safety rules: no tool can read or write an API key, no account deletion, deletes are drafts/archives except `delete_text` with `confirm: true`, every call is audited (last 100 shown in the page and written to `admin_mcp_audit`), requests are rate limited per token, and non-admin tokens get 403.

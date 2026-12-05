@@ -1,5 +1,9 @@
 # Literary Language Lab
 
+## Versi 0.5.1: ketuk kata untuk melihat arti di HP
+
+Di pembaca, **satu ketukan pada kata kini membuka panel arti kata di HP dan desktop**. Sebelumnya arti hanya muncul bila ada seleksi teks saat mouseup/touchend, sehingga ketukan di HP tidak melakukan apa-apa. Ketukan dibedakan dari gulir dan tekan lama (gerak lebih dari 10 px atau sentuhan lebih dari 500 ms bukan ketukan), tautan, tombol, dan tooltip idiom/budaya tetap menjalankan aksinya sendiri, dan saat Tongkat Ajaib aktif ketukan tetap menganalisis kalimat. Frasa (2 sampai 5 kata) lewat seleksi teks: panel terbuka setelah seleksi stabil 400 ms, tidak lagi bergantung pada touchend (di Chrome Android tekan lama berakhir dengan touchcancel). Kata yang dicari disorot sampai panel ditutup. Di HP panel arti kata bisa dibesarkan ke layar penuh dan ditutup dengan geser ke bawah, 16 lensa dan tombol simpan tetap terjangkau, dan ada petunjuk sekali "Ketuk kata untuk melihat artinya".
+
 ## Versi 0.5.0: MCP admin dan penyedia AI tanpa hardcode
 
 **MCP admin.** Admin bisa mengelola aplikasi lewat klien AI (Claude Desktop, Claude Code, Codex) melalui MCP (Streamable HTTP, JSON-RPC 2.0) di `POST /api/mcp`. Di **Admin > MCP** admin membuat token akses pribadi (tampil sekali, hanya hash SHA-256 yang disimpan, berlaku 7 hari sampai 1 tahun, bisa dicabut, ada waktu terakhir dipakai) dan menyalin konfigurasi klien yang siap pakai. Alat mencakup konten (pelajaran, unit, grammar, teks, idiom kurasi, kosakata inti), AI (provider, model, sinkron model, routing fitur, ringkasan pemakaian), dan pengguna/data. Aturan keamanan: tidak ada alat yang bisa membaca atau menulis API key, tidak ada hapus akun, hapus berarti draf/arsip kecuali `delete_text` dengan `confirm: true`, setiap panggilan diaudit (100 terakhir tampil di halaman dan tersimpan di `admin_mcp_audit`), ada batas laju per token, dan token non-admin ditolak 403.

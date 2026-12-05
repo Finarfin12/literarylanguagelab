@@ -17,6 +17,10 @@ import ToneAnalysis from "@/components/tone/ToneAnalysis";
 import { paginate, pageOfBlock, chapterMarks } from "@/lib/reader-pages";
 import { beginnerModeLevel } from "@/lib/cefr";
 import { Search } from "lucide-react";
+import { phraseFromSelection } from "@/lib/reader/word-at-point";
+import { isInteractiveTarget, isTap, SELECTION_DEBOUNCE_MS, type PointerSample } from "@/lib/reader/tap";
+import { wordAtClientPoint } from "@/lib/reader/dom-word";
+import { markTapWordHintSeen, tapWordHintSeen, TAP_WORD_HINT_MS, TAP_WORD_HINT_TEXT } from "@/lib/onboarding/tap-word-hint";
 
 export interface BookBlock {
   type: "heading" | "paragraph" | "verse";
@@ -36,6 +40,23 @@ interface TextDisplayProps {
   jumpTo?: { block: number; nonce: number } | null;
 }
 
+// Sorotan sementara kata yang dicari (T4) lewat CSS Highlight API (Chrome 105+, Safari 17.2+, Firefox 140+).
+// Tanpa API itu sorotan dilewati; arti kata tetap muncul (kami tidak menyunting DOM yang dikelola React).
+type HighlightRegistry = { set: (name: string, h: unknown) => void; delete: (name: string) => void };
+const LOOKUP_HIGHLIGHT = "lookup-word";
+function lookupHighlights(): HighlightRegistry | null {
+  const reg = (typeof CSS !== "undefined" ? (CSS as unknown as { highlights?: HighlightRegistry }).highlights : undefined) ?? null;
+  return reg;
+}
+function setLookupHighlight(range: Range) {
+  const reg = lookupHighlights();
+  const Ctor = (window as unknown as { Highlight?: new (...r: Range[]) => unknown }).Highlight;
+  if (reg && Ctor) reg.set(LOOKUP_HIGHLIGHT, new Ctor(range));
+}
+function clearLookupHighlight() {
+  lookupHighlights()?.delete(LOOKUP_HIGHLIGHT);
+}
+
 const POSITION_KEY = (textId: string) => `reader-pos:${textId}`;
 
 // Kalimat yang memuat kata terpilih, untuk disimpan sebagai konteks kosa kata (F-03)
@@ -52,6 +73,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
   const [activeSidebar, setActiveSidebar] = useState<"lookup" | null>(null);
   const closeLookup = useCallback(() => {
     setActiveSidebar(null);
+    clearLookupHighlight();
     window.getSelection()?.removeAllRanges();
   }, []);
   const [showCompanion, setShowCompanion] = useState(false);
@@ -345,40 +367,134 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
     return () => clearInterval(interval);
   }, [textId]);
 
+  // ---- Arti kata di HP dan desktop (docs/v6/19) ----
+  const [tapHint, setTapHint] = useState(false);
+  // Satu pintu untuk membuka panel: ketuk kata (T1), seleksi frasa (T3), semuanya lewat openLookup.
+  const lookupRef = useRef<{ word: string | null; open: boolean }>({ word: null, open: false });
   useEffect(() => {
-    const handleSelection = () => {
+    lookupRef.current = { word: selectedWord, open: activeSidebar === "lookup" };
+  }, [selectedWord, activeSidebar]);
+
+  const openLookup = useCallback((word: string, block: Element | null, fallbackContext: string) => {
+    // Cegah panel ganda: kata yang sama yang sudah terbuka (ketuk lalu seleksi, atau klik ganda) tidak diproses ulang.
+    if (lookupRef.current.open && lookupRef.current.word?.toLowerCase() === word.toLowerCase()) return;
+    const idx = block ? parseInt(block.getAttribute("data-block-idx") || "-1") : -1;
+    setSelectedWord(word);
+    setContextSentence(sentenceAround(block?.textContent || fallbackContext, word));
+    setPositionOffset(idx >= 0 ? idx : null);
+    setActiveSidebar("lookup");
+    setTapHint(false);
+  }, []);
+
+  // T3: seleksi frasa/kata lewat selectionchange + debounce 400 ms. Tidak bergantung pada touchend: di Chrome Android tekan lama
+  // memicu menu konteks sehingga sentuhan berakhir dengan touchcancel, dan menggeser pegangan seleksi tidak memicu event sentuh.
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const evaluate = () => {
       const selection = window.getSelection();
       if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return;
-
-      const text = selection.toString().trim();
-      if (!text || text.includes("\n") || text.split(" ").length > 5) return; // Only allow words or short phrases
-
-      // Konteks: kalimat yang memuat kata, diambil dari teks blok (bukan hanya node terdekat)
-      const anchorNode = selection.anchorNode;
-      const blockEl = anchorNode?.parentElement?.closest("[data-block-idx]");
-      const sentence = sentenceAround(blockEl?.textContent || anchorNode?.parentElement?.textContent || text, text);
-
-      let offset = null;
-      let el = anchorNode?.parentElement;
-      while (el && el !== document.body) {
-        if (el.hasAttribute('data-block-idx')) {
-          offset = parseInt(el.getAttribute('data-block-idx') || "-1");
-          break;
-        }
-        el = el.parentElement;
-      }
-
-      setSelectedWord(text);
-      setContextSentence(sentence);
-      setPositionOffset(offset);
-      setActiveSidebar("lookup");
+      const anchorEl = selection.anchorNode instanceof Element ? selection.anchorNode : selection.anchorNode?.parentElement;
+      const active = document.activeElement;
+      if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || (active as HTMLElement).isContentEditable)) return;
+      if (!anchorEl || anchorEl.closest("input,textarea,[contenteditable='true']")) return;
+      if (!rootRef.current?.contains(anchorEl)) return;
+      const phrase = phraseFromSelection(selection.toString());
+      if (!phrase) return;
+      const block = anchorEl.closest("[data-block-idx]");
+      openLookup(phrase, block, anchorEl.textContent || phrase);
     };
-
-    document.addEventListener("mouseup", handleSelection);
-    document.addEventListener("touchend", handleSelection);
+    const onChange = () => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(evaluate, SELECTION_DEBOUNCE_MS);
+    };
+    document.addEventListener("selectionchange", onChange);
     return () => {
-      document.removeEventListener("mouseup", handleSelection);
-      document.removeEventListener("touchend", handleSelection);
+      document.removeEventListener("selectionchange", onChange);
+      if (timer) clearTimeout(timer);
+    };
+  }, [openLookup]);
+
+  // T1/T2/T5: ketuk sekali pada kata. Gerak > 10 px atau > 500 ms (gulir, tekan lama) bukan ketukan; elemen interaktif diabaikan;
+  // Tongkat Ajaib aktif = ketukan untuk analisis kalimat (perilaku lama). Seleksi yang sedang ada ditangani jalur T3.
+  const downRef = useRef<PointerSample | null>(null);
+  const handleReadPointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    downRef.current = e.isPrimary && (e.pointerType !== "mouse" || e.button === 0) ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
+  }, []);
+  // Mouse: klik pertama menunggu 250 ms supaya klik ganda (memilih kata) tidak membuka panel lebih dulu dan menggeser teks
+  // (panel samping di desktop mengubah lebar kolom) sebelum klik kedua. Layar sentuh langsung, tanpa jeda.
+  const mouseTapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lookupAtPoint = useCallback(
+    (x: number, y: number) => {
+      const selection = window.getSelection();
+      if (selection && !selection.isCollapsed && selection.toString().trim()) return;
+      const root = scrollRef.current;
+      if (!root) return;
+      const hit = wordAtClientPoint(document, root, x, y);
+      if (!hit) return;
+      setLookupHighlight(hit.range);
+      openLookup(hit.word, hit.block, hit.word);
+    },
+    [openLookup]
+  );
+  const handleReadPointerUp = useCallback(
+    (e: React.PointerEvent<HTMLDivElement>) => {
+      const down = downRef.current;
+      downRef.current = null;
+      if (mouseTapTimer.current) {
+        clearTimeout(mouseTapTimer.current);
+        mouseTapTimer.current = null;
+      }
+      if (isInspectMode) return;
+      if (e.pointerType === "mouse" && e.detail >= 2) return; // klik ganda: seleksi kata ditangani jalur T3
+      if (!isTap(down, { x: e.clientX, y: e.clientY, t: performance.now() })) return;
+      if (isInteractiveTarget(e.target as Element)) return;
+      const { clientX: x, clientY: y } = e;
+      if (e.pointerType === "mouse") {
+        mouseTapTimer.current = setTimeout(() => {
+          mouseTapTimer.current = null;
+          lookupAtPoint(x, y);
+        }, 250);
+      } else {
+        lookupAtPoint(x, y);
+      }
+    },
+    [isInspectMode, lookupAtPoint]
+  );
+  useEffect(
+    () => () => {
+      if (mouseTapTimer.current) clearTimeout(mouseTapTimer.current);
+    },
+    []
+  );
+  const handleReadPointerCancel = useCallback(() => {
+    downRef.current = null;
+  }, []);
+
+  // Sorotan hilang saat panel ditutup
+  useEffect(() => {
+    if (activeSidebar === null) clearLookupHighlight();
+  }, [activeSidebar]);
+  useEffect(() => () => clearLookupHighlight(), []);
+
+  // T6: petunjuk sekali per perangkat (state diubah lewat timer, bukan sinkron di effect)
+  useEffect(() => {
+    let hide: ReturnType<typeof setTimeout> | null = null;
+    let show: ReturnType<typeof setTimeout> | null = null;
+    try {
+      if (!tapWordHintSeen(window.localStorage)) {
+        show = setTimeout(() => {
+          markTapWordHintSeen(window.localStorage);
+          setTapHint(true);
+          hide = setTimeout(() => setTapHint(false), TAP_WORD_HINT_MS);
+        }, 0);
+      }
+    } catch {
+      /* penyimpanan terblokir */
+    }
+    return () => {
+      if (show) clearTimeout(show);
+      if (hide) clearTimeout(hide);
     };
   }, []);
 
@@ -772,7 +888,13 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
   };
 
   return (
-    <div className={`flex h-full relative overflow-hidden ${themeClass}`}>
+    <div ref={rootRef} className={`flex h-full relative overflow-hidden ${themeClass}`}>
+      <style dangerouslySetInnerHTML={{ __html: "::highlight(lookup-word){background-color:rgba(242,140,40,.38);color:inherit;}" }} />
+      {tapHint && activeSidebar === null && (
+        <div role="status" className="pointer-events-none absolute inset-x-0 bottom-24 lg:bottom-8 z-40 flex justify-center px-4">
+          <p className="rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium shadow-lg">{TAP_WORD_HINT_TEXT}</p>
+        </div>
+      )}
       {readPrefs.highlight_color && (
         <style dangerouslySetInnerHTML={{__html: `
           .prose-literature ::selection {
@@ -787,6 +909,9 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
         className={`flex-1 overflow-y-auto overscroll-contain relative ${activeSidebar ? 'lg:pr-[400px]' : ''}`}
         onMouseUp={() => onTextSelect?.()}
         onTouchEnd={() => onTextSelect?.()}
+        onPointerDown={handleReadPointerDown}
+        onPointerUp={handleReadPointerUp}
+        onPointerCancel={handleReadPointerCancel}
       >
         {/* Header baca: latar solid (tanpa blur) agar ringan saat menggulir di HP */}
         <div className="sticky top-0 bg-background z-30 px-3 md:px-4 py-2 border-b border-border flex justify-between items-center gap-2">
