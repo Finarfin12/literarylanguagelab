@@ -21,6 +21,8 @@ const KEYWORDS: Record<string, string> = {
   "/gutenberg": "buku novel baca gratis gutenberg perpustakaan",
   "/library": "teks bacaan koleksi tambah teks ocr",
   "/latihan-membaca": "skimming scanning membaca cepat ide pokok timer",
+  "/belajar": "peta belajar jalur modul lanjutkan level a0 a1 a2 kursus langkah berikutnya",
+  "/kata": "kata kosakata hub kamus review idiom tersimpan",
   "/modul": "pelajaran mata pelajaran kuis belajar mandiri",
   "/kursus": "kursus dasar pemula nol unit a0 a1 a2",
   "/translation-workspace": "proyek terjemahan segmen ringkasan statistik saran penyuntingan bahasa indonesia",

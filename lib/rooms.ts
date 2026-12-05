@@ -188,6 +188,8 @@ export const EXTRA_ITEMS: Record<string, { name: string; description: string }> 
   "/frasa-harian": { name: "Frasa harian", description: "Kalimat siap pakai per situasi, dengan audio, arti natural, dan arti kata per kata." },
   [STUDY_PATH]: { name: "Modul Belajar", description: "Pelajaran lengkap per mata pelajaran: penjelasan, contoh, latihan, rangkuman, dan tugas. Pendamping belajar mandiri, bukan program resmi lembaga mana pun." },
   [COURSE_PATH]: { name: "Kursus Dasar", description: "Unit bertema A0–A2 dengan langkah berurutan; unit berikutnya disarankan, tidak dikunci." },
+  "/belajar": { name: "Peta Belajar", description: "Satu jalur belajar: modul bernomor dari A0, posisimu, persen menuju level berikutnya, dan tombol Lanjutkan." },
+  "/kata": { name: "Kata", description: "Hub kosakata: kata tersimpan, review yang jatuh tempo, kosakata inti, idiom, dan kamus." },
   "/dashboard": { name: "Rak bacaan", description: "Lanjutkan membaca dari terakhir kamu berhenti." },
   "/library/add": { name: "Tambah Teks", description: "Tulis teks sendiri atau buat teks bacaan dengan AI." },
   "/lingowise": { name: "LingoWise AI", description: "Asisten AI untuk bertanya soal bahasa dan sastra." },

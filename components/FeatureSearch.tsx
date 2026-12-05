@@ -15,7 +15,7 @@ export function openFeatureSearch() {
   window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));
 }
 
-const SUGGESTED_PATHS = ["/gutenberg", "/tools/a-z-dictionary", "/review", "/kursus", "/modul", "/translation-workspace", "/latihan-membaca", "/help"];
+const SUGGESTED_PATHS = ["/belajar", "/kata", "/gutenberg", "/tools/a-z-dictionary", "/review", "/kursus", "/modul", "/translation-workspace", "/latihan-membaca", "/help"];
 
 function isTypingTarget(t: EventTarget | null) {
   const el = t as HTMLElement | null;
