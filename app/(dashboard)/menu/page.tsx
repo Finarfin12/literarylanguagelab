@@ -18,12 +18,13 @@ const CORE_GROUP: MenuGroup = {
   color: "text-brand-ink",
   items: [
     { name: "Beranda", path: "/dashboard", description: "Langkah berikutnya dan ringkasan belajarmu." },
-    { name: "Baca Buku", path: "/gutenberg", description: "Ribuan karya sastra domain publik dari Project Gutenberg." },
-    { name: "Kamus A-Z", path: "/tools/a-z-dictionary", description: "Cari arti dan contoh kata dengan cepat." },
-    { name: "Text Library", path: "/library", description: "Koleksi teks bacaan dengan filter level." },
-    { name: "Ruang belajar", path: "/ruang", description: "Tiga ruang belajar, Koleksi saya, dan Komunitas." },
-    { name: "Semua Alat", path: "/tools", description: "Daftar lengkap alat bantu belajar." },
-    { name: "LingoWise AI", path: "/lingowise", description: "Asisten AI untuk bertanya soal bahasa dan sastra." },
+    { name: "Peta Belajar", path: "/belajar", description: "Satu jalur belajar: modul bernomor, posisimu, dan langkah berikutnya." },
+    { name: "Baca", path: "/library", description: "Teks berjenjang dan buku klasik, dengan arti kata saat membaca." },
+    { name: "Kata", path: "/kata", description: "Kata tersimpan, review, kosakata inti, idiom, dan kamus." },
+    { name: "Terjemahkan", path: "/ruang/terjemah", description: "Latihan menerjemahkan, memori terjemahan, dan glosarium." },
+    { name: "Kotak alat", path: "/tools", description: "Daftar lengkap alat bantu belajar." },
+    { name: "Tanya Kala", path: "/lingowise", description: "Tanya soal bahasa dan sastra." },
+    { name: "Ruang belajar", path: "/ruang", description: "Tiga ruang belajar dan Koleksi saya." },
     { name: "Pesan", path: "/messages", description: "Kotak masuk pesan dari pengguna lain." },
     { name: "Profil", path: "/profile", description: "Profil dan progres belajarmu." },
   ],
@@ -40,12 +41,25 @@ const ROOM_ICONS: Record<string, LucideIcon> = {
 /** Ruang → grup menu HP (semua item, urutan ruang). Pencarian mencari di semua grup ini. */
 function roomGroups(courseVisible: boolean, studyVisible: boolean): MenuGroup[] {
   const menu = MENU_GROUPS.flatMap((g) => g.items);
-  return ROOMS.map((room) => ({
+  return ROOMS.filter((room) => room.slug !== "komunitas").map((room) => ({
     title: `${room.eyebrow === room.title ? "" : room.eyebrow + " · "}${room.title}`,
     icon: ROOM_ICONS[room.slug] ?? Home,
     color: "text-foreground",
     items: Array.from(new Set(room.sections.flatMap((s) => s.paths))).filter((p) => isPathVisible(p, courseVisible, studyVisible)).map((p) => resolveItem(p, menu)),
   }));
+}
+
+/** Komunitas dipindah ke Menu → Lainnya (Q4): 6 akun, 0 aktif; ruang kosong membuat aplikasi terasa sepi bagi pemula. */
+function moreGroup(courseVisible: boolean, studyVisible: boolean): MenuGroup {
+  const menu = MENU_GROUPS.flatMap((g) => g.items);
+  const room = ROOMS.find((r) => r.slug === "komunitas");
+  return {
+    title: "Lainnya",
+    icon: Users,
+    color: "text-muted-foreground",
+    collapsedByDefault: true,
+    items: Array.from(new Set((room?.sections ?? []).flatMap((s) => s.paths))).filter((p) => isPathVisible(p, courseVisible, studyVisible)).map((p) => resolveItem(p, menu)),
+  };
 }
 
 const ADMIN_GROUP: MenuGroup = {
@@ -99,7 +113,7 @@ export default function MobileMenuPage() {
 
   const searching = query.trim().length > 0;
   const q = query.trim().toLowerCase();
-  const groups = [CORE_GROUP, ...roomGroups(courseVisible, studyVisible), ...(isAdmin ? [ADMIN_GROUP] : [])]
+  const groups = [CORE_GROUP, ...roomGroups(courseVisible, studyVisible), ...(isAdmin ? [ADMIN_GROUP] : []), moreGroup(courseVisible, studyVisible)]
     .map((g) => ({
       ...g,
       items: searching

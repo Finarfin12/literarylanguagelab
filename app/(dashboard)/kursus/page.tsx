@@ -20,14 +20,13 @@ export default async function KursusPage() {
   if (!access.visible) {
     return (
       <AnimatedPage className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 pb-24 lg:pb-12">
-        <Eyebrow>Ruang I</Eyebrow>
-        <h1 className="font-serif text-[28px] md:text-4xl font-medium leading-[1.15] text-foreground mt-1">Kursus Dasar</h1>
+        <h1 className="font-serif text-[28px] md:text-4xl font-medium leading-[1.15] text-foreground">Kursus Dasar</h1>
         <Card className="mt-6">
           <EmptyState
             icon={<GraduationCap className="w-8 h-8" aria-hidden="true" />}
             title="Segera hadir"
             description="Kursus Dasar sedang disiapkan. Sementara itu, mulai dari Grammar Dasar, Kosakata Inti, dan bacaan berjenjang di Ruang I."
-            action={<ButtonLink href="/ruang/belajar-dasar" variant="secondary">Buka Ruang I</ButtonLink>}
+            action={<ButtonLink href="/ruang/belajar-dasar?semua=1" variant="secondary">Buka Ruang I</ButtonLink>}
           />
         </Card>
       </AnimatedPage>
@@ -48,7 +47,6 @@ export default async function KursusPage() {
     <AnimatedPage className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 pb-24 lg:pb-12">
       <header className="mb-8">
         <div className="flex items-center gap-2 flex-wrap">
-          <Eyebrow>Ruang I</Eyebrow>
           {previewOnly && <Badge tone="muted">Pratinjau admin</Badge>}
         </div>
         <h1 className="font-serif text-[28px] md:text-4xl font-medium leading-[1.15] text-foreground mt-1">Kursus Dasar</h1>

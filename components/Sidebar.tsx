@@ -5,23 +5,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { createClient } from "@/utils/supabase/client";
-import { 
-  ChevronDown, ChevronRight, LogOut, 
-  Sun, Moon, Sparkles, User, Settings, Library, BookOpen, BookA,
-  Menu, PanelLeftClose, LayoutDashboard, ShieldAlert, BrainCircuit, MessageSquareText, Search
+import {
+  ChevronDown, ChevronRight, LogOut,
+  Sun, Moon, Wrench, Settings, BookOpen, BookMarked, Languages, Map, Users,
+  Menu, PanelLeftClose, LayoutDashboard, ShieldAlert, BrainCircuit, MessageSquareText, Search,
+  type LucideIcon,
 } from "lucide-react";
 import { MENU_GROUPS } from "@/lib/menu-config";
+import { PRIMARY_DESTINATIONS, activeNavKey, type NavIcon } from "@/lib/primary-nav";
 import { ROOMS, isPathVisible, resolveItem } from "@/lib/rooms";
 import { useCourseVisible, useStudyVisible } from "@/components/CourseVisibility";
 import WotdCard from "@/components/wotd/WotdCard";
 import { openFeatureSearch } from "@/components/FeatureSearch";
 
-// Pintasan utama (PINNED_PATHS di lib/menu-config.ts): Text Library, Baca Buku, Kamus A-Z
-const PINNED_LINKS = [
-  { href: "/gutenberg", label: "Baca Buku", icon: BookOpen },
-  { href: "/tools/a-z-dictionary", label: "Kamus A-Z", icon: BookA },
-  { href: "/library", label: "Text Library", icon: Library },
-];
+const NAV_ICONS: Record<NavIcon, LucideIcon> = {
+  home: LayoutDashboard,
+  map: Map,
+  "book-open": BookOpen,
+  "book-marked": BookMarked,
+  menu: Menu,
+};
 
 interface SidebarProps {
   userEmail?: string;
@@ -75,6 +78,11 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
     if (isMobile) setIsSidebarOpen(false);
   }, [pathname, isMobile]);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const activeKey = activeNavKey(pathname);
+  // "Lainnya" terbuka sendiri bila halaman sekarang ada di dalamnya (ruang atau Komunitas)
+  const inMore = pathname.startsWith("/ruang/") && !pathname.startsWith("/ruang/terjemah");
+  const [moreOpen, setMoreOpen] = useState<boolean | null>(null);
+  const moreOpenEffective = moreOpen ?? inMore;
 
   const menu = MENU_GROUPS.flatMap((g) => g.items);
   const toggleGroup = (slug: string, currentlyOpen: boolean) => {
@@ -128,121 +136,52 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
       <div className="flex-1 overflow-y-auto px-4 custom-scrollbar">
         <div className="space-y-2 pb-8">
 
-          {/* Pencarian fitur (Ctrl+K) */}
-          <button
-            type="button"
-            onClick={openFeatureSearch}
-            className="w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control border border-border bg-card text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <Search className="w-5 h-5" aria-hidden="true" />
-            <span className="font-semibold flex-1 text-left">Cari fitur</span>
-            <kbd className="text-[11px] border border-border rounded px-1.5 py-0.5">Ctrl K</kbd>
-          </button>
+          {/* Pencarian fitur (Ctrl+K). Di Peta Belajar hanya "Cari di materi" yang tampil (S10); Ctrl+K tetap bekerja. */}
+          {pathname !== "/belajar" && (
+            <button
+              type="button"
+              onClick={openFeatureSearch}
+              className="w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control border border-border bg-card text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Search className="w-5 h-5" aria-hidden="true" />
+              <span className="font-semibold flex-1 text-left">Cari fitur</span>
+              <kbd className="text-[11px] border border-border rounded px-1.5 py-0.5">Ctrl K</kbd>
+            </button>
+          )}
 
-          {/* Beranda */}
-          <Link
-            href="/dashboard"
-            aria-current={pathname === "/dashboard" ? "page" : undefined}
-            className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control transition-colors ${
-              pathname === "/dashboard" ? "bg-brand-tint text-brand-ink" : "text-foreground hover:bg-card"
-            }`}
-          >
-            <LayoutDashboard className="w-5 h-5" aria-hidden="true" />
-            <span className="font-semibold">Beranda</span>
-          </Link>
-
-          {/* Fitur utama yang paling sering dipakai: selalu di atas, tepat di bawah Beranda */}
-          {PINNED_LINKS.map(({ href, label, icon: Icon }) => {
-            const active = pathname === href || pathname.startsWith(href + "/");
+          {/* Empat tujuan utama v6 (lib/primary-nav.ts): Beranda · Belajar · Baca · Kata */}
+          {PRIMARY_DESTINATIONS.map((item) => {
+            const Icon = NAV_ICONS[item.icon];
+            const active = item.key === activeKey;
             return (
               <Link
-                key={href}
-                href={href}
+                key={item.key}
+                href={item.href}
+                data-tour={item.tour}
                 aria-current={active ? "page" : undefined}
                 className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control transition-colors ${
                   active ? "bg-brand-tint text-brand-ink" : "text-foreground hover:bg-card"
                 }`}
               >
                 <Icon className="w-5 h-5" aria-hidden="true" />
-                <span className="font-semibold">{label}</span>
+                <span className="font-semibold">{item.key === "belajar" ? "Belajar (Peta)" : item.label}</span>
               </Link>
             );
           })}
 
-          <p className="px-4 pt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Ruang belajar</p>
+          <p className="px-4 pt-4 text-xs font-semibold text-muted-foreground">Alat</p>
 
-          {ROOMS.map((room) => {
-            const paths = Array.from(new Set(room.sections.flatMap((s) => s.paths))).filter((p) => isPathVisible(p, courseVisible, studyVisible));
-            const isRoomActive = pathname === `/ruang/${room.slug}`;
-            const hasActiveChild = paths.some((p) => pathname === p);
-            const isOpen = openGroups[room.slug] ?? (isRoomActive || hasActiveChild);
-            return (
-              <div key={room.slug}>
-                <div className="flex items-stretch">
-                  <Link
-                    href={`/ruang/${room.slug}`}
-                    aria-current={isRoomActive ? "page" : undefined}
-                    className={`flex-1 min-w-0 flex flex-col justify-center px-4 min-h-[48px] rounded-control transition-colors ${
-                      isRoomActive ? "bg-brand-tint" : "hover:bg-card"
-                    }`}
-                  >
-                    <span className={`text-[11px] font-bold uppercase tracking-[0.14em] ${isRoomActive ? "text-brand-ink" : "text-muted-foreground"}`}>{room.eyebrow}</span>
-                    <span className={`font-serif text-base leading-tight ${hasActiveChild || isRoomActive ? "text-foreground font-medium" : "text-foreground"}`}>{room.title}</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => toggleGroup(room.slug, isOpen)}
-                    aria-expanded={isOpen}
-                    aria-label={`${isOpen ? "Ciutkan" : "Buka"} daftar alat ${room.title}`}
-                    className="w-11 shrink-0 flex items-center justify-center text-muted-foreground hover:text-foreground"
-                  >
-                    {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                  </button>
-                </div>
-
-                {isOpen && (
-                  <div className="ml-4 pl-3 border-l border-border space-y-0.5 mb-2">
-                    {paths.map((p) => {
-                      const item = resolveItem(p, menu);
-                      const isActive = pathname === item.path;
-                      return (
-                        <Link
-                          key={p}
-                          href={item.path}
-                          aria-current={isActive ? "page" : undefined}
-                          className={`block text-sm py-2 px-3 rounded-control transition-colors ${
-                            isActive ? "bg-brand-tint text-brand-ink font-semibold" : "text-muted-foreground hover:bg-card hover:text-foreground"
-                          }`}
-                        >
-                          {item.name}
-                          {item.description && <span className="block text-xs font-normal text-muted-foreground leading-snug">{item.description}</span>}
-                        </Link>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-
-          <p className="px-4 pt-4 text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">Pintasan</p>
-
-          {/* Pintu masuk LingoWise AI (juga ada di Ruang II) */}
           <Link
-            href="/lingowise"
-            aria-current={pathname.startsWith("/lingowise") ? "page" : undefined}
-            className={`w-full flex items-center gap-3 px-4 py-2.5 min-h-[48px] rounded-control transition-colors ${
-              pathname.startsWith("/lingowise") ? "bg-brand-tint" : "hover:bg-card"
+            href="/ruang/terjemah"
+            aria-current={pathname.startsWith("/ruang/terjemah") ? "page" : undefined}
+            className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control transition-colors ${
+              pathname.startsWith("/ruang/terjemah") ? "bg-brand-tint text-brand-ink" : "text-foreground hover:bg-card"
             }`}
           >
-            <MessageSquareText className="w-5 h-5 text-brand-ink" aria-hidden="true" />
-            <span className="flex flex-col">
-              <span className="font-semibold text-foreground">LingoWise AI</span>
-              <span className="text-xs font-normal text-muted-foreground leading-snug">Tanya AI soal bahasa dan sastra.</span>
-            </span>
+            <Languages className="w-5 h-5" aria-hidden="true" />
+            <span className="font-semibold">Terjemahkan</span>
           </Link>
 
-          {/* Semua alat (Toolkits Hub) */}
           <Link
             href="/tools"
             aria-current={pathname === "/tools" ? "page" : undefined}
@@ -250,9 +189,107 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
               pathname === "/tools" ? "bg-brand-tint text-brand-ink" : "text-foreground hover:bg-card"
             }`}
           >
-            <Sparkles className="w-5 h-5" aria-hidden="true" />
-            <span className="font-semibold">Semua alat</span>
+            <Wrench className="w-5 h-5" aria-hidden="true" />
+            <span className="font-semibold">Kotak alat</span>
           </Link>
+
+          {/* Pintu masuk asisten AI (rute /lingowise), dinamai Tanya Kala */}
+          <Link
+            href="/lingowise"
+            data-tour="tanya-kala"
+            aria-current={pathname.startsWith("/lingowise") ? "page" : undefined}
+            className={`w-full flex items-center gap-3 px-4 py-2.5 min-h-[48px] rounded-control transition-colors ${
+              pathname.startsWith("/lingowise") ? "bg-brand-tint" : "hover:bg-card"
+            }`}
+          >
+            <MessageSquareText className="w-5 h-5 text-brand-ink" aria-hidden="true" />
+            <span className="flex flex-col">
+              <span className="font-semibold text-foreground">Tanya Kala</span>
+              <span className="text-xs font-normal text-muted-foreground leading-snug">Tanya soal bahasa dan sastra.</span>
+            </span>
+          </Link>
+
+          {/* Lainnya: Komunitas dan semua ruang belajar lama (disembunyikan, tidak dihapus) */}
+          <button
+            type="button"
+            onClick={() => setMoreOpen(!moreOpenEffective)}
+            aria-expanded={moreOpenEffective}
+            className="w-full flex items-center gap-3 px-4 pt-4 min-h-[48px] text-left"
+          >
+            <span className="flex-1 text-xs font-semibold text-muted-foreground">Lainnya</span>
+            {moreOpenEffective ? <ChevronDown className="w-4 h-4 text-muted-foreground" aria-hidden="true" /> : <ChevronRight className="w-4 h-4 text-muted-foreground" aria-hidden="true" />}
+          </button>
+
+          {moreOpenEffective && (
+            <div className="space-y-2">
+              <Link
+                href="/ruang/komunitas"
+                aria-current={pathname.startsWith("/ruang/komunitas") ? "page" : undefined}
+                className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control transition-colors ${
+                  pathname.startsWith("/ruang/komunitas") ? "bg-brand-tint text-brand-ink" : "text-foreground hover:bg-card"
+                }`}
+              >
+                <Users className="w-5 h-5" aria-hidden="true" />
+                <span className="font-semibold">Komunitas</span>
+              </Link>
+
+              <p className="px-4 pt-2 text-xs font-semibold text-muted-foreground">Ruang belajar</p>
+
+              {ROOMS.filter((r) => r.slug !== "komunitas").map((room) => {
+                const paths = Array.from(new Set(room.sections.flatMap((s) => s.paths))).filter((p) => isPathVisible(p, courseVisible, studyVisible));
+                const isRoomActive = pathname === `/ruang/${room.slug}`;
+                const hasActiveChild = paths.some((p) => pathname === p);
+                const isOpen = openGroups[room.slug] ?? (isRoomActive || hasActiveChild);
+                return (
+                  <div key={room.slug}>
+                    <div className="flex items-stretch">
+                      <Link
+                        href={`/ruang/${room.slug}`}
+                        aria-current={isRoomActive ? "page" : undefined}
+                        className={`flex-1 min-w-0 flex flex-col justify-center px-4 min-h-[48px] rounded-control transition-colors ${
+                          isRoomActive ? "bg-brand-tint" : "hover:bg-card"
+                        }`}
+                      >
+                        <span className={`text-xs font-semibold ${isRoomActive ? "text-brand-ink" : "text-muted-foreground"}`}>{room.eyebrow}</span>
+                        <span className={`font-serif text-base leading-tight ${hasActiveChild || isRoomActive ? "text-foreground font-medium" : "text-foreground"}`}>{room.title}</span>
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => toggleGroup(room.slug, isOpen)}
+                        aria-expanded={isOpen}
+                        aria-label={`${isOpen ? "Ciutkan" : "Buka"} daftar alat ${room.title}`}
+                        className="w-11 shrink-0 flex items-center justify-center text-muted-foreground hover:text-foreground"
+                      >
+                        {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                      </button>
+                    </div>
+
+                    {isOpen && (
+                      <div className="ml-4 pl-3 border-l border-border space-y-0.5 mb-2">
+                        {paths.map((p) => {
+                          const item = resolveItem(p, menu);
+                          const isActive = pathname === item.path;
+                          return (
+                            <Link
+                              key={p}
+                              href={item.path}
+                              aria-current={isActive ? "page" : undefined}
+                              className={`block text-sm py-2 px-3 rounded-control transition-colors ${
+                                isActive ? "bg-brand-tint text-brand-ink font-semibold" : "text-muted-foreground hover:bg-card hover:text-foreground"
+                              }`}
+                            >
+                              {item.name}
+                              {item.description && <span className="block text-xs font-normal text-muted-foreground leading-snug">{item.description}</span>}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
           {isAdmin && (
             <Link

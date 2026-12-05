@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { checkIpRateLimit } from "@/lib/rate-limit";
 
-// Opsi ketiga pencarian Buku Klasik ("Gutenberg (server)"): proxy Gutendex dengan rate limit per IP dan cache di server.
+// @deprecated (v6 A6): tab "Gutenberg (server)" diganti Internet Archive (/api/ia/search); route ini tetap ada tetapi tidak dipakai UI.
+// Dulu: opsi ketiga pencarian Buku Klasik ("Gutenberg (server)"): proxy Gutendex dengan rate limit per IP dan cache di server.
 // OpenLibrary & Gutendex di halaman pencarian tetap memanggil sumbernya langsung (tidak lewat route ini).
 
 const CACHE_TTL_MS = 5 * 60 * 1000;

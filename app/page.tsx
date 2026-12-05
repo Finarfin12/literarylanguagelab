@@ -139,7 +139,7 @@ export default async function Home() {
                 <div className="w-14 h-14 bg-brand-tint rounded-card flex items-center justify-center mb-6 border border-brand/30">
                   <BrainCircuit className="w-7 h-7 text-brand-ink" />
                 </div>
-                <h3 className="text-2xl font-medium font-serif mb-2">LingoWise AI</h3>
+                <h3 className="text-2xl font-medium font-serif mb-2">Tanya Kala</h3>
                 <p className="text-muted-foreground">
                   Asisten AI cerdas untuk membedah gaya bahasa, kiasan, dan tata bahasa paling rumit.
                 </p>

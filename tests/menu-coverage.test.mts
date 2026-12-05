@@ -36,7 +36,8 @@ function staticRoutes(dir: string, base = ""): string[] {
 const routes = staticRoutes("app/(dashboard)");
 
 // Rute yang terjangkau dari kerangka global (Sidebar, Menu, TopActions), bukan dari ruang
-const CHROME = new Set(["/menu", "/ruang", "/tools", "/settings", "/help", "/onboarding", "/profile", "/messages"]);
+// v6: /belajar (Peta Belajar) dan /kata (hub Kata) adalah tujuan utama di bilah bawah dan Sidebar.
+const CHROME = new Set(["/menu", "/ruang", "/tools", "/settings", "/help", "/onboarding", "/profile", "/messages", "/belajar", "/kata"]);
 // Sub-halaman yang dibuka dari halaman induknya (tombol di dalam halaman)
 const SUBPAGES = new Set(["/forum/create", "/vocabulary/review"]);
 

@@ -19,7 +19,7 @@ function FaqAnswer({ text }: { text: string }) {
     "/review": { label: "Spaced Repetition", href: "/review" },
     "/gutenberg": { label: "Public Domain Books", href: "/gutenberg" },
     "/translation-workshop": { label: "Translation Workshop", href: "/translation-workshop" },
-    "/lingowise": { label: "LingoWise AI", href: "/lingowise" },
+    "/lingowise": { label: "Tanya Kala", href: "/lingowise" },
     "/tools/alter-ego": { label: "Alter Ego Chat", href: "/tools/alter-ego" },
     "/clubs": { label: "Reading Clubs", href: "/clubs" },
     "/library/add/ocr": { label: "OCR Lens", href: "/library/add/ocr" },
@@ -55,7 +55,7 @@ const FAQ_ITEMS = [
   { q: "Apa saja peran (Role) yang ada di komunitas?", a: "Terdapat 4 tingkatan peran: User/Scholar (pembaca biasa), Curator (berhak memverifikasi teks dan terjemahan), Moderator/Archivist (menjaga ketertiban forum), dan Admin/Librarian (memiliki kendali penuh termasuk User Management)." },
   { q: "Apa perbedaan antara OpenLibrary dan Gutendex?", a: "Keduanya mengambil data dari Project Gutenberg. OpenLibrary (pilihan utama) berjalan jauh lebih cepat dan menampilkan Cover buku berkualitas tinggi. Gutendex berfokus eksklusif pada 70.000 koleksi Gutenberg klasik dan lebih lengkap." },
   { q: "Bagaimana alur kerja di Translation Workshop?", a: "Di halaman Translation Workshop, Anda akan melihat layar terbelah: teks asli berbahasa Inggris di sebelah kiri, dan ruang mengetik terjemahan Anda di sebelah kanan. Setelah menerjemahkan, mintalah AI mengevaluasi hasilnya melalui mode General Feedback, Equivalence Checker, Register Matcher, atau Back-Translation." },
-  { q: "Apa saja kemampuan 8 mode LingoWise AI?", a: "LingoWise memiliki 8 fungsi bedah sastra: Dialect Diver (menganalisis dialek), Tone & Grammar (struktur tata bahasa & level CEFR), Vibe Translator (terjemahan bernuansa), Mood Transformer (menggubah suasana hati), Diction Lab (membedah pilihan kata), Era Translator (adaptasi bahasa lintas zaman), Sentence Architect (struktur kalimat), dan Rhetorical Spotter (gaya bahasa/majas)." },
+  { q: "Apa saja kemampuan 8 mode Tanya Kala?", a: "Tanya Kala memiliki 8 fungsi bedah sastra: Dialect Diver (menganalisis dialek), Tone & Grammar (struktur tata bahasa & level CEFR), Vibe Translator (terjemahan bernuansa), Mood Transformer (menggubah suasana hati), Diction Lab (membedah pilihan kata), Era Translator (adaptasi bahasa lintas zaman), Sentence Architect (struktur kalimat), dan Rhetorical Spotter (gaya bahasa/majas)." },
   { q: "Di mana saya bisa menemukan seluruh alat AI mini tambahan (seperti Tone Analyzer atau Paraphrase Challenge)?", a: "Silakan buka menu All Toolkits Hub. Halaman ini bertindak seperti etalase aplikasi (App Drawer) yang dilengkapi kotak pencarian dan dropdown filter kategori (Transformers, Extractors, Lexicon) untuk membantu Anda menemukan 30+ alat analisis dengan cepat." },
   { q: "Apa perbedaan Idiom Library, Glossary Builder, dan Cultural Context Library?", a: "Ketiganya berada dalam kelompok Lexicon & Databases. Idiom Library menyimpan kumpulan frasa idiom beserta konteksnya, Glossary Builder membantu Anda membuat daftar istilah khusus per buku, dan Cultural Context Library adalah ensiklopedia untuk mengelola referensi mitologi/sejarah yang akan dilacak otomatis saat membaca teks sastra." },
   { q: "Apa fungsi dari fitur Alter Ego Chat?", a: "Ini adalah ruang interaktif di mana Anda dapat berdialog langsung dengan persona penulis legendaris seperti Shakespeare, Jane Austen, Edgar Allan Poe, atau Pramoedya Ananta Toer. AI akan merespons pertanyaan Anda menggunakan gaya bahasa dan sudut pandang khas penulis tersebut." },
@@ -78,7 +78,7 @@ const FAQ_ITEMS = [
   { q: "Apa dampaknya jika saya tidak rutin melakukan Spaced Repetition?", a: "Kosa kata Anda tidak akan hilang dari Vocabulary Bank, namun tanpa pengulangan terstruktur, Anda berisiko melupakannya. Sistem SM-2 dirancang untuk memastikan Anda mereview kata tepat sebelum Anda lupa. Konsistensi dalam mereview adalah kunci utama menguasai bahasa baru." },
   { q: "Bagaimana cara menemukan pengguna lain?", a: "Gunakan menu Jejaring Pembaca (Community) untuk mencari, melihat profil, dan mengikuti (follow) pembaca lain. Anda juga dapat melihat level CEFR mereka." },
   { q: "Apakah ada fitur pesan antar pengguna?", a: "Ya! Melalui menu Pesan Langsung (Direct Messaging), Anda dapat mengirim pesan ke pengguna yang Anda ikuti atau yang mengikuti Anda secara real-time." },
-  { q: "Apa itu fitur Waktu Membaca (Time Spent)?", a: "Sistem secara otomatis melacak durasi membaca Anda di LingoWise. Anda dapat melihat total waktu belajar Anda di halaman Archive & Insights (History)." },
+  { q: "Apa itu fitur Waktu Membaca (Time Spent)?", a: "Sistem secara otomatis melacak durasi membaca kamu di Tanya Kala. Anda dapat melihat total waktu belajar Anda di halaman Archive & Insights (History)." },
   { q: "Bagaimana cara menguji pelafalan bahasa Inggris saya?", a: "Buka menu All Toolkits Hub dan cari Pronunciation Clinic. Ketik kalimat yang ingin dilatih, lalu rekam suara Anda. Sistem akan memberikan skor persentase kecocokan. Anda juga dapat mengatur mesin suara Anda (Browser Native atau Groq Whisper) di halaman /settings." },
   { q: "Apa itu fitur English Lab?", a: "English Lab adalah kumpulan fitur baru untuk melatih bahasa Inggris sehari-hari (General English) tanpa elemen sastra berat. Ini mencakup Grammar Clinic, Flashcard SRS interaktif, Dialogue Simulator, Listening Test, dan Modern Slang Decoder." },
   { q: "Bagaimana cara menggunakan Dialogue Simulator?", a: "Buka menu /english-lab/dialogue-simulator , pilih skenario (misalnya: wawancara kerja), lalu berbicaralah menggunakan mikrofon Anda. AI akan merespons secara lisan. Di akhir sesi, klik 'Akhiri & Feedback' untuk mendapatkan penilaian kelancaran dan tata bahasa Anda." },
@@ -92,6 +92,7 @@ const FAQ_ITEMS = [
   { q: "Bagaimana cara memakai Translation Workspace dengan benar?", a: "Buat proyek, tempel teks sumber, lalu terjemahkan per segmen. Di tiap segmen ada saran penyuntingan bahasa Indonesia dari AI (kalimat efektif, ejaan, pilihan kata): AI hanya mengusulkan, dan teksmu baru berubah setelah kamu menekan Terapkan (bisa diurungkan). Kartu Ringkasan statistik proyek menampilkan angka beserta rumus dan data yang dikecualikan, sebagai bahan tinjauan, bukan nilai resmi." },
   { q: "Apa saja latihan khusus penutur Indonesia?", a: "Kesalahan Umum membahas kekeliruan khas penutur Indonesia (kalimat salah, perbaikan, penjelasan, latihan). Pasangan Bunyi melatih dengar dan ucap kata yang bunyinya mirip, seperti ship dan sheep. Frasa Harian berisi kalimat siap pakai per situasi, dengan audio dan arti kata per kata." },
   { q: "Apakah Grammar hanya sampai level pemula?", a: "Tidak. Selain topik dasar A1-B1, ada topik lanjutan bertema sastra di level B2-C1: inversi untuk penekanan, subjunctive, dan klausa partisipel. Latihannya ditinjau admin sebelum diterbitkan, jadi topik atau soal baru bisa muncul bertahap." },
+  { q: "Apa itu Peta Belajar, dan bagaimana mengulang tutorial awal?", a: "Peta Belajar (/belajar) adalah satu jalur belajar: modul bernomor dari A0 di Kursus Dasar, lalu tahap Modul Belajar. Kamu selalu melihat posisimu (Modul N dari M), persen menuju level berikutnya, dan tombol Lanjutkan. Tidak ada yang dikunci. Tutorial awal bersama Kala (5 langkah) muncul sekali setelah onboarding; ulangi kapan saja lewat tombol 'Ulangi tutorial awal' di halaman ini. Di Ctrl+K ada mode 'Cari di materi' untuk mencari judul dan isi pelajaran." },
   { q: "Kenapa ada pesan kecil yang muncul di pojok layar?", a: "Itu pemberitahuan singkat (toast) untuk hasil aksi, misalnya 'Tersimpan' atau pesan galat. Pesan hilang sendiri; galat bertahan sedikit lebih lama. Konfirmasi tindakan berisiko seperti menghapus memakai kotak dialog yang meminta persetujuanmu dulu." },
 ];
 
@@ -99,7 +100,7 @@ const SAMPLE_QUESTIONS = [
   "Bagaimana cara mencari fitur dengan cepat?",
   "Apa bedanya Kursus Dasar dan Modul Belajar?",
   "Bagaimana cara menggunakan fitur Translation Workshop?",
-  "Apa saja kemampuan LingoWise AI?",
+  "Apa saja kemampuan Tanya Kala?",
   "Bagaimana prosedur bergabung dengan Reading Club?",
   "Apakah daftar kosa kata bisa diekspor ke aplikasi Anki?",
   "Bagaimana cara mengaktifkan tema gelap (Dark Mode)?",
@@ -261,6 +262,9 @@ export default function HelpPage() {
             <button type="button" onClick={openFeatureSearch} className="min-h-[44px] px-4 rounded-control border border-border bg-card text-sm font-semibold text-foreground hover:bg-muted">
               Cari fitur (Ctrl+K)
             </button>
+            <Link href="/belajar?tur=1" className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-control border border-border bg-card text-sm font-semibold text-foreground hover:bg-muted">
+              Ulangi tutorial awal
+            </Link>
           </div>
           {faqItems.length === 0 && (
             <p className="text-sm text-muted-foreground mb-3">Tidak ada pertanyaan yang cocok. Coba kata lain, atau tanya Liter AI lewat tombol di pojok kanan bawah.</p>
@@ -289,7 +293,7 @@ export default function HelpPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 md:gap-3">
             {[
               { icon: BookOpen, label: "Public Domain Books", desc: "70.000+ buku klasik gratis dari Project Gutenberg", href: "/gutenberg", color: "text-foreground" },
-              { icon: BrainCircuit, label: "LingoWise AI", desc: "8 mode analisis teks sastra dengan kecerdasan buatan", href: "/lingowise", color: "text-brand-ink" },
+              { icon: BrainCircuit, label: "Tanya Kala", desc: "8 mode analisis teks sastra dengan kecerdasan buatan", href: "/lingowise", color: "text-brand-ink" },
               { icon: MessageCircle, label: "Forum & Community", desc: "Diskusi forum, klub baca, dan anotasi bersama", href: "/forum", color: "text-foreground" },
               { icon: GraduationCap, label: "Translation Workshop", desc: "Latihan terjemahan English→Indonesia dengan evaluasi AI", href: "/translation-workshop", color: "text-foreground" },
               { icon: Globe, label: "Vocabulary & Review", desc: "Bank kosa kata + spaced repetition SM-2", href: "/vocabulary", color: "text-foreground" },
@@ -312,7 +316,7 @@ export default function HelpPage() {
           <h2 className="text-base md:text-lg font-bold text-foreground mb-3 md:mb-4">Tips Cepat</h2>
           <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm text-muted-foreground">
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">1.</span> Klik kata di mana saja pada teks bacaan untuk mengakses 13 mode analisis AI dan menyimpannya ke Vocabulary Bank.</li>
-            <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">2.</span> Sorot (select) teks pada halaman pembaca Gutenberg untuk menggunakan fitur Bookmark dan Highlight, atau gunakan tombol "Ask AI Companion" di bagian atas untuk mendiskusikan isi buku secara langsung.</li>
+            <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">2.</span> Sorot (select) teks pada halaman pembaca Gutenberg untuk menggunakan fitur Bookmark dan Highlight, atau gunakan tombol "Tanya soal bacaan" di bagian atas untuk mendiskusikan isi buku secara langsung.</li>
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">3.</span> Semua buku yang telah Anda buka dapat diakses kembali secara luring (offline)—baca kapan saja, di mana saja.</li>
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">4.</span> Luangkan waktu di menu /review secara rutin untuk mengoptimalkan retensi memori jangka panjang Anda.</li>
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">5.</span> Sesuaikan pencahayaan antarmuka (gelap/terang) melalui ikon tema di bagian navigasi.</li>

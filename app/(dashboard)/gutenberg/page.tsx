@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { BookOpen, Search, Loader2, ArrowRight, Sparkles, Database, Server } from "lucide-react";
-import Link from "next/link";
+import { BookOpen, Search, Loader2, Database, Archive } from "lucide-react";
+import Tabs from "@/components/ui/Tabs";
+import Kala from "@/components/illustrations/Kala";
+import { BookSpine, Button, ButtonLink } from "@/components/ui/primitives";
 
-// "server" = Gutenberg lewat /api/gutenberg/search (opsi ketiga, Fase 14f); OpenLibrary & Gutendex tetap memanggil sumbernya langsung
-type SearchProvider = "openlibrary" | "gutendex" | "server";
+// "internetarchive" = Internet Archive lewat /api/ia/search (v6 A6, menggantikan tab Gutenberg lewat server);
+// OpenLibrary & Gutendex tetap memanggil sumbernya langsung dan perilakunya tidak berubah.
+type SearchProvider = "openlibrary" | "gutendex" | "internetarchive";
 
 type BookResult = {
   id: string;
@@ -22,6 +25,11 @@ type GutenbergBook = {
   authors: { name: string }[];
   subjects: string[];
   formats: Record<string, string>;
+};
+
+type IaSearchResponse = {
+  items?: BookResult[];
+  hasMore?: boolean;
 };
 
 type GutendexSearchResponse = {
@@ -69,6 +77,14 @@ function mapOpenLibrary(doc: OpenLibraryDoc): BookResult {
   };
 }
 
+/** Sampul buku; bila tidak ada atau gagal dimuat, punggung buku berjudul (BookSpine) menggantikannya (S2). */
+function BookCover({ book }: { book: BookResult }) {
+  const [failed, setFailed] = useState(false);
+  if (!book.coverUrl || failed) return <BookSpine title={book.title} subtitle={book.author} className="w-20" />;
+  // eslint-disable-next-line @next/next/no-img-element -- sampul dari sumber luar (Internet Archive, OpenLibrary, Gutendex)
+  return <img src={book.coverUrl} alt="" loading="lazy" onError={() => setFailed(true)} className="w-20 h-28 object-cover rounded-md shrink-0 bg-muted" />;
+}
+
 export default function GutenbergSearchPage() {
   const [provider, setProvider] = useState<SearchProvider>("openlibrary");
   const [mounted, setMounted] = useState(false);
@@ -83,8 +99,10 @@ export default function GutenbergSearchPage() {
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem("gutenberg-provider") as SearchProvider | null;
-    if (saved === "openlibrary" || saved === "gutendex" || saved === "server") setProvider(saved);
+    const saved = localStorage.getItem("gutenberg-provider");
+    // Pilihan lama "server" (Gutenberg lewat server) dipetakan ke Internet Archive (IA1)
+    if (saved === "server" || saved === "internetarchive") setProvider("internetarchive");
+    else if (saved === "openlibrary" || saved === "gutendex") setProvider(saved);
     setMounted(true);
   }, []);
 
@@ -132,18 +150,15 @@ export default function GutenbergSearchPage() {
         setBooks(results);
         setHasMore(!!data.results?.length && data.results.length >= 32);
       } else {
-        // Gutenberg (server): respons berbentuk sama dengan Gutendex, jadi pemetaan yang ada dipakai ulang
-        const res = await fetch(`/api/gutenberg/search?q=${encodeURIComponent(query)}&page=1`, { signal: controller.signal });
+        // Internet Archive: server sudah menyaring hak cipta dan memetakan hasil (lib/internet-archive.ts)
+        const res = await fetch(`/api/ia/search?q=${encodeURIComponent(query)}&page=1`, { signal: controller.signal });
         if (!res.ok) {
           const body = await res.json().catch(() => ({}));
-          throw new Error(typeof body.error === "string" ? body.error : "Server pencarian gagal merespons. Coba lewat OpenLibrary atau Gutendex.");
+          throw new Error(typeof body.error === "string" ? body.error : "Internet Archive sedang bermasalah. Coba OpenLibrary atau Gutendex.");
         }
-        const data = (await res.json()) as GutendexSearchResponse;
-        const results = (data.results || [])
-          .filter((book) => Object.keys(book.formats).some((k) => k.startsWith("text/plain")))
-          .map(mapGutendex);
-        setBooks(results);
-        setHasMore(!!data.results?.length && data.results.length >= 32);
+        const data = (await res.json()) as IaSearchResponse;
+        setBooks(data.items || []);
+        setHasMore(!!data.hasMore);
       }
     } catch (err: unknown) {
       if (err instanceof DOMException && err.name === "AbortError") return;
@@ -186,14 +201,11 @@ export default function GutenbergSearchPage() {
         setBooks((prev) => [...prev, ...results]);
         setHasMore(!!data.results?.length && data.results.length >= 32);
       } else {
-        const res = await fetch(`/api/gutenberg/search?q=${encodeURIComponent(query)}&page=${nextPage}`, { signal: controller.signal });
+        const res = await fetch(`/api/ia/search?q=${encodeURIComponent(query)}&page=${nextPage}`, { signal: controller.signal });
         if (!res.ok) throw new Error("Gagal memuat lebih banyak.");
-        const data = (await res.json()) as GutendexSearchResponse;
-        const results = (data.results || [])
-          .filter((book) => Object.keys(book.formats).some((k) => k.startsWith("text/plain")))
-          .map(mapGutendex);
-        setBooks((prev) => [...prev, ...results]);
-        setHasMore(!!data.results?.length && data.results.length >= 32);
+        const data = (await res.json()) as IaSearchResponse;
+        setBooks((prev) => [...prev, ...(data.items || [])]);
+        setHasMore(!!data.hasMore);
       }
       setPage(nextPage);
     } catch {
@@ -207,188 +219,113 @@ export default function GutenbergSearchPage() {
     const params = new URLSearchParams();
     params.set("title", book.title);
     params.set("author", book.author);
-    return `/gutenberg/${book.id}?${params.toString()}`;
+    return `/gutenberg/${encodeURIComponent(book.id)}?${params.toString()}`;
   };
 
   if (!mounted) return null;
 
+  const SOURCE_NOTE: Record<SearchProvider, string> = {
+    openlibrary: "Jutaan buku, dengan sampul.",
+    gutendex: "Koleksi Project Gutenberg, ringan.",
+    internetarchive: "Buku domain publik. Sebagian hasil pindaian, mungkin ada salah ketik.",
+  };
+  const SOURCE_LABEL: Record<SearchProvider, string> = { openlibrary: "OpenLibrary", gutendex: "Gutendex", internetarchive: "Internet Archive" };
+
   return (
-    <div className="p-4 md:p-8 max-w-6xl mx-auto min-h-full flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="mb-10 text-center">
-        <div className="inline-flex items-center justify-center p-4 bg-muted rounded-full mb-6">
-          <BookOpen className="w-12 h-12 text-foreground" />
-        </div>
+    <div className="p-4 md:p-8 max-w-6xl mx-auto min-h-full flex flex-col pb-24 lg:pb-8">
+      <header className="mb-6 max-w-2xl">
         <h1 className="text-[28px] md:text-4xl leading-[1.15] font-serif font-medium text-foreground">Baca Buku</h1>
-        <p className="text-muted-foreground mt-4 text-lg max-w-2xl mx-auto">
-          Cari dan baca lebih dari 70.000+ buku sastra klasik secara gratis langsung dari arsip Project Gutenberg. Baca secara utuh, tanpa gangguan.
-        </p>
-      </div>
+        <p className="text-muted-foreground mt-2 text-base md:text-lg">Cari buku sastra klasik domain publik, lalu baca utuh dan gratis.</p>
+      </header>
 
-      {/* Provider Selector */}
-      <div className="flex justify-center mb-6">
-        <div className="bg-muted rounded-card sm:rounded-full p-1 flex flex-wrap justify-center gap-1">
-          <button
-            onClick={() => setProvider("openlibrary")}
-            className={`px-5 py-2 min-h-[44px] rounded-full text-sm font-bold transition-all flex items-center gap-1.5 ${
-              provider === "openlibrary"
-                ? "bg-brand-solid text-on-brand "
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            OpenLibrary
-          </button>
-          <button
-            onClick={() => setProvider("gutendex")}
-            className={`px-5 py-2 min-h-[44px] rounded-full text-sm font-bold transition-all flex items-center gap-1.5 ${
-              provider === "gutendex"
-                ? "bg-brand-solid text-on-brand "
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Database className="w-3.5 h-3.5" />
-            Gutendex
-          </button>
-          <button
-            onClick={() => setProvider("server")}
-            className={`px-5 py-2 min-h-[44px] rounded-full text-sm font-bold transition-all flex items-center gap-1.5 ${
-              provider === "server"
-                ? "bg-brand-solid text-on-brand "
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Server className="w-3.5 h-3.5" />
-            Gutenberg (server)
-          </button>
+      <Tabs<SearchProvider>
+        label="Sumber buku"
+        value={provider}
+        onChange={setProvider}
+        items={[
+          { value: "openlibrary", label: SOURCE_LABEL.openlibrary, icon: <BookOpen className="w-4 h-4" aria-hidden="true" /> },
+          { value: "gutendex", label: SOURCE_LABEL.gutendex, icon: <Database className="w-4 h-4" aria-hidden="true" /> },
+          { value: "internetarchive", label: SOURCE_LABEL.internetarchive, icon: <Archive className="w-4 h-4" aria-hidden="true" /> },
+        ]}
+      />
+      <p className="text-sm text-muted-foreground mt-3 mb-5">{SOURCE_NOTE[provider]}</p>
+
+      <form onSubmit={searchBooks} className="mb-10 max-w-3xl w-full flex gap-2" role="search">
+        <div className="relative flex-1">
+          <Search className="w-5 h-5 text-muted-foreground absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label={`Cari buku lewat ${SOURCE_LABEL[provider]}`}
+            placeholder="Judul buku atau nama penulis"
+            className="w-full min-h-[48px] bg-card border border-[#d8d0be] dark:border-border rounded-control py-3 pl-11 pr-4 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-brand-solid focus:ring-2 focus:ring-brand-solid/25"
+          />
         </div>
-      </div>
-      <p className="text-center text-xs text-muted-foreground -mt-4 mb-6">
-        {provider === "openlibrary"
-          ? "OpenLibrary: lebih cepat · jutaan buku · cover HD"
-          : provider === "gutendex"
-            ? "Gutendex: ringan · 70.000+ buku klasik"
-            : "Gutenberg (server): lewat server aplikasi · lebih stabil · ada cache"}
-      </p>
-
-      <form onSubmit={searchBooks} className="mb-12 max-w-3xl mx-auto w-full relative">
-        <input
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={provider === "openlibrary"
-            ? "Cari judul buku atau nama penulis via OpenLibrary..."
-            : provider === "gutendex"
-              ? "Cari judul buku atau nama penulis via Gutendex..."
-              : "Cari judul buku atau nama penulis via Gutenberg (server)..."}
-          className="w-full bg-card border-2 border-border rounded-full py-4 pl-14 pr-32 text-lg focus:outline-none focus:border-border transition-colors "
-        />
-        <Search className="w-6 h-6 text-muted-foreground absolute left-5 top-1/2 -translate-y-1/2" />
-        <button
-          type="submit"
-          disabled={loading}
-          className="absolute right-2 top-2 bottom-2 px-4 md:px-8 bg-brand-solid text-on-brand font-bold rounded-full hover:bg-brand-hover transition-colors disabled:opacity-50"
-        >
-          {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Search"}
-        </button>
+        <Button type="submit" loading={loading} className="min-h-[48px] px-6">Cari</Button>
       </form>
 
       {loading && (
-        <div className="flex justify-center items-center py-20">
-          <Loader2 className="w-12 h-12 text-foreground animate-spin" />
+        <div className="flex justify-center items-center py-20" role="status" aria-label="Mencari buku">
+          <Loader2 className="w-10 h-10 text-muted-foreground animate-spin" />
         </div>
       )}
 
       {!loading && error && (
-        <div className="text-center py-20 text-muted-foreground">
-          <p className="text-xl font-serif text-foreground">{error}</p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {(["openlibrary", "gutendex", "server"] as SearchProvider[])
-              .filter((p) => p !== provider)
-              .map((p) => (
-                <button
-                  key={p}
-                  onClick={() => { setProvider(p); setError(""); }}
-                  className="px-6 py-2 min-h-[44px] bg-brand-solid text-on-brand font-bold rounded-full hover:bg-brand-hover transition-colors"
-                >
-                  Coba lewat {p === "openlibrary" ? "OpenLibrary" : p === "gutendex" ? "Gutendex" : "Gutenberg (server)"} →
-                </button>
-              ))}
+        <div className="py-12 max-w-2xl">
+          <div className="flex items-start gap-4">
+            <Kala pose="bingung" size={72} />
+            <div>
+              <p className="text-lg font-serif text-foreground">{error}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {(["openlibrary", "gutendex", "internetarchive"] as SearchProvider[])
+                  .filter((p) => p !== provider)
+                  .map((p) => (
+                    <Button key={p} variant="secondary" onClick={() => { setProvider(p); setError(""); }}>
+                      Coba lewat {SOURCE_LABEL[p]}
+                    </Button>
+                  ))}
+              </div>
+            </div>
           </div>
         </div>
       )}
 
       {!loading && !error && hasSearched && books.length === 0 && (
-        <div className="text-center py-20 text-muted-foreground">
-          <p className="text-xl font-serif">Tidak menemukan buku sastra yang cocok dengan pencarian Anda.</p>
+        <div className="py-12 max-w-2xl flex items-start gap-4">
+          <Kala pose="berpikir" size={72} />
+          <p className="text-lg font-serif text-foreground">Tidak ada buku yang cocok dengan pencarianmu. Coba judul lain atau sumber lain.</p>
         </div>
       )}
 
       {!loading && !error && books.length > 0 && (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {books.map((book) => (
-              <div
-                key={book.id}
-                className="bg-card border border-border rounded-card p-6 flex flex-col justify-between transition-all"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-4 mb-4">
-                    {book.coverUrl ? (
-                      <img src={book.coverUrl} alt="Cover" className="w-20 h-28 object-cover rounded-md shrink-0" />
-                    ) : (
-                      <div className="w-20 h-28 bg-muted rounded-md border border-border flex items-center justify-center shrink-0">
-                        <BookOpen className="w-8 h-8 text-muted-foreground/30" />
-                      </div>
-                    )}
-                    <div className="flex-1">
-                      <h3 className="font-serif font-medium text-lg leading-tight mb-2 line-clamp-3">{book.title}</h3>
-                      <p className="text-sm text-muted-foreground line-clamp-2">{book.author}</p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {book.subjects.slice(0, 2).map((sub, i) => (
-                      <span
-                        key={i}
-                        className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-muted text-foreground rounded-full truncate max-w-full"
-                      >
-                        {sub.split("--")[0]}
-                      </span>
-                    ))}
-                    {book.provider === "openlibrary" && (
-                      <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-1 bg-muted text-brand-ink rounded-full">OL</span>
+              <li key={book.id} className="bg-card border border-border rounded-card p-5 flex flex-col justify-between gap-4">
+                <div className="flex items-start gap-4">
+                  <BookCover book={book} />
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-serif font-medium text-lg leading-tight mb-1 line-clamp-3">{book.title}</h2>
+                    <p className="text-sm text-muted-foreground line-clamp-2">{book.author}</p>
+                    {book.subjects.length > 0 && (
+                      <p className="mt-2 text-xs text-muted-foreground line-clamp-1">{book.subjects.slice(0, 2).map((s) => s.split("--")[0].trim()).join(", ")}</p>
                     )}
                   </div>
                 </div>
-
-                <Link
-                  href={getBookUrl(book)}
-                  className="w-full py-3 bg-muted border border-border text-foreground font-bold rounded-control flex justify-center items-center gap-2 hover:bg-brand-hover hover:border-border hover:text-white transition-colors"
-                >
-                  Baca Buku Full <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+                <ButtonLink href={getBookUrl(book)} variant="secondary" className="w-full">Baca</ButtonLink>
+              </li>
             ))}
-          </div>
+          </ul>
 
           {hasMore && (
             <div className="flex justify-center mt-8">
-              <button
-                onClick={loadMore}
-                disabled={loadingMore}
-                className="px-4 md:px-8 py-3 bg-muted border border-border text-foreground font-bold rounded-full hover:bg-brand-hover hover:border-border hover:text-white transition-colors disabled:opacity-50 flex items-center gap-2"
-              >
-                {loadingMore && <Loader2 className="w-4 h-4 animate-spin" />}
-                {loadingMore ? "Memuat..." : "Muat Lebih Banyak"}
-              </button>
+              <Button variant="secondary" onClick={loadMore} loading={loadingMore}>
+                {loadingMore ? "Memuat" : "Muat lagi"}
+              </Button>
             </div>
           )}
         </>
-      )}
-
-      {!hasSearched && (
-        <div className="text-center py-10 opacity-50">
-          <p className="text-muted-foreground font-serif text-lg">Pustaka lebih dari 70.000 mahakarya sastra dunia berada di ujung jari Anda.</p>
-        </div>
       )}
     </div>
   );

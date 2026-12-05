@@ -6,6 +6,8 @@ import Sidebar from "@/components/Sidebar";
 import TopActions from "@/components/TopActions";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import FeatureSearch from "@/components/FeatureSearch";
+import Tour from "@/components/tour/Tour";
+import { tourEligibleNow } from "@/lib/tour";
 import PresenceTracker from "@/components/PresenceTracker";
 import { CourseVisibilityProvider, StudyVisibilityProvider } from "@/components/CourseVisibility";
 import { getStudyAccess } from "@/lib/study-access";
@@ -40,6 +42,10 @@ export default async function DashboardLayout({
   // Fase 24: Modul Belajar tersembunyi sampai flag `modul_belajar` menyala (admin selalu melihatnya)
   const studyAccess = await getStudyAccess(supabase, user.id);
 
+  // Tutorial awal (K26-K27): status tersimpan per akun di profiles.preferences. Kolom belum ada / galat → tur tidak otomatis.
+  const tourProfile = await supabase.from("profiles").select("preferences, onboarded_at").eq("id", user.id).maybeSingle();
+  const showTour = !tourProfile.error && tourEligibleNow(tourProfile.data?.preferences, tourProfile.data?.onboarded_at as string | null | undefined);
+
   return (
     <CourseVisibilityProvider visible={courseAccess.visible}>
     <StudyVisibilityProvider visible={studyAccess.visible}>
@@ -59,6 +65,7 @@ export default async function DashboardLayout({
       <MobileBottomNav />
       <PresenceTracker />
       <FeatureSearch />
+      <Tour eligible={showTour} />
     </div>
     </StudyVisibilityProvider>
     </CourseVisibilityProvider>

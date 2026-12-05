@@ -34,7 +34,7 @@ export interface LessonRow {
 }
 
 const SUBJECT_COLUMNS = "slug, stage, title, description_id, outcomes, room_slug, sources, sort_order, status";
-const LESSON_LIST_COLUMNS = "slug, subject_slug, sort_order, title, status";
+const LESSON_LIST_COLUMNS = "slug, subject_slug, sort_order, title, status, tool_paths";
 export const LESSON_COLUMNS = "slug, subject_slug, sort_order, title, objectives, body_md, summary_md, task, tool_paths, sources, status, origin, edited_at, reviewed_at";
 
 const asArray = <T,>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : []);
@@ -57,7 +57,7 @@ function toLesson(r: Record<string, unknown>): LessonRow {
 export async function loadStudyIndex(supabase: SupabaseClient): Promise<{
   available: boolean;
   subjects: SubjectRow[];
-  lessons: Pick<LessonRow, "slug" | "subject_slug" | "sort_order" | "title" | "status">[];
+  lessons: Pick<LessonRow, "slug" | "subject_slug" | "sort_order" | "title" | "status" | "tool_paths">[];
 }> {
   const [subjectsRes, lessonsRes] = await Promise.all([
     supabase.from("study_subjects").select(SUBJECT_COLUMNS).order("sort_order"),
@@ -71,7 +71,7 @@ export async function loadStudyIndex(supabase: SupabaseClient): Promise<{
   return {
     available: true,
     subjects: (subjectsRes.data || []).map((r) => toSubject(r as Record<string, unknown>)),
-    lessons: (lessonsRes.data || []) as Pick<LessonRow, "slug" | "subject_slug" | "sort_order" | "title" | "status">[],
+    lessons: ((lessonsRes.data || []) as Pick<LessonRow, "slug" | "subject_slug" | "sort_order" | "title" | "status">[]).map((l) => ({ ...l, tool_paths: asArray<string>((l as { tool_paths?: unknown }).tool_paths) })),
   };
 }
 

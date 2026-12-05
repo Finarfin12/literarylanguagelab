@@ -4,6 +4,7 @@
 // (mini-lesson, kolokasi, kuis 1 soal, simpan kata). Hasil di-cache di localStorage `wotd:<tanggal>` agar AI tidak dipanggil dua kali sehari.
 // Dipakai di Sidebar (desktop) dan Beranda (HP & desktop).
 
+import { Button } from "@/components/ui/primitives";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, GraduationCap, Loader2, X, XCircle, BookmarkPlus } from "lucide-react";
@@ -99,23 +100,19 @@ export default function WotdCard({ className = "" }: { className?: string }) {
   return (
     <>
       <div className={`bg-card border border-border p-4 rounded-card ${className}`}>
-        <p className="text-[11px] font-bold text-brand-ink uppercase tracking-[0.14em] mb-1">Word of the Day</p>
+        <p className="text-xs font-semibold text-muted-foreground mb-1">Kata hari ini</p>
         <p className="text-lg font-serif font-medium text-foreground">{w.word}</p>
         <p className="text-sm text-muted-foreground italic mt-1">&ldquo;{w.def}&rdquo;</p>
-        <button
-          type="button"
-          onClick={openPanel}
-          className="mt-3 w-full min-h-[44px] rounded-control bg-brand-tint text-brand-ink font-semibold text-sm flex items-center justify-center gap-2 hover:bg-brand-tint/70 transition-colors"
-        >
+        <Button type="button" variant="secondary" onClick={openPanel} className="mt-3 w-full">
           <GraduationCap className="w-4 h-4" aria-hidden="true" /> Pelajari
-        </button>
+        </Button>
       </div>
 
       {createPortal(
-        <ResponsivePanel open={open} onClose={() => setOpen(false)} label="Word of the Day: pelajari" width="420px">
+        <ResponsivePanel open={open} onClose={() => setOpen(false)} label="Kata hari ini: pelajari" width="420px">
           <div className="flex items-center justify-between p-4 border-b border-border shrink-0">
             <div>
-              <p className="text-[11px] font-bold text-brand-ink uppercase tracking-[0.14em]">Word of the Day</p>
+              <p className="text-xs font-semibold text-muted-foreground">Kata hari ini</p>
               <h2 className="font-serif text-xl font-medium text-foreground">{lesson?.word ?? "Pelajari kata hari ini"}</h2>
             </div>
             <button type="button" onClick={() => setOpen(false)} aria-label="Tutup" className="w-11 h-11 flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted">
@@ -144,7 +141,7 @@ export default function WotdCard({ className = "" }: { className?: string }) {
                 </div>
                 {lesson.collocations.length > 0 && (
                   <div>
-                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.14em] mb-2">Kolokasi</p>
+                    <p className="text-xs font-semibold text-muted-foreground mb-2">Kolokasi</p>
                     <div className="flex flex-wrap gap-2">
                       {lesson.collocations.map((c) => (
                         <span key={c} className="px-3 py-1.5 rounded-full bg-muted text-sm text-foreground">
@@ -155,7 +152,7 @@ export default function WotdCard({ className = "" }: { className?: string }) {
                   </div>
                 )}
                 <div className="rounded-card border border-border p-4">
-                  <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-[0.14em] mb-2">Kuis singkat</p>
+                  <p className="text-xs font-semibold text-muted-foreground mb-2">Kuis singkat</p>
                   <p className="font-serif text-base font-medium text-foreground mb-3">{lesson.quiz.question}</p>
                   <div className="space-y-2">
                     {lesson.quiz.options.map((opt, i) => {

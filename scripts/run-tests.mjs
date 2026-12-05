@@ -13,11 +13,14 @@ const files = fs
   .filter((f) => f.endsWith(".test.mts") && (!only || f.includes(only)))
   .sort();
 
+// Node 22.18+/24+/26 melepas TS secara bawaan; flag lama dibuang di versi baru (bad option), jadi dipakai hanya bila dikenal.
+const typeFlags = process.allowedNodeEnvironmentFlags.has("--experimental-transform-types") ? ["--experimental-transform-types"] : [];
+
 const failed = [];
 for (const f of files) {
   const res = spawnSync(
     process.execPath,
-    ["--experimental-transform-types", "--no-warnings", path.join("tests", f), repo],
+    [...typeFlags, "--no-warnings", path.join("tests", f), repo],
     { cwd: repo, encoding: "utf8" },
   );
   const ok = res.status === 0;

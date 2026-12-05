@@ -127,6 +127,7 @@ export default function SettingsPage() {
           if (profile.preferences) {
             // Merge existing preferences with default to avoid undefined errors
             setPreferences({
+              ...profile.preferences, // kunci lain (mis. status tutorial tour_v6) ikut tersimpan kembali
               reading: { ...defaultPreferences.reading, ...(profile.preferences.reading || {}) },
               dictionary: { ...defaultPreferences.dictionary, ...(profile.preferences.dictionary || {}) },
               learning: { ...defaultPreferences.learning, ...(profile.preferences.learning || {}) },

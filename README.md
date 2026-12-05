@@ -1,189 +1,184 @@
-  # Literary Language Lab
+<div align="center">
 
-  **Platform E-Learning Bahasa Inggris Komprehensif Melalui Mahakarya Sastra Klasik**
-  
-  [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org/)
-  [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-  [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?logo=postgresql&logoColor=white)](https://postgresql.org/)
-  
-  [**Kunjungi Website (Live Demo)**](https://www.literarylanguagelab.my.id)
+# Literary Language Lab
+
+**A comprehensive English e-learning platform built on classic literature**
+
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?logo=postgresql&logoColor=white)](https://postgresql.org/)
+
+[**Visit the website (live demo)**](https://www.literarylanguagelab.my.id)
+
+*Indonesian version: [README.id.md](README.id.md)*
+
 </div>
 
 ---
 
-## Tentang Proyek Ini
+## About
 
-Literary Language Lab adalah aplikasi e-learning komprehensif yang dirancang khusus untuk membantu pengguna mempelajari, memahami, dan menguasai bahasa Inggris dengan membedah literatur sastra klasik. 
+Literary Language Lab is an e-learning app that helps people learn, understand, and master English by dissecting classic literature.
 
-Alih-alih menggunakan kurikulum buku teks biasa, platform ini menggunakan pendekatan Immersive Reading dan AI-Powered Analysis. Pengguna dapat membaca puluhan ribu buku gratis, membedah setiap kata menggunakan kecerdasan buatan, mengumpulkan kosa kata dalam Vocabulary Bank, dan menghafalnya secara permanen dengan sistem Spaced Repetition.
+Instead of an ordinary textbook curriculum, it uses immersive reading and AI-powered analysis. Learners can read tens of thousands of free books, break down any word with AI, collect vocabulary in a Vocabulary Bank, and memorize it for good with spaced repetition.
 
----
-
-## Fitur Utama
-
-### 1. Public Domain Books & Text Library
-- Terintegrasi langsung dengan perpustakaan domain publik untuk akses instan ke 70.000+ buku sastra klasik secara gratis.
-- Memiliki sistem fallback pencarian agar ketersediaan buku selalu terjamin.
-- Fitur membaca luring (offline) untuk teks yang sudah pernah dibuka.
-- Mendukung pemindaian teks dari buku fisik menggunakan teknologi OCR (mengubah foto halaman buku fisik menjadi teks digital).
-
-### 2. LingoWise AI (8 Mode Bedah Sastra)
-Asisten cerdas yang dapat membedah teks bahasa Inggris apa pun menggunakan 8 lensa analisis:
-- **Dialect Diver**: Menganalisis dialek, aksen, atau slang kuno.
-- **Tone & Grammar**: Membedah struktur tata bahasa dan level CEFR.
-- **Vibe Translator**: Menerjemahkan nuansa emosional tanpa menghilangkan makna aslinya.
-- **Mood Transformer**: Menggubah suasana hati teks.
-- **Diction Lab**: Membedah alasan di balik pemilihan kosa kata oleh penulis.
-- **Era Translator**: Menerjemahkan bahasa kuno menjadi bahasa modern atau sebaliknya.
-- **Sentence Architect**: Analisis struktur sintaksis kalimat yang rumit.
-- **Rhetorical Spotter**: Mendeteksi gaya bahasa (majas, metafora, ironi).
-
-### 3. Alat Interaktif & Permainan Edukasi
-- **Reading Companion Pop-up**: Diskusikan teks apa pun secara seketika dengan asisten kecerdasan buatan melalui panel interaktif yang melayang saat membaca.
-- **In-Reader Sentence Analysis**: Blok kalimat apa pun saat membaca buku di Desktop, atau gunakan **Magic Wand (Inspect Mode)** di versi Mobile untuk memunculkan popup ✨ Analisis. Ini akan langsung membedah Terjemahan, Tata Bahasa (dengan anatomi visual), serta mendeteksi Idiom & Kiasan tanpa perlu repot melakukan seleksi teks (hover) di layar sentuh.
-- **Graded Reader Mode (Simplify B1)**: Fitur yang mampu menulis ulang (menyederhanakan) teks sastra kuno menjadi bahasa Inggris modern tingkat menengah yang mudah dipahami pemula.
-- **Pictionary Mode**: Menerjemahkan kata atau frasa sulit menjadi ikon/emoji visual.
-- **Text-to-Speech (Read Aloud)**: Dengarkan pengucapan kalimat/paragraf menggunakan fitur pembaca otomatis untuk melatih *listening*.
-- **Syntax Highlighting (Training Wheels)**: Mewarnai setiap kata dalam paragraf berdasarkan perannya (Subjek, Verba, Objek) untuk memudahkan pemula membedah struktur kalimat.
-- **Comprehension Quizzes & Listening Challenge**: Kuis pemahaman dinamis dan tes lisan interaktif (STT/TTS) yang muncul secara otomatis setiap kali Anda selesai membaca satu bab.
-- **Alter Ego Chat**: Berbincang langsung dengan agen virtual yang memerankan penulis legendaris.
-- **Story Quiz**: Permainan kuis di mana sistem membuat cerita pendek fiksi dari daftar kosa kata yang sedang Anda pelajari.
-- **Translation Workshop**: Layar terbelah (split-screen) untuk menerjemahkan teks dengan umpan balik otomatis dari kecerdasan buatan (Equivalence, Register, Back-Translation).
-- **A-Z Browser & Lexicon Search**: Kamus lengkap dengan sinonim, rima kata, dan konteks budaya.
-- **Paraphrase Challenge**: Uji kemampuan memparafrase kalimat tingkat tinggi.
-- **Pronunciation Clinic**: Latih dan uji pelafalan bahasa Inggris Anda dengan penilaian skor cerdas berbasis teknologi *Voice-to-Text* (mendukung *Browser Native* dan model AI Whisper).
-- **Writing Prompts (Input → Output Loop)**: Melengkapi siklus membaca dengan tantangan merangkum cerita menggunakan kosakata yang baru dipelajari, dievaluasi langsung oleh AI (Grammar, Vocab, Coherence).
-- **All Toolkits Hub**: Etalase visual (*App Drawer*) interaktif yang menampung 30+ alat analisis AI mini, dilengkapi bilah pencarian pintar (*search bar*) dan filter berbasis kategori (Transformers, Extractors, Lexicon).
-
-### 3b. Ruang Belajar, Kursus, Modul, dan Latihan Terarah
-- **Ruang belajar**: fitur dikelompokkan menurut tujuan, yaitu Ruang I (belajar dasar), Ruang II (baca sastra), Ruang III (terjemah), ditambah Koleksi dan Komunitas. Semua fitur tetap ada; ruang hanya mempermudah menemukannya.
-- **Kursus Dasar**: unit bertema level A0-A2 dengan langkah berurutan; unit berikutnya disarankan, tidak dikunci.
-- **Modul Belajar**: pelajaran lengkap per mata pelajaran (penjelasan, contoh, latihan, rangkuman, tugas) sebagai pendamping belajar mandiri. Konten ditulis sebagai draf dan hanya tampil setelah ditinjau dan diterbitkan admin.
-- **Latihan Skimming & Scanning**: melatih menangkap gambaran umum dan mencari informasi tertentu, dengan timer opsional.
-- **Latihan penutur Indonesia**: Kesalahan Umum, Pasangan Bunyi, dan Frasa Harian.
-- **Grammar**: topik A1-B1 ditambah topik lanjutan bertema sastra B2-C1 (inversi, subjunctive, klausa partisipel).
-- **Translation Workspace**: proyek terjemahan per segmen dengan anotasi teknik, saran penyuntingan bahasa Indonesia dari AI (AI hanya mengusulkan; teks berubah setelah Anda menekan Terapkan), dan ringkasan statistik proyek beserta rumus dan data yang dikecualikan.
-
-### 3c. Pencarian Fitur
-- Tekan **Ctrl+K** (Cmd+K di Mac) atau **/** di halaman mana pun untuk membuka menu pencarian, lalu ketik kata seperti "kamus", "skimming", atau "terjemahan". Panah atas/bawah memilih, Enter membuka, Esc menutup.
-- Tombol **Cari** juga ada di sidebar dan bilah atas; di HP gunakan kotak pencarian di halaman Menu.
-- Indeks pencarian dibangun otomatis dari susunan menu dan ruang (`lib/feature-search.ts`), sehingga fitur baru yang didaftarkan di menu ikut tercari. Kursus dan Modul Belajar disembunyikan dari hasil sampai fiturnya dibuka.
-
-### 4. Bantuan & Panduan Otomatis (Settings)
-- **Pusat Bantuan (/help)**: pertanyaan umum yang bisa dicari, panduan fitur, dan chat dengan Liter AI.
-- **Liter AI di Bantuan**: asisten yang menjawab cara memakai aplikasi. Daftar halamannya dibuat otomatis dari menu, jadi tautan yang diberikan selalu mengarah ke halaman yang ada. Model AI diatur admin lewat Routing Fitur.
-- **Notifikasi dan konfirmasi** memakai SweetAlert2: hasil aksi tampil sebagai toast, tindakan berisiko meminta konfirmasi lewat dialog.
-- Semua pengaturan preferensi bacaan, tampilan antarmuka (termasuk micro-animations), dan akses bantuan sudah disinkronisasi secara **otomatis**.
-- UI/UX responsif yang dapat menyesuaikan diri sesuai ukuran layar (penggunaan Bottom Navigation Bar otomatis di *mobile*).
-
-### 5. Liter AI (Reading Companion & Asisten Otomatis)
-- Asisten Liter AI bekerja sepenuhnya secara **otomatis** di setiap halaman bacaan. 
-- Mampu memberikan penjelasan kontekstual (Pop-up Companion) tanpa perlu menyalin teks secara manual.
-- Evaluasi penulisan dan analisis tata bahasa dilakukan seketika (otomatis) di latar belakang.
-
-### 6. Jalur Belajar
-- Sistem merekomendasikan bacaan dan latihan berdasarkan tes penempatan (Placement Test) dan level CEFR per keterampilan Anda.
-
-### 7. Vocabulary Bank, Lexicon & Spaced Repetition
-- Simpan kosa kata apa pun yang Anda temui saat membaca buku.
-- **Idiom Library & Glossary Builder**: Direktori khusus penyimpan daftar idiom bahasa Inggris beserta terjemahan kontekstualnya, serta alat pembangun glosarium kustom per buku bacaan.
-- **Cultural Context Library**: Ensiklopedia tempat pengguna dapat mengelola referensi sejarah dan mitologi klasik yang dapat dilacak secara otomatis di dalam teks bacaan.
-- **Interactive Flashcards & SRS Unification**: Sistem kartu *flashcard* 3D terpadu menggunakan algoritma Spaced Repetition SM-2 untuk menguji ingatan Anda atas kosa kata yang dikumpulkan. Terintegrasi langsung dengan 4 mode belajar: Standard, Context, Dictation, dan Listening. Dilengkapi algoritma **Personalized Error-Based Priority** yang otomatis menyesuaikan interval kata yang sering salah digunakan pada sesi *grammar/writing*.
-- **Contextual Review Mode**: Mengingat kata dengan lebih baik melalui mode flashcard yang menampilkan kembali paragraf sastra utuh (lengkap dengan fitur Deep Link "Re-read Chapter") secara real-time.
-- **Pre-Reading Vocabulary Preview**: Tampilkan dan pelajari 8-12 kata kunci krusial (skema kosakata) sebelum membaca teks sastra untuk memudahkan pemahaman bacaan Anda (dapat diaktifkan/nonaktifkan dari pengaturan).
-- **Spaced Repetition Algorithm**: Sistem pengulangan cerdas yang akan mengingatkan Anda untuk mengulang (review) suatu kata tepat sebelum Anda hampir melupakannya.
-- Pantau statistik dan grafik pertumbuhan penguasaan kosa kata.
-
-### 5. Komunitas, Forum & Jejaring
-- **Reading Clubs**: Bentuk atau gabung klub baca untuk berdiskusi per bab.
-- **Level CEFR per keterampilan**: Level Anda dihitung dari bukti belajar nyata (latihan, tes, penulisan) dan dinaikkan lewat Tes Naik Level. Tidak ada poin, peringkat, atau streak.
-- **Community Annotations**: Berbagi catatan untuk kutipan sulit dan beri dukungan pada catatan yang membantu.
-- **Jejaring Pembaca & Pesan Langsung**: Temukan pembaca lain, ikuti (follow) profil mereka, dan bertukar pikiran secara pribadi melalui fitur Direct Messaging.
-- **Role System & User Management**: Sistem hak akses berjenjang (*User, Curator, Moderator, Admin*). Admin memiliki panel kontrol khusus untuk mengangkat staf komunitas secara aman.
-
-### 6. Analitik Pembelajaran Lanjut & Pengaturan Privasi
-- **Waktu Membaca (Time Spent)**: Lacak secara otomatis durasi Anda mempelajari teks (sistem mendeteksi saat Anda aktif membaca).
-- **Deteksi Area Lemah (Weak Area)**: Monitor berapa banyak kosa kata yang masih belum Anda kuasai dengan baik.
-- **Ekspor Data Menyeluruh**: Unduh seluruh daftar Vocabulary Bank, Riwayat Bacaan, dan Hasil Terjemahan (Translation Submissions) Anda ke dalam format CSV.
-- **Manajemen Privasi & Hapus Akun**: Kontrol penuh atas data Anda melalui menu Pengaturan Privasi, termasuk kemampuan untuk menghapus akun secara permanen.
-- **Developer Mode**: Fitur tersembunyi khusus Administrator untuk mengakses alat bantu *debugging*.
-
-### 11. Dashboard & Profil
-- **Dashboard (/dashboard):** statistik (teks selesai, review mingguan, total kosa kata), grafik pertumbuhan, dan saran langkah berikutnya.
-- **Profile (/profile):** avatar, level CEFR per keterampilan, jumlah kosakata, portofolio publik
-
-### 7. English Lab (General English Learning)
-Fitur pembelajaran bahasa Inggris umum yang dirancang bagi mereka yang ingin berlatih bahasa Inggris sehari-hari tanpa harus selalu membaca sastra berat.
-- **Everyday Grammar Clinic**: Tempelkan teks apa pun (email, obrolan santai, tugas) dan AI akan menganalisis kesalahan tata bahasa Anda dengan skor 0-100 dan penjelasan bahasa Indonesia yang mudah dimengerti. Mendukung input suara (Voice Dictation).
-- **Writing Challenge (setelah membaca)**: Tantangan menulis ringkas dengan kosakata dari bacaan, dilengkapi evaluasi AI (skor, pujian kosakata, dan perbaikan grammar).
-- **Interactive Flashcards (SRS)**: Belajar menghafal kosakata yang Anda kumpulkan dari bacaan menggunakan tiga mode kuis interaktif (Tebak Arti, Tebak Kata, dan Dikte) yang ditenagai oleh algoritma Spaced Repetition (Leitner Box).
-- **Dialogue Simulator**: Berlatih berbicara langsung dengan AI dalam 8 skenario dunia nyata (seperti wawancara kerja, memesan kopi, check-in bandara, dsb). Menyediakan skor kelancaran, grammar, dan saran peningkatan kosa kata di akhir percakapan.
-- **Listening Comprehension Test**: Menguji kemampuan pendengaran dengan mode kuis pilihan ganda dan dikte (mengetik teks dari audio). Anda bisa mengatur level kesulitan (CEFR A1-B2) atau bahkan mengunggah file audio manual Anda sendiri.
-- **Modern Slang Decoder**: Membantu memecahkan dan menerjemahkan kalimat gaul, singkatan internet, atau referensi budaya pop (Gen Z lingo) ke dalam bahasa Indonesia sehari-hari, lengkap dengan tingkat formalitas dan contoh penggunaannya.
-
-### 10. Placement Test & Tes Naik Level
-- **Placement Test**: Tes adaptif singkat untuk mengukur kemampuan bahasa Inggris (Reading, Listening, Grammar, Vocabulary) dan mendapatkan rekomendasi level CEFR secara otomatis.
-- **Tes Naik Level**: Tes singkat yang dinilai di server untuk menaikkan level CEFR per keterampilan, tanpa poin atau peringkat.
+The interface is in Indonesian (the main audience is Indonesian speakers learning English); this README describes the product in English.
 
 ---
 
-## Tech Stack & Arsitektur
+## Features
 
-Platform ini dibangun di atas infrastruktur modern dengan prinsip Server-Side Rendering (SSR) dan Edge Computing.
+### 1. Public domain books and the Text Library
+- Direct integration with public domain libraries: instant, free access to 70,000+ classic books.
+- **Three search sources** (underlined tabs) on the Classic Books page, with a book-spine fallback when a cover fails to load: **OpenLibrary**, **Gutendex**, and **Internet Archive** (v6). Internet Archive only lists English books that are safe to read in terms of copyright (Gutenberg collection or not-in-copyright status, never lending-library collections), prefers clean `.txt` files over scanned `_djvu.txt` text, cleans OCR output (scanned lines are joined into normal paragraphs, spacing before punctuation is fixed; real poems in clean texts stay verse), and shows a "scanned text, possible typos" notice for scanned books. All Internet Archive requests go through server routes with rate limits, an 8-second timeout, caching, and a generic User-Agent.
+- Search fallbacks keep books available when one source is down.
+- Offline reading for texts you have opened before.
+- OCR scanning: turn a photo of a physical book page into digital text.
 
-### Frontend & UI
+### 2. LingoWise AI (8 literary analysis modes)
+An assistant that dissects any English text through eight lenses:
+- **Dialect Diver**: dialects, accents, and archaic slang.
+- **Tone & Grammar**: grammatical structure and CEFR level.
+- **Vibe Translator**: carries emotional nuance across without losing the meaning.
+- **Mood Transformer**: recasts the mood of a text.
+- **Diction Lab**: why the author chose particular words.
+- **Era Translator**: archaic English to modern English and back.
+- **Sentence Architect**: syntactic analysis of complex sentences.
+- **Rhetorical Spotter**: figures of speech, metaphor, irony.
+
+In the v6 navigation this assistant is called **Tanya Kala** ("Ask Kala").
+
+### 3. Interactive tools
+- **Reading Companion pop-up**: discuss any passage instantly with an AI assistant while reading.
+- **In-reader sentence analysis**: select a sentence on desktop, or use the **Magic Wand (inspect mode)** on mobile, to get translation, grammar (with a visual anatomy), idioms, and figurative language.
+- **Graded Reader (Simplify B1)**: rewrites archaic literary text into modern intermediate English.
+- **Pictionary mode**: turns a hard word or phrase into an icon or emoji.
+- **Text-to-speech**: hear sentences and paragraphs read aloud.
+- **Syntax highlighting (training wheels)**: colors each word by role (subject, verb, object).
+- **Comprehension quizzes and listening challenge**: dynamic quizzes and spoken tests after each chapter.
+- **Alter Ego Chat**: talk to a virtual agent playing a famous author.
+- **Story Quiz**: a short story built from the vocabulary you are studying, followed by questions.
+- **Translation Workshop**: split-screen translation with AI feedback (equivalence, register, back-translation).
+- **A-Z Browser and Lexicon Search**: a full dictionary with synonyms, rhymes, and cultural context.
+- **Paraphrase Challenge**, **Pronunciation Clinic** (browser-native or Whisper speech-to-text scoring), **Writing Prompts** (summarize a story with newly learned words; AI scores grammar, vocabulary, and coherence).
+- **All Toolkits Hub** (the "Kotak alat" in v6): a visual app drawer for 30+ mini analysis tools with search and category filters.
+
+### 3a. v6 learning flow (Learning Map, Words hub, and Kala)
+One clear path for beginners, with no games, streaks, points, or locked features.
+- **Primary navigation**: Home · Learn · Read · Words · Menu (bottom bar on phones, sidebar on desktop). Community and the older rooms live under Menu → More.
+- **Learning Map (`/belajar`)**: one map from the Basic Course (levels A0–A2, module codes such as `A1.3`) to the study-module stages (Foundation, Transition, Deepening, Advanced; codes such as `F.2`). The summary card shows "Module N of M", the percentage toward the next level, Done · Now · Next, and a **Continue** button. Nothing is locked; the level-up test gate is informational only. Every module lists supporting practice.
+- **Beginner home** (level A2 or below, or no level): one Next Step card, at most two secondary cards, and everything else under "Explore more". B1 and above keep the classic home.
+- **Onboarding** with three choices on the first screen: starting from zero, knowing a little (take a test first), or already fluent (pick a level).
+- **Lesson pages**: estimated reading time, a "Why this matters" box (only when the content provides it), touchable glossary terms (`{{term|explanation}}`), step-by-step diagrams (```` ```langkah ```` blocks), normal and slow audio for English sentences, a Copy button, and a Next link.
+- **Words hub (`/kata`)**: one focus block for review (the number of due words and an "Ulang N kata" button, or an honest "nothing to review" note), then a compact list: Saved, Core Vocabulary, Idioms, Dictionary, and Vocab Lab (coming soon) at the bottom.
+- **Search in lessons**: Ctrl+K has a mode that searches lesson and unit titles and bodies.
+- **Mascot Kala**: hand-made SVG illustrations in `public/illustrations/` (animations stop under `prefers-reduced-motion`), plus a **five-step first-run tour** that is saved per account and can be replayed from the Help Center.
+
+### 3b. Rooms, course, modules, and guided practice
+- **Learning rooms** group features by goal: Room I (basics), Room II (literature), Room III (translation), plus Collection and Community. Every feature remains; rooms only make things easier to find.
+- **Basic Course**: themed units at levels A0–A2 with ordered steps; the next unit is suggested, never locked.
+- **Study Modules**: full lessons per subject (explanation, examples, exercises, summary, task) for self-study. Content is written as drafts and appears only after an admin reviews and publishes it.
+- **Skimming & Scanning practice** with an optional timer.
+- **Practice for Indonesian speakers**: Common Mistakes, Sound Pairs, and Daily Phrases.
+- **Grammar**: A1–B1 topics plus advanced literary topics at B2–C1 (inversion, subjunctive, participle clauses).
+- **Translation Workspace**: segment-by-segment projects with technique annotations, AI editing suggestions for Indonesian text (AI only proposes; the text changes after you press Apply), and project statistics with formulas and excluded data.
+
+### 3c. Feature search
+- Press **Ctrl+K** (Cmd+K on Mac) or **/** on any page to open search, then type a word such as "dictionary", "skimming", or "translation". Arrow keys choose, Enter opens, Esc closes, Tab switches between **Features** and **Search in lessons**.
+- The Search button is also in the sidebar and top bar; on phones use the search box on the Menu page.
+- The index is generated from the menu and room structure (`lib/feature-search.ts`), so any feature registered in the menu is searchable. The Course and Study Modules stay hidden from results until they are switched on.
+
+### 4. Help and automatic guidance (Settings)
+- **Help Center (`/help`)**: searchable FAQ, feature guides, a "Replay the first-run tour" button, and chat with Liter AI.
+- **Liter AI**: answers how-to questions about the app. Its page list is generated from the menu, so links always point at real pages. Admins pick the AI model through Feature Routing.
+- Notifications and confirmations use SweetAlert2: toasts for results, dialogs for risky actions.
+- Reading preferences, interface settings (including micro-animations), and help access sync automatically.
+- Responsive UI with an automatic bottom navigation bar on mobile.
+
+### 5. Liter AI (reading companion)
+- Works automatically on every reading page and gives contextual explanations without copying text.
+- Writing evaluation and grammar analysis run instantly in the background.
+
+### 6. Learning path
+- Reading and practice recommendations follow the placement test and your CEFR level per skill.
+
+### 7. Vocabulary Bank, Lexicon, and spaced repetition
+- Save any vocabulary you meet while reading.
+- **Idiom Library and Glossary Builder**: English idioms with contextual translations, and custom glossaries per book.
+- **Cultural Context Library**: manage historical and mythological references that are tracked automatically inside texts.
+- **Interactive flashcards and unified SRS**: 3D flashcards on the SM-2 algorithm with four study modes (Standard, Context, Dictation, Listening) and **personalized error-based priority** for words you often get wrong.
+- **Contextual Review Mode** shows the full literary paragraph (with a "Re-read Chapter" deep link) during review.
+- **Pre-reading vocabulary preview**: study 8–12 key words before a text (can be switched off in Settings).
+- Vocabulary growth statistics and charts.
+
+### 8. Community, forum, and networking
+- **Reading Clubs**, **Community Annotations**, **Reader Network and Direct Messages**.
+- **CEFR level per skill** is computed from real evidence (exercises, tests, writing) and raised through a level-up test. There are no points, rankings, or streaks.
+- **Roles and user management** (User, Curator, Moderator, Admin) with an admin panel.
+
+### 9. Advanced analytics and privacy
+- Reading time tracking, weak-area detection, full CSV export (vocabulary, reading history, translation submissions), privacy controls with permanent account deletion, and an admin-only developer mode.
+
+### 10. Dashboard and profile
+- **Dashboard (`/dashboard`)**: statistics, growth chart, and the next suggested step (the beginner layout described above for A2 and below).
+- **Profile (`/profile`)**: avatar, CEFR level per skill, vocabulary count, public portfolio.
+
+### 11. English Lab (general English)
+- **Everyday Grammar Clinic**, **Writing Challenge**, **Interactive Flashcards**, **Dialogue Simulator** (8 real-world scenarios with scoring), **Listening Comprehension Test** (CEFR A1–B2, your own audio files), and **Modern Slang Decoder**.
+
+### 12. Placement test and level-up test
+- **Placement Test**: a short adaptive test (reading, listening, grammar, vocabulary) that recommends a CEFR level.
+- **Level-up Test**: a short server-graded test that raises a CEFR level per skill, without points or rankings.
+
+---
+
+## Tech stack and architecture
+
+Built on modern infrastructure with server-side rendering and edge computing.
+
+### Frontend and UI
 - **Framework**: Next.js (App Router, React Server Components)
-- **Library**: React 
-- **Bahasa**: TypeScript
-- **Styling**: Tailwind CSS, Next-themes (Dark/Light mode)
-- **Visualisasi**: Recharts (Grafik)
-- **PWA**: Dukungan penuh Progressive Web App (Instalable, Offline mode)
+- **Library**: React
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS, next-themes (dark/light)
+- **Charts**: Recharts
+- **PWA**: installable, with offline mode
 
-### Backend & Database
-- **Database**: PostgreSQL
-  - Autentikasi: Email/Password & OAuth
-  - Keamanan: Row Level Security (RLS) diimplementasikan secara ketat
-- **AI Engine**: Terintegrasi dengan model Large Language Model (LLM) untuk analisis teks tingkat lanjut.
+### Backend and database
+- **Database**: PostgreSQL (Supabase) with email/password and OAuth authentication and strict Row Level Security.
+- **AI engine**: Large Language Model integration for advanced text analysis, always called through one registry (`runAI`) with rate limits.
 
 ---
 
-## Instalasi & Menjalankan Lokal
+## Installation and local development
 
-Pastikan Anda memiliki Node.js terinstal di sistem Anda.
+You need Node.js installed (22.18+, 24, or 26; TypeScript test files run natively).
 
-1. **Clone repository ini**
+1. **Clone the repository**
    ```bash
-   git clone https://github.com/username/literary-language-lab.git
-   cd literary-language-lab
+   git clone https://github.com/Finarfin12/literarylanguagelab.git
+   cd literarylanguagelab
    ```
-
-2. **Install dependensi**
+2. **Install dependencies**
    ```bash
    npm install
    ```
-
-3. **Atur Environment Variables**
-   Buat file `.env.local` di root directory dan isi dengan kredensial sistem yang dibutuhkan:
+3. **Set environment variables**: create `.env.local` in the project root with your system credentials:
    ```env
-   DATABASE_URL=your_database_connection_url
-   DATABASE_ANON_KEY=your_database_anon_key
-   DATABASE_SERVICE_ROLE_KEY=your_database_service_role_key
-   AI_API_KEY=your_ai_api_key
+   NEXT_PUBLIC_SUPABASE_URL=your_database_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_database_anon_key
+   SUPABASE_SERVICE_ROLE_KEY=your_database_service_role_key
    ```
-
-4. **Siapkan Database**
-   - Buat dan hubungkan basis data (database) proyek Anda.
-   - bangun tabel, relasi, fungsi sistem, dan kebijakan keamanan.
-
-5. **Jalankan Server Development**
+   AI provider keys are managed from the admin panel.
+4. **Prepare the database**: create the project database and run the migrations in `supabase/migrations/` (they are idempotent and safe to re-run).
+5. **Start the development server**
    ```bash
    npm run dev
    ```
-   Aplikasi akan berjalan di `http://localhost:3000`.
-
-6. **Verifikasi perubahan** (sebelum commit)
+   The app runs at `http://localhost:3000`.
+6. **Verify changes** (before committing)
    ```bash
    npx tsc --noEmit
    npm test
@@ -191,26 +186,26 @@ Pastikan Anda memiliki Node.js terinstal di sistem Anda.
 
 ---
 
-## Keamanan & Performa
+## Security and performance
 
-- **Keamanan Tingkat Baris (Row Level Security)**: Setiap data pribadi dilindungi secara ketat di tingkat basis data. Pengguna tidak mungkin bisa membaca atau memodifikasi data milik pengguna lain.
-- **Validasi Sisi Server**: Validasi dan mutasi data dilakukan di server untuk mencegah tereksposnya logika sensitif ke publik.
-- **Optimasi Caching**: Dokumen teks mentah berukuran besar diproses dan di-cache secara efisien untuk mencegah masalah beban kinerja pada peramban (browser) pengguna.
-- **Desain Basis Data Idempoten**: Skema dirancang agar aman untuk dijalankan berulang kali untuk keperluan pembaruan sistem tanpa merusak data.
+- **Row Level Security**: personal data is protected at the database level; users cannot read or modify each other's data.
+- **Server-side validation**: validation and mutations run on the server so sensitive logic is never exposed.
+- **Caching**: large raw text documents are processed and cached efficiently to avoid browser performance problems.
+- **Idempotent schema design**: migrations can run repeatedly without damaging data.
 
 ---
 
-## Motivasi
+## Motivation
 
-Banyak pelajar bahasa Inggris yang merasa stagnan di tingkat menengah (intermediate plateau). Metode menghafal buku tata bahasa atau kosa kata acak sering kali membosankan dan kurang memberikan pemahaman kultural dan kontekstual.
+Many English learners stall at an intermediate plateau. Memorizing grammar books or random word lists is often boring and gives little cultural or contextual understanding.
 
-Sastra klasik menawarkan kosa kata tingkat lanjut, gaya bahasa (majas), dan kedalaman emosi yang luar biasa. Melalui bantuan kecerdasan buatan, Literary Language Lab menghilangkan dinding pembatas berupa "teks kuno yang sulit dimengerti" dengan memberikan penjelasan, parafrase, dan konteks yang ramah di otak kapan pun pengguna membutuhkannya.
+Classic literature offers advanced vocabulary, figures of speech, and remarkable emotional depth. With AI assistance, Literary Language Lab removes the wall of "archaic text that is hard to understand" by giving friendly explanations, paraphrases, and context whenever the reader needs them.
 
 ---
 
 <div align="center">
-  <b>Dibangun untuk Komunitas Sastra dan Pelajar Bahasa Inggris.</b>
+  <b>Built for the literary community and English learners.</b>
   <br />
   <br />
-  <a href="https://www.literarylanguagelab.my.id">Coba Aplikasi Sekarang</a>
+  <a href="https://www.literarylanguagelab.my.id">Try the app now</a>
 </div>

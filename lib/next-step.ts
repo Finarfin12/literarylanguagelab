@@ -8,6 +8,16 @@ export function isNewBeginner(input: { cefr: string | null; completedUnits: numb
   return input.cefr === "A1" && typeof input.completedUnits === "number" && input.completedUnits < BEGINNER_UNITS;
 }
 
+/**
+ * v6 (K5): Beranda pemula untuk level A2 ke bawah atau belum ada level ("zero"/null/A0 dianggap pemula).
+ * B1 ke atas melihat Beranda lama dengan Langkah berikutnya di atas. Level tak dikenal diperlakukan sebagai bukan pemula.
+ */
+export function isBeginnerHome(cefr: string | null | undefined): boolean {
+  if (cefr === null || cefr === undefined) return true;
+  const level = String(cefr).trim().toUpperCase();
+  return level === "" || level === "ZERO" || level === "A0" || level === "A1" || level === "A2";
+}
+
 export interface NextStepInput {
   goal: LearningGoal | null;
   /** Level CEFR pengguna; null jika belum pernah ditentukan. */
@@ -18,6 +28,8 @@ export interface NextStepInput {
   grammarDue?: { count: number; slug: string; title: string } | null;
   /** Fase 16: unit Kursus Dasar yang disarankan (lib/course.ts). Isi hanya bila kursus boleh tampil (flag `kursus_dasar` / admin). */
   courseUnit?: { title: string; href: string; started: boolean } | null;
+  /** v6: pelajaran Modul Belajar yang disarankan (lib/study.ts). Isi hanya bila modul boleh tampil (flag `modul_belajar` / admin). */
+  studyLesson?: { title: string; href: string; started: boolean } | null;
   /** Bacaan terakhir yang belum selesai (teks Library atau buku Gutenberg). */
   continueReading?: { title: string; href: string } | null;
   /** Fase 21: jumlah unit Kursus Dasar yang sudah selesai; undefined bila kursus tidak boleh tampil (Beranda tidak berubah). */
@@ -58,9 +70,9 @@ const GOAL_FALLBACK: Record<LearningGoal, NextStep> = {
 export const COURSE_SESSION_MINUTES = 10;
 
 /**
- * Prioritas: review kata jatuh tempo > (pemula baru: unit Kursus Dasar) > review topik grammar jatuh tempo > Tes Naik Level (jika siap) > lanjutkan bacaan > unit Kursus Dasar > bacaan sesuai level > tes level > alat sesuai tujuan. */
+ * Prioritas: review kata jatuh tempo > (pemula baru: unit Kursus Dasar) > review topik grammar jatuh tempo > Tes Naik Level (jika siap) > lanjutkan bacaan > unit Kursus Dasar > pelajaran Modul Belajar > bacaan sesuai level > tes level > alat sesuai tujuan. */
 export function getNextStep(input: NextStepInput): NextStep {
-  const { goal, cefr, dueCount, grammarDue, courseUnit, continueReading, levelText, levelUpTarget, completedUnits } = input;
+  const { goal, cefr, dueCount, grammarDue, courseUnit, studyLesson, continueReading, levelText, levelUpTarget, completedUnits } = input;
 
   if (dueCount > 0) {
     return {
@@ -112,6 +124,14 @@ export function getNextStep(input: NextStepInput): NextStep {
       href: courseUnit.href,
       reason: courseUnit.started ? "Kamu sudah memulai unit ini. Lanjutkan langkah berikutnya." : "Unit berikutnya di Kursus Dasar, langkah demi langkah.",
       minutes: COURSE_SESSION_MINUTES,
+    };
+  }
+
+  if (studyLesson) {
+    return {
+      title: `${studyLesson.started ? "Lanjutkan" : "Mulai"} Modul Belajar: ${studyLesson.title}`,
+      href: studyLesson.href,
+      reason: studyLesson.started ? "Kamu sudah memulai mata pelajaran ini. Lanjutkan pelajaran berikutnya." : "Pelajaran berikutnya di Modul Belajar, lengkap dengan latihan dan rangkuman.",
     };
   }
 

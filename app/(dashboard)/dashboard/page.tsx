@@ -1,20 +1,20 @@
 import { createClient } from "@/utils/supabase/server";
 import { getRequestUser } from "@/utils/supabase/get-user";
 import Link from "next/link";
-import { BookOpen, BookMarked, Clock, CheckCircle2, TrendingUp, ChevronRight, Library, Camera, Sparkles, Languages, GraduationCap } from "lucide-react";
+import { BookOpen, BookMarked, Clock, CheckCircle2, TrendingUp, ChevronRight, Library, Camera, Wrench, Languages, GraduationCap } from "lucide-react";
 import VocabChart from "@/components/dashboard/VocabChart";
 import AnimatedPage from "@/components/AnimatedPage";
 import { Badge, BookSpine, ButtonLink, Card, CardTitle, EmptyState, Eyebrow, ProgressBar, SectionHeading } from "@/components/ui/primitives";
 import { LEARNING_ROOMS, homeShortcuts } from "@/lib/rooms";
 import WotdCard from "@/components/wotd/WotdCard";
-import { getNextStep, isNewBeginner } from "@/lib/next-step";
+import { getNextStep, isBeginnerHome } from "@/lib/next-step";
 import { neighborLevels } from "@/lib/cefr";
-import { loadLevelContext } from "@/lib/skill-evidence";
-import { canTakeLevelTest, levelUpReadiness } from "@/lib/levels";
+import { loadLevelUpTarget } from "@/lib/level-up-target";
+import { loadLearningPath } from "@/lib/learning-path-server";
 import { toolsForGoal } from "@/lib/menu-config";
-import { getCourseAccess } from "@/lib/course-access";
-import { loadUnitProgress, loadUnits } from "@/lib/course-server";
-import { suggestNextUnit } from "@/lib/course";
+import Kala from "@/components/illustrations/Kala";
+import StatusMark from "@/components/belajar/StatusMark";
+
 import { GOAL_LABELS, isLearningGoal, type LearningGoal } from "@/lib/learning-goals";
 
 type RecentSession = {
@@ -60,20 +60,6 @@ async function loadPersonalization(supabase: Awaited<ReturnType<typeof createCli
   return { goal, cefr, levelTexts: error ? [] : ((data || []) as LevelTextCandidate[]) };
 }
 
-// Level berikutnya jika syarat naik level terpenuhi dan tes boleh diambil (migrasi 0008); selain itu null.
-async function loadLevelUpTarget(supabase: Awaited<ReturnType<typeof createClient>>, userId: string | undefined): Promise<string | null> {
-  if (!userId) return null;
-  try {
-    const ctx = await loadLevelContext(supabase, userId);
-    if (!ctx.schemaReady || !ctx.level) return null;
-    const readiness = levelUpReadiness(ctx.evidence, ctx.level, ctx.vocab, ctx.rules);
-    const cooldown = canTakeLevelTest(ctx.lastTestAt, new Date(), ctx.rules.test.cooldownDays);
-    return readiness.ready && cooldown.allowed ? readiness.target : null;
-  } catch {
-    return null;
-  }
-}
-
 // Fase 15: topik grammar yang jadwal reviewnya sudah lewat (tabel grammar_progress, migrasi 0012). Sebelum migrasi: null.
 async function loadGrammarDue(
   supabase: Awaited<ReturnType<typeof createClient>>,
@@ -93,32 +79,6 @@ async function loadGrammarDue(
     return { count: data.length, slug: data[0].topic_slug as string, title: (topic?.title as string | undefined) ?? "Grammar" };
   } catch {
     return null;
-  }
-}
-
-// Fase 16: unit Kursus Dasar yang disarankan; null bila kursus belum boleh tampil (flag mati, bukan admin) atau tabelnya belum ada.
-// Fase 21: completedUnits (undefined bila kursus tidak tampil) dipakai untuk mengenali pemula baru.
-async function loadCourseSuggestion(
-  supabase: Awaited<ReturnType<typeof createClient>>,
-  userId: string | undefined,
-  cefr: string | null
-): Promise<{ suggestion: { title: string; href: string; started: boolean } | null; completedUnits: number | undefined }> {
-  const none = { suggestion: null, completedUnits: undefined };
-  if (!userId) return none;
-  try {
-    const access = await getCourseAccess(supabase, userId);
-    if (!access.visible) return none;
-    const [{ available, units }, progress] = await Promise.all([loadUnits(supabase), loadUnitProgress(supabase, userId)]);
-    if (!available) return none;
-    const completedUnits = progress.filter((p) => p.completed_at).length;
-    const unit = suggestNextUnit(units, progress, cefr);
-    if (!unit) return { suggestion: null, completedUnits };
-    return {
-      suggestion: { title: unit.title, href: `/kursus/${unit.slug}`, started: (progress.find((p) => p.unit_slug === unit.slug)?.step_index ?? 0) > 0 },
-      completedUnits,
-    };
-  } catch {
-    return none;
   }
 }
 
@@ -216,15 +176,22 @@ export default async function DashboardPage() {
     : null;
 
   const openReading = continueReading.find((t) => t.progress === null || t.progress < 100) ?? null;
-  const { suggestion: courseUnit, completedUnits } = await loadCourseSuggestion(supabase, user?.id, personal.cefr);
-  // Fase 21: pemula baru melihat satu kartu besar berisi langkah berikutnya; bagian lain tetap ada, hanya turun ke bawah
-  const beginner = isNewBeginner({ cefr: personal.cefr, completedUnits });
+  // Saran kursus dan modul berasal dari Peta Belajar yang sama (modul "Sekarang"), supaya Beranda dan Peta selalu searah.
+  const loaded = await loadLearningPath(supabase, user?.id, { cefr: personal.cefr, levelUpTarget });
+  const pathNow = loaded.path.summary.current;
+  const courseUnit = pathNow?.kind === "unit" ? { title: pathNow.title, href: pathNow.continueHref, started: pathNow.started } : null;
+  const studyLesson = pathNow?.kind === "subject" ? { title: pathNow.title, href: pathNow.continueHref, started: pathNow.started } : null;
+  const completedUnits = loaded.completedUnits;
+  // v6 (K5): level A2 ke bawah atau belum ada level melihat Beranda pemula: satu kartu Langkah berikutnya, paling banyak dua
+  // kartu sekunder, sisanya di "Jelajahi lainnya". B1 ke atas melihat Beranda lama dengan Langkah berikutnya di atas.
+  const beginnerHome = isBeginnerHome(personal.cefr);
   const nextStep = getNextStep({
     goal: personal.goal,
     cefr: personal.cefr,
     dueCount,
     grammarDue,
     courseUnit,
+    studyLesson,
     completedUnits,
     continueReading: openReading ? { title: openReading.title, href: openReading.href } : null,
     levelText,
@@ -232,6 +199,18 @@ export default async function DashboardPage() {
   });
   const goalForTools: LearningGoal = personal.goal ?? "umum";
   const recommendedTools = toolsForGoal(goalForTools, 6);
+
+
+  // Kartu sekunder Beranda pemula: paling banyak dua, urutan: review, lanjutkan membaca. Peta Belajar tampil sebagai daftar ringkas (S12).
+  const secondaryCards: { key: string; label: string; title: string; detail: string; href: string }[] = [];
+  if (dueCount > 0 && nextStep.href !== "/review") secondaryCards.push({ key: "review", label: "Review hari ini", title: `${dueCount} kata menunggu`, detail: "Ulangi sekarang supaya awet.", href: "/review" });
+  else if (grammarDue && dueCount === 0 && !nextStep.href.startsWith("/english-lab/grammar/")) secondaryCards.push({ key: "grammar", label: "Review grammar", title: `${grammarDue.count} topik menunggu`, detail: grammarDue.title, href: `/english-lab/grammar/${grammarDue.slug}?review=1` });
+  if (openReading && nextStep.href !== openReading.href) secondaryCards.push({ key: "baca", label: "Lanjutkan membaca", title: openReading.title, detail: openReading.author ?? "Kamu berhenti di tengah bacaan ini.", href: openReading.href });
+  secondaryCards.length = Math.min(secondaryCards.length, 2);
+
+  // Cuplikan Peta Belajar: tiga modul berikutnya dari data yang sama dengan halaman /belajar (S12)
+  const upcoming = [...loaded.path.levels.flatMap((l) => l.items), ...loaded.path.stages.flatMap((g) => g.items)].filter((i) => i.state === "todo" && !i.empty).slice(0, 3);
+  const currentItem = loaded.path.summary.current;
 
   const chartData = [];
   for (let i = 6; i >= 0; i--) {
@@ -254,28 +233,226 @@ export default async function DashboardPage() {
   return (
     <AnimatedPage className="px-4 md:px-6 py-6 lg:py-8 max-w-[960px] mx-auto pb-24">
       {/* Sapaan */}
-      <header className="mb-8">
-        <Eyebrow>Ruang belajar</Eyebrow>
-        <h1 className="font-serif text-[32px] md:text-[44px] font-medium leading-[1.1] text-foreground mt-1">Halo, {displayName}</h1>
-        <p className="text-muted-foreground mt-2 md:text-lg">Lanjutkan bacaan dan ulangi kosa kata yang sudah waktunya.</p>
+      <header className="mb-8 flex items-center gap-4">
+        {beginnerHome && <Kala pose="menyapa" size={96} className="shrink-0" />}
+        <div className="min-w-0 flex-1">
+          <h1 className="font-serif text-[32px] md:text-[44px] font-medium leading-[1.1] text-foreground">Halo, {displayName}</h1>
+          <p className="text-muted-foreground mt-2 md:text-lg">
+            {beginnerHome ? "Cukup satu langkah kecil hari ini." : "Lanjutkan bacaan dan ulangi kosa kata yang sudah waktunya."}
+          </p>
+        </div>
       </header>
 
-      {/* Pemula baru: satu kartu besar (Fase 21) */}
-      {beginner && (
-        <Card className="mb-4 md:mb-6 border-brand-solid/40 bg-brand-tint/40 flex flex-col">
-          <Eyebrow active className="mb-2">Mulai di sini</Eyebrow>
-          <p className="font-serif text-[26px] md:text-[34px] font-medium leading-[1.15] text-foreground">{nextStep.title}</p>
-          <p className="text-base text-muted-foreground mt-2">{nextStep.reason}</p>
-          {nextStep.minutes && <p className="text-sm font-semibold text-foreground mt-2 nums">Perkiraan waktu: sekitar {nextStep.minutes} menit</p>}
-          <div className="mt-5">
-            <ButtonLink href={nextStep.href} className="w-full sm:w-auto">Mulai sekarang</ButtonLink>
-          </div>
-        </Card>
+      {beginnerHome ? (
+        <>
+      {/* Beranda pemula (K5): satu kartu Langkah berikutnya, paling banyak dua kartu sekunder */}
+      <Card className="mb-4 md:mb-6 border-brand-solid/40 bg-brand-tint/40 flex flex-col" data-tour="langkah-berikutnya">
+        <Eyebrow active className="mb-2">Langkah berikutnya</Eyebrow>
+        <p className="font-serif text-[26px] md:text-[34px] font-medium leading-[1.15] text-foreground">{nextStep.title}</p>
+        <p className="text-base text-muted-foreground mt-2">{nextStep.reason}</p>
+        {nextStep.minutes && <p className="text-sm font-semibold text-foreground mt-2 nums">Perkiraan waktu: sekitar {nextStep.minutes} menit</p>}
+        <div className="mt-5">
+          <ButtonLink href={nextStep.href} className="w-full sm:w-auto">Mulai sekarang</ButtonLink>
+        </div>
+      </Card>
+
+      {secondaryCards.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 mb-6">
+          {secondaryCards.map((c) => (
+            <Link key={c.key} href={c.href} className="flex items-center gap-3 p-4 min-h-[72px] rounded-card border border-border bg-card hover:border-brand-solid transition-colors">
+              <span className="flex-1 min-w-0">
+                <span className="block text-xs font-semibold text-muted-foreground">{c.label}</span>
+                <span className="block font-semibold text-foreground">{c.title}</span>
+                <span className="block text-sm text-muted-foreground truncate">{c.detail}</span>
+              </span>
+              <ChevronRight className="w-4 h-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
       )}
 
+      {(currentItem || upcoming.length > 0) && (
+        <section className="mb-6" aria-labelledby="peta-ringkas">
+          <h2 id="peta-ringkas" className="font-serif text-xl font-medium text-foreground mb-2">Di Peta Belajar</h2>
+          <ol className="border-t border-rule">
+            {[...(currentItem ? [currentItem] : []), ...upcoming].map((item) => (
+              <li key={item.code} className="border-b border-rule">
+                <Link href={item.href} className="flex items-center gap-3 min-h-[48px] py-2 hover:bg-muted/60 transition-colors">
+                  <StatusMark state={item.state} showLabel={false} />
+                  <span className="font-serif text-base text-muted-foreground w-10 shrink-0 nums">{item.code}</span>
+                  <span className="flex-1 min-w-0 truncate text-foreground">{item.title}</span>
+                  {item.state === "current" && <span className="text-sm font-semibold text-brand-ink shrink-0">Sekarang</span>}
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <Link href="/belajar" className="inline-flex items-center gap-1 min-h-[44px] mt-1 font-semibold text-brand-ink">
+            Lihat Peta Belajar <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </section>
+      )}
+
+      <details className="mt-8 group">
+        <summary className="inline-flex items-center gap-2 min-h-[44px] cursor-pointer font-semibold text-brand-ink list-none [&::-webkit-details-marker]:hidden">
+          <ChevronRight className="w-4 h-4 transition-transform group-open:rotate-90" aria-hidden="true" />
+          Jelajahi lainnya
+        </summary>
+        <div className="mt-6">
+        {/* Tiga pintasan (Fase 23.3): membuka bagian yang sudah ada, bukan katalog baru */}
+        <nav aria-label="Pintasan utama" className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-10">
+          {homeShortcuts({ courseHref: courseUnit?.href, readingHref: openReading?.href }).map((s, i) => {
+            const Icon = [GraduationCap, BookOpen, Languages][i];
+            return (
+              <Link key={s.label} href={s.href} className="flex items-center gap-3 p-4 min-h-[56px] rounded-card border border-border bg-card hover:border-brand-solid transition-colors">
+                <Icon className="w-5 h-5 text-brand-ink shrink-0" aria-hidden="true" />
+                <span className="font-semibold text-foreground">{s.label}</span>
+                <ChevronRight className="w-4 h-4 ml-auto text-muted-foreground shrink-0" aria-hidden="true" />
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Lanjutkan Membaca (rak bacaan) */}
+        <section className="mb-10" aria-labelledby="rak-bacaan">
+          <SectionHeading
+            action={
+              <Link href="/library" className="font-semibold text-brand-ink flex items-center gap-1 min-h-[44px]">
+                Library <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            }
+          >
+            <span id="rak-bacaan">Lanjutkan Membaca</span>
+          </SectionHeading>
+          {continueReading.length > 0 ? (
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+              {continueReading.map((t) => (
+                <li key={t.id}>
+                  <Link href={t.href} className="flex gap-4 h-full p-4 rounded-card border border-border bg-card hover:border-brand-solid transition-colors">
+                    <BookSpine title={t.title} subtitle={t.author ?? undefined} className="w-16" />
+                    <div className="min-w-0 flex-1 flex flex-col">
+                      <p className="font-serif text-lg font-medium leading-tight text-foreground line-clamp-2">{t.title}</p>
+                      <p className="text-xs text-muted-foreground mt-1 truncate">
+                        {t.author ? `${t.author} · ` : ""}
+                        {formatAgo(t.lastActive)}
+                      </p>
+                      {t.progress !== null && (
+                        <div className="mt-auto pt-3">
+                          <ProgressBar value={t.progress} label={`Progres membaca ${t.title}`} />
+                          <p className="text-xs text-muted-foreground mt-1 nums">{Math.round(t.progress)}%</p>
+                        </div>
+                      )}
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <Card>
+              <EmptyState
+                icon={<Library className="w-8 h-8" />}
+                title="Belum ada bacaan"
+                description="Pilih teks dari Library atau buku klasik dari Public Domain Books."
+                action={
+                  <div className="flex flex-wrap gap-2 justify-center">
+                    <ButtonLink href="/library">Buka Library</ButtonLink>
+                    <ButtonLink href="/gutenberg" variant="secondary">Baca Buku</ButtonLink>
+                  </div>
+                }
+              />
+            </Card>
+          )}
+        </section>
+
+        {/* Tiga ruang belajar */}
+        <section className="mb-10" aria-labelledby="tiga-ruang">
+          <SectionHeading
+            action={
+              <Link href="/ruang" className="font-semibold text-brand-ink flex items-center gap-1 min-h-[44px]">
+                Semua ruang <ChevronRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+            }
+          >
+            <span id="tiga-ruang">Tiga ruang belajar</span>
+          </SectionHeading>
+          <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+            {LEARNING_ROOMS.map((room) => (
+              <li key={room.slug}>
+                <Link href={`/ruang/${room.slug}`} className="block h-full p-5 rounded-card border border-border bg-card hover:border-brand-solid transition-colors">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className={`text-xs font-semibold ${room.goal === personal.goal ? "text-brand-ink" : "text-muted-foreground"}`}>{room.eyebrow}</span>
+                    {room.goal === personal.goal && <Badge>Tujuanmu</Badge>}
+                  </div>
+                  <p className="font-serif text-xl font-medium leading-tight text-foreground mt-1">{room.title}</p>
+                  <p className="text-sm text-muted-foreground mt-2 line-clamp-3">{room.description}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Kata hari ini: kata lokal + tombol Pelajari (AI hanya dipanggil saat ditekan) */}
+        <section className="mb-10 max-w-md" aria-label="Kata hari ini">
+          <WotdCard />
+        </section>
+
+        {/* Progres Pribadi */}
+        <Card>
+          <CardTitle icon={<TrendingUp className="w-5 h-5 text-brand-ink" />}>Progres Pribadi</CardTitle>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+            {stats.map(({ icon: Icon, color, label, value, unit }) => (
+              <div key={label} className="rounded-control bg-muted p-3 md:p-4">
+                <Icon className={`w-4 h-4 ${color} mb-2`} aria-hidden="true" />
+                <p className="font-serif text-[28px] md:text-3xl font-medium leading-none text-foreground nums">
+                  {value}
+                  {unit && <span className="text-sm font-sans font-normal text-muted-foreground"> {unit}</span>}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1.5">{label}</p>
+              </div>
+            ))}
+          </div>
+          <h3 className="text-sm font-bold text-muted-foreground mb-3">Kosa kata baru, 7 hari terakhir</h3>
+          <div className="h-[220px]">
+            <VocabChart data={chartData} />
+          </div>
+        </Card>
+
+        {/* Alat untuk kamu */}
+        <Card className="mt-4 md:mt-6">
+          <CardTitle icon={<Wrench className="w-5 h-5 text-brand-ink" />}>Alat untuk kamu</CardTitle>
+          <p className="text-sm text-muted-foreground -mt-2 mb-4">Dipilih untuk tujuan: {GOAL_LABELS[goalForTools].title.toLowerCase()}. Ubah di Pengaturan.</p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {recommendedTools.map((t) => (
+              <li key={t.path}>
+                <Link href={t.path} className="block h-full p-3 min-h-[56px] rounded-control border border-border bg-card hover:bg-muted transition-colors">
+                  <span className="block text-sm font-semibold text-foreground">{t.name}</span>
+                  <span className="block text-xs text-muted-foreground mt-0.5">{t.description}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+
+        {/* Pintasan */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4 md:mt-6">
+          {[
+            { href: "/gutenberg", label: "Baca Buku", icon: BookOpen },
+            { href: "/library/add/ocr", label: "Scan Halaman", icon: Camera },
+            { href: "/vocabulary", label: "Bank Kosakata", icon: BookMarked },
+            { href: "/tools", label: "Kotak alat", icon: Wrench },
+          ].map(({ href, label, icon: Icon }) => (
+            <Link key={href} href={href} className="flex items-center gap-2 p-3 min-h-[48px] rounded-control border border-border bg-card hover:bg-muted text-sm font-semibold text-foreground transition-colors">
+              <Icon className="w-4 h-4 text-brand-ink shrink-0" aria-hidden="true" /> {label}
+            </Link>
+          ))}
+        </div>
+        </div>
+      </details>
+        </>
+      ) : (
+        <>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 mb-10">
         {/* Langkah berikutnya */}
-        {!beginner && (
+        {(
           <Card className="lg:col-span-2 border-brand-solid/40 bg-brand-tint/40 flex flex-col">
             <Eyebrow active className="mb-2">Langkah berikutnya</Eyebrow>
             <p className="font-serif text-[22px] md:text-[26px] font-medium leading-[1.2] text-foreground">{nextStep.title}</p>
@@ -287,8 +464,8 @@ export default async function DashboardPage() {
         )}
 
         {/* Kosakata Jatuh Tempo */}
-        <Card className={`flex flex-col${beginner ? " lg:col-span-3" : ""}`}>
-          <Eyebrow className="mb-2">Review Hari Ini</Eyebrow>
+        <Card className="flex flex-col">
+          <p className="text-sm font-semibold text-muted-foreground mb-2">Review hari ini</p>
           <p className="font-serif text-[32px] md:text-[40px] font-medium leading-none text-foreground nums">
             {dueCount} <span className="text-sm font-sans font-normal text-muted-foreground">kata menunggu review</span>
           </p>
@@ -405,7 +582,7 @@ export default async function DashboardPage() {
             <li key={room.slug}>
               <Link href={`/ruang/${room.slug}`} className="block h-full p-5 rounded-card border border-border bg-card hover:border-brand-solid transition-colors">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Eyebrow active={room.goal === personal.goal}>{room.eyebrow}</Eyebrow>
+                  <span className={`text-xs font-semibold ${room.goal === personal.goal ? "text-brand-ink" : "text-muted-foreground"}`}>{room.eyebrow}</span>
                   {room.goal === personal.goal && <Badge>Tujuanmu</Badge>}
                 </div>
                 <p className="font-serif text-xl font-medium leading-tight text-foreground mt-1">{room.title}</p>
@@ -416,8 +593,8 @@ export default async function DashboardPage() {
         </ul>
       </section>
 
-      {/* Word of the Day: kata lokal + tombol Pelajari (AI hanya dipanggil saat ditekan) */}
-      <section className="mb-10 max-w-md" aria-label="Word of the Day">
+      {/* Kata hari ini: kata lokal + tombol Pelajari (AI hanya dipanggil saat ditekan) */}
+      <section className="mb-10 max-w-md" aria-label="Kata hari ini">
         <WotdCard />
       </section>
 
@@ -444,7 +621,7 @@ export default async function DashboardPage() {
 
       {/* Alat untuk kamu */}
       <Card className="mt-4 md:mt-6">
-        <CardTitle icon={<Sparkles className="w-5 h-5 text-brand-ink" />}>Alat untuk kamu</CardTitle>
+        <CardTitle icon={<Wrench className="w-5 h-5 text-brand-ink" />}>Alat untuk kamu</CardTitle>
         <p className="text-sm text-muted-foreground -mt-2 mb-4">Dipilih untuk tujuan: {GOAL_LABELS[goalForTools].title.toLowerCase()}. Ubah di Pengaturan.</p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {recommendedTools.map((t) => (
@@ -464,13 +641,15 @@ export default async function DashboardPage() {
           { href: "/gutenberg", label: "Baca Buku", icon: BookOpen },
           { href: "/library/add/ocr", label: "Scan Halaman", icon: Camera },
           { href: "/vocabulary", label: "Bank Kosakata", icon: BookMarked },
-          { href: "/tools", label: "Semua Alat", icon: Sparkles },
+          { href: "/tools", label: "Kotak alat", icon: Wrench },
         ].map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} className="flex items-center gap-2 p-3 min-h-[48px] rounded-control border border-border bg-card hover:bg-muted text-sm font-semibold text-foreground transition-colors">
             <Icon className="w-4 h-4 text-brand-ink shrink-0" aria-hidden="true" /> {label}
           </Link>
         ))}
       </div>
+        </>
+      )}
     </AnimatedPage>
   );
 }

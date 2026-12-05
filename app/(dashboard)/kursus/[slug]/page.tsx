@@ -7,6 +7,8 @@ import { getRequestUser } from "@/utils/supabase/get-user";
 import { getCourseAccess } from "@/lib/course-access";
 import { loadUnit, loadUnitProgress, loadUnits } from "@/lib/course-server";
 import { isStepEmpty, resumeIndex, suggestNextUnit } from "@/lib/course";
+import { unitCode } from "@/lib/learning-path";
+import { COURSE_SESSION_MINUTES } from "@/lib/next-step";
 import { DIALOGUE_SCENARIOS } from "@/lib/dialogue-scenarios";
 import type { ResolvedText, ResolvedTopic, ResolvedVocab, StepView } from "@/components/course/types";
 import UnitPlayer from "@/components/course/UnitPlayer";
@@ -109,16 +111,21 @@ export default async function UnitPage({ params }: { params: Promise<{ slug: str
   const others = allUnits.units.filter((u) => u.slug !== unit.slug);
   const nextUnit = suggestNextUnit(others, progressRows, (profile.data?.cefr_level as string | null) ?? null);
   const previewOnly = access.isAdmin && !access.flagOn;
+  const code = unitCode(allUnits.units, unit.slug);
 
   return (
     <AnimatedPage className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 pb-24 lg:pb-12">
-      <Link href="/kursus" className="inline-flex items-center gap-2 min-h-[44px] text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Semua unit
-      </Link>
+      <nav aria-label="Posisi" className="flex items-center gap-x-4 flex-wrap text-sm text-muted-foreground">
+        <Link href="/belajar" className="inline-flex items-center gap-2 min-h-[44px] hover:text-foreground">
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Peta
+        </Link>
+        <Link href="/kursus" className="inline-flex items-center min-h-[44px] hover:text-foreground">Semua unit</Link>
+      </nav>
 
       <header className="mt-1 mb-6">
         <div className="flex items-center gap-2 flex-wrap">
-          <Eyebrow>Unit {unit.sort_order} · Level {unit.cefr_level}</Eyebrow>
+          <Eyebrow>{code ? `${code} · ` : ""}Unit {unit.sort_order} · Level {unit.cefr_level}</Eyebrow>
+          <span className="text-xs font-semibold text-muted-foreground nums">· ±{COURSE_SESSION_MINUTES} menit</span>
           {previewOnly && <Badge tone="muted">Pratinjau admin</Badge>}
           {access.isAdmin && unit.status === "draft" && <Badge tone="muted">Draft</Badge>}
         </div>

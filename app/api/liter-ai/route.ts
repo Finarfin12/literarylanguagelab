@@ -40,7 +40,7 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - Sistem menghitung kapan kamu harus review lagi berdasarkan performa
 - Level kesulitan: Lupa Total, Hampir Lupa, Ingat Ragu, Sangat Mudah
 
-### 5. LingoWise AI (/lingowise)
+### 5. Tanya Kala (/lingowise)
 - Analisis teks sastra dengan 8 mode AI:
   - Dialect Diver: deteksi dialek & variasi bahasa
   - Tone & Grammar: analisis struktur grammar + level CEFR
@@ -99,6 +99,8 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - **Placement Test (/english-lab/placement-test):** Tes adaptif singkat untuk mengetahui level CEFR pengguna.
 
 ### 13. Ruang belajar, Kursus, dan Modul
+- **Peta Belajar (/belajar):** satu jalur belajar: modul bernomor dari A0 (Kursus Dasar) lalu tahap Modul Belajar, dengan posisi pengguna, persen menuju level berikutnya, dan tombol Lanjutkan. Tidak ada yang dikunci. Ctrl+K punya mode "Cari di materi". Tutorial awal bersama maskot Kala bisa diulang dari Pusat Bantuan.
+- **Kata (/kata):** hub kosakata: kata tersimpan, review yang jatuh tempo, Kosakata Inti, Idiom, dan Kamus.
 - **Ruang belajar (/ruang):** fitur dikelompokkan menurut tujuan: Ruang I belajar dasar (/ruang/belajar-dasar), Ruang II baca sastra (/ruang/baca-sastra), Ruang III terjemah (/ruang/terjemah), ditambah Koleksi dan Komunitas. Semua fitur tetap ada.
 - **Kursus Dasar (/kursus):** unit bertema A0-A2 dengan langkah berurutan; unit berikutnya disarankan, tidak dikunci. Muncul bertahap: jika belum terlihat di menu, belum dibuka untuk akun pengguna.
 - **Modul Belajar (/modul):** pelajaran lengkap per mata pelajaran (penjelasan, contoh, latihan, rangkuman, tugas). Pendamping belajar mandiri, bukan program resmi lembaga mana pun. Juga muncul bertahap.

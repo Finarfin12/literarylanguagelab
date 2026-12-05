@@ -235,3 +235,13 @@ textarea::placeholder {
     scroll-behavior: auto !important;
   }
 }
+
+/* v6 A4: pergantian langkah pada Diagram bertahap (components/learn/StepDiagram.tsx); mati bila reduced-motion. */
+@keyframes lll-step-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.lll-step-in { animation: lll-step-in 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .lll-step-in { animation: none; }
+}

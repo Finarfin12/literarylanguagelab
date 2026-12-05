@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, use, useRef, useCallback } from "react";
-import { Loader2, ArrowLeft, Book, BookmarkPlus, Highlighter, Download, Check, Sparkles, BrainCircuit } from "lucide-react";
+import { Loader2, ArrowLeft, Book, BookmarkPlus, Highlighter, Download, Check, ScanSearch, BrainCircuit } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { saveBookToCache, getCachedBook } from "@/utils/indexeddb";
@@ -11,6 +11,16 @@ import ResponsivePanel from "@/components/ui/ResponsivePanel";
 import SentenceAnalysisSidebar from "@/components/reader/SentenceAnalysisSidebar";
 import TopActions from "@/components/TopActions";
 import VocabFlashcardModal from "@/components/reader/VocabFlashcardModal";
+import { IA_NOTICE_OCR, iaIdFromReaderId } from "@/lib/internet-archive";
+
+/** Id dari URL bisa berbentuk "ia%3Anama"; samakan agar kunci penyimpanan dan penanda bacaan konsisten. */
+function decodeReaderId(raw: string): string {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
 
 type BookBlock = {
   type: "heading" | "paragraph" | "verse";
@@ -36,7 +46,8 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
   const resolvedParams = use(params);
   const searchParams = useSearchParams();
   const router = useRouter();
-  const gutenbergId = resolvedParams.id;
+  const gutenbergId = decodeReaderId(resolvedParams.id);
+  const [ocr, setOcr] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const [bookMeta, setBookMeta] = useState<BookMeta>({
@@ -90,6 +101,8 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
       }
     }
 
+    const iaIdent = iaIdFromReaderId(gutenbergId); // buku Internet Archive (A6): "ia:<identifier>"
+
     async function loadBook() {
       try {
         const paramTitle = searchParams.get("title");
@@ -108,6 +121,13 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
           }
           setBookMeta(meta);
           setBookBlocks(cachedData.blocks as BookBlock[]);
+          if (iaIdent) {
+            try {
+              setOcr(localStorage.getItem(`ia-ocr-${gutenbergId}`) === "1");
+            } catch {
+              // penyimpanan diblokir: tanpa pemberitahuan
+            }
+          }
           setCached(true);
           setLoading(false);
           return;
@@ -117,11 +137,33 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
         let meta: BookMeta | null = paramTitle ? { title: paramTitle, author: paramAuthor || "Unknown Author" } : await fetchMeta();
         if (meta) setBookMeta(meta);
 
-        const txtUrl = `https://www.gutenberg.org/cache/epub/${gutenbergId}/pg${gutenbergId}.txt`;
-        const textRes = await fetch(`/api/gutenberg/text?url=${encodeURIComponent(txtUrl)}`);
-        if (!textRes.ok) throw new Error("Gagal memuat teks buku dari Project Gutenberg.");
+        let textUrl = `https://www.gutenberg.org/cache/epub/${gutenbergId}/pg${gutenbergId}.txt`;
+        let isOcr = false;
+        if (iaIdent) {
+          // Internet Archive: server memeriksa hak cipta dan memilih berkas teks; URL dibentuk di server
+          const infoRes = await fetch(`/api/ia/${encodeURIComponent(iaIdent)}`);
+          const info = await infoRes.json().catch(() => ({}));
+          if (!infoRes.ok) throw new Error(typeof info.error === "string" ? info.error : "Internet Archive sedang bermasalah. Coba OpenLibrary atau Gutendex.");
+          textUrl = info.textUrl as string;
+          isOcr = !!info.ocr;
+          if (!meta) meta = { title: info.title || "Unknown Title", author: info.author || "Unknown Author" };
+          setBookMeta(meta);
+        }
+        const textRes = await fetch(`/api/gutenberg/text?url=${encodeURIComponent(textUrl)}${iaIdent ? `&ocr=${isOcr ? 1 : 0}` : ""}`);
+        if (!textRes.ok) {
+          const body = await textRes.json().catch(() => ({}));
+          throw new Error(typeof body.error === "string" && iaIdent ? body.error : "Gagal memuat teks buku dari Project Gutenberg.");
+        }
         const data = await textRes.json();
         setBookBlocks(data.blocks);
+        if (iaIdent) {
+          setOcr(!!data.ocr || isOcr);
+          try {
+            localStorage.setItem(`ia-ocr-${gutenbergId}`, data.ocr || isOcr ? "1" : "0");
+          } catch {
+            // penyimpanan diblokir
+          }
+        }
 
         meta = meta ?? { title: data.title || "Unknown Title", author: "Unknown Author" };
         setBookMeta(meta);
@@ -258,7 +300,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
         </Link>
         <div className="flex-1 text-center truncate px-4">
           <h1 className="font-serif font-bold text-base md:text-lg truncate">{bookMeta.title}</h1>
-          <p className="text-xs text-muted-foreground uppercase tracking-widest truncate">{bookMeta.author}</p>
+          <p className="text-xs text-muted-foreground truncate">{bookMeta.author}</p>
         </div>
         <div className="flex items-center gap-1 shrink-0">
           <TopActions className="hidden sm:flex items-center gap-1 mr-2" />
@@ -273,6 +315,11 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
       </div>
 
       <div className="flex-1 relative overflow-hidden flex flex-col h-[calc(100dvh-57px-4rem)] md:h-[calc(100dvh-73px-4rem)] lg:h-[calc(100dvh-73px)]" ref={containerRef}>
+        {ocr && (
+          <p role="note" className="shrink-0 px-4 py-2 text-sm bg-warning-tint text-warning-ink border-b border-warning-ink/30">
+            {IA_NOTICE_OCR}
+          </p>
+        )}
         <TextDisplay 
           textId={`gutenberg_${gutenbergId}`}
           title={bookMeta.title}
@@ -300,7 +347,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
             </button>
             <div className="w-px h-6 bg-border mx-1"></div>
             <button onClick={openAnalysis} className="p-2 hover:bg-muted text-brand-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" title="Analisis">
-              <Sparkles className="w-4 h-4" /> <span className="hidden sm:inline">Analisis</span>
+              <ScanSearch className="w-4 h-4" /> <span className="hidden sm:inline">Analisis</span>
             </button>
           </div>
         )}

@@ -1,6 +1,7 @@
 // Uji unit lib/next-step.ts. Jalankan:
 //   node --experimental-transform-types --no-warnings tests/next-step.test.mts <path-repo>
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -136,12 +137,46 @@ test("onboarding 'Baru mulai dari nol': disimpan sebagai A1 dan tujuan sesuai ak
   assert.equal(goals.onboardingCefr("B2"), "B2");
   assert.equal(goals.onboardingCefr("unknown"), null);
   assert.equal(goals.onboardingCefr("Z9"), null);
-  assert.equal(goals.onboardingDestination({ level: "zero", courseVisible: true }), "/kursus/bunyi-huruf");
+  assert.equal(goals.onboardingDestination({ level: "zero", courseVisible: true }), "/belajar"); // v6: Peta Belajar, tempat tutorial dimulai
   assert.equal(goals.onboardingDestination({ level: "zero", courseVisible: false }), "/dashboard");
   assert.equal(goals.onboardingDestination({ level: "unknown", courseVisible: true }), "/english-lab/placement-test");
-  assert.equal(goals.onboardingDestination({ level: "B1", courseVisible: true }), "/dashboard");
+  assert.equal(goals.onboardingDestination({ level: "B1", courseVisible: true }), "/belajar"); // v6: semua level yang dipilih menuju Peta Belajar
+  assert.equal(goals.onboardingDestination({ level: "B1", courseVisible: false }), "/dashboard");
   assert.equal(goals.onboardingDestination({ level: "zero", skipped: true, courseVisible: true }), "/dashboard");
   assert.equal(goals.onboardingDestination({ level: "unknown", skipped: true, courseVisible: true }), "/dashboard");
+});
+
+// --- v6 (U4, K5): Beranda pemula dan pelajaran Modul Belajar ---
+const { isBeginnerHome } = await import(pathToFileURL(path.join(repo, "lib/next-step.ts")).href);
+
+test("U4 isBeginnerHome: zero/A0/A1/A2/null/kosong → true, B1 ke atas → false", () => {
+  for (const v of ["zero", "A0", "A1", "A2", "a1", null, undefined, ""]) assert.equal(isBeginnerHome(v as string | null), true, String(v));
+  for (const v of ["B1", "B2", "C1", "C2"]) assert.equal(isBeginnerHome(v), false, v);
+  assert.equal(isBeginnerHome("Z9"), false); // level tak dikenal tidak dianggap pemula
+});
+
+test("U4 pelajaran Modul Belajar disarankan setelah unit kursus dan sebelum bacaan sesuai level", () => {
+  const studyLesson = { title: "Kalimat sederhana", href: "/modul/membaca/kalimat-sederhana", started: false };
+  const s = getNextStep({ goal: "umum", cefr: "A2", dueCount: 0, studyLesson, levelText });
+  assert.equal(s.href, studyLesson.href);
+  assert.match(s.title, /Mulai Modul Belajar: Kalimat sederhana/);
+  const started = getNextStep({ goal: "umum", cefr: "A2", dueCount: 0, studyLesson: { ...studyLesson, started: true } });
+  assert.match(started.title, /^Lanjutkan Modul Belajar/);
+  // Unit kursus masih menang atas pelajaran modul
+  const both = getNextStep({ goal: "umum", cefr: "A2", dueCount: 0, courseUnit: { title: "Salam", href: "/kursus/salam", started: false }, studyLesson });
+  assert.equal(both.href, "/kursus/salam");
+  // Review jatuh tempo tetap paling atas
+  assert.equal(getNextStep({ goal: "umum", cefr: "A2", dueCount: 3, studyLesson }).href, "/review");
+  // Bacaan yang belum selesai menang atas pelajaran modul
+  assert.equal(getNextStep({ goal: "umum", cefr: "A2", dueCount: 0, studyLesson, continueReading: reading }).href, reading.href);
+});
+
+test("K5: dashboard memakai isBeginnerHome, maksimal dua kartu sekunder, dan 'Jelajahi lainnya'", () => {
+  const src = fs.readFileSync(path.join(repo, "app/(dashboard)/dashboard/page.tsx"), "utf8");
+  assert.match(src, /isBeginnerHome\(personal\.cefr\)/);
+  assert.match(src, /Math\.min\(secondaryCards\.length, 2\)/);
+  assert.match(src, /Jelajahi lainnya/);
+  assert.match(src, /<details/);
 });
 
 console.log(`\n${passed} lulus, 0 gagal`);
