@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.1] - v6 perbaikan P0 ketuk kata di HP, menunggu review
+
+### Diperbaiki
+- Ketuk satu kata di teks bacaan sekarang membuka arti kata di HP dan desktop. Sebelumnya arti hanya muncul bila ada seleksi teks saat mouseup/touchend, sehingga ketukan di HP tidak melakukan apa-apa.
+- Seleksi frasa (2-5 kata) memakai selectionchange dengan debounce 400 ms, tidak lagi bergantung pada touchend (di Chrome Android tekan lama berakhir dengan touchcancel dan menggeser pegangan seleksi tidak memicu event sentuh).
+- Ketukan dibedakan dari gulir dan tekan lama (gerak > 10 px atau > 500 ms bukan ketukan); tautan, tombol, dan tooltip idiom/budaya tidak memicu arti kata; Tongkat Ajaib aktif tetap untuk analisis kalimat.
+- Kata yang dicari disorot sementara (CSS Highlight API) dan tanda baca di tepi dibuang. Tidak ada pembungkus span per kata.
+- Panel arti kata di HP: bisa dibesarkan ke layar penuh dan ditutup dengan geser ke bawah, "Simpan Kata" memakai area aman, isi lensa bisa digulir, judul frasa tidak terpotong. Ketukan yang membuka panel tidak lagi menutupnya lewat klik hantu pada latar.
+- Klik tunggal dengan mouse menunggu 250 ms agar klik ganda tidak membuka panel dan menggeser teks lebih dulu.
+
+### Ditambahkan
+- Petunjuk sekali per perangkat: "Ketuk kata untuk melihat artinya".
+
 ## [0.5.0] - v6 PR admin-mcp, menunggu review
 
 ### Ditambahkan
