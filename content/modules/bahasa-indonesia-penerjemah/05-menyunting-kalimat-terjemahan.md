@@ -10,9 +10,8 @@ objectives:
 - Membedakan kesalahan makna dari kesalahan gaya dan menanganinya dengan tepat
 - Menyusun daftar periksa pribadi dan catatan keputusan penyuntingan
 sources:
-- Kalimat efektif (Wikipedia) | https://id.wikipedia.org/wiki/Kalimat_efektif | ok
-- Ejaan yang Disempurnakan (Wikipedia) | https://id.wikipedia.org/wiki/Ejaan_Bahasa_Indonesia_yang_Disempurnakan | ok
-- Bahasa Indonesia (Wikipedia) | https://id.wikipedia.org/wiki/Bahasa_Indonesia | ok
+- Kalimat - Seri Penyuluhan Bahasa Indonesia | https://repositori.kemendikdasmen.go.id/32804/1/Buku_Seri_Penyuluhan_2019_Kalimat.pdf | ok
+- Pedoman Penyuntingan Naskah Cerita Anak | https://repositori.kemendikdasmen.go.id/32809/1/Pedoman_Penyuntingan_Naskah_Cerita_Anak_Rev_09052024.pdf | ok
 ---
 
 ## Menyunting adalah keterampilan tersendiri

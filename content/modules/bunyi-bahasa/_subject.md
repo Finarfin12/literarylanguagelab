@@ -12,11 +12,9 @@ outcomes:
 - Menjelaskan tekanan kata, ritme, dan bentuk lemah dalam ucapan Inggris
 - Menunjukkan peran intonasi dan efek bunyi (aliterasi, asonansi) dalam makna dan sastra
 sources:
-- Phonetics (Wikipedia) | https://en.wikipedia.org/wiki/Phonetics | ok
-- Phonology (Wikipedia) | https://en.wikipedia.org/wiki/Phonology | ok
-- International Phonetic Alphabet (Wikipedia) | https://en.wikipedia.org/wiki/International_Phonetic_Alphabet | ok
-- English phonology (Wikipedia) | https://en.wikipedia.org/wiki/English_phonology | ok
-- Indonesian phonology (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_phonology | ok
+- Allophone | https://www.teachingenglish.org.uk/professional-development/teachers/teaching-knowledge-database/c/allophone | ok
+- Pronunciation symbols | https://dictionary.cambridge.org/help/phonetics.html | perlu-cek
+- The International Phonetic Alphabet - revised to 2015 | https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_HHD/IPA_chart_HHD_2015.pdf | ok
 ---
 
 Mata pelajaran Fase 27. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan. Transkripsi mengikuti ragam umum bahasa Inggris; bunyi bisa berbeda antardialek.

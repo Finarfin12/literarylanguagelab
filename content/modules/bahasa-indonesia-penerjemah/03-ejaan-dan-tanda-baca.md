@@ -10,9 +10,11 @@ objectives:
 - Menulis tanda baca (koma, titik dua, tanda petik, tanda hubung) sesuai kaidah bahasa Indonesia
 - Menuliskan angka, bilangan, dan unsur serapan secara konsisten dalam terjemahan
 sources:
-- Ejaan yang Disempurnakan (Wikipedia) | https://id.wikipedia.org/wiki/Ejaan_Bahasa_Indonesia_yang_Disempurnakan | ok
-- Bahasa Indonesia (Wikipedia) | https://id.wikipedia.org/wiki/Bahasa_Indonesia | ok
-- Indonesian language (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_language | ok
+- EYD V - Huruf Kapital | https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-huruf/huruf-kapital/ | ok
+- EYD V - Tanda Koma | https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-tanda-baca/tanda-koma/ | ok
+- EYD V - Angka dan Bilangan | https://ejaan.kemendikdasmen.go.id/eyd/penulisan-kata/angka-dan-bilangan/ | ok
+- EYD V - Huruf Miring | https://ejaan.kemendikdasmen.go.id/eyd/penggunaan-huruf/huruf-miring/ | ok
+- EYD V - Kata Depan | https://ejaan.kemendikdasmen.go.id/eyd/penulisan-kata/kata-depan/ | ok
 ---
 
 ## Ejaan adalah janji kepada pembaca
@@ -30,13 +32,15 @@ Huruf kapital dipakai pada awal kalimat, nama orang, nama tempat, nama bulan dan
 | *The English Department* | departemen bahasa inggris | Departemen Bahasa Inggris (nama resmi, kapital) |
 | *an English teacher* | seorang Guru Bahasa Inggris | seorang guru bahasa Inggris |
 | *Monday, June 5* | hari Senin, 5 Juni | hari Senin, 5 Juni (nama hari, bulan kapital) |
-| *the president said* | Presiden berkata | presiden berkata (bila tanpa nama, huruf kecil) |
+| *a president said* (sebutan umum) | seorang Presiden berkata | seorang presiden berkata (sebutan umum) |
 
-Aturan praktis: nama diri dan nama resmi memakai kapital; jabatan dan sebutan umum tidak, kecuali digunakan sebagai sapaan atau diikuti nama (*Presiden Sukarno menyatakan ...*). Judul berbahasa Inggris dalam *title case* (*The Old Man and the Sea*) tidak mengikuti kebiasaan yang sama dalam bahasa Indonesia: bila judul diterjemahkan, hanya huruf pertama dan nama diri yang berkapital.
+Aturan praktis: nama diri dan nama resmi memakai kapital; jabatan sebagai sebutan umum memakai huruf kecil. Jabatan memakai kapital bila digunakan sebagai sapaan, diikuti nama (*Presiden Sukarno menyatakan ...*), atau menjadi pengganti nama orang, instansi, atau tempat tertentu. Jadi, *Presiden berkata ...* dapat tepat bila *Presiden* menggantikan nama orang tertentu; ketiadaan nama sesudah jabatan saja tidak menentukan kapitalisasinya.
+
+Pada judul buku, artikel, dan karangan, huruf pertama setiap kata memakai kapital, kecuali kata tugas yang tidak berada di awal judul. Misalnya, *The Old Man and the Sea* diterjemahkan menjadi *Lelaki Tua dan Laut*: *dan* tetap kecil karena kata tugas yang tidak di awal.
 
 ## Huruf miring
 
-Huruf miring dipakai untuk judul buku, nama kapal, kata asing, dan istilah ilmiah. Pada teks terjemahan, kata asing yang belum diserap sebaiknya dimiringkan saat pertama kali muncul: *prinsip fair use dalam hukum hak cipta*. Setelah istilah itu dikenalkan, konsistensi lebih penting: pilih apakah selanjutnya dimiringkan atau tidak, lalu bertahan pada pilihan itu sepanjang naskah.
+Huruf miring dipakai untuk judul buku, nama kapal, kata asing, dan istilah ilmiah. Kata atau ungkapan yang masih berupa bahasa daerah atau bahasa asing ditulis miring pada setiap kemunculan, bukan hanya yang pertama: prinsip *fair use* dalam hukum hak cipta. Nama diri dalam bahasa asing, seperti nama orang, lembaga, atau organisasi, tidak ditulis miring. Dalam naskah tulisan tangan atau mesin tik, bagian yang seharusnya miring ditandai dengan garis bawah.
 
 ## di- dan di
 
@@ -51,7 +55,7 @@ Hal yang sama berlaku pada *ke* dan *dari*: *ke Bandung* (terpisah), tetapi *kek
 
 ## Tanda baca yang berbeda dari bahasa Inggris
 
-**Koma.** Bahasa Inggris memakai *Oxford comma* di sebelum *and* pada daftar (*red, white, and blue*). Bahasa Indonesia tidak memakai koma sebelum *dan*: *merah, putih dan biru* atau *merah, putih, dan biru* sesuai pedoman yang dipilih penerbit. Periksa panduan gaya klien.
+**Koma.** Dalam perincian tiga unsur atau lebih, EYD V memakai koma di antara unsur-unsurnya, termasuk sebelum *dan*: *merah, putih, dan biru* atau *buku, majalah, dan jurnal*. Jangan menghilangkan koma sebelum *dan* pada perincian itu hanya dengan alasan mengikuti kebiasaan bahasa Inggris atau pilihan penerbit.
 
 **Titik dua dan titik koma.** Titik dua dipakai sebelum rincian atau penjelasan, bukan setelah kata kerja yang kalimatnya belum lengkap: *Dia membeli buku, pena, dan tinta* (tanpa titik dua setelah *membeli*).
 
@@ -61,7 +65,7 @@ Hal yang sama berlaku pada *ke* dan *dari*: *ke Bandung* (terpisah), tetapi *kek
 
 ## Angka dan bilangan
 
-Bilangan satu sampai sepuluh biasanya ditulis dengan huruf pada teks umum (*tiga hari*), sedangkan bilangan besar atau angka dalam tabel memakai angka (*1.250 orang*). Titik dipakai sebagai pemisah ribuan (1.250) dan koma sebagai desimal (3,5). Ini kebalikan dari kebiasaan Inggris, sehingga angka dari teks sumber harus disesuaikan: *3.5* bisa salah dibaca, dan *1,250* dapat berarti satu koma dua lima.
+Bilangan dalam teks yang dapat dinyatakan dengan satu kata ditulis dengan huruf, misalnya *tiga*, *seratus*, dan *seribu*. Pengecualiannya ialah bilangan dalam perincian berurutan. Angka juga dipakai untuk ukuran panjang, berat, luas, isi, waktu, dan nilai uang, misalnya *3 hari* dan *Rp5.000,00*. Jadi, patokannya bukan batas satu sampai sepuluh. Titik dipakai sebagai pemisah ribuan (1.250) dan koma sebagai desimal (3,5). Ini kebalikan dari kebiasaan Inggris, sehingga angka dari teks sumber harus disesuaikan: *3.5* bisa salah dibaca, dan *1,250* dapat berarti satu koma dua lima.
 
 ## Unsur serapan
 
@@ -80,7 +84,7 @@ Langkah pertama, kapital: *Senin* tetap kapital karena nama hari, tetapi *hari*,
 ```
 
 ```exercise
-{ "type": "match", "prompt": { "lefts": ["an English teacher", "the English Department (nama resmi)", "Monday", "the president said"], "rights": ["seorang guru bahasa Inggris", "Departemen Bahasa Inggris", "Senin", "presiden berkata"], "instruction": "Pasangkan frasa Inggris dengan penulisan kapital yang tepat dalam bahasa Indonesia." }, "answer": { "pairs": [{ "left": "an English teacher", "right": "seorang guru bahasa Inggris" }, { "left": "the English Department (nama resmi)", "right": "Departemen Bahasa Inggris" }, { "left": "Monday", "right": "Senin" }, { "left": "the president said", "right": "presiden berkata" }] }, "explanation_id": "Nama resmi dan nama diri berkapital; sebutan umum dan jabatan tanpa nama berhuruf kecil." }
+{ "type": "match", "prompt": { "lefts": ["an English teacher", "the English Department (nama resmi)", "Monday", "a president said (sebutan umum)"], "rights": ["seorang guru bahasa Inggris", "Departemen Bahasa Inggris", "Senin", "seorang presiden berkata"], "instruction": "Pasangkan frasa Inggris dengan penulisan kapital yang tepat dalam bahasa Indonesia." }, "answer": { "pairs": [{ "left": "an English teacher", "right": "seorang guru bahasa Inggris" }, { "left": "the English Department (nama resmi)", "right": "Departemen Bahasa Inggris" }, { "left": "Monday", "right": "Senin" }, { "left": "a president said (sebutan umum)", "right": "seorang presiden berkata" }] }, "explanation_id": "Nama resmi dan nama diri berkapital; jabatan sebagai sebutan umum berhuruf kecil, tetapi jabatan sebagai sapaan atau pengganti nama tertentu memakai kapital." }
 ```
 
 ```exercise
@@ -98,7 +102,9 @@ Langkah pertama, kapital: *Senin* tetap kapital karena nama hari, tetapi *hari*,
 ## Rangkuman
 
 - Ejaan yang benar menjaga kepercayaan pembaca; rujuk pedoman ejaan terbaru dan kamus besar untuk kasus jarang.
-- Huruf kapital untuk nama diri dan nama resmi; sebutan umum dan jabatan tanpa nama berhuruf kecil.
+- Huruf kapital untuk nama diri, nama resmi, dan jabatan sebagai sapaan atau pengganti nama tertentu; sebutan umum berhuruf kecil. Judul memakai kapital tiap kata kecuali kata tugas yang tidak di awal.
+- Ungkapan asing yang belum diserap dimiringkan setiap kali muncul; nama diri asing tidak dimiringkan.
+- Perincian tiga unsur atau lebih memakai koma antarelemen, termasuk sebelum dan. Bilangan satu kata ditulis dengan huruf, kecuali perincian berurutan; ukuran memakai angka.
 - Di- awalan pasif serangkai (dipakai); di kata depan tempat terpisah (di rumah); tes dengan ke atau dari.
 - Angka: titik untuk ribuan dan koma untuk desimal; sesuaikan dengan kebiasaan Indonesia saat menerjemahkan.
 - Pilih satu bentuk serapan baku dan pertahankan konsisten di seluruh naskah.

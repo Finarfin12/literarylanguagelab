@@ -4,7 +4,13 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.4, termasuk pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.5, termasuk pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Audit sumber: Bunyi Bahasa dan Bahasa Indonesia untuk Penerjemah
+
+Versi 0.5.5 mengganti daftar sumber pada dua belas berkas modul dengan 43 rujukan dari lembar audit yang disetujui. Dua penjelasan konsonan dan lima kaidah ejaan diperbaiki bersama latihan terkait. Lencana **Perlu dicek** mempertahankan kesenjangan bukti; status **OK** hanya berlaku pada bagian yang dicatat dalam audit, bukan seluruh isi pelajaran. Pelafalan bentuk jamak dalam contoh choose/shoes masih perlu verifikasi langsung.
+
+[Laporan penerapan](docs/content-audits/s6-s7/REPORT.md) mencatat tujuh koreksi, batas cakupan, hasil parser dan bukti uji. SQL dari parser dan patch pembaliknya disiapkan untuk tinjauan koordinator; pembukaan PR tidak menjalankannya ke produksi.
 
 ## Tanya Kala di HP dan desktop
 

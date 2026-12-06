@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.4, including the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.5, including the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Source audit update: speech sounds and Indonesian for translators
+
+Version 0.5.5 replaces source lists in twelve module files with 43 references from the approved audit. It corrects two consonant explanations and five spelling rules, including dependent exercises. A **Needs checking** badge preserves gaps in coverage; an **OK** source status applies only to the passages described in the audit, not to the whole lesson. The plural pronunciation used in the choose/shoes example still needs direct verification.
+
+The [implementation report](docs/content-audits/s6-s7/REPORT.md) records the seven corrections, limited source coverage, parser output and test evidence. Parser-generated SQL and its guarded reverse patch are prepared for coordinator review; opening this PR does not apply them to production.
 
 ## Ask Kala on phones and desktop
 

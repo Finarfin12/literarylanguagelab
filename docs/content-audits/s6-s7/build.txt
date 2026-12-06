@@ -1,0 +1,221 @@
+
+> app_temp@0.5.5 build
+> next build
+
+node.exe : ⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (⚠ Warning: Next...not be correct.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ We detected multiple lockfiles and selected the directory of C:\Users\atrione\package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if 
+it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * C:\Users\atrione\OpenBot\Shared\lll-s6-s7\package-lock.json
+
+▲ Next.js 16.2.7 (Turbopack)
+
+  Creating an optimized production build ...
+(node:18612) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:5192) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✓ Compiled successfully in 22.6s
+  Running TypeScript ...
+  Finished TypeScript in 25.2s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/139) ...
+  Generating static pages using 11 workers (34/139) 
+  Generating static pages using 11 workers (69/139) 
+  Generating static pages using 11 workers (104/139) 
+✓ Generating static pages using 11 workers (139/139) in 1060ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ƒ /admin
+├ ƒ /admin/audit
+├ ƒ /admin/content
+├ ƒ /admin/content/course
+├ ƒ /admin/content/exercises
+├ ƒ /admin/content/modules
+├ ƒ /admin/content/phrases
+├ ƒ /admin/features
+├ ƒ /admin/mcp
+├ ƒ /admin/models
+├ ƒ /admin/providers
+├ ƒ /admin/providers/oauth/openrouter
+├ ƒ /admin/routing
+├ ƒ /admin/usage
+├ ƒ /admin/users
+├ ƒ /api/admin/users/action
+├ ƒ /api/analyze-difficulty
+├ ƒ /api/analyze-text/vocab
+├ ƒ /api/analyze-text/vocab-raw
+├ ƒ /api/analyze-tone
+├ ƒ /api/auth/delete-account
+├ ƒ /api/comparator
+├ ƒ /api/course/progress
+├ ƒ /api/detect-idioms
+├ ƒ /api/dialogue-simulator
+├ ƒ /api/dialogue-simulator/feedback
+├ ƒ /api/dialogue-simulator/translate
+├ ƒ /api/dictionary/browse
+├ ƒ /api/evaluate-listening
+├ ƒ /api/exercises/attempt
+├ ƒ /api/exercises/finish
+├ ƒ /api/exercises/session
+├ ƒ /api/generate-listening-quiz
+├ ƒ /api/generate-quiz
+├ ƒ /api/generate-text
+├ ƒ /api/grammar-clinic
+├ ƒ /api/grammar-clinic/mini-lesson
+├ ƒ /api/grammar-clinic/stats
+├ ƒ /api/grammar/progress
+├ ƒ /api/gutenberg/[id]
+├ ƒ /api/gutenberg/search
+├ ƒ /api/gutenberg/text
+├ ƒ /api/highlight-syntax
+├ ƒ /api/ia/[id]
+├ ƒ /api/ia/lending
+├ ƒ /api/ia/search
+├ ƒ /api/kala/chat
+├ ƒ /api/level-test
+├ ƒ /api/levels/summary
+├ ƒ /api/lexicon-search
+├ ƒ /api/lingowise
+├ ƒ /api/listening-test/generate
+├ ƒ /api/liter-ai
+├ ƒ /api/lookup
+├ ƒ /api/materi/search
+├ ƒ /api/mcp
+├ ƒ /api/modul/chat
+├ ƒ /api/modul/simplify
+├ ƒ /api/ocr
+├ ƒ /api/parse-sentence
+├ ƒ /api/placement-test
+├ ƒ /api/reading/heartbeat
+├ ƒ /api/reading/quiz-result
+├ ƒ /api/review
+├ ƒ /api/simplify-text
+├ ƒ /api/skill-evidence
+├ ƒ /api/slang-decoder
+├ ƒ /api/stt
+├ ƒ /api/texts
+├ ƒ /api/tools/alter-ego
+├ ƒ /api/tools/dynamic
+├ ƒ /api/tools/paraphrase/evaluate
+├ ƒ /api/tools/paraphrase/generate
+├ ƒ /api/tools/reading-companion
+├ ƒ /api/tools/story-quiz
+├ ƒ /api/tools/tone-analyzer
+├ ƒ /api/translation
+├ ƒ /api/translation/edit-suggest
+├ ƒ /api/translation/export
+├ ƒ /api/translation/rubric
+├ ƒ /api/translation/stage
+├ ƒ /api/translation/techniques
+├ ƒ /api/tts
+├ ƒ /api/untranslatables
+├ ƒ /api/vocab-lab
+├ ƒ /api/vocabulary
+├ ƒ /api/vocabulary/[id]
+├ ƒ /api/wotd
+├ ƒ /api/writing-challenge/evaluate
+├ ƒ /api/writing-feedback
+├ ƒ /auth/callback
+├ ƒ /auth/signout
+├ ƒ /baca
+├ ƒ /belajar
+├ ƒ /clubs
+├ ƒ /clubs/[id]
+├ ƒ /community
+├ ƒ /community-annotations
+├ ƒ /dashboard
+├ ƒ /english-lab/dialogue-simulator
+├ ƒ /english-lab/flashcard
+├ ƒ /english-lab/grammar
+├ ƒ /english-lab/grammar-clinic
+├ ƒ /english-lab/grammar/[slug]
+├ ƒ /english-lab/level-test
+├ ƒ /english-lab/listening-test
+├ ƒ /english-lab/placement-test
+├ ƒ /english-lab/slang-decoder
+├ ƒ /forum
+├ ƒ /forum/create
+├ ƒ /forum/thread/[id]
+├ ƒ /frasa-harian
+├ ƒ /glossary
+├ ƒ /gutenberg
+├ ƒ /gutenberg/[id]
+├ ƒ /help
+├ ƒ /history
+├ ○ /icon.png
+├ ƒ /idioms
+├ ƒ /kata
+├ ƒ /kata/grammar
+├ ƒ /kata/lab
+├ ƒ /kata/teks
+├ ƒ /kesalahan-umum
+├ ƒ /kursus
+├ ƒ /kursus/[slug]
+├ ƒ /latihan-membaca
+├ ƒ /library
+├ ƒ /library/add
+├ ƒ /library/add/ocr
+├ ƒ /lingowise
+├ ƒ /lingowise/kata
+├ ƒ /login
+├ ○ /manifest.webmanifest
+├ ƒ /menu
+├ ƒ /messages
+├ ƒ /modul
+├ ƒ /modul/[subject]
+├ ƒ /modul/[subject]/[lesson]
+├ ○ /offline
+├ ƒ /onboarding
+├ ƒ /p/[username]
+├ ƒ /pasangan-bunyi
+├ ƒ /preview/[id]
+├ ƒ /profile
+├ ƒ /read/[textId]
+├ ƒ /register
+├ ƒ /review
+├ ƒ /ruang
+├ ƒ /ruang/[slug]
+├ ƒ /settings
+├ ƒ /tanya-kala
+├ ƒ /tools
+├ ƒ /tools/[id]
+├ ƒ /tools/a-z-dictionary
+├ ƒ /tools/alter-ego
+├ ƒ /tools/annotations
+├ ƒ /tools/comparator
+├ ƒ /tools/cultural-context
+├ ƒ /tools/lexicon-search
+├ ƒ /tools/parallel-text
+├ ƒ /tools/paraphrase
+├ ƒ /tools/sentence-architect
+├ ƒ /tools/story-quiz
+├ ƒ /tools/tone-analyzer
+├ ƒ /tools/translation-timelapse
+├ ƒ /tools/untranslatables
+├ ƒ /tools/writing-assistant
+├ ƒ /translation-memory
+├ ƒ /translation-workshop
+├ ƒ /translation-workspace
+├ ƒ /translation-workspace/[id]
+├ ƒ /vocabulary
+├ ƒ /vocabulary/core
+└ ƒ /vocabulary/review
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -22,7 +22,7 @@ Kuis akhir mata pelajaran Bunyi Bahasa. Sepuluh soal dinilai otomatis.
 ```
 
 ```exercise
-{ "type": "mcq", "prompt": { "question": "Apa risiko konsonan akhir bersuara yang diucapkan tak bersuara?", "options": ["bag dapat terdengar seperti back", "bag menjadi lebih panjang", "bag menjadi pasif", "tidak ada risiko"] }, "answer": { "correct": "bag dapat terdengar seperti back" }, "explanation_id": "Konsonan akhir bersuara perlu mempertahankan getaran." }
+{"type": "mcq", "prompt": {"question": "Apa yang perlu diperhatikan saat membedakan konsonan akhir bersuara dan tak bersuara dalam American English?", "options": ["Beberapa petunjuk, termasuk durasi vokal sebelumnya", "Getaran harus bertahan sampai akhir", "Hanya ejaan kata", "Semua aksen selalu sama"]}, "answer": {"correct": "Beberapa petunjuk, termasuk durasi vokal sebelumnya"}, "explanation_id": "Konsonan akhir bersuara dapat mengalami pelemahan suara; durasi vokal sebelumnya juga membantu membedakan pasangan. Getaran sampai akhir tidak wajib, dan rincian bergantung pada aksen."}
 ```
 
 ```exercise
