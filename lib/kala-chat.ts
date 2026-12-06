@@ -2,7 +2,7 @@ export type KalaMessage = { role: "user" | "assistant"; content: string };
 export type KalaContext = { key: string; title: string; summary: string };
 export type KalaState = "idle" | "listening" | "thinking" | "answering" | "error";
 export const KALA_POSE = { idle: "membaca", listening: "menyapa", thinking: "berpikir", answering: "menyapa", error: "bingung" } as const;
-export const KALA_STARTERS = ["Apa beda in, on, dan at?", "Koreksi kalimatku: I have went to school.", "Jelaskan idiom break the ice.", "Bantu aku memahami paragraf ini."];
+export { KALA_STARTERS } from "./kala-starters.ts";
 export function parseKalaContext(value: unknown): { kind: "pelajaran" | "teks" | "kata"; id: string; key: string } | null {
   if (typeof value !== "string" || value.length > 220) return null;
   const match = /^(pelajaran|teks|kata):([^\r\n<>]+)$/.exec(value);

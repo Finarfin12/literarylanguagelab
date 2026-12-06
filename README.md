@@ -8,6 +8,10 @@ The interface is intended for Indonesian speakers learning English. This README 
 
 ## Ask Kala on phones and desktop
 
+The chat selects four examples from different categories in a bank of 48 Indonesian prompts: grammar, sentence correction, vocabulary and idioms, reading and literature, translation, and writing. Each prompt has an editorial CEFR range; selection uses the learner's level plus or minus one band, or A2–B1 when no level is set. These ranges guide prompt difficulty and are not certified assessments.
+
+A new set is selected on entry. Use **More examples** to replace it; examples never rotate on a timer. The browser remembers only the last example IDs per account to avoid repeating the previous set, and blocked storage does not prevent use. Up to two examples can draw on the signed-in learner's latest saved word, a word due for review, or a book in their reading shelf. The server reads only that account's records. These details reach the AI only after the learner sends a message. Six opening greetings include morning, afternoon and evening variants based on the device clock. Home and Words use the same bank.
+
 Home shows an **Ask Kala** card directly after the next-step card. Tap **Write your question…** to open the chat with the message field focused, or choose one of two example questions to fill a draft. Drafts are never sent automatically.
 
 Words shows **Ask Kala about a word** after Review. Enter a word or phrase and tap **Ask** to open its word context; an empty field opens the regular chat. Ask Kala is also the first item in Menu. The five-button phone navigation and desktop sidebar remain available.

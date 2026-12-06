@@ -9,9 +9,12 @@ import StarterPrompts from "./StarterPrompts";
 import ChatHistory, { type ChatSummary } from "./ChatHistory";
 
 import { kalaDraft } from "@/lib/kala-entry";
+import { KALA_GREETINGS, pickGreeting, type KalaStarter } from "@/lib/kala-starters";
 
 type DisplayMessage = KalaMessage & { error?: boolean };
-export default function ChatPanel({ initialContext, initialDraft, focusComposer = false }: { initialContext?: string; initialDraft?: string; focusComposer?: boolean }) {
+export default function ChatPanel({ initialContext, initialDraft, focusComposer = false, starters, storageKey }: { initialContext?: string; initialDraft?: string; focusComposer?: boolean; starters: KalaStarter[]; storageKey: string }) {
+  const [greeting, setGreeting] = useState(KALA_GREETINGS[0]);
+  useEffect(() => { void Promise.resolve().then(() => setGreeting(pickGreeting(new Date().getHours()))); }, []);
   const [messages, setMessages] = useState<DisplayMessage[]>([]);
   const [input, setInput] = useState(() => kalaDraft(initialDraft));
   const [state, setState] = useState<KalaState>("idle");
@@ -102,7 +105,7 @@ export default function ChatPanel({ initialContext, initialDraft, focusComposer 
       <div className="flex flex-col sm:flex-row-reverse items-center sm:justify-between gap-3 mb-5"><KalaAnimated state={state === "idle" && input ? "listening" : state} animations={animations} /><div><h2 className="font-serif text-2xl">Belajar bersama Kala</h2><p className="mt-2 text-muted-foreground">Tanya soal bahasa Inggris, sastra, atau terjemahan. Kita bahas pelan-pelan.</p></div></div>
       {context && <div className="flex items-center gap-3 bg-brand-tint rounded-control p-3 mb-4"><span className="min-w-0 break-words text-sm">Membahas: {context.title}</span><button className="min-h-11 shrink-0 underline text-sm" onClick={() => { setContext(null); setContextKey(null); }}>Lepas konteks</button></div>}
       {notice && <p role="status" className="mb-4 text-sm text-muted-foreground">{notice}</p>}
-      {!messages.length && <><p>Halo, aku Kala. Ada yang ingin kamu pahami hari ini?</p><StarterPrompts choose={s => { setInput(s); setState("listening"); document.getElementById("kala-message")?.focus(); }} /></>}
+      {!messages.length && <><p data-kala-greeting>{greeting}</p><StarterPrompts initialStarters={starters} storageKey={storageKey} choose={s => { setInput(s); setState("listening"); document.getElementById("kala-message")?.focus(); }} /></>}
       <div role="log" aria-label="Percakapan dengan Kala" aria-live="polite" className="space-y-4 max-h-[55vh] overflow-y-auto py-3">{messages.map((m, i) => <MessageBubble key={i} message={m} error={m.error} />)}{busy && <p role="status" className="text-muted-foreground">Kala sedang berpikir…</p>}<div ref={end} /></div>
       <Composer focusOnMount={focusComposer} value={input} onChange={s => { setInput(s); setState(s ? "listening" : "idle"); }} busy={busy} send={() => void send()} stop={() => pending.current?.abort()} />
       <p className="text-xs text-muted-foreground mt-3">Jawaban AI bisa keliru. Periksa kembali hal yang penting.</p>
