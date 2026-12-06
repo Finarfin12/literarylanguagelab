@@ -1,5 +1,12 @@
 # Changelog
 
+## Documentation update — 2026-12-06
+
+- README EN/ID disusun ulang untuk seluruh perubahan 5 Desember: navigasi dan Ruang, Peta, CEFR, pelajaran, Baca dan Pinjam, ketuk kata, Vocab Lab, idiom, Kala, profil, serta admin AI/MCP.
+- Pusat Bantuan dan referensi Liter AI diperbarui; petunjuk flashcard lama, sumber buku, dan Tanya Kala diselaraskan.
+- Status Ruang desktop dan label ikon dibedakan dari fitur yang sudah tergabung; tidak mengklaim migrasi atau pengujian perangkat nyata.
+- Hanya dokumentasi dan teks bantuan; versi aplikasi tetap 0.5.1.
+
 ## [0.5.1] - v6 perbaikan P0 ketuk kata di HP, menunggu review
 
 ### Diperbaiki
