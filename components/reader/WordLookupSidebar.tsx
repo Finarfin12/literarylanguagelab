@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { X, BookOpen, BookmarkPlus, Loader2, Globe, Wind, Languages, Music, Quote, GitMerge, Network, Volume2, RotateCcw, Sparkles } from "lucide-react";
@@ -294,18 +296,18 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
             {word}
             {emoji && <span className="text-2xl ml-1">{emoji}</span>}
           </h2>
-          <button
+          <IconButton
             onClick={speakWord}
             className="w-11 h-11 flex items-center justify-center bg-brand-tint text-brand-ink rounded-full hover:bg-brand-tint/70 transition-colors"
-            title="Dengarkan pengucapan"
+            tip="Dengarkan pengucapan"
             aria-label="Dengarkan pengucapan"
           >
             <Volume2 className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
-        <button onClick={onClose} className="w-11 h-11 flex items-center justify-center hover:bg-muted rounded-full text-muted-foreground transition-colors" aria-label="Tutup Word Lookup">
+        <IconButton tip="Tutup" onClick={onClose} className="w-11 h-11 flex items-center justify-center hover:bg-muted rounded-full text-muted-foreground transition-colors" aria-label="Tutup">
           <X className="w-5 h-5" />
-        </button>
+        </IconButton>
       </div>
 
       {/* 4 kelompok, 11 lensa */}
@@ -323,7 +325,7 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
                     key={lens.id}
                     data-testid={`lens-${lens.id}`}
                     aria-pressed={isActive}
-                    title={rel.note}
+                    aria-describedby={rel.note ? `lens-note-${lens.id}` : undefined}
                     onClick={() => void runLens(lens.id)}
                     className={`flex flex-col items-center justify-center gap-0.5 min-h-[56px] p-1.5 rounded-control text-[11px] font-medium transition-colors text-center ${
                       isActive
@@ -333,6 +335,7 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
                   >
                     <Icon className="w-4 h-4 mb-1" />
                     <span className="leading-tight">{lens.label}</span>
+                    {rel.note && <><span className="text-[10px] leading-tight font-normal">Kurang cocok</span><span id={`lens-note-${lens.id}`} className="sr-only">{rel.note}</span></>}
                   </button>
                 );
               })}

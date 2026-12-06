@@ -4,7 +4,11 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.7, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.8, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Touch-friendly icon descriptions (0.5.8)
+
+Reader and shared navigation icons show Indonesian descriptions on hover, keyboard focus, or a 450 ms touch hold. A normal tap performs the action immediately; holding suppresses the action, moving more than 10 pixels cancels the hold, and touch descriptions close after 1.5 seconds or an outside touch. Core reader labels remain visible on phones. A three-second first-use guide can be replayed from Help. The current 11 lenses in 4 groups, sentence Sound tab, and level-based text adaptation are preserved. See [verification and limitations](docs/v6/L-REPORT.md).
 
 ## Word lens update
 
@@ -58,7 +62,7 @@ The five-step first-run tour introduces the main destinations. Replay it from th
 
 The main destinations are **Home, Learn, Read, Words, and Menu**. Phones use a bottom bar; desktop uses a sidebar. Translation, the toolkit, and Ask Kala also have sidebar entries. The three rooms group the wider feature collection by purpose: **Room I: English learning**, **Room II: reading and literature**, and **Room III: translation**. The toolkit contains text-analysis tools; it does not replace the rooms, course, study modules, daily phrases, or tests.
 
-In version 0.5.2, the desktop sidebar shows **Room I, Room II, Room III, and My collection directly**. Each group shows its tool count and can be expanded or collapsed; that choice is remembered per device, while the group containing the current page opens automatically. The groups share their sections, links, and counts with the phone Menu at `/menu`. **More** contains Community items, and the toolkit remains available. Collapsing the sidebar leaves an icon rail whose room icons open their room pages. Use Menu or feature search to find any destination. Touch-friendly icon labels remain a separate pending change.
+In version 0.5.2, the desktop sidebar shows **Room I, Room II, Room III, and My collection directly**. Each group shows its tool count and can be expanded or collapsed; that choice is remembered per device, while the group containing the current page opens automatically. The groups share their sections, links, and counts with the phone Menu at `/menu`. **More** contains Community items, and the toolkit remains available. Collapsing the sidebar leaves an icon rail whose room icons open their room pages. Use Menu or feature search to find any destination. Touch-friendly icon descriptions are included in version 0.5.8.
 
 Press **Ctrl+K** (Cmd+K on Mac), or use Search, to find a feature. Switch to **Search in lessons** to search lesson titles and content. Course and study-module visibility follows administrator publication settings.
 

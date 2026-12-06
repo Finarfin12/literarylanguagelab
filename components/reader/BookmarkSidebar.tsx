@@ -1,4 +1,5 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
 
 import { X, BookmarkPlus, Trash2, Highlighter } from "lucide-react";
 import ResponsivePanel from "@/components/ui/ResponsivePanel";
@@ -32,9 +33,9 @@ export default function BookmarkSidebar({ open, bookmarks, onGoTo, onDelete, onC
           <BookmarkPlus className="w-4 h-4 text-brand-ink" />
           Bookmarks
         </h3>
-        <button onClick={onClose} aria-label="Tutup" className="p-2.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground">
+        <IconButton tip="Tutup" onClick={onClose} aria-label="Tutup" className="p-2.5 rounded-lg hover:bg-muted transition-colors text-muted-foreground">
           <X className="w-4 h-4" />
-        </button>
+        </IconButton>
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -56,12 +57,12 @@ export default function BookmarkSidebar({ open, bookmarks, onGoTo, onDelete, onC
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-foreground">{b.label || `Posisi ${b.position}`}</span>
-                    <button
+                    <IconButton tip="Hapus penanda"
                       onClick={(e) => { e.stopPropagation(); onDelete(b.id); }}
                       className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-danger transition-all"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                    </IconButton>
                   </div>
                 </div>
               ))}
@@ -82,12 +83,12 @@ export default function BookmarkSidebar({ open, bookmarks, onGoTo, onDelete, onC
                 >
                   <p className="text-sm text-foreground italic line-clamp-3 mb-1">"{h.quoteText}"</p>
                   {h.note && <p className="text-xs text-muted-foreground">{h.note}</p>}
-                  <button
+                  <IconButton tip="Hapus penanda"
                     onClick={(e) => { e.stopPropagation(); onDelete(h.id); }}
                     className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-danger transition-all mt-1"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  </IconButton>
                 </div>
               ))}
             </div>

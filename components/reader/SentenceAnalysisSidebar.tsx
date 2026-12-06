@@ -1,4 +1,5 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
 
 import { useState, useEffect, useRef } from "react";
 import { X, Languages, BookOpen, Search, GitMerge, Zap, Music } from "lucide-react";
@@ -132,9 +133,9 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
           <h2 className="font-bold text-foreground font-serif">Analisis Kalimat</h2>
           <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">{title}</p>
         </div>
-        <button onClick={onClose} className="p-2 text-muted-foreground hover:bg-muted rounded-full transition-colors">
+        <IconButton tip="Tutup" onClick={onClose} className="w-11 h-11 flex items-center justify-center text-muted-foreground hover:bg-muted rounded-full transition-colors">
           <X className="w-5 h-5" />
-        </button>
+        </IconButton>
       </div>
 
       {/* Mode Selector */}

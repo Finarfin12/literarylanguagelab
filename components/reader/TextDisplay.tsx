@@ -1,4 +1,5 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
 
 import { formatReadingTime } from "@/lib/reading-time";
 import Markdown from "@/components/ui/Markdown";
@@ -23,6 +24,7 @@ import { phraseFromSelection } from "@/lib/reader/word-at-point";
 import { isInteractiveTarget, isTap, SELECTION_DEBOUNCE_MS, type PointerSample } from "@/lib/reader/tap";
 import { wordAtClientPoint } from "@/lib/reader/dom-word";
 import { markTapWordHintSeen, tapWordHintSeen, TAP_WORD_HINT_MS, TAP_WORD_HINT_TEXT } from "@/lib/onboarding/tap-word-hint";
+import { markReaderHintsSeen, shouldShowReaderHints, READER_HINTS_MS } from "@/lib/onboarding/reader-hints";
 
 export interface BookBlock {
   type: "heading" | "paragraph" | "verse";
@@ -394,6 +396,16 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
 
   // ---- Arti kata di HP dan desktop (docs/v6/19) ----
   const [tapHint, setTapHint] = useState(false);
+  const [readerHints, setReaderHints] = useState(false);
+  useEffect(() => {
+    if (!shouldShowReaderHints(window.localStorage, window.innerWidth)) return;
+    const show = window.setTimeout(() => {
+      setReaderHints(true);
+      markReaderHintsSeen(window.localStorage);
+    }, 0);
+    const hide = window.setTimeout(() => setReaderHints(false), READER_HINTS_MS);
+    return () => { window.clearTimeout(show); window.clearTimeout(hide); };
+  }, []);
   // Satu pintu untuk membuka panel: ketuk kata (T1), seleksi frasa (T3), semuanya lewat openLookup.
   const lookupRef = useRef<{ word: string | null; open: boolean }>({ word: null, open: false });
   useEffect(() => {
@@ -915,6 +927,11 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
   return (
     <div ref={rootRef} className={`flex h-full relative overflow-hidden ${themeClass}`}>
       <style dangerouslySetInnerHTML={{ __html: "::highlight(lookup-word){background-color:rgba(242,140,40,.38);color:inherit;}" }} />
+      {readerHints && (
+        <div role="status" data-reader-hints className="sm:hidden pointer-events-none absolute inset-x-3 top-20 z-[95] rounded-control bg-foreground text-background p-3 text-sm shadow-lg">
+          Tekan lama ikon untuk keterangan. Dengarkan untuk suara, Bedah sintaksis untuk struktur kalimat. Tongkat Ajaib bisa digeser; ketuk untuk menyalakannya.
+        </div>
+      )}
       {tapHint && activeSidebar === null && (
         <div role="status" className="pointer-events-none absolute inset-x-0 bottom-24 lg:bottom-8 z-40 flex justify-center px-4">
           <p className="rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium shadow-lg">{TAP_WORD_HINT_TEXT}</p>
@@ -1228,9 +1245,9 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
               ) : listeningQuestions.length > 0 ? (
                 <div className="space-y-6 text-center">
                   <p className="text-sm text-muted-foreground font-bold uppercase tracking-wider">Pertanyaan {currentListeningIdx + 1} dari {listeningQuestions.length}</p>
-                  <button onClick={() => playListeningAudio(listeningQuestions[currentListeningIdx].question)} className="mx-auto w-16 h-16 rounded-full bg-brand/10 text-brand flex items-center justify-center hover:bg-brand/20 transition-all shadow-lg border border-brand/20 animate-bounce">
+                  <IconButton tip="Dengarkan soal" onClick={() => playListeningAudio(listeningQuestions[currentListeningIdx].question)} className="mx-auto w-16 h-16 rounded-full bg-brand/10 text-brand flex items-center justify-center hover:bg-brand/20 transition-all shadow-lg border border-brand/20 animate-bounce">
                     <Volume2 className="w-8 h-8 ml-1" />
-                  </button>
+                  </IconButton>
                   <p className="text-sm text-foreground">Klik ikon speaker untuk mendengarkan pertanyaan.</p>
                   
                   <div className="pt-6 border-t border-border">
@@ -1408,9 +1425,9 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
               <Wand2 className="w-5 h-5 text-brand" />
               Mode Inspeksi
             </h3>
-            <button onClick={() => setInspectedSentence(null)} className="p-2 bg-muted rounded-full text-muted-foreground hover:text-foreground">
+            <IconButton tip="Tutup" onClick={() => setInspectedSentence(null)} className="w-11 h-11 flex items-center justify-center bg-muted rounded-full text-muted-foreground hover:text-foreground">
               <X className="w-4 h-4" />
-            </button>
+            </IconButton>
           </div>
           
           <div className="bg-muted p-4 rounded-card mb-6">

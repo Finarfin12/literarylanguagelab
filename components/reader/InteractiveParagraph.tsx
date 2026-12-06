@@ -274,7 +274,7 @@ function InteractiveParagraph({
                 onSentenceInspect(sentence.trim());
               }}
               className="cursor-pointer hover:bg-brand/20 active:bg-brand/30 transition-colors rounded-md decoration-brand/30 underline decoration-dotted underline-offset-4"
-              title="Inspect Sentence"
+              title="Bedah kalimat"
             >
               <CulturalTextRenderer text={sentence} references={culturalRefs} />
             </span>

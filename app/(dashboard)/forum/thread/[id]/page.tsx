@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
@@ -305,20 +307,20 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
       <div className="bg-card border border-border rounded-card p-4 md:p-8 mb-8 relative">
         {canEditOrDelete(thread?.user_id || '') && !isEditing && (
            <div className="absolute top-6 right-6 flex items-center gap-2">
-             <button 
+             <IconButton
                onClick={() => setIsEditing(true)}
                className="p-2 text-muted-foreground hover:text-brand-ink bg-muted hover:bg-muted rounded-control transition-all"
-               title="Edit Diskusi"
+               tip="Edit Diskusi"
              >
                <Edit className="w-5 h-5" />
-             </button>
-             <button 
+             </IconButton>
+             <IconButton
                onClick={handleDeleteThread}
                className="p-2 text-muted-foreground hover:text-danger bg-muted hover:bg-muted rounded-control transition-all"
-               title="Hapus Diskusi"
+               tip="Hapus Diskusi"
              >
                <Trash2 className="w-5 h-5" />
-             </button>
+             </IconButton>
            </div>
         )}
 
@@ -343,9 +345,9 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
             
             <div className="border border-border rounded-control overflow-hidden bg-background flex flex-col focus-within:ring-2 focus-within:ring-brand transition-all">
               <div className="flex items-center gap-1 p-2 bg-muted border-b border-border overflow-x-auto">
-                <button onClick={() => insertFormatting('**')} className="p-2 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors" title="Bold"><Bold className="w-4 h-4" /></button>
-                <button onClick={() => insertFormatting('*')} className="p-2 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors" title="Italic"><Italic className="w-4 h-4" /></button>
-                <button onClick={() => insertFormatting('[text](url)', false)} className="p-2 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors" title="Link"><LinkIcon className="w-4 h-4" /></button>
+                <IconButton onClick={() => insertFormatting('**')} className="p-2 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors" tip="Tebal"><Bold className="w-4 h-4" /></IconButton>
+                <IconButton onClick={() => insertFormatting('*')} className="p-2 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors" tip="Miring"><Italic className="w-4 h-4" /></IconButton>
+                <IconButton onClick={() => insertFormatting('[text](url)', false)} className="p-2 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground transition-colors" tip="Tautan"><LinkIcon className="w-4 h-4" /></IconButton>
                 <div className="w-px h-5 bg-muted hover:bg-muted/80 mx-1"></div>
                 
                 <label className={`p-2 hover:bg-muted  rounded-lg text-muted-foreground hover:text-foreground transition-colors cursor-pointer flex items-center gap-2 ${uploadingImage ? 'opacity-50 pointer-events-none' : ''}`} title="Upload Gambar">
@@ -425,7 +427,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
         {comments.map(comment => (
           <div key={comment.id} className="bg-card border border-border rounded-card p-6 relative group">
             {canEditOrDelete(comment.user_id) && (
-              <button 
+              <IconButton
                 onClick={async () => {
                    const result = await Swal.fire({ title: 'Hapus Komentar?', icon: 'warning', showCancelButton: true, confirmButtonColor: '#ef4444', confirmButtonText: 'Hapus' });
                    if (result.isConfirmed) {
@@ -434,10 +436,10 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
                    }
                 }}
                 className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-danger bg-muted hover:bg-muted rounded-control transition-all opacity-0 group-hover:opacity-100"
-                title="Hapus Komentar"
+                tip="Hapus Komentar"
               >
                 <Trash2 className="w-4 h-4" />
-              </button>
+              </IconButton>
             )}
             
             <div className="flex items-center gap-3 mb-4">
@@ -473,10 +475,10 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
       <div className="bg-background border border-border rounded-card p-6 relative">
         <div className="flex justify-between items-center mb-4">
           <h3 className="font-bold text-foreground">Tambahkan Komentar</h3>
-          <button 
+          <IconButton
             onClick={isRecording ? stopRecording : startRecording}
             disabled={isProcessing}
-            title="Dikte Balasan (Voice to Text)"
+            tip="Dikte balasan"
             className={`p-2 rounded-lg transition-colors flex items-center gap-2 ${
               isRecording 
                 ? "bg-danger-tint text-danger hover:bg-danger-tint" 
@@ -485,7 +487,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
           >
             {isProcessing ? <Loader2 className="w-4 h-4 animate-spin" /> : isRecording ? <MicOff className="w-4 h-4 animate-pulse" /> : <Mic className="w-4 h-4" />}
             <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">{isRecording ? "Merekam..." : "Dikte"}</span>
-          </button>
+          </IconButton>
         </div>
         <textarea
           value={newComment + (isRecording ? (newComment.trim() ? " " : "") + transcript : "")}

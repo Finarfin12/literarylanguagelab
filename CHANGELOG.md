@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.8] - Label ikon sentuh pada pembaca terbaru
+
+- IconButton/IconLink menyediakan hover, fokus keyboard, tekan lama 450 ms tanpa aksi, pembatalan gerakan, dan penutupan sentuh 1,5 detik. Ketuk biasa langsung bekerja.
+- Label HP dan panduan tiga detik yang bisa diulang dari Bantuan; keterangan Indonesia dan aria-label tanpa title ganda.
+- Diselaraskan dengan panel 11 lensa/4 kelompok, kutipan buku asli, tab Bunyi, pembatalan respons lama, dan Teks sesuai level dari 0.5.7; tidak mengembalikan lensa lama.
+- README EN/ID, APP_DOCS, FAQ dan laporan uji diperbarui. Tidak ada migrasi atau perubahan database.
+
 ## [0.5.7] - Perbaikan lensa kata
 
 ### Diperbaiki

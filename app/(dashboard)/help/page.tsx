@@ -7,6 +7,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { openFeatureSearch } from "@/components/FeatureSearch";
 import { normalizeQuery } from "@/lib/feature-search";
+import { resetReaderHints } from "@/lib/onboarding/reader-hints";
 
 type ChatMessage = {
   role: "user" | "assistant";
@@ -51,6 +52,7 @@ function FaqAnswer({ text }: { text: string }) {
 }
 
 const FAQ_ITEMS = [
+  { q: "Bagaimana melihat keterangan ikon di HP?", a: "Tekan lama ikon selama sekitar setengah detik untuk membaca keterangannya tanpa menjalankan aksi. Ketuk biasa langsung menjalankan aksi. Di desktop, arahkan kursor atau fokuskan dengan Tab. Kosakata bab dan Simpan di kepala pembaca serta kontrol bacaan di HP mempunyai label terlihat. Panduan ikon tampil sekali selama 3 detik; ulangi lewat Ulangi panduan ikon di halaman ini, lalu buka buku. Tongkat Ajaib bisa digeser." },
   { q: "Bagaimana membuka arti kata di HP kalau seleksi tidak memunculkan panel?", a: "Ketuk sekali satu kata untuk membuka arti. Untuk frasa, tekan lama lalu atur seleksi 2–5 kata; panel terbuka setelah seleksi diam sekitar 0,4 detik. Menggulir tidak membuka panel. Jika Tongkat Ajaib aktif, ketukan dipakai untuk kalimat. Panel bisa dibesarkan, digulir, dan ditutup dengan tombol atau geser ke bawah. Bila perilaku berbeda di perangkatmu, sertakan nama browser dan langkahnya saat melapor." },
   { q: "Apa bedanya CEFR pelajaran, level kursus, dan tahap Modul?", a: "Rujukan CEFR pelajaran bisa berupa capaian atau prasyarat; pelajaran Indonesia dapat bertanda tidak berlaku. Tautan deskriptor menuju Companion Volume 2020. Kelompok Kursus Dasar A0–A2 berbeda dari rujukan CEFR unit. Tahap Modul bukan sertifikasi CEFR. Rujukan tampil bila pemetaan tersedia." },
   { q: "Apa yang tersedia di pelajaran baru?", a: "Pelajaran dapat menampilkan estimasi waktu baca, Kenapa ini penting, istilah yang bisa diketuk, diagram bertahap, audio normal/pelan, salin, dan tautan pelajaran berikutnya. Bagian yang belum memiliki konten tidak ditampilkan." },
@@ -102,7 +104,7 @@ const FAQ_ITEMS = [
   { q: "Apa itu Placement Test?", a: "Placement Test di /english-lab/placement-test adalah tes adaptif singkat untuk mengetahui level awal Anda (CEFR). Anda juga bisa memilih level secara manual di Pengaturan. Level ini dipakai untuk menyesuaikan tingkat kesulitan materi." },
   { q: "Bagaimana cara melakukan pratinjau kosa kata sebelum membaca?", a: "Anda bisa mengaktifkan opsi 'Pre-Reading Vocab Preview' di menu Pengaturan (Settings). Setelah aktif, setiap kali Anda memilih buku di Text Library, sistem akan secara otomatis mengekstrak 8-12 kata kunci untuk Anda pelajari terlebih dahulu melalui mode flashcard temporer." },
   { q: "Bagaimana cara mencari fitur dengan cepat?", a: "Tekan Ctrl+K (atau Cmd+K di Mac), atau tekan tombol / di halaman mana pun, lalu ketik kata yang kamu cari, misalnya \"kamus\", \"skimming\", atau \"terjemahan\". Gunakan panah atas/bawah untuk memilih dan Enter untuk membuka. Tombol Cari juga ada di sidebar dan bilah atas. Di HP, buka halaman Menu lalu pakai kotak pencarian di bagian atas." },
-  { q: "Apa itu Ruang belajar?", a: "Ruang I mengumpulkan belajar bahasa Inggris, Ruang II membaca dan sastra, dan Ruang III menerjemahkan. Kotak alat hanya sebagian alat analisis, bukan pengganti Ruang. Di desktop, ketiga Ruang dan Koleksi saya terlihat langsung di sidebar beserta jumlah alat. Tiap kelompok bisa dibuka atau ditutup, pilihannya diingat per perangkat, dan kelompok yang memuat halaman aktif otomatis terbuka. Di HP, buka Menu di /menu atau Cari fitur. Label ikon ramah sentuh masih pembaruan terpisah." },
+  { q: "Apa itu Ruang belajar?", a: "Ruang I mengumpulkan belajar bahasa Inggris, Ruang II membaca dan sastra, dan Ruang III menerjemahkan. Kotak alat hanya sebagian alat analisis, bukan pengganti Ruang. Di desktop, ketiga Ruang dan Koleksi saya terlihat langsung di sidebar beserta jumlah alat. Tiap kelompok bisa dibuka atau ditutup, pilihannya diingat per perangkat, dan kelompok yang memuat halaman aktif otomatis terbuka. Di HP, buka Menu di /menu atau Cari fitur." },
   { q: "Apa itu Kursus Dasar dan Modul Belajar?", a: "Kursus Dasar adalah unit bertema level A0-A2 dengan langkah berurutan; unit berikutnya disarankan, tidak dikunci. Modul Belajar adalah pelajaran lengkap per mata pelajaran (penjelasan, contoh, latihan, rangkuman, tugas) sebagai pendamping belajar mandiri, bukan program resmi lembaga mana pun. Keduanya muncul bertahap: jika belum terlihat di menu, berarti belum dibuka untuk akunmu." },
   { q: "Dari mana sumber modul?", a: "Materi Modul Belajar ditulis sendiri dan merujuk sumber pendidikan serta rujukan resmi, seperti Purdue OWL, British Council, Cambridge Dictionary, IPA, Badan Bahasa, dan EYD V. Audit sumber Bunyi Bahasa dan Bahasa Indonesia untuk Penerjemah memperbaiki bagian tertentu, bukan mengesahkan seluruh isi. Lencana \"Perlu dicek\" menandakan kesenjangan bukti atau cakupan; sumber berstatus OK hanya mendukung bagian yang dicatat. Contoh choose/shoes masih memerlukan verifikasi langsung pelafalan bentuk jamak." },
   { q: "Bisakah saya meminjam buku modern?", a: "Bisa, lewat Baca > Internet Archive > Pinjam. Daftarnya berasal dari OpenLibrary dan tombol Pinjam di Internet Archive membuka halaman bukunya di archive.org. Kamu butuh akun archive.org, dan buku dibaca di situs Internet Archive sehingga arti kata dan Tanya Kala tidak tersedia. Buku domain publik tetap dibaca langsung di aplikasi lewat Baca di sini." },
@@ -246,6 +248,7 @@ function LiterAIChat({ onClose }: { onClose: () => void }) {
 export default function HelpPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [faqQuery, setFaqQuery] = useState("");
+  const [readerHintsReset, setReaderHintsReset] = useState(false);
   const faqItems = FAQ_ITEMS.map((item, i) => ({ item, i })).filter(({ item }) => !faqQuery.trim() || normalizeQuery(`${item.q} ${item.a}`).includes(normalizeQuery(faqQuery)));
   const [showChat, setShowChat] = useState(false);
 
@@ -283,7 +286,9 @@ export default function HelpPage() {
             <Link href="/belajar?tur=1" className="inline-flex items-center justify-center min-h-[44px] px-4 rounded-control border border-border bg-card text-sm font-semibold text-foreground hover:bg-muted">
               Ulangi tutorial awal
             </Link>
+            <button type="button" onClick={() => { resetReaderHints(window.localStorage); setReaderHintsReset(true); }} className="min-h-11 px-4 rounded-control border border-border bg-card text-sm font-semibold text-foreground hover:bg-muted">Ulangi panduan ikon</button>
           </div>
+          {readerHintsReset && <p role="status" className="text-sm text-muted-foreground mb-3">Panduan ikon akan muncul saat kamu membuka buku berikutnya di HP.</p>}
           {faqItems.length === 0 && (
             <p className="text-sm text-muted-foreground mb-3">Tidak ada pertanyaan yang cocok. Coba kata lain, atau tanya Liter AI lewat tombol di pojok kanan bawah.</p>
           )}

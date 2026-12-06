@@ -4,7 +4,11 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.7, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.8, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Keterangan ikon sentuh (0.5.8)
+
+Ikon pembaca dan navigasi bersama menampilkan keterangan Indonesia saat hover, fokus keyboard, atau tekan lama 450 ms. Ketuk biasa langsung menjalankan aksi; tekan lama menahan aksi, gerakan lebih dari 10 piksel membatalkan, dan keterangan sentuh tutup setelah 1,5 detik atau sentuhan di luar. Label utama pembaca tetap terlihat di HP. Panduan pertama tiga detik bisa diulang dari Bantuan. Susunan 11 lensa dalam 4 kelompok, tab Bunyi analisis kalimat, dan Teks sesuai level dipertahankan. Lihat [verifikasi dan batasnya](docs/v6/L-REPORT.md).
 
 ## Pembaruan lensa kata
 
@@ -58,7 +62,7 @@ Tutorial awal lima langkah mengenalkan tujuan utama aplikasi. Ulangi melalui Pus
 
 Tujuan utama: **Beranda, Belajar, Baca, Kata, dan Menu**. HP memakai bilah bawah, desktop memakai sidebar. Terjemahkan, Kotak alat, dan Tanya Kala juga tersedia di sidebar. **Ruang I · Belajar Bahasa Inggris**, **Ruang II · Membaca & Sastra**, dan **Ruang III · Menerjemahkan** mengelompokkan fitur menurut tujuan. Kotak alat berisi alat analisis teks; tidak menggantikan Ruang, Kursus Dasar, Modul Belajar, Frasa Harian, atau tes.
 
-Pada versi 0.5.2, sidebar desktop menampilkan **Ruang I, Ruang II, Ruang III, dan Koleksi saya langsung**. Tiap kelompok menampilkan jumlah alat dan bisa dibuka atau ditutup; pilihan diingat per perangkat, sedangkan kelompok yang memuat halaman aktif otomatis terbuka. Seksi, tautan, dan hitungannya memakai sumber yang sama dengan Menu HP di `/menu`. **Lainnya** berisi Komunitas, dan Kotak alat tetap tersedia. Sidebar yang diciutkan menjadi rel ikon yang membuka halaman tiap ruang. Gunakan Menu atau pencarian fitur untuk menemukan tujuan. Label ikon ramah sentuh masih dikerjakan terpisah.
+Pada versi 0.5.2, sidebar desktop menampilkan **Ruang I, Ruang II, Ruang III, dan Koleksi saya langsung**. Tiap kelompok menampilkan jumlah alat dan bisa dibuka atau ditutup; pilihan diingat per perangkat, sedangkan kelompok yang memuat halaman aktif otomatis terbuka. Seksi, tautan, dan hitungannya memakai sumber yang sama dengan Menu HP di `/menu`. **Lainnya** berisi Komunitas, dan Kotak alat tetap tersedia. Sidebar yang diciutkan menjadi rel ikon yang membuka halaman tiap ruang. Gunakan Menu atau pencarian fitur untuk menemukan tujuan. Keterangan ikon ramah sentuh tersedia pada versi 0.5.8.
 
 Tekan **Ctrl+K** (Cmd+K di Mac) atau tombol Cari. Pilih **Cari di materi** untuk mencari judul dan isi pelajaran. Kursus serta Modul mengikuti pengaturan publikasi admin.
 
@@ -128,7 +132,7 @@ Platform ini dibangun di atas infrastruktur modern dengan prinsip Server-Side Re
 
 ### Frontend & UI
 - **Framework**: Next.js (App Router, React Server Components)
-- **Library**: React 
+- **Library**: React
 - **Bahasa**: TypeScript
 - **Styling**: Tailwind CSS, Next-themes (Dark/Light mode)
 - **Visualisasi**: Recharts (Grafik)
