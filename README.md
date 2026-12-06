@@ -10,12 +10,18 @@ The interface is intended for Indonesian speakers learning English. This README 
 
 The reader now offers A1, A2, B1, B2, and C1. Its initial level is one below your profile, with A1 as the minimum and A2 when no profile level is available. Your last selection is remembered per book on this device. Enable **Text at your level**, then choose a level and an inline, below, or split layout. The analysis panel's **Simplify** follows this selection even when the reading mode is off.
 
-Rewrites preserve events, order, names, emotions, and dialogue rather than summarising. A1?B2 use editorial sentence limits of 10/14/20/28 words and the existing NGSL bands and coverage targets from the graded-text checker. These are product guidelines, not certified CEFR assessments. C1 modernises archaic wording while preserving literary style; it has no numeric coverage badge.
+Rewrites preserve events, order, names, emotions, and dialogue rather than summarising. A1–B2 use editorial sentence limits of 10/14/20/28 words and the existing NGSL bands and coverage targets from the graded-text checker. These are product guidelines, not certified CEFR assessments. C1 modernises archaic wording while preserving literary style; it has no numeric coverage badge.
 
-The server checks A1?B2 against all core vocabulary pages. Below-target output gets at most one retry; the better coverage is retained. Badges show measured coverage, above-level vocabulary, or an unchecked status when vocabulary is unavailable. Cache keys include the exact source text hash, selected level, and rules version; cache hits consume no AI rate-limit allowance. Requests require A1?C1 and nonblank text of at most 2,000 characters.
+The server checks A1–B2 against all core vocabulary pages. Below-target output gets at most one retry; the better coverage is retained. Badges show measured coverage, above-level vocabulary, or an unchecked status when vocabulary is unavailable. Cache keys include the exact source text hash, selected level, and rules version; cache hits consume no AI rate-limit allowance. Requests require A1–C1 and nonblank text of at most 2,000 characters.
 
 Migration `0035_simplified_paragraphs.sql` creates a cache accessible only by the server service role, with RLS enabled and no browser grants. It must be installed before persistent caching works; the reader falls back to uncached generation before installation. No dependencies or environment variables were added. Do not merge until the QA report's remaining Preview checks are complete.
 
+
+## Source audit update: speech sounds and Indonesian for translators
+
+Version 0.5.5 replaces source lists in twelve module files with 43 references from the approved audit. It corrects two consonant explanations and five spelling rules, including dependent exercises. A **Needs checking** badge preserves gaps in coverage; an **OK** source status applies only to the passages described in the audit, not to the whole lesson. The plural pronunciation used in the choose/shoes example still needs direct verification.
+
+The [implementation report](docs/content-audits/s6-s7/REPORT.md) records the seven corrections, limited source coverage, parser output and test evidence. Parser-generated SQL and its guarded reverse patch are prepared for coordinator review; opening this PR does not apply them to production.
 
 ## Ask Kala on phones and desktop
 

@@ -10,9 +10,8 @@ objectives:
 - Mengenali dan menghindari gaya terjemahan kaku: pasif berlebihan, dari-nya, kata penghubung berlebih
 - Memilih serapan atau padanan asli secara sadar dan konsisten
 sources:
-- Bahasa Indonesia (Wikipedia) | https://id.wikipedia.org/wiki/Bahasa_Indonesia | ok
-- Indonesian language (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_language | ok
-- Kalimat efektif (Wikipedia) | https://id.wikipedia.org/wiki/Kalimat_efektif | ok
+- Bentuk dan Pilihan Kata - Seri Penyuluhan Bahasa Indonesia | https://repositori.kemendikdasmen.go.id/32802/1/Buku_Seri_Penyuluhan_2019_Bentuk_dan_Pilihan_Kata.pdf | ok
+- KBBI Daring - analisis | https://kbbi.kemendikdasmen.go.id/entri/analisis | ok
 ---
 
 ## Baku bukan berarti selalu benar

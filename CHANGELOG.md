@@ -2,10 +2,18 @@
 
 ## [0.5.6] - Teks sesuai level
 
-- Mengganti Beginner Mode menjadi Teks sesuai level dengan A1?C1, level awal satu di bawah profil (minimal A1, tanpa profil A2), dan pilihan per buku di perangkat.
+- Mengganti Beginner Mode menjadi Teks sesuai level dengan A1–C1, level awal satu di bawah profil (minimal A1, tanpa profil A2), dan pilihan per buku di perangkat.
 - Menyatukan aturan editorial, pemeriksaan seluruh NGSL, satu retry dengan hasil terbaik, lencana jujur, dan cache service role per hash/level/versi sebelum kuota AI. C1 tanpa angka cakupan.
 - Simplify pada Analisis mengikuti pilihan pembaca; respons lama dibatalkan saat level berubah. Validasi level dan batas teks 2.000 karakter.
 - Migrasi 0035 disiapkan dengan RLS/rollback dan fallback sebelum pemasangan; dokumentasi EN/ID, FAQ/panduan, APP_DOCS dan versi package diselaraskan.
+
+## [0.5.5] - Audit sumber S6–S7
+
+### Diubah
+- Mengganti 12 blok sumber Bunyi Bahasa dan Bahasa Indonesia untuk Penerjemah: 28 + 15 kemunculan, tanpa Wikipedia; status perlu-cek tetap.
+- Memperbaiki pasangan minimal berdasarkan transkripsi materi, pelemahan suara akhir dalam American English, serta kapital judul/jabatan, koma perincian, bilangan satu kata, dan huruf miring menurut EYD V. Tiga latihan terkait diperbarui, termasuk satu soal kuis.
+- README EN/ID, FAQ sumber, dan laporan penerapan mencatat batas bukti shoes dan audit sebagian; tiga catatan QA Indonesia diperjelas.
+- SQL produksi dan pembaliknya dihasilkan parser resmi: 15 UPDATE terjaga baseline, setiap UPDATE wajib tepat satu baris. Disiapkan untuk tinjauan; belum diterapkan ke produksi.
 
 ## [0.5.4] - Tanya Kala terlihat di Beranda dan Kata
 

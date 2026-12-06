@@ -4,15 +4,21 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.4, termasuk pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.6, termasuk pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Audit sumber: Bunyi Bahasa dan Bahasa Indonesia untuk Penerjemah
+
+Versi 0.5.5 mengganti daftar sumber pada dua belas berkas modul dengan 43 rujukan dari lembar audit yang disetujui. Dua penjelasan konsonan dan lima kaidah ejaan diperbaiki bersama latihan terkait. Lencana **Perlu dicek** mempertahankan kesenjangan bukti; status **OK** hanya berlaku pada bagian yang dicatat dalam audit, bukan seluruh isi pelajaran. Pelafalan bentuk jamak dalam contoh choose/shoes masih perlu verifikasi langsung.
+
+[Laporan penerapan](docs/content-audits/s6-s7/REPORT.md) mencatat tujuh koreksi, batas cakupan, hasil parser dan bukti uji. SQL dari parser dan patch pembaliknya disiapkan untuk tinjauan koordinator; pembukaan PR tidak menjalankannya ke produksi.
 
 ## Teks sesuai level (0.5.6)
 
-Pembaca menyediakan A1 ? Pemula, A2 ? Dasar, B1 ? Menengah, B2 ? Menengah atas, dan C1 ? Mahir. Level awal satu di bawah profil, minimal A1; tanpa profil memakai A2. Pilihan terakhir diingat per buku di perangkat. Aktifkan **Teks sesuai level**, pilih level dan tampilan ganti teks, bawah, atau layar belah. **Simplify** dalam ? Analisis mengikuti pilihan ini meski mode baca dimatikan.
+Pembaca menyediakan A1 · Pemula, A2 · Dasar, B1 · Menengah, B2 · Menengah atas, dan C1 · Mahir. Level awal satu di bawah profil, minimal A1; tanpa profil memakai A2. Pilihan terakhir diingat per buku di perangkat. Aktifkan **Teks sesuai level**, pilih level dan tampilan ganti teks, bawah, atau layar belah. **Simplify** dalam ✨ Analisis mengikuti pilihan ini meski mode baca dimatikan.
 
-Penulisan ulang mempertahankan alur, urutan, nama, emosi, dan dialog tanpa meringkas. A1?B2 memakai panduan editorial batas kalimat 10/14/20/28 kata serta band dan target NGSL yang sama dengan pemeriksa teks berjenjang. Ini bukan sertifikasi CEFR. C1 memodernkan kata arkais sambil mempertahankan gaya sastra, tanpa persentase cakupan.
+Penulisan ulang mempertahankan alur, urutan, nama, emosi, dan dialog tanpa meringkas. A1–B2 memakai panduan editorial batas kalimat 10/14/20/28 kata serta band dan target NGSL yang sama dengan pemeriksa teks berjenjang. Ini bukan sertifikasi CEFR. C1 memodernkan kata arkais sambil mempertahankan gaya sastra, tanpa persentase cakupan.
 
-A1?B2 diperiksa terhadap seluruh halaman Kosakata Inti. Bila di bawah target, AI mencoba sekali lagi dan hasil dengan cakupan terbaik dipakai. Lencana menunjukkan cakupan terukur, sebagian kata di atas level, atau belum diperiksa bila daftar kata tidak tersedia. Cache memakai hash teks persis, level, dan versi aturan; cache hit tidak memakai batas AI. Server hanya menerima level A1?C1 dan teks tidak kosong maksimal 2.000 karakter.
+A1–B2 diperiksa terhadap seluruh halaman Kosakata Inti. Bila di bawah target, AI mencoba sekali lagi dan hasil dengan cakupan terbaik dipakai. Lencana menunjukkan cakupan terukur, sebagian kata di atas level, atau belum diperiksa bila daftar kata tidak tersedia. Cache memakai hash teks persis, level, dan versi aturan; cache hit tidak memakai batas AI. Server hanya menerima level A1–C1 dan teks tidak kosong maksimal 2.000 karakter.
 
 Migrasi `0035_simplified_paragraphs.sql` menyediakan cache khusus service role server, dengan RLS dan tanpa akses browser. Sebelum dipasang, penyederhanaan berjalan tanpa cache persisten. Tidak ada dependency atau environment variable baru. Jangan merge sebelum sisa pemeriksaan Preview pada laporan QA selesai.
 
