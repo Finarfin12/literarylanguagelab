@@ -4,7 +4,18 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.5, including the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.6, including the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Text at your level (0.5.6)
+
+The reader now offers A1, A2, B1, B2, and C1. Its initial level is one below your profile, with A1 as the minimum and A2 when no profile level is available. Your last selection is remembered per book on this device. Enable **Text at your level**, then choose a level and an inline, below, or split layout. The analysis panel's **Simplify** follows this selection even when the reading mode is off.
+
+Rewrites preserve events, order, names, emotions, and dialogue rather than summarising. A1–B2 use editorial sentence limits of 10/14/20/28 words and the existing NGSL bands and coverage targets from the graded-text checker. These are product guidelines, not certified CEFR assessments. C1 modernises archaic wording while preserving literary style; it has no numeric coverage badge.
+
+The server checks A1–B2 against all core vocabulary pages. Below-target output gets at most one retry; the better coverage is retained. Badges show measured coverage, above-level vocabulary, or an unchecked status when vocabulary is unavailable. Cache keys include the exact source text hash, selected level, and rules version; cache hits consume no AI rate-limit allowance. Requests require A1–C1 and nonblank text of at most 2,000 characters.
+
+Migration `0035_simplified_paragraphs.sql` creates a cache accessible only by the server service role, with RLS enabled and no browser grants. It must be installed before persistent caching works; the reader falls back to uncached generation before installation. No dependencies or environment variables were added. Do not merge until the QA report's remaining Preview checks are complete.
+
 
 ## Source audit update: speech sounds and Indonesian for translators
 

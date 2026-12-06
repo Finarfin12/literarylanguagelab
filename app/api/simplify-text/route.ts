@@ -1,8 +1,7 @@
-import { runAI } from "@/lib/ai/run";
 import { NextResponse } from "next/server";
-import { formatAITextResponse } from "@/lib/ai-output";
 import { requireUser } from "@/lib/auth";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { validateSimplifyInput } from "@/lib/simplify-rules";
+import { simplifyForUser } from "@/lib/simplify-service";
 
 export async function POST(req: Request) {
   try {
@@ -10,37 +9,10 @@ export async function POST(req: Request) {
     if (authResult instanceof NextResponse) {
       return authResult;
     }
-    const { user } = authResult;
-
-    const rateLimitRes = await checkRateLimit(user.id, "simplify-text");
-    if (rateLimitRes) {
-      return rateLimitRes;
-    }
-
-    const { text, level } = await req.json();
-
-    if (!text) {
-      return NextResponse.json({ error: "No text provided" }, { status: 400 });
-    }
-
-
-    const targetLevel = level || "B1";
-
-    const systemPrompt = `You are an expert English teacher. Rewrite the following literary text into simple, modern English at the CEFR ${targetLevel} level.
-Keep the core meaning, emotions, and plot intact. Do not summarize, just rewrite paragraph for paragraph. Output ONLY the simplified text.`;
-
-    const response = await runAI("simplify-text", {
-      messages: [
-        { role: "system", content: systemPrompt },
-        { role: "user", content: text }
-      ],
-      temperature: 0.3,
-      max_tokens: 1024,
-    }, { userId: user?.id });
-
-    const simplifiedText = formatAITextResponse(response.content?.trim() || "");
-
-    return NextResponse.json({ simplifiedText });
+    const input = validateSimplifyInput(await req.json().catch(() => null));
+    if (!input) return NextResponse.json({ error: "Pilih level A1–C1 dan isi teks 1–2.000 karakter." }, { status: 400 });
+    const result = await simplifyForUser(input.text, input.level, authResult.user.id);
+    return result instanceof Response ? result : NextResponse.json(result);
   } catch (error: unknown) {
     console.error("Simplify Text Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

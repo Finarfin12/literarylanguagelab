@@ -1,12 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { X, Languages, BookOpen, Search, GitMerge, Zap } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
+import { coverageLabel, type ReaderLevel } from "@/lib/simplify-rules";
+
 interface SentenceAnalysisSidebarProps {
   sentence: string | null;
+  level: ReaderLevel;
   title: string;
   author: string;
   onClose: () => void;
@@ -16,28 +19,36 @@ const MODES = [
   { id: "sentence-translation", label: "Terjemahan", icon: Languages },
   { id: "sentence-grammar", label: "Tata Bahasa", icon: BookOpen },
   { id: "sentence-idioms", label: "Idiom & Kiasan", icon: Search },
-  { id: "simplify", label: "Simplify (B1)", icon: Zap },
+  { id: "simplify", label: "Simplify", icon: Zap },
 ];
 
-export default function SentenceAnalysisSidebar({ sentence, title, author, onClose }: SentenceAnalysisSidebarProps) {
+export default function SentenceAnalysisSidebar({ sentence, title, author, onClose, level }: SentenceAnalysisSidebarProps) {
+  const requestRef = useRef<AbortController | null>(null);
   const [activeMode, setActiveMode] = useState("sentence-translation");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<string | null>(null);
   const [cache, setCache] = useState<Record<string, string>>({});
 
   useEffect(() => {
+    requestRef.current?.abort();
     if (sentence) {
       setCache({});
       setResult(null);
       fetchAnalysis(sentence, "sentence-translation", true);
     }
-  }, [sentence]);
+    return () => requestRef.current?.abort();
+  }, [sentence, level]);
 
   const fetchAnalysis = async (targetSentence: string, mode: string, initialLoad: boolean = false) => {
+    requestRef.current?.abort();
+    const controller = new AbortController();
+    requestRef.current = controller;
+    const cacheKey = `${mode}:${level}`;
     setActiveMode(mode);
     
-    if (cache[mode] && !initialLoad) {
-      setResult(cache[mode]);
+    if (cache[cacheKey] && !initialLoad) {
+      setLoading(false);
+      setResult(cache[cacheKey]);
       return;
     }
 
@@ -48,38 +59,44 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
       if (mode === "sentence-grammar") {
         const res = await fetch("/api/parse-sentence", {
           method: "POST",
+          signal: controller.signal,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ text: targetSentence }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
         
+        if (controller.signal.aborted) return;
         setResult(data as any); // Storing the JSON object
-        setCache(prev => ({ ...prev, [mode]: data }));
+        setCache(prev => ({ ...prev, [cacheKey]: data }));
       } else {
         const res = await fetch("/api/lookup", {
           method: "POST",
+          signal: controller.signal,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ 
             word: targetSentence,
             contextSentence: targetSentence, 
             title, 
             author, 
-            mode 
+            mode, level
           }),
         });
 
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
 
-        setResult(data.result);
-        setCache(prev => ({ ...prev, [mode]: data.result }));
+        if (controller.signal.aborted) return;
+        const output = mode === "simplify" ? `${data.result}\n\n${coverageLabel(data.level, data.coveragePct, data.meetsTarget)}` : data.result;
+        setResult(output);
+        setCache(prev => ({ ...prev, [cacheKey]: output }));
       }
     } catch (err) {
+      if (controller.signal.aborted) return;
       console.error(err);
       setResult("Terjadi kesalahan saat memproses permintaan. Silakan coba lagi." as any);
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
   };
 
@@ -124,7 +141,7 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
               }`}
             >
               <Icon className="w-4 h-4" />
-              {mode.label}
+              {mode.id === "simplify" ? `Simplify (${level})` : mode.label}
             </button>
           );
         })}
