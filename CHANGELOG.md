@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.9] - Catatan pendamping Modul Belajar
+
+- Memendekkan catatan bantuan dan hasil sederhana; pengingat pemeriksaan tetap terlihat dan nama pengirim menjadi Pendamping.
+- Hanya tiga literal UI bersama yang berubah; materi, sumber, layout, API dan database tetap. README EN/ID serta APP_DOCS diselaraskan.
+
 ## [0.5.8] - Label ikon sentuh pada pembaca terbaru
 
 - IconButton/IconLink menyediakan hover, fokus keyboard, tekan lama 450 ms tanpa aksi, pembatalan gerakan, dan penutupan sentuh 1,5 detik. Ketuk biasa langsung bekerja.

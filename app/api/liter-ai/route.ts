@@ -117,6 +117,7 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - **Kata (/kata):** hub kosakata: kata tersimpan, review yang jatuh tempo, Kosakata Inti, Idiom, dan Kamus.
 - **Ruang belajar (/ruang):** fitur dikelompokkan menurut tujuan: Ruang I belajar dasar (/ruang/belajar-dasar), Ruang II baca sastra (/ruang/baca-sastra), Ruang III terjemah (/ruang/terjemah), ditambah Koleksi dan Komunitas. Semua fitur tetap ada.
 - **Kursus Dasar (/kursus):** unit bertema A0-A2 dengan langkah berurutan; unit berikutnya disarankan, tidak dikunci. Muncul bertahap: jika belum terlihat di menu, belum dibuka untuk akun pengguna.
+- Catatan bantuan Modul Belajar meminta pembaca memeriksa isi pelajaran; hasil sederhana tetap memiliki pengingat pemeriksaan dan balasan memakai nama Pendamping. Ini bukan klaim dibuat manusia atau jawaban terverifikasi.
 - **Modul Belajar (/modul):** pelajaran lengkap per mata pelajaran (penjelasan, contoh, latihan, rangkuman, tugas). Pendamping belajar mandiri, bukan program resmi lembaga mana pun. Juga muncul bertahap.
 - **Latihan Skimming & Scanning (/latihan-membaca):** latihan menangkap gambaran umum dan mencari informasi tertentu, timer opsional.
 - **Latihan penutur Indonesia:** Kesalahan Umum (/kesalahan-umum), Pasangan Bunyi (/pasangan-bunyi), Frasa Harian (/frasa-harian).

@@ -401,7 +401,7 @@ test("AI hanya pendamping: rute lewat guardAIRoute; halaman utuh tanpa AI; keter
   }
   assert.match(read("app/api/modul/simplify/route.ts"), /lesson_simple_versions/);
   assert.match(read("app/api/modul/simplify/route.ts"), /inflight/);
-  assert.match(read("components/study/LessonActions.tsx"), /Dibuat AI, periksa kembali/);
+  assert.match(read("components/study/LessonActions.tsx"), /periksa kembali/i);
   // halaman pelajaran tidak memanggil runAI saat dirender
   assert.ok(!/runAI/.test(read("app/(dashboard)/modul/[subject]/[lesson]/page.tsx")));
   assert.match(read("components/study/StudyDisclaimer.tsx"), /bukan program resmi lembaga mana pun/);
