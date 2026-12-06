@@ -1,7 +1,8 @@
 "use client";
+import { IconButton, IconLink } from "@/components/ui/Tip";
+
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { HelpCircle, MessageSquare, Search } from "lucide-react";
 import { openFeatureSearch } from "@/components/FeatureSearch";
@@ -21,21 +22,21 @@ export default function TopActions({ className }: { className?: string }) {
   return (
     <div className={className || "hidden lg:flex absolute top-4 right-4 z-30 items-center gap-3"}>
       {/* Pencarian fitur: pada tata letak dashboard (tanpa className) Sidebar sudah punya "Cari fitur", jadi tidak diulang di sini (S10) */}
-      <button
+      <IconButton
         type="button"
         onClick={openFeatureSearch}
         className={`${className ? "flex" : "hidden"} items-center justify-center w-10 h-10 sm:w-auto sm:px-4 sm:gap-2 bg-card border border-border rounded-full sm:rounded-control text-muted-foreground hover:text-foreground hover:border-brand/50 hover:bg-muted transition-all`}
-        title="Cari fitur (Ctrl+K)"
+        tip="Cari fitur"
       >
         <Search className="w-5 h-5 sm:w-4 sm:h-4" />
         <span className="hidden sm:inline font-medium text-sm">Cari</span>
-      </button>
+      </IconButton>
 
       {/* Messages Inbox Button */}
-      <Link
+      <IconLink
         href="/messages"
         className="relative flex items-center justify-center w-10 h-10 bg-card border border-border rounded-full text-muted-foreground hover:text-foreground hover:border-brand/50 hover:bg-muted transition-all "
-        title="Inbox Pesan"
+        tip="Inbox Pesan"
       >
         <MessageSquare className="w-5 h-5" />
         {unreadMessages > 0 && (
@@ -43,17 +44,17 @@ export default function TopActions({ className }: { className?: string }) {
             {unreadMessages > 99 ? '99+' : unreadMessages}
           </span>
         )}
-      </Link>
+      </IconLink>
 
       {/* Help Button */}
-      <Link
+      <IconLink
         href="/help"
         className="flex items-center justify-center w-10 h-10 sm:w-auto sm:px-4 sm:gap-2 bg-card border border-border rounded-full sm:rounded-control text-muted-foreground hover:text-foreground hover:border-brand/50 hover:bg-muted transition-all "
-        title="Pusat Bantuan"
+        tip="Pusat Bantuan"
       >
         <HelpCircle className="w-5 h-5 sm:w-4 sm:h-4" />
         <span className="hidden sm:inline font-medium text-sm">Bantuan</span>
-      </Link>
+      </IconLink>
     </div>
   );
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.3] - v6 label ikon sentuh, menunggu review
+
+### Ditambahkan
+- Komponen bersama IconButton/IconLink: hover dan fokus keyboard, tekan lama sentuh 450 ms, batal saat bergeser lebih dari 10 px, tutup sentuh 1,5 detik atau sentuhan di luar. Tekan lama menahan aksi; ketuk biasa tetap langsung bekerja. Tooltip portal dan aria-label sama, tanpa title ganda.
+- Label HP pada Kosakata bab, Simpan, Dengarkan, Bedah sintaksis, dan Tongkat Ajaib. Fungsi ikon otak diverifikasi membuka kosakata bab.
+- Panduan ikon pertama selama tiga detik, disimpan per perangkat dan bisa diulang dari Bantuan. Label utama tetap terlihat; panduan geser yang diperluas menghilang.
+- Keterangan Indonesia singkat pada tombol ikon pembaca, navigasi bersama, dan halaman non-admin terkait; title elemen non-tombol dipertahankan. README EN/ID, FAQ dan referensi Liter AI diselaraskan.
+
 
 ## [0.5.2] - v6 Ruang tampil di sidebar desktop, menunggu review
 

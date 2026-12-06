@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -179,13 +181,13 @@ export default function ForumPage() {
         className="relative block bg-card border border-foreground/10 dark:border-border rounded-card p-6 transition-all group"
       >
         {canDelete && (
-          <button 
+          <IconButton
             onClick={(e) => handleDeleteThread(e, thread.id)}
             className="absolute top-4 right-4 z-10 p-2 text-muted-foreground hover:text-danger bg-foreground/5 hover:bg-foreground/10 rounded-control transition-all opacity-0 group-hover:opacity-100"
-            title="Hapus Diskusi"
+            tip="Hapus Diskusi"
           >
             <Trash2 className="w-4 h-4" />
-          </button>
+          </IconButton>
         )}
 
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-3 pr-10">

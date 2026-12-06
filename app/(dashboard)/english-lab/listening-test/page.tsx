@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { useState, useRef, useEffect } from "react";
 import { Headphones, Loader2, Play, Pause, RotateCcw, Upload, FileAudio, CheckCircle, XCircle, Trophy, RefreshCw, Volume2 } from "lucide-react";
@@ -369,9 +371,9 @@ export default function ListeningTestPage() {
                 </button>
               </div>
               <div className="mt-4 flex items-center gap-2">
-                <button onClick={replay} className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted" title="Ulangi (Replay)">
+                <IconButton onClick={replay} className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted" tip="Ulangi">
                   <RotateCcw className="w-4 h-4" />
-                </button>
+                </IconButton>
                 <button onClick={changeSpeed} className="px-3 py-1 bg-muted rounded-lg text-xs font-bold font-mono hover:bg-muted/80 transition-colors">
                   {playbackRate}x
                 </button>

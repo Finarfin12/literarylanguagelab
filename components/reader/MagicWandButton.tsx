@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 // Tombol Tongkat Ajaib (Inspect Mode) yang bisa digeser: PRD §5.4, DESIGN.md §7. Logika posisi ada di
 // lib/reader/drag-fab.ts (diuji unit). Ketuk = menyalakan/mematikan; geser = memindahkan lalu menempel ke tepi.
@@ -133,7 +135,8 @@ export default function MagicWandButton({
   );
 
   return (
-    <button
+    <IconButton
+      showLabel label="Tongkat Ajaib"
       type="button"
       onClick={() => {
         if (suppressClick.current) {
@@ -150,7 +153,7 @@ export default function MagicWandButton({
       aria-pressed={active}
       aria-label={active ? "Matikan Tongkat Ajaib" : "Aktifkan Tongkat Ajaib"}
       aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight Alt+ArrowUp Alt+ArrowDown"
-      title={`${active ? "Matikan" : "Aktifkan"} Tongkat Ajaib (geser untuk memindahkan)`}
+      tip={active ? "Matikan Tongkat Ajaib" : "Aktifkan Tongkat Ajaib"}
       style={{
         left: pos?.x ?? 0,
         top: pos?.y ?? 0,
@@ -160,7 +163,7 @@ export default function MagicWandButton({
         display: hidden ? "none" : undefined,
         visibility: pos ? "visible" : "hidden",
       }}
-      className={`fixed z-[90] rounded-full flex items-center justify-center select-none shadow-[0_4px_16px_rgba(31,36,32,0.18)] ${
+      className={`fixed z-[90] rounded-full flex flex-col items-center justify-center select-none shadow-[0_4px_16px_rgba(31,36,32,0.18)] ${
         dragging ? "cursor-grabbing" : "cursor-grab"
       } ${animate && !dragging ? "transition-[left,top] duration-200 ease-out" : ""} ${
         active
@@ -169,6 +172,6 @@ export default function MagicWandButton({
       }`}
     >
       <Wand2 className="w-6 h-6" aria-hidden="true" />
-    </button>
+    </IconButton>
   );
 }

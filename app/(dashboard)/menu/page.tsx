@@ -1,4 +1,6 @@
 "use client";
+import { IconLink } from "@/components/ui/Tip";
+
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -147,10 +149,10 @@ export default function MobileMenuPage() {
               <h2 className="font-bold text-lg text-foreground leading-tight">
                 {userProfile?.name || "Loading..."}
               </h2>
-              <Link
+              <IconLink
                 href="/messages"
                 className="relative flex items-center justify-center w-11 h-11 bg-muted rounded-full text-muted-foreground hover:text-brand-ink hover:bg-brand-tint transition-colors"
-                title="Inbox Pesan"
+                tip="Inbox Pesan"
               >
                 <MessageSquare className="w-4 h-4" />
                 {unreadMessages > 0 && (
@@ -158,7 +160,7 @@ export default function MobileMenuPage() {
                     {unreadMessages > 99 ? '99+' : unreadMessages}
                   </span>
                 )}
-              </Link>
+              </IconLink>
             </div>
             <p className="text-sm text-muted-foreground">
               {userProfile?.email || "..."}

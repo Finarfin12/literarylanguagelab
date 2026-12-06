@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -227,21 +229,21 @@ export default function CreateThreadPage() {
             <div className="border border-border rounded-control overflow-hidden bg-background flex-1 flex flex-col focus-within:ring-2 focus-within:ring-brand transition-all">
               {/* Toolbar */}
               <div className="flex items-center gap-1 p-2 bg-muted border-b border-border overflow-x-auto">
-                <button type="button" onClick={() => insertFormatting('**')} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" title="Bold"><Bold className="w-4 h-4" /></button>
-                <button type="button" onClick={() => insertFormatting('*')} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" title="Italic"><Italic className="w-4 h-4" /></button>
-                <button type="button" onClick={() => insertFormatting('~~')} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" title="Strikethrough"><Strikethrough className="w-4 h-4" /></button>
+                <IconButton type="button" onClick={() => insertFormatting('**')} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" tip="Tebal"><Bold className="w-4 h-4" /></IconButton>
+                <IconButton type="button" onClick={() => insertFormatting('*')} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" tip="Miring"><Italic className="w-4 h-4" /></IconButton>
+                <IconButton type="button" onClick={() => insertFormatting('~~')} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" tip="Coret"><Strikethrough className="w-4 h-4" /></IconButton>
                 <div className="w-px h-5 bg-muted-foreground/20 mx-1"></div>
                 
-                <button type="button" onClick={() => insertFormatting('### ', '', false)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" title="Heading"><Heading className="w-4 h-4" /></button>
-                <button type="button" onClick={() => insertFormatting('> ', '', false)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" title="Quote"><Quote className="w-4 h-4" /></button>
-                <button type="button" onClick={() => insertFormatting('```\n', '\n```', true)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" title="Code Block"><Code className="w-4 h-4" /></button>
+                <IconButton type="button" onClick={() => insertFormatting('### ', '', false)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" tip="Judul"><Heading className="w-4 h-4" /></IconButton>
+                <IconButton type="button" onClick={() => insertFormatting('> ', '', false)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" tip="Kutipan"><Quote className="w-4 h-4" /></IconButton>
+                <IconButton type="button" onClick={() => insertFormatting('```\n', '\n```', true)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" tip="Blok kode"><Code className="w-4 h-4" /></IconButton>
                 <div className="w-px h-5 bg-muted-foreground/20 mx-1"></div>
 
-                <button type="button" onClick={() => insertFormatting('- ', '', false)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" title="Bulleted List"><List className="w-4 h-4" /></button>
-                <button type="button" onClick={() => insertFormatting('1. ', '', false)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" title="Numbered List"><ListOrdered className="w-4 h-4" /></button>
+                <IconButton type="button" onClick={() => insertFormatting('- ', '', false)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" tip="Daftar poin"><List className="w-4 h-4" /></IconButton>
+                <IconButton type="button" onClick={() => insertFormatting('1. ', '', false)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" tip="Daftar nomor"><ListOrdered className="w-4 h-4" /></IconButton>
                 <div className="w-px h-5 bg-muted-foreground/20 mx-1"></div>
 
-                <button type="button" onClick={() => insertFormatting('[text](url)', '', false)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" title="Link"><LinkIcon className="w-4 h-4" /></button>
+                <IconButton type="button" onClick={() => insertFormatting('[text](url)', '', false)} className="w-11 h-11 shrink-0 flex items-center justify-center hover:bg-muted rounded-control text-muted-foreground hover:text-foreground transition-colors" tip="Tautan"><LinkIcon className="w-4 h-4" /></IconButton>
                 
                 <label className={`p-2 hover:bg-muted  rounded-lg text-muted-foreground hover:text-foreground transition-colors cursor-pointer flex items-center gap-2 ${uploadingImage ? 'opacity-50 pointer-events-none' : ''}`} title="Upload Gambar">
                   {uploadingImage ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImageIcon className="w-4 h-4" />}
@@ -250,11 +252,11 @@ export default function CreateThreadPage() {
 
                 <div className="flex-1"></div>
 
-                <button 
+                <IconButton
                   type="button" 
                   onClick={isRecording ? stopRecording : startRecording}
                   disabled={isProcessing}
-                  title="Dikte Suara (Voice to Text)"
+                  tip="Dikte suara"
                   className={`w-11 h-11 justify-center rounded-control transition-colors flex items-center gap-2 ${
                     isRecording 
                       ? "bg-danger-tint text-danger hover:bg-danger-tint" 
@@ -263,7 +265,7 @@ export default function CreateThreadPage() {
                 >
                   {isProcessing ? <Loader2 className="w-4 h-4 animate-spin" /> : isRecording ? <MicOff className="w-4 h-4 animate-pulse" /> : <Mic className="w-4 h-4" />}
                   <span className="text-xs font-bold uppercase tracking-wider hidden sm:inline">{isRecording ? "Merekam..." : "Dikte"}</span>
-                </button>
+                </IconButton>
               </div>
               
               <textarea

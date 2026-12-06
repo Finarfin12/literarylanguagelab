@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import TryExampleButton from "@/components/ui/TryExampleButton";
 import Swal from 'sweetalert2';
@@ -154,15 +156,15 @@ export default function ToolExecutionPage() {
             <div className="flex items-center justify-between mb-6 border-b border-border pb-4">
               <h2 className="text-2xl font-serif font-medium text-brand-ink">Analysis Result</h2>
               <div className="flex items-center gap-2">
-                <button onClick={handleTTS} className="p-2 rounded-control bg-muted hover:bg-muted text-foreground transition-colors" title="Read Aloud">
+                <IconButton onClick={handleTTS} className="p-2 rounded-control bg-muted hover:bg-muted text-foreground transition-colors" tip="Dengarkan">
                   {isSpeaking ? <VolumeX className="w-4 h-4 text-brand-ink" /> : <Volume2 className="w-4 h-4" />}
-                </button>
-                <button onClick={handleCopy} className="p-2 rounded-control bg-muted hover:bg-muted text-foreground transition-colors" title="Copy Text">
+                </IconButton>
+                <IconButton onClick={handleCopy} className="p-2 rounded-control bg-muted hover:bg-muted text-foreground transition-colors" tip="Salin teks">
                   <Copy className="w-4 h-4" />
-                </button>
-                <button onClick={handleExportPDF} className="p-2 rounded-control bg-muted hover:bg-brand-tint text-foreground hover:text-brand-ink transition-colors" title="Export PDF">
+                </IconButton>
+                <IconButton onClick={handleExportPDF} className="p-2 rounded-control bg-muted hover:bg-brand-tint text-foreground hover:text-brand-ink transition-colors" tip="Ekspor PDF">
                   <Download className="w-4 h-4" />
-                </button>
+                </IconButton>
               </div>
             </div>
             

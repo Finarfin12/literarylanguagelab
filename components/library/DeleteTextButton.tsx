@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -41,13 +43,13 @@ export default function DeleteTextButton({ textId, title }: { textId: string, ti
   };
 
   return (
-    <button 
+    <IconButton
       onClick={handleDelete}
       disabled={deleting}
       className="absolute top-4 right-4 p-2 bg-danger-tint text-danger rounded-full hover:bg-danger/90 hover:text-white transition-all z-20 disabled:opacity-50"
-      title="Hapus (Admin Only)"
+      tip="Hapus teks"
     >
       <Trash2 className="w-4 h-4" />
-    </button>
+    </IconButton>
   );
 }

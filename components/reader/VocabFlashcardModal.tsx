@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import Markdown from "@/components/ui/Markdown";
 import { useState, useEffect } from "react";
@@ -128,13 +130,13 @@ export default function VocabFlashcardModal({ textContext, textId, onClose }: Vo
   return (
     <div className="fixed inset-0 z-[100] bg-background/95 flex flex-col items-center justify-center p-4 sm:p-8 animate-in fade-in duration-300">
       
-      <button 
+      <IconButton
         onClick={onClose}
         className="absolute top-4 right-4 w-11 h-11 flex items-center justify-center bg-muted text-muted-foreground hover:bg-brand-solid hover:text-on-brand rounded-full transition-colors z-10"
-        title="Tutup & Kembali Membaca"
+        tip="Tutup kartu"
       >
         <X className="w-6 h-6" />
-      </button>
+      </IconButton>
 
       <div className="text-center mb-6 mt-10">
         <div className="w-12 h-12 bg-brand-tint text-brand-ink rounded-full flex items-center justify-center mx-auto mb-4">
