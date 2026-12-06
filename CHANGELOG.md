@@ -1,5 +1,15 @@
 # Changelog
 
+
+## [0.5.2] - v6 Ruang tampil di sidebar desktop, menunggu review
+
+### Diubah
+- Sidebar desktop menampilkan Ruang I, II, III dan Koleksi saya langsung (tidak lagi tersembunyi di bawah "Lainnya"), tiap ruang bisa dibuka/ditutup dengan jumlah alatnya; pilihan diingat per perangkat (localStorage `lll.sidebar.rooms`) dan ruang yang memuat halaman aktif selalu terbuka. Isi ruang per seksi sama dengan /menu di HP.
+- "Lainnya" hanya berisi isi Komunitas, sama dengan /menu. Kotak alat tetap; tidak ada alat dihapus.
+- Sidebar yang diciutkan menjadi rel ikon: tiap ruang berupa ikon ber-tooltip yang membuka /ruang/<slug>.
+- Hitungan ruang diambil dari helper bersama lib/room-nav.ts yang juga dipakai /menu.
+- Dokumentasi #10 dipertahankan; README EN/ID, FAQ, kartu panduan dan Tips Cepat Pusat Bantuan, serta referensi Liter AI diselaraskan dengan Ruang desktop.
+
 ## Documentation update — 2026-12-06
 
 - README EN/ID disusun ulang untuk seluruh perubahan 5 Desember: navigasi dan Ruang, Peta, CEFR, pelajaran, Baca dan Pinjam, ketuk kata, Vocab Lab, idiom, Kala, profil, serta admin AI/MCP.

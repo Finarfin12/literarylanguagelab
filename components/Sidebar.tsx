@@ -8,12 +8,12 @@ import { createClient } from "@/utils/supabase/client";
 import {
   ChevronDown, ChevronRight, LogOut,
   Sun, Moon, Wrench, Settings, BookOpen, BookMarked, Languages, Map, Users,
-  Menu, PanelLeftClose, LayoutDashboard, ShieldAlert, BrainCircuit, MessageSquareText, Search,
+  Menu, PanelLeftClose, LayoutDashboard, GraduationCap, ShieldAlert, BrainCircuit, MessageSquareText, Search,
   type LucideIcon,
 } from "lucide-react";
 import { MENU_GROUPS } from "@/lib/menu-config";
 import { PRIMARY_DESTINATIONS, activeNavKey, type NavIcon } from "@/lib/primary-nav";
-import { ROOMS, isPathVisible, resolveItem } from "@/lib/rooms";
+import { learningRoomNav, moreItems, parseRoomOpenState, roomIsOpen, roomHoldsPath, SIDEBAR_ROOMS_KEY } from "@/lib/room-nav";
 import { useCourseVisible, useStudyVisible } from "@/components/CourseVisibility";
 import WotdCard from "@/components/wotd/WotdCard";
 import { openFeatureSearch } from "@/components/FeatureSearch";
@@ -24,6 +24,13 @@ const NAV_ICONS: Record<NavIcon, LucideIcon> = {
   "book-open": BookOpen,
   "book-marked": BookMarked,
   menu: Menu,
+};
+
+const ROOM_NAV_ICONS: Record<string, LucideIcon> = {
+  "belajar-dasar": GraduationCap,
+  "baca-sastra": BookOpen,
+  terjemah: Languages,
+  koleksi: BookMarked,
 };
 
 interface SidebarProps {
@@ -77,16 +84,35 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
   useEffect(() => {
     if (isMobile) setIsSidebarOpen(false);
   }, [pathname, isMobile]);
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const activeKey = activeNavKey(pathname);
-  // "Lainnya" terbuka sendiri bila halaman sekarang ada di dalamnya (ruang atau Komunitas)
-  const inMore = pathname.startsWith("/ruang/") && !pathname.startsWith("/ruang/terjemah");
+  const menu = MENU_GROUPS.flatMap((g) => g.items);
+  const rooms = learningRoomNav(menu, courseVisible, studyVisible);
+  const more = moreItems(menu, courseVisible, studyVisible);
+  const inMore = pathname.startsWith("/ruang/komunitas");
   const [moreOpen, setMoreOpen] = useState<boolean | null>(null);
   const moreOpenEffective = moreOpen ?? inMore;
 
-  const menu = MENU_GROUPS.flatMap((g) => g.items);
-  const toggleGroup = (slug: string, currentlyOpen: boolean) => {
-    setOpenGroups((prev) => ({ ...prev, [slug]: !currentlyOpen }));
+  // R2: buka/tutup tiap ruang diingat per perangkat; ruang yang memuat halaman aktif selalu terbuka.
+  const [savedRooms, setSavedRooms] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    // Dibaca setelah hidrasi lewat timer (bukan setState sinkron di effect) agar HTML server dan klien cocok.
+    const t = setTimeout(() => {
+      try {
+        setSavedRooms(parseRoomOpenState(window.localStorage.getItem(SIDEBAR_ROOMS_KEY)));
+      } catch {
+        /* penyimpanan terblokir */
+      }
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
+  const toggleRoom = (slug: string, currentlyOpen: boolean) => {
+    const next = { ...savedRooms, [slug]: !currentlyOpen };
+    setSavedRooms(next);
+    try {
+      window.localStorage.setItem(SIDEBAR_ROOMS_KEY, JSON.stringify(next));
+    } catch {
+      /* abaikan */
+    }
   };
 
   const [mounted, setMounted] = useState(false);
@@ -94,14 +120,34 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
 
   return (
     <>
+      {/* Mode diciutkan (R6): rel ikon sempit; tiap ruang tampil sebagai ikon ber-tooltip yang membuka /ruang/<slug> */}
       {!isSidebarOpen && (
-        <button 
-          onClick={() => setIsSidebarOpen(true)}
-          className="hidden lg:flex fixed top-6 left-6 z-50 p-2.5 bg-card shadow-sm border border-border rounded-control shadow-lg hover:bg-muted transition-colors group"
-          title="Buka Menu"
-        >
-          <Menu className="w-5 h-5 text-foreground group-hover:text-brand-ink transition-colors" />
-        </button>
+        <nav aria-label="Navigasi ringkas" data-testid="sidebar-rail" className="hidden lg:flex w-14 shrink-0 flex-col items-center gap-2 py-4 border-r-2 border-foreground bg-muted z-40">
+          <button
+            onClick={() => setIsSidebarOpen(true)}
+            className="w-11 h-11 flex items-center justify-center rounded-control hover:bg-card transition-colors group"
+            title="Buka menu"
+            aria-label="Buka menu"
+          >
+            <Menu className="w-5 h-5 text-foreground group-hover:text-brand-ink transition-colors" />
+          </button>
+          {rooms.map((room) => {
+            const Icon = ROOM_NAV_ICONS[room.slug] ?? BookOpen;
+            const active = pathname === `/ruang/${room.slug}` || roomHoldsPath(room, pathname);
+            return (
+              <Link
+                key={room.slug}
+                href={`/ruang/${room.slug}`}
+                title={room.groupTitle}
+                aria-label={room.groupTitle}
+                aria-current={active ? "page" : undefined}
+                className={`w-11 h-11 flex items-center justify-center rounded-control transition-colors ${active ? "bg-brand-tint text-brand-ink" : "text-muted-foreground hover:bg-card hover:text-foreground"}`}
+              >
+                <Icon className="w-5 h-5" aria-hidden="true" />
+              </Link>
+            );
+          })}
+        </nav>
       )}
 
       <aside className={`hidden lg:flex transition-all duration-300 ease-in-out border-r-2 border-foreground bg-muted flex-col relative z-40 h-full ${
@@ -209,7 +255,70 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
             </span>
           </Link>
 
-          {/* Lainnya: Komunitas dan semua ruang belajar lama (disembunyikan, tidak dihapus) */}
+          {/* Ruang I–III (R1): tampil langsung di desktop, sama dengan /menu di HP; tiap ruang bisa dibuka/ditutup */}
+          <p className="px-4 pt-4 text-xs font-semibold text-muted-foreground">Ruang</p>
+          {rooms.map((room) => {
+            const isRoomActive = pathname === `/ruang/${room.slug}`;
+            const hasActiveChild = roomHoldsPath(room, pathname) && !isRoomActive;
+            const isOpen = roomIsOpen(room, pathname, savedRooms);
+            const panelId = `sidebar-room-${room.slug}`;
+            return (
+              <div key={room.slug} data-testid={`room-${room.slug}`}>
+                <div className="flex items-stretch">
+                  <Link
+                    href={`/ruang/${room.slug}`}
+                    aria-current={isRoomActive ? "page" : undefined}
+                    className={`flex-1 min-w-0 flex flex-col justify-center px-4 min-h-[48px] rounded-control transition-colors ${
+                      isRoomActive ? "bg-brand-tint" : "hover:bg-card"
+                    }`}
+                  >
+                    {room.eyebrow !== room.title && <span className={`text-xs font-semibold ${isRoomActive ? "text-brand-ink" : "text-muted-foreground"}`}>{room.eyebrow}</span>}
+                    <span className={`font-serif text-base leading-tight ${hasActiveChild || isRoomActive ? "text-foreground font-medium" : "text-foreground"}`}>{room.title}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => toggleRoom(room.slug, isOpen)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    aria-label={`${isOpen ? "Ciutkan" : "Buka"} daftar alat ${room.title}, ${room.count} alat`}
+                    className="min-w-11 shrink-0 flex items-center justify-center gap-1 px-1 text-muted-foreground hover:text-foreground"
+                  >
+                    <span className="text-xs tabular-nums" aria-hidden="true">{room.count}</span>
+                    {isOpen ? <ChevronDown className="w-4 h-4" aria-hidden="true" /> : <ChevronRight className="w-4 h-4" aria-hidden="true" />}
+                  </button>
+                </div>
+
+                {isOpen && (
+                  <div id={panelId} className="ml-4 pl-3 border-l border-border mb-2">
+                    {room.sections.map((section) => (
+                      <div key={section.title} className="mb-1">
+                        <p className="px-3 pt-2 pb-0.5 text-xs font-semibold text-muted-foreground">{section.title}</p>
+                        <div className="space-y-0.5">
+                          {section.items.map((item) => {
+                            const isActive = pathname === item.path;
+                            return (
+                              <Link
+                                key={item.path}
+                                href={item.path}
+                                aria-current={isActive ? "page" : undefined}
+                                className={`block text-sm py-2 px-3 min-h-[44px] rounded-control transition-colors ${
+                                  isActive ? "bg-brand-tint text-brand-ink font-semibold" : "text-muted-foreground hover:bg-card hover:text-foreground"
+                                }`}
+                              >
+                                {item.name}
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          {/* Lainnya (R4): hanya yang di luar ruang belajar, sama dengan "Lainnya" di /menu HP */}
           <button
             type="button"
             onClick={() => setMoreOpen(!moreOpenEffective)}
@@ -221,73 +330,30 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
           </button>
 
           {moreOpenEffective && (
-            <div className="space-y-2">
-              <Link
-                href="/ruang/komunitas"
-                aria-current={pathname.startsWith("/ruang/komunitas") ? "page" : undefined}
-                className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control transition-colors ${
-                  pathname.startsWith("/ruang/komunitas") ? "bg-brand-tint text-brand-ink" : "text-foreground hover:bg-card"
-                }`}
-              >
-                <Users className="w-5 h-5" aria-hidden="true" />
-                <span className="font-semibold">Komunitas</span>
-              </Link>
-
-              <p className="px-4 pt-2 text-xs font-semibold text-muted-foreground">Ruang belajar</p>
-
-              {ROOMS.filter((r) => r.slug !== "komunitas").map((room) => {
-                const paths = Array.from(new Set(room.sections.flatMap((s) => s.paths))).filter((p) => isPathVisible(p, courseVisible, studyVisible));
-                const isRoomActive = pathname === `/ruang/${room.slug}`;
-                const hasActiveChild = paths.some((p) => pathname === p);
-                const isOpen = openGroups[room.slug] ?? (isRoomActive || hasActiveChild);
+            <div className="space-y-0.5">
+              {more.map((item) => {
+                const isActive = pathname === item.path || pathname.startsWith("/ruang/komunitas");
                 return (
-                  <div key={room.slug}>
-                    <div className="flex items-stretch">
-                      <Link
-                        href={`/ruang/${room.slug}`}
-                        aria-current={isRoomActive ? "page" : undefined}
-                        className={`flex-1 min-w-0 flex flex-col justify-center px-4 min-h-[48px] rounded-control transition-colors ${
-                          isRoomActive ? "bg-brand-tint" : "hover:bg-card"
-                        }`}
-                      >
-                        <span className={`text-xs font-semibold ${isRoomActive ? "text-brand-ink" : "text-muted-foreground"}`}>{room.eyebrow}</span>
-                        <span className={`font-serif text-base leading-tight ${hasActiveChild || isRoomActive ? "text-foreground font-medium" : "text-foreground"}`}>{room.title}</span>
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => toggleGroup(room.slug, isOpen)}
-                        aria-expanded={isOpen}
-                        aria-label={`${isOpen ? "Ciutkan" : "Buka"} daftar alat ${room.title}`}
-                        className="w-11 shrink-0 flex items-center justify-center text-muted-foreground hover:text-foreground"
-                      >
-                        {isOpen ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                      </button>
-                    </div>
-
-                    {isOpen && (
-                      <div className="ml-4 pl-3 border-l border-border space-y-0.5 mb-2">
-                        {paths.map((p) => {
-                          const item = resolveItem(p, menu);
-                          const isActive = pathname === item.path;
-                          return (
-                            <Link
-                              key={p}
-                              href={item.path}
-                              aria-current={isActive ? "page" : undefined}
-                              className={`block text-sm py-2 px-3 rounded-control transition-colors ${
-                                isActive ? "bg-brand-tint text-brand-ink font-semibold" : "text-muted-foreground hover:bg-card hover:text-foreground"
-                              }`}
-                            >
-                              {item.name}
-                              {item.description && <span className="block text-xs font-normal text-muted-foreground leading-snug">{item.description}</span>}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
+                  <Link
+                    key={item.path}
+                    href={item.path}
+                    aria-current={pathname === item.path ? "page" : undefined}
+                    className={`flex items-center gap-3 px-4 min-h-[44px] rounded-control text-sm transition-colors ${
+                      isActive && pathname === item.path ? "bg-brand-tint text-brand-ink font-semibold" : "text-foreground hover:bg-card"
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
                 );
               })}
+              <Link
+                href="/ruang/komunitas"
+                aria-current={pathname === "/ruang/komunitas" ? "page" : undefined}
+                className="flex items-center gap-3 px-4 min-h-[44px] rounded-control text-sm text-foreground hover:bg-card"
+              >
+                <Users className="w-4 h-4" aria-hidden="true" />
+                <span className="font-semibold">Komunitas</span>
+              </Link>
             </div>
           )}
 

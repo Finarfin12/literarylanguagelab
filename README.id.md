@@ -4,7 +4,7 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup kode yang sudah digabung sampai versi 0.5.1, termasuk seluruh perubahan tanggal 5 Desember 2026. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.2, termasuk seluruh perubahan tanggal 5 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
 
 ## Mulai belajar
 
@@ -19,7 +19,7 @@ Tutorial awal lima langkah mengenalkan tujuan utama aplikasi. Ulangi melalui Pus
 
 Tujuan utama: **Beranda, Belajar, Baca, Kata, dan Menu**. HP memakai bilah bawah, desktop memakai sidebar. Terjemahkan, Kotak alat, dan Tanya Kala juga tersedia di sidebar. **Ruang I · Belajar Bahasa Inggris**, **Ruang II · Membaca & Sastra**, dan **Ruang III · Menerjemahkan** mengelompokkan fitur menurut tujuan. Kotak alat berisi alat analisis teks; tidak menggantikan Ruang, Kursus Dasar, Modul Belajar, Frasa Harian, atau tes.
 
-Gunakan Menu di `/menu` atau pencarian fitur. Pada kode yang sudah digabung saat panduan ini ditulis, tautan Ruang di sidebar masih berada di **Lainnya**. Perubahan agar ketiga Ruang langsung terlihat di desktop serta label ikon ramah sentuh masih dikerjakan terpisah; keduanya belum dinyatakan dirilis di sini.
+Pada versi 0.5.2, sidebar desktop menampilkan **Ruang I, Ruang II, Ruang III, dan Koleksi saya langsung**. Tiap kelompok menampilkan jumlah alat dan bisa dibuka atau ditutup; pilihan diingat per perangkat, sedangkan kelompok yang memuat halaman aktif otomatis terbuka. Seksi, tautan, dan hitungannya memakai sumber yang sama dengan Menu HP di `/menu`. **Lainnya** berisi Komunitas, dan Kotak alat tetap tersedia. Sidebar yang diciutkan menjadi rel ikon yang membuka halaman tiap ruang. Gunakan Menu atau pencarian fitur untuk menemukan tujuan. Label ikon ramah sentuh masih dikerjakan terpisah.
 
 Tekan **Ctrl+K** (Cmd+K di Mac) atau tombol Cari. Pilih **Cari di materi** untuk mencari judul dan isi pelajaran. Kursus serta Modul mengikuti pengaturan publikasi admin.
 
@@ -59,7 +59,7 @@ Tanya Kala di `/lingowise` (juga `/tanya-kala`) membuka tab **Ngobrol**, dengan 
 
 Tab **Alat analisis** tetap memuat delapan alat: Dialect Diver, Tone & Grammar, Vibe Translator, Mood Transformer, Diction Lab, Era Translator, Sentence Architect, dan Rhetorical Spotter. Ngobrol tidak menghapus alat lama. Pose mendengar, berpikir, menjawab, dan galat mengikuti preferensi animasi, pengurangan gerak, serta jeda saat tab tersembunyi.
 
-Pusat Bantuan `/help` berisi FAQ yang bisa dicari, panduan, pengulangan tutorial, dan **Liter AI** untuk cara memakai aplikasi. Liter AI terpisah dari Tanya Kala serta pendamping baca. Daftar tautannya dibuat dari menu yang terdaftar.
+Pusat Bantuan `/help` berisi FAQ yang bisa dicari, panduan, pengulangan tutorial, dan **Liter AI** untuk cara memakai aplikasi. Panduan Ruang dan Tips Cepat menjelaskan akses langsung di desktop, status buka/tutup yang diingat, dan ruang aktif yang otomatis terbuka. Liter AI terpisah dari Tanya Kala serta pendamping baca. Daftar tautannya dibuat dari menu yang terdaftar.
 
 ## Profil, tes, dan Kata hari ini
 

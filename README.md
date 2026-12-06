@@ -4,7 +4,7 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below reflects the code merged through version 0.5.1, including the changes made on December 5, 2026. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.2, including the changes made on December 5, 2026 and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
 
 ## Start learning
 
@@ -19,7 +19,7 @@ The five-step first-run tour introduces the main destinations. Replay it from th
 
 The main destinations are **Home, Learn, Read, Words, and Menu**. Phones use a bottom bar; desktop uses a sidebar. Translation, the toolkit, and Ask Kala also have sidebar entries. The three rooms group the wider feature collection by purpose: **Room I: English learning**, **Room II: reading and literature**, and **Room III: translation**. The toolkit contains text-analysis tools; it does not replace the rooms, course, study modules, daily phrases, or tests.
 
-Open Menu at `/menu` or use feature search to find a destination. In the current merged sidebar, the room links are under **More**. Making all three rooms directly visible on desktop and adding touch-friendly icon labels are separate pending changes; this documentation does not treat them as released.
+In version 0.5.2, the desktop sidebar shows **Room I, Room II, Room III, and My collection directly**. Each group shows its tool count and can be expanded or collapsed; that choice is remembered per device, while the group containing the current page opens automatically. The groups share their sections, links, and counts with the phone Menu at `/menu`. **More** contains Community items, and the toolkit remains available. Collapsing the sidebar leaves an icon rail whose room icons open their room pages. Use Menu or feature search to find any destination. Touch-friendly icon labels remain a separate pending change.
 
 Press **Ctrl+K** (Cmd+K on Mac), or use Search, to find a feature. Switch to **Search in lessons** to search lesson titles and content. Course and study-module visibility follows administrator publication settings.
 
@@ -59,7 +59,7 @@ Ask Kala at `/lingowise` (also `/tanya-kala`) opens a **conversation** with four
 
 The **Analysis tools** tab retains all eight tools: Dialect Diver, Tone & Grammar, Vibe Translator, Mood Transformer, Diction Lab, Era Translator, Sentence Architect, and Rhetorical Spotter. Conversation does not remove these tools. Kala's listening, thinking, reply, and error poses respect reduced motion, animation settings, and hidden tabs.
 
-The Help Center at `/help` provides searchable questions, feature guides, tour replay, and **Liter AI**, which explains how to use the application. Liter AI is separate from Ask Kala and the in-reader companion. Its feature links are generated from the registered menu.
+The Help Center at `/help` provides searchable questions, feature guides, tour replay, and **Liter AI**, which explains how to use the application. Its room guide and quick tip explain direct desktop access, remembered expansion, and automatic opening of the active room. Liter AI is separate from Ask Kala and the in-reader companion. Its feature links are generated from the registered menu.
 
 ## Profile, level tests, and the daily word
 

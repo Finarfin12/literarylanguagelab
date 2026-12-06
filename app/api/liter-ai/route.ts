@@ -126,7 +126,7 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - Kata hari ini memakai satu kata pada kartu dan panel, mengutamakan kata inti sesuai level yang belum disimpan.
 - Pelajaran: waktu baca, alasan penting, istilah sentuh, diagram, audio normal/pelan, salin, berikutnya bila konten tersedia. CEFR membedakan capaian/prasyarat/tidak berlaku; tahap Modul bukan sertifikasi.
 - Sampul asli dengan cadangan punggung buku; judul/penulis dibawa dari rak. OCR dirapikan tetapi mungkin salah; puisi bersih tetap berbait.
-- Ruang I/II/III tetap mengumpulkan seluruh fitur menurut tujuan. Kotak alat bukan pengganti. Gunakan Menu atau Cari. Pada sidebar yang sudah digabung, Ruang masih di Lainnya. Tampilan Ruang langsung di desktop dan label ikon sentuh masih dikerjakan; jangan katakan sudah dirilis.
+- Ruang I/II/III tetap mengumpulkan seluruh fitur menurut tujuan. Kotak alat bukan pengganti. Di desktop, ketiga Ruang dan Koleksi saya tampil langsung di sidebar beserta jumlah alat. Tiap kelompok bisa dibuka atau ditutup; statusnya diingat per perangkat dan kelompok yang memuat halaman aktif otomatis terbuka. Sidebar yang diciutkan menampilkan ikon untuk membuka halaman tiap ruang. Di HP, gunakan Menu atau Cari. Label ikon sentuh masih dikerjakan; jangan katakan sudah dirilis.
 - Admin: preset penyedia, uji/sinkron model, tinjau kemampuan/harga perkiraan, routing/cadangan, uji fitur, OAuth OpenRouter; OCR butuh model vision. Admin MCP memakai token rahasia berkedaluwarsa, role admin, pembatasan laju dan audit; alat tidak membuka API key atau menghapus akun. Jangan minta token atau kunci di chat bantuan.
 - Status migrasi dan konten produksi tidak diketahui dari panduan ini. Jangan mengklaim sudah terpasang atau diuji di HP nyata.
 
