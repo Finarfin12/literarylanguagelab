@@ -19,6 +19,11 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - Menu: Tanya Kala item pertama; bilah bawah tetap Beranda, Belajar, Baca, Kata, Menu. Sidebar desktop tetap menyediakan Tanya Kala.
 - Contoh pertanyaan mengisi draf melalui ?tanya= (maksimal 300 karakter, tanpa karakter kontrol), tidak langsung dikirim. Alias /tanya-kala meneruskan draf. Hanya ?fokus=1 memfokuskan kolom pesan; kunjungan biasa tidak membuka keyboard otomatis.
 
+## Teks sesuai level (0.5.6)
+- Pembaca: aktifkan Teks sesuai level; pilih A1 · Pemula, A2 · Dasar, B1 · Menengah, B2 · Menengah atas, C1 · Mahir. Level awal satu di bawah profil, minimal A1; tanpa profil A2. Pilihan per buku diingat pada perangkat.
+- Alur, nama, emosi, dan dialog dipertahankan tanpa ringkasan. A1–B2 diperiksa terhadap NGSL, retry sekali bila di bawah target dan hasil terbaik dipakai. Lencana cakupan / sebagian kata di atas level / belum diperiksa disampaikan jujur. C1 memodernkan kata arkais tanpa angka cakupan. Aturan ini editorial, bukan sertifikasi CEFR.
+- Simplify pada ✨ Analisis mengikuti pilihan level meski mode baca mati. Cache per teks persis/level/versi menghindari panggilan AI berulang. Maksimal 2.000 karakter per permintaan; cache memerlukan migrasi 0035, sementara fallback tanpa migrasi tetap berfungsi.
+
 ## Fitur Utama
 
 ### 1. Text Library (/library)

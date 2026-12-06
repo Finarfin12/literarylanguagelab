@@ -4,7 +4,7 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.7, including the word lens update, the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.7, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
 
 ## Word lens update
 
@@ -14,7 +14,18 @@ Version 0.5.7 groups the word panel into **11 lenses in 4 groups**: Meaning (Lit
 - One language rule: your level decides the explanation language, unless you explicitly choose Always Indonesian or Always English in Settings; Translation is always Indonesian.
 - Pronunciation (IPA), Rhyme, Collocations, the Meaning map and synonym candidates come from Datamuse through the server (4 second timeout, one-day cache). When the data is unavailable the lens falls back to AI and is labelled as an AI estimate. Every answer says whether it is AI-assisted or data-based.
 - Errors are no longer fatal: a malformed Meaning map or Collocations answer shows a retry message, and rate-limit (429), AI-unavailable (503) and other failures have separate messages. Late responses no longer overwrite a newer word, and an error message can never be saved with Save Word, which now stores a short definition.
-- A server cache for AI lens answers is prepared in migration `0036_lens_answers.sql`. It is **not applied to production**; the code works without it. Datamuse announced that an API key will be required from February 1, 2027.
+- A server cache for AI lens answers is prepared in migration `0036_lens_answers.sql`. It was applied to production on December 7, 2026; the code also works without it. Datamuse announced that an API key will be required from February 1, 2027.
+
+## Text at your level (0.5.6)
+
+The reader now offers A1, A2, B1, B2, and C1. Its initial level is one below your profile, with A1 as the minimum and A2 when no profile level is available. Your last selection is remembered per book on this device. Enable **Text at your level**, then choose a level and an inline, below, or split layout. The analysis panel's **Simplify** follows this selection even when the reading mode is off.
+
+Rewrites preserve events, order, names, emotions, and dialogue rather than summarising. A1–B2 use editorial sentence limits of 10/14/20/28 words and the existing NGSL bands and coverage targets from the graded-text checker. These are product guidelines, not certified CEFR assessments. C1 modernises archaic wording while preserving literary style; it has no numeric coverage badge.
+
+The server checks A1–B2 against all core vocabulary pages. Below-target output gets at most one retry; the better coverage is retained. Badges show measured coverage, above-level vocabulary, or an unchecked status when vocabulary is unavailable. Cache keys include the exact source text hash, selected level, and rules version; cache hits consume no AI rate-limit allowance. Requests require A1–C1 and nonblank text of at most 2,000 characters.
+
+Migration `0035_simplified_paragraphs.sql` creates a cache accessible only by the server service role, with RLS enabled and no browser grants. It was applied to production on December 7, 2026; without it, the reader falls back to uncached generation. No dependencies or environment variables were added.
+
 
 ## Source audit update: speech sounds and Indonesian for translators
 

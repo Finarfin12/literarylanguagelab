@@ -1,3 +1,4 @@
+import { POST as simplifyPOST } from "../simplify-text/route";
 import { runAI } from "@/lib/ai/run";
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
@@ -17,6 +18,17 @@ import { lexiconPaths, mapIpa, mapSynonymCandidates, sanitizeLexiconWord, isSing
 
 export async function POST(req: Request) {
   try {
+    // Jalur lama Simplify memakai validasi, cache, dan kuota yang sama (Teks sesuai level).
+    const raw = await req.clone().json().catch(() => null);
+    if (raw?.mode === "simplify") {
+      const response = await simplifyPOST(new Request(req.url, {
+        method: "POST", headers: req.headers,
+        body: JSON.stringify({ text: raw.word, level: raw.level }),
+      }));
+      if (!response.ok) return response;
+      const result = await response.json();
+      return NextResponse.json({ ...result, result: result.simplifiedText });
+    }
     const auth = await requireUser();
     if (auth instanceof NextResponse) return auth;
     const { user, supabase } = auth;

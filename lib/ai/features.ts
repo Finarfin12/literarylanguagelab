@@ -14,7 +14,7 @@ export interface AIFeature {
 export const AI_FEATURES: AIFeature[] = [
   { key: "lookup", label: "Word Lookup", group: "Reader", requires: "text" },
   { key: "reading-companion", label: "Reading Companion", group: "Reader", requires: "text" },
-  { key: "simplify-text", label: "Simplify Text (Beginner Mode)", group: "Reader", requires: "text" },
+  { key: "simplify-text", label: "Teks sesuai level", group: "Reader", requires: "text" },
   { key: "highlight-syntax", label: "Bedah Sintaksis", group: "Reader", requires: "text" },
   { key: "parse-sentence", label: "Analisis Kalimat", group: "Reader", requires: "text" },
   { key: "generate-quiz", label: "Kuis Pemahaman", group: "Reader", requires: "text" },

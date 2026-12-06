@@ -12,8 +12,15 @@
 - **Kutipan di buku ini** menggantikan Quote: kalimat nyata dari buku yang sedang dibuka (batas kata, bentuk turunan sederhana, frasa utuh; jumlah kemunculan, maksimal 5 kutipan tersebar dengan Bab dan Hal, tombol Muat lagi, ketuk untuk lompat dan menyorot kalimat). Tanpa AI dan tanpa kutipan karangan; tombol opsional **Bandingkan pemakaiannya** hanya membahas kutipan yang dikirim.
 - Satu aturan bahasa jawaban (lib/lens-language.ts): level pengguna menentukan bahasa, kecuali pilihan eksplisit **Selalu Indonesia/English** di Pengaturan (baru: **Ikuti level saya**, bawaan); Terjemahan selalu Indonesia. Prompt lensa tidak lagi menyebut bahasa sendiri. Pengguna yang pernah menyimpan pilihan Indonesia tetap memakainya sampai mengubahnya.
 - Pelafalan (IPA), Rima, Kolokasi, Peta makna, dan kandidat sinonim kini berasal dari data Datamuse lewat `/api/lexicon` (timeout 4 detik, cache 1 hari); bila gagal, lensa memakai AI berlabel "perkiraan AI". Peta makna berwarna per jenis hubungan dengan legenda. Lensa yang kurang cocok (Rima/Pelafalan untuk frasa lebih dari 3 kata; Budaya/Asal kata untuk kata tugas) diredupkan dengan keterangan; kata tugas membuka Grammar. Setiap jawaban berlabel "berbantuan AI" atau sumbernya.
-- Cache jawaban AI lensa di server per (kata, hash kalimat konteks, lensa, bahasa, versi prompt): migrasi `0036_lens_answers.sql` (RLS hanya service role, rollback di komentar; 0034 dicadangkan OAuth, 0035 dipakai PR Teks sesuai level). Kode tetap jalan tanpa tabel. **Migrasi belum diterapkan ke produksi.**
+- Cache jawaban AI lensa di server per (kata, hash kalimat konteks, lensa, bahasa, versi prompt): migrasi `0036_lens_answers.sql` (RLS hanya service role, rollback di komentar; 0034 dicadangkan OAuth, 0035 dipakai PR Teks sesuai level). Kode tetap jalan tanpa tabel. Migrasi 0035 dan 0036 diterapkan ke produksi pada 7 Desember 2026.
 - Catatan: Datamuse akan mewajibkan API key mulai 1 Februari 2027; sampai saat itu layanan dipakai tanpa key dan bila ditolak lensa jatuh ke AI.
+
+## [0.5.6] - Teks sesuai level
+
+- Mengganti Beginner Mode menjadi Teks sesuai level dengan A1–C1, level awal satu di bawah profil (minimal A1, tanpa profil A2), dan pilihan per buku di perangkat.
+- Menyatukan aturan editorial, pemeriksaan seluruh NGSL, satu retry dengan hasil terbaik, lencana jujur, dan cache service role per hash/level/versi sebelum kuota AI. C1 tanpa angka cakupan.
+- Simplify pada Analisis mengikuti pilihan pembaca; respons lama dibatalkan saat level berubah. Validasi level dan batas teks 2.000 karakter.
+- Migrasi 0035 disiapkan dengan RLS/rollback dan fallback sebelum pemasangan; dokumentasi EN/ID, FAQ/panduan, APP_DOCS dan versi package diselaraskan.
 
 ## [0.5.5] - Audit sumber S6–S7
 
