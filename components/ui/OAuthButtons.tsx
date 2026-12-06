@@ -2,14 +2,14 @@
 
 import { createClient } from "@/utils/supabase/client";
 
-export default function OAuthButtons() {
+export default function OAuthButtons({ next }: { next?: string }) {
   const supabase = createClient();
 
   const handleGoogleLogin = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: `${window.location.origin}/auth/callback${next ? `?next=${encodeURIComponent(next)}` : ""}`,
         queryParams: {
           access_type: 'offline',
           prompt: 'consent',

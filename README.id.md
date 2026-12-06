@@ -79,7 +79,7 @@ Admin dapat memilih preset penyedia atau endpoint khusus, menguji koneksi, menga
 
 Admin MCP di `POST /api/mcp` memakai Streamable HTTP. Halaman `/admin/mcp` membuat token pribadi berkedaluwarsa yang bisa dicabut, ditampilkan sekali dan disimpan sebagai hash, serta menyediakan konfigurasi klien. Alat mengelola konten, AI, dan data pengguna yang didukung, dengan pembatasan laju, pemeriksaan peran, serta audit. Alat tidak membuka API key penyedia atau menghapus akun; tindakan destruktif mengikuti batas tiap alat. Token wajib dirahasiakan.
 
-Migrasi dan seed adalah prasyarat operasional yang status produksinya tidak bisa disahkan hanya oleh README: `0029` untuk pemetaan CEFR, `0031` idiom kurasi, `0032` riwayat Kala, dan `0033` Admin MCP. Tinjau lalu pasang berurutan sesuai kebutuhan. Skrip pemetaan CEFR hanya mencetak dry-run kecuali argumen penerapan serta konfirmasi host diberikan. Jangan commit kredensial. Koreksi pada konten modul yang sudah terbit dikirim sebagai berkas SQL yang ditinjau di `supabase/content-patches/` (dihasilkan dari berkas modul dengan parser yang sama seperti `scripts/import-modules.mjs`, dibungkus transaksi dengan pengaman jumlah baris); dijalankan pemelihara setelah merge, bukan oleh CI.
+Migrasi dan seed adalah prasyarat operasional yang status produksinya tidak bisa disahkan hanya oleh README: `0029` untuk pemetaan CEFR, `0031` idiom kurasi, `0032` riwayat Kala, `0033` Admin MCP, dan `0034` OAuth MCP. Tinjau lalu pasang berurutan sesuai kebutuhan. Skrip pemetaan CEFR hanya mencetak dry-run kecuali argumen penerapan serta konfirmasi host diberikan. Jangan commit kredensial. Koreksi pada konten modul yang sudah terbit dikirim sebagai berkas SQL yang ditinjau di `supabase/content-patches/` (dihasilkan dari berkas modul dengan parser yang sama seperti `scripts/import-modules.mjs`, dibungkus transaksi dengan pengaman jumlah baris); dijalankan pemelihara setelah merge, bukan oleh CI.
 
 Lihat [CHANGELOG](CHANGELOG.md) dan [laporan implementasi](docs/v6/) untuk riwayat serta batas pengujian. Pembaruan dokumentasi ini tidak memasang migrasi, membuat akun, atau menguji jawaban AI produksi.
 
@@ -147,7 +147,30 @@ Pastikan Anda memiliki Node.js terinstal di sistem Anda.
 
 ## MCP Admin
 
-Endpoint: `POST /api/mcp` (Streamable HTTP, JSON-RPC 2.0; `GET` dijawab 405). Buat token di **Admin > MCP**, lalu:
+Endpoint: `POST /api/mcp` (Streamable HTTP, JSON-RPC 2.0; `GET` dijawab 405).
+
+### Hubungkan dengan login (OAuth)
+
+Tempel URL server di aplikasi AI, lalu login dan izinkan. Tidak ada token yang perlu disalin. Hanya akun admin yang bisa mengizinkan; halaman izin menampilkan nama aplikasi dan alamat tujuannya, dan izin baca dengan izin mengubah data dipilih terpisah. Cabut satu aplikasi, atau semuanya, di **Admin > MCP > Aplikasi terhubung**.
+
+```bash
+# Claude Code (lalu ketik /mcp untuk login, atau jalankan: claude mcp login lll-admin)
+claude mcp add --transport http lll-admin https://HOST-ANDA/api/mcp
+```
+
+```toml
+# Codex: ~/.codex/config.toml, lalu jalankan: codex mcp login lll-admin
+[mcp_servers.lll-admin]
+url = "https://HOST-ANDA/api/mcp"
+```
+
+Claude Desktop dan claude.ai: Customize > Connectors > + Add > Add custom connector, tempel URL, lalu pilih Sign-in method OAuth. ChatGPT tidak dicantumkan karena halaman resminya tidak menjelaskan langkah OAuth.
+
+Cara kerja: aplikasi ini menjadi server otorisasi OAuth 2.1 sendiri (kode otorisasi dengan PKCE S256, pendaftaran klien otomatis untuk klien publik, pencabutan token) dan menerbitkan metadata penemuan di `/.well-known/oauth-protected-resource` dan `/.well-known/oauth-authorization-server`. Token akses (`lllat_…`) berlaku satu jam; token refresh (`lllrt_…`) berlaku 30 hari dan diganti setiap dipakai, dan pemakaian ulang refresh lama mencabut seluruh sambungan. Yang disimpan hanya hash SHA-256. Alat yang mengubah data memerlukan izin `mcp:write`. Butuh migrasi `0034_mcp_oauth.sql`; tanpa variabel lingkungan baru.
+
+### Token manual
+
+Untuk skrip dan aplikasi tanpa dukungan login, buat token di **Admin > MCP > Token manual**, lalu:
 
 ```bash
 # Claude Code

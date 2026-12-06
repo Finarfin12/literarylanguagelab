@@ -7,7 +7,10 @@ export interface ToolContext {
   supabase: SupabaseClient;
   /** Admin pemilik token. */
   userId: string;
-  tokenId: string;
+  /** Token manual (lllmcp_). Kosong untuk panggilan lewat OAuth. */
+  tokenId?: string;
+  /** Grant OAuth (aplikasi terhubung). Kosong untuk token manual. */
+  grantId?: string;
   /** Kunci enkripsi/dekripsi hanya dipakai untuk memanggil provider dari alat sinkron model. */
   resolveProviderKey?: (provider: { api_key_encrypted: string | null; env_key_name: string | null }) => string | null;
 }

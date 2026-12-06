@@ -3,13 +3,15 @@ import Link from "next/link";
 import AuthAlert from "@/components/ui/AuthAlert";
 import SubmitButton from "@/components/ui/SubmitButton";
 import OAuthButtons from "@/components/ui/OAuthButtons";
+import { safeNext } from "@/lib/mcp/oauth";
 
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; next?: string }>;
 }) {
-  const { error } = await searchParams;
+  const { error, next: rawNext } = await searchParams;
+  const next = safeNext(rawNext);
 
   return (
     <div className="flex min-h-screen items-center justify-center p-4 bg-background">
@@ -23,6 +25,7 @@ export default async function LoginPage({
         </div>
 
         <form action={login} className="space-y-6">
+          {next && <input type="hidden" name="next" value={next} />}
           <div>
             <label className="block text-sm font-medium text-muted-foreground mb-2" htmlFor="email">
               Email Address
@@ -59,7 +62,7 @@ export default async function LoginPage({
         </form>
 
         <div className="mt-6">
-          <OAuthButtons />
+          <OAuthButtons next={next ?? undefined} />
         </div>
 
         <p className="mt-8 text-center text-sm text-muted-foreground">

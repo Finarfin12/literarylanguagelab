@@ -6,7 +6,7 @@
 import { validate } from "./schema";
 import { ToolError, type McpTool, type ToolContext } from "./types";
 
-export const SERVER_INFO = { name: "lll-admin", title: "Literary Language Lab admin", version: "0.5.0" };
+export const SERVER_INFO = { name: "lll-admin", title: "Literary Language Lab admin", version: "0.6.0" };
 export const SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 export const MAX_BODY_BYTES = 1_000_000;
 
@@ -35,13 +35,15 @@ export const RPC = {
 export interface CallRecord {
   tool: string;
   args: unknown;
-  status: "ok" | "error";
+  status: "ok" | "error" | "denied";
   error?: string;
 }
 
 export interface DispatchOptions {
   tools: McpTool[];
   ctx: ToolContext;
+  /** Alat yang disembunyikan dari tools/list dan ditolak di tools/call (mis. alat tulis untuk token OAuth hanya-baca). */
+  hiddenTools?: Set<string>;
   /** Dipanggil setelah setiap tools/call (untuk audit). */
   onCall?: (record: CallRecord) => Promise<void> | void;
 }
@@ -70,6 +72,11 @@ async function callTool(params: Record<string, unknown> | undefined, opts: Dispa
   const name = typeof params?.name === "string" ? params.name : "";
   const tool = opts.tools.find((t) => t.name === name);
   if (!tool) return { unknown: true as const, name };
+  if (opts.hiddenTools?.has(name)) {
+    const message = `The tool ${name} changes data and needs the mcp:write permission. Reconnect this app and allow changing data.`;
+    await opts.onCall?.({ tool: name, args: params?.arguments ?? {}, status: "denied", error: message });
+    return { result: textResult(message, true) };
+  }
   const args = (params?.arguments ?? {}) as Record<string, unknown>;
   const problems = validate(args, { ...tool.inputSchema, type: "object" });
   if (problems.length > 0) {
@@ -123,7 +130,7 @@ export async function dispatch(message: unknown, opts: DispatchOptions): Promise
     case "ping":
       return { jsonrpc: "2.0", id, result: {} };
     case "tools/list":
-      return { jsonrpc: "2.0", id, result: { tools: opts.tools.map(toolDescriptor) } };
+      return { jsonrpc: "2.0", id, result: { tools: opts.tools.filter((t) => !opts.hiddenTools?.has(t.name)).map(toolDescriptor) } };
     case "tools/call": {
       const out = await callTool(params, opts);
       if ("unknown" in out) return err(id, RPC.INVALID_PARAMS, `Unknown tool: ${out.name || "(missing name)"}`);
