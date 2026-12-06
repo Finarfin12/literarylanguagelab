@@ -1,181 +1,87 @@
 # Literary Language Lab
 
-## Versi 0.5.0: MCP admin dan penyedia AI tanpa hardcode
+**Belajar bahasa Inggris melalui bacaan, pelajaran terarah, latihan kosakata, dan percakapan bersama Kala.**
 
-**MCP admin.** Admin bisa mengelola aplikasi lewat klien AI (Claude Desktop, Claude Code, Codex) melalui MCP (Streamable HTTP, JSON-RPC 2.0) di `POST /api/mcp`. Di **Admin > MCP** admin membuat token akses pribadi (tampil sekali, hanya hash SHA-256 yang disimpan, berlaku 7 hari sampai 1 tahun, bisa dicabut, ada waktu terakhir dipakai) dan menyalin konfigurasi klien yang siap pakai. Alat mencakup konten (pelajaran, unit, grammar, teks, idiom kurasi, kosakata inti), AI (provider, model, sinkron model, routing fitur, ringkasan pemakaian), dan pengguna/data. Aturan keamanan: tidak ada alat yang bisa membaca atau menulis API key, tidak ada hapus akun, hapus berarti draf/arsip kecuali `delete_text` dengan `confirm: true`, setiap panggilan diaudit (100 terakhir tampil di halaman dan tersimpan di `admin_mcp_audit`), ada batas laju per token, dan token non-admin ditolak 403.
+[Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-**Penyedia AI tanpa hardcode.** Menambah provider cukup memilih preset (OpenAI, Anthropic, Gemini, OpenRouter, Groq, Mistral, DeepSeek, Together, Ollama, LM Studio, atau kustom) dan mengisi API key. Setelah disimpan, koneksi diuji dan daftar model diambil otomatis; kemampuan (teks, vision, tools, suara, embedding) dan harga diisi dari metadata provider bila ada (OpenRouter, Mistral, Together) atau ditebak dari nama model, dan bisa diubah. "Sinkronkan model" menandai model yang hilang di provider sebagai nonaktif (rute jatuh ke model cadangan, dengan peringatan). Routing hanya menawarkan model aktif yang punya kemampuan yang dibutuhkan, punya aksi massal per kemampuan atau grup, dan tiap fitur bisa diuji. Model vision yang tertanam di `lib/ai/resolve.ts` sudah dihapus: OCR memakai rutenya atau model vision aktif pertama, bila tidak ada admin melihat galat yang jelas. **OpenRouter** bisa dihubungkan lewat OAuth PKCE tanpa menyalin API key.
+Panduan ini mencakup versi 0.5.2, termasuk seluruh perubahan tanggal 5 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
 
-Migrasi `0033_admin_mcp.sql` menambah tabel token dan audit (hanya ditulis; pasang manual).
+## Mulai belajar
 
-## Versi 0.4.0: percakapan dengan Kala
+1. Pilih level awal saat onboarding atau ikuti tes penempatan.
+2. Buka **Belajar** di `/belajar`, lalu lanjutkan modul berjalan atau pilih modul lain. Urutan disarankan, tidak dikunci.
+3. Buka buku, ketuk kata yang belum dikenal, lalu simpan kata yang ingin dilatih.
+4. Buka **Kata** untuk review terjadwal atau Vocab Lab. Tanyakan penjelasan kepada Kala bila perlu.
 
-Tanya Kala membuka tab Ngobrol, dengan delapan alat lama tetap di tab Alat analisis. Tutor mengikuti level CEFR akun dan konteks dari pelajaran, bacaan, atau kata. Ada empat contoh pertanyaan, Markdown aman, salin jawaban, dan Berhenti. Pose Kala berubah mengikuti keadaan; gerak mengikuti reduced-motion, pengaturan tampilan, dan visibilitas tab.
+Tutorial awal lima langkah mengenalkan tujuan utama aplikasi. Ulangi melalui Pusat Bantuan di `/help`. Kemajuan bersifat pribadi, tanpa poin, streak, peringkat, atau kompetisi.
 
-Riwayat terpisah per akun. Migrasi 0032 hanya ditulis untuk review; sebelum dipasang, chat tetap dapat dipakai selama halaman terbuka. Sesudah migrasi, atur fitur kala-chat di Routing AI. Berhenti menghentikan penantian di halaman, tetapi pemrosesan penyedia mungkin masih berlangsung. Liter AI di Bantuan tetap terpisah. Idiom kurasi punya filter level, arti Indonesia dan sumber kamus; Idiom milikku tetap tersedia. Migrasi 0031 sama dengan berkas koordinator. Rak memakai sampul asli dengan cadangan punggung buku; judul placeholder tidak disimpan atau ditampilkan. Bukti dan batas uji ada di [laporan A4](docs/v6/A4-REPORT.md).
+## Navigasi dan Ruang
 
-## Versi 0.3.2: profil, kata hari ini, dan pinjam buku modern
+Tujuan utama: **Beranda, Belajar, Baca, Kata, dan Menu**. HP memakai bilah bawah, desktop memakai sidebar. Terjemahkan, Kotak alat, dan Tanya Kala juga tersedia di sidebar. **Ruang I · Belajar Bahasa Inggris**, **Ruang II · Membaca & Sastra**, dan **Ruang III · Menerjemahkan** mengelompokkan fitur menurut tujuan. Kotak alat berisi alat analisis teks; tidak menggantikan Ruang, Kursus Dasar, Modul Belajar, Frasa Harian, atau tes.
 
-**Profil** mengikuti desain buku cerita: kepala hijau bergelombang, satu kartu **Rapor level** yang menggabungkan level sekarang, lima keterampilan (tiap baris punya bilah kemajuan, bukti dalam bahasa Indonesia, dan satu tautan langkah berikutnya) serta Tes Naik Level, lalu ringkasan belajar dan aktivitas terakhir berbahasa Indonesia. Lencana, hitungan Idiom, dan jumlah pengikut di kepala dihapus (pengikut muncul di baris Komunitas kecil hanya bila ada). **Tes Naik Level selalu bisa diambil**: tanda kesiapan hanya informasi, yang menahan hanya masa jeda antar-tes dengan tanggal yang jujur.
+Pada versi 0.5.2, sidebar desktop menampilkan **Ruang I, Ruang II, Ruang III, dan Koleksi saya langsung**. Tiap kelompok menampilkan jumlah alat dan bisa dibuka atau ditutup; pilihan diingat per perangkat, sedangkan kelompok yang memuat halaman aktif otomatis terbuka. Seksi, tautan, dan hitungannya memakai sumber yang sama dengan Menu HP di `/menu`. **Lainnya** berisi Komunitas, dan Kotak alat tetap tersedia. Sidebar yang diciutkan menjadi rel ikon yang membuka halaman tiap ruang. Gunakan Menu atau pencarian fitur untuk menemukan tujuan. Label ikon ramah sentuh masih dikerjakan terpisah.
 
-**Kata hari ini** kini satu sumber untuk kartu di sidebar dan panelnya: kata baru dari Kosakata Inti sesuai levelmu yang belum kamu simpan (cadangan: kata tersimpan paling lemah, lalu daftar tetap), dengan arti singkat bahasa Indonesia. Membuka buku dari Rak bacaan menampilkan judul dan penulis aslinya walau Gutendex mati (tautan rak membawa keduanya, header teks Project Gutenberg jadi cadangan).
+Tekan **Ctrl+K** (Cmd+K di Mac) atau tombol Cari. Pilih **Cari di materi** untuk mencari judul dan isi pelajaran. Kursus serta Modul mengikuti pengaturan publikasi admin.
 
-**Pinjam**: di Baca > Internet Archive ada segmen "Pinjam" berisi buku modern yang ditandai OpenLibrary bisa dipinjam. Tombolnya membuka buku di archive.org pada tab baru; butuh akun archive.org, buku dibaca di situs mereka, dan buku pinjaman tidak pernah dibuka di pembaca aplikasi.
+## Peta Belajar, pelajaran, dan CEFR
 
-## Versi 0.3.0: buku cerita, rak belajar, dan kaitan CEFR
+Peta menggabungkan Kursus Dasar A0–A2 dengan tahap Modul Belajar. Ada kode modul, posisi sekarang, kemajuan menuju level berikutnya, dan tombol Lanjutkan. Beranda mengambil langkah berikutnya dari sumber yang sama. Tampilan buku cerita menyediakan rak buku, jalur berkelok, tema terang/gelap, pengurangan gerak, serta daftar lengkap.
 
-Beranda memakai kertas hangat, pita bergelombang, sapaan Kala singkat, satu bab berikutnya sebagai fokus, dan jalur belajar berliku. Review kata tetap tersedia. Peta Belajar menampilkan rak level Kursus Dasar dan tahap Modul Belajar; daftar lengkap tetap dapat dibuka. Buku dapat dipilih dengan Tab, Enter, atau Spasi. Tema terang dan gelap mendukung reduced-motion, dan area membaca bebas tekstur.
+Pelajaran mendukung estimasi waktu baca, alasan pentingnya topik, istilah yang bisa diketuk, diagram bertahap, audio normal/pelan, salin, dan pelajaran berikutnya. Elemen tampil bila kontennya tersedia.
 
-Kaitan CEFR dibedakan menjadi capaian, prasyarat, dan tidak berlaku untuk pelajaran bahasa Indonesia. Tautan deskriptor menuju halaman PDF resmi CV 2020. Level kursus A0/A1/A2 tetap dipakai; rujukan unit disimpan terpisah pada `cefr_ref_level`. Isi pelajaran, tujuan, ringkasan, tugas, dan sumber tidak diubah.
+Rujukan CEFR membedakan **capaian**, **prasyarat**, dan **tidak berlaku** untuk pelajaran bahasa Indonesia, dengan tautan deskriptor Companion Volume 2020. Kelompok kursus A0/A1/A2 terpisah dari rujukan CEFR unit. Tahap Modul bukan sertifikat CEFR. Konten yang muncul bergantung pada publikasi dan pemetaan database.
 
-Baca dan Kata ikut ditata ulang. **Baca** (`/baca`) adalah pencarian buku (OpenLibrary, Gutendex, Internet Archive) dengan "Rak bacaan" berisi buku yang sedang kamu baca. **Kata** (`/kata`) menjadi hub dengan empat tab berbasis URL: **Kata** (review, tersimpan, Kosakata Inti, kamus, idiom, glosarium, dan daftar ringkas alat kata), **Vocab Lab**, **Grammar** (Dasar A1 sampai A2, Intermediate B1 sampai B2, Pro C1 sampai C2 dari `grammar_topics.cefr_level`; kelompok kosong disembunyikan), dan **Teks** (Library teks berjenjang, "Buat & Tambah Teks", dan OCR Lens). Rute lama `/library`, `/gutenberg`, `/english-lab/grammar`, dan `/english-lab/flashcard` tetap hidup dan mengalihkan ke lokasi baru; menu, sidebar, dan Ctrl+K menunjuk ke lokasi baru. Tabel idiom kosong di produksi, jadi kartu Idiom berkata jujur, bukan mengarang isi.
+## Baca: pencarian, rak, dan pembaca
 
-**Vocab Lab** (`/kata/lab`) adalah latihan 10 kata, sekitar lima menit, tanpa AI, poin, streak, atau konfeti. Tujuh formatnya: Kartu, Pilihan ganda, Pasangkan, Ketik kata, Isi kalimat, Dikte (suara peramban), dan Terjemahkan (kalimat pendek, dinilai longgar dengan menormalkan huruf dan tanda baca). Kata berasal dari kata tersimpan (jatuh tempo dulu, lalu yang paling lemah; kekurangan diisi dari Kosakata Inti dengan keterangan) atau dari Kosakata Inti sesuai levelmu. Format dipilih per kata menurut seberapa kuat kamu mengingatnya, dan pengecoh diambil dari `core_words` yang sekelas kata dan selevel. Hasil memperbarui jadwal ulang kata tersimpan lewat **fungsi SM-2 yang sama dengan Review** (`lib/srs-review.ts`); kata inti baru masuk jadwal bila kamu memilih "Simpan ke Kata". Tidak butuh migrasi. Halaman Flashcard SRS lama mengalihkan ke Vocab Lab.
+**Baca** di `/baca` menggabungkan pencarian **OpenLibrary, Gutendex, dan Internet Archive** dengan Rak bacaan. Tautan rak membawa judul dan penulis; sampul asli ditampilkan bila tersedia, dengan punggung buku berjudul saat sampul gagal. Judul pengganti tidak disimpan.
 
-Migrasi `0029_cefr_mapping.sql` dan seed 150 pelajaran, 12 unit, serta 94 deskriptor **belum dipasang ke produksi**. Koordinator memasangnya setelah review. Tanpa kolom baru aplikasi tetap berjalan dan blok CEFR tidak tampil. `node scripts/apply-cefr-mapping.mts` hanya dry-run; penulisan memerlukan `--apply --confirm-host <host-tujuan>` dan kredensial lingkungan. Jangan memasukkan kredensial ke repo. Bukti dan batas pengujian ada di [laporan A2](docs/v6/A2-REPORT.md).
+Internet Archive memisahkan **Baca di sini** untuk domain publik dan **Pinjam** untuk buku modern. Pinjam membuka archive.org, memerlukan akun dan ketersediaan pinjaman di sana, serta tidak menyertakan arti kata atau pendamping baca aplikasi. Pembacaan di aplikasi memeriksa metadata hak cipta, memilih teks bersih bila ada, dan merapikan teks pindaian menjadi paragraf; salah OCR masih mungkin terjadi. Puisi dalam teks bersih tetap berbait. Bacaan yang sudah dibuka dapat tersimpan untuk offline, tetapi AI tetap memerlukan koneksi dan penyedia aktif.
 
-  *Versi bahasa Inggris: [README.md](README.md)*
+### Arti kata dan analisis kalimat
 
-  **Platform E-Learning Bahasa Inggris Komprehensif Melalui Mahakarya Sastra Klasik**
-  
-  [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org/)
-  [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-  [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?logo=postgresql&logoColor=white)](https://postgresql.org/)
-  
-  [**Kunjungi Website (Live Demo)**](https://www.literarylanguagelab.my.id)
-</div>
+- **Ketuk atau klik satu kata** untuk membuka panel arti. Seleksi **2–5 kata** membuka panel setelah seleksi berhenti berubah; tidak lagi menunggu jari diangkat sesudah tekan lama.
+- Gulir, tekan lama, tautan, tombol, serta tooltip idiom/budaya menjalankan perilakunya sendiri. Saat **Tongkat Ajaib** aktif, ketukan menganalisis kalimat.
+- Panel menyediakan **16 lensa analisis**, suara, konteks, dan Simpan Kata. Di HP panel muncul dari bawah, bisa dibesarkan, isinya bisa digulir, dan tombol simpan tetap terjangkau di atas navigasi. Kata disorot sementara.
+- Petunjuk sekali mengenalkan ketuk kata. Penanganan sentuh sudah diuji otomatis lewat emulasi Chrome; hasil ini tidak membuktikan perilaku semua perangkat Android/iOS nyata.
+- Alat baca lain tetap tersedia: pendamping baca, analisis kalimat, audio, penyederhanaan teks, pewarnaan sintaksis, kuis pemahaman, dan persiapan kosakata sesuai pengaturan.
 
----
+## Kata, Vocab Lab, Grammar, dan Teks
 
-## Tentang Proyek Ini
+Hub `/kata` memiliki empat tab: **Kata, Vocab Lab, Grammar, dan Teks**. Kata memuat review, kata tersimpan, Kosakata Inti, Kamus, Idiom, Glosarium, dan alat kata. Grammar mengelompokkan topik menurut level tersimpan dan menyembunyikan kelompok kosong. Teks memuat bacaan berlevel, Buat & Tambah Teks, dan OCR Lens. Alamat lama library, pencarian buku, grammar, dan flashcard mengalihkan ke tujuan baru.
 
-Literary Language Lab adalah aplikasi e-learning komprehensif yang dirancang khusus untuk membantu pengguna mempelajari, memahami, dan menguasai bahasa Inggris dengan membedah literatur sastra klasik. 
+**Vocab Lab** di `/kata/lab` adalah latihan singkat 10 kata tanpa AI. Tujuh formatnya: **Kartu, Pilihan ganda, Pasangkan, Ketik kata, Isi kalimat, Dikte, dan Terjemahkan**. Sumbernya kata tersimpan (yang jatuh tempo atau lemah didahulukan) atau Kosakata Inti sesuai level. Kekurangan kata tersimpan diisi Kosakata Inti dengan pemberitahuan. Hasil kata tersimpan memperbarui jadwal SM-2 yang sama dengan Review; kata inti baru ikut jadwal jika disimpan. Dikte memakai dukungan suara browser. Halaman flashcard lama mengalihkan ke sini.
 
-Alih-alih menggunakan kurikulum buku teks biasa, platform ini menggunakan pendekatan Immersive Reading dan AI-Powered Analysis. Pengguna dapat membaca puluhan ribu buku gratis, membedah setiap kata menggunakan kecerdasan buatan, mengumpulkan kosa kata dalam Vocabulary Bank, dan menghafalnya secara permanen dengan sistem Spaced Repetition.
+Idiom memisahkan **Daftar idiom** kurasi dan **Idiom milikku**, dengan pencarian, filter level, arti, sumber kamus, dan Simpan ke Kata. Level bersifat perkiraan, bukan klasifikasi resmi. Koleksi kosong ditampilkan jujur; tersedianya halaman tidak berarti semua instalasi sudah memiliki seed konten.
 
----
+## Tanya Kala dan Pusat Bantuan
 
-## Fitur Utama
+Tanya Kala di `/lingowise` (juga `/tanya-kala`) membuka tab **Ngobrol**, dengan empat pertanyaan pembuka dan penjelasan mengikuti level CEFR serta konteks pelajaran, bacaan, atau kata yang diberikan. Jawaban mendukung Markdown dan salin. Berhenti menunggu tidak menjamin proses di penyedia sudah dibatalkan. Riwayat milik tiap akun bila migrasi chat sudah terpasang; jika belum, percakapan memakai cadangan sesi.
 
-### 1. Public Domain Books & Text Library
-- Terintegrasi langsung dengan perpustakaan domain publik untuk akses instan ke 70.000+ buku sastra klasik secara gratis.
-- Tiga sumber pencarian (tab bergaris bawah) di halaman Buku klasik, dengan punggung buku sebagai cadangan bila sampul gagal dimuat: **OpenLibrary**, **Gutendex**, dan **Internet Archive** (v6). Internet Archive hanya menampilkan buku berbahasa Inggris yang aman hak cipta (koleksi Gutenberg atau berstatus bebas hak cipta, tanpa koleksi pinjaman), memilih berkas teks yang bersih lebih dulu, dan membersihkan teks hasil pindaian (OCR; baris pindaian digabung menjadi paragraf biasa, spasi sebelum tanda baca dirapikan, puisi asli di teks bersih tetap bait) dengan pemberitahuan "Teks hasil pindaian, mungkin ada salah ketik."
-- Memiliki sistem fallback pencarian agar ketersediaan buku selalu terjamin.
-- Fitur membaca luring (offline) untuk teks yang sudah pernah dibuka.
-- Mendukung pemindaian teks dari buku fisik menggunakan teknologi OCR (mengubah foto halaman buku fisik menjadi teks digital).
+Tab **Alat analisis** tetap memuat delapan alat: Dialect Diver, Tone & Grammar, Vibe Translator, Mood Transformer, Diction Lab, Era Translator, Sentence Architect, dan Rhetorical Spotter. Ngobrol tidak menghapus alat lama. Pose mendengar, berpikir, menjawab, dan galat mengikuti preferensi animasi, pengurangan gerak, serta jeda saat tab tersembunyi.
 
-### 2. LingoWise AI (8 Mode Bedah Sastra)
-Asisten cerdas yang dapat membedah teks bahasa Inggris apa pun menggunakan 8 lensa analisis:
-- **Dialect Diver**: Menganalisis dialek, aksen, atau slang kuno.
-- **Tone & Grammar**: Membedah struktur tata bahasa dan level CEFR.
-- **Vibe Translator**: Menerjemahkan nuansa emosional tanpa menghilangkan makna aslinya.
-- **Mood Transformer**: Menggubah suasana hati teks.
-- **Diction Lab**: Membedah alasan di balik pemilihan kosa kata oleh penulis.
-- **Era Translator**: Menerjemahkan bahasa kuno menjadi bahasa modern atau sebaliknya.
-- **Sentence Architect**: Analisis struktur sintaksis kalimat yang rumit.
-- **Rhetorical Spotter**: Mendeteksi gaya bahasa (majas, metafora, ironi).
+Pusat Bantuan `/help` berisi FAQ yang bisa dicari, panduan, pengulangan tutorial, dan **Liter AI** untuk cara memakai aplikasi. Panduan Ruang dan Tips Cepat menjelaskan akses langsung di desktop, status buka/tutup yang diingat, dan ruang aktif yang otomatis terbuka. Liter AI terpisah dari Tanya Kala serta pendamping baca. Daftar tautannya dibuat dari menu yang terdaftar.
 
-### 3. Alat Interaktif & Permainan Edukasi
-- **Reading Companion Pop-up**: Diskusikan teks apa pun secara seketika dengan asisten kecerdasan buatan melalui panel interaktif yang melayang saat membaca.
-- **In-Reader Sentence Analysis**: Blok kalimat apa pun saat membaca buku di Desktop, atau gunakan **Magic Wand (Inspect Mode)** di versi Mobile untuk memunculkan popup ✨ Analisis. Ini akan langsung membedah Terjemahan, Tata Bahasa (dengan anatomi visual), serta mendeteksi Idiom & Kiasan tanpa perlu repot melakukan seleksi teks (hover) di layar sentuh.
-- **Graded Reader Mode (Simplify B1)**: Fitur yang mampu menulis ulang (menyederhanakan) teks sastra kuno menjadi bahasa Inggris modern tingkat menengah yang mudah dipahami pemula.
-- **Pictionary Mode**: Menerjemahkan kata atau frasa sulit menjadi ikon/emoji visual.
-- **Text-to-Speech (Read Aloud)**: Dengarkan pengucapan kalimat/paragraf menggunakan fitur pembaca otomatis untuk melatih *listening*.
-- **Syntax Highlighting (Training Wheels)**: Mewarnai setiap kata dalam paragraf berdasarkan perannya (Subjek, Verba, Objek) untuk memudahkan pemula membedah struktur kalimat.
-- **Comprehension Quizzes & Listening Challenge**: Kuis pemahaman dinamis dan tes lisan interaktif (STT/TTS) yang muncul secara otomatis setiap kali Anda selesai membaca satu bab.
-- **Alter Ego Chat**: Berbincang langsung dengan agen virtual yang memerankan penulis legendaris.
-- **Story Quiz**: Permainan kuis di mana sistem membuat cerita pendek fiksi dari daftar kosa kata yang sedang Anda pelajari.
-- **Translation Workshop**: Layar terbelah (split-screen) untuk menerjemahkan teks dengan umpan balik otomatis dari kecerdasan buatan (Equivalence, Register, Back-Translation).
-- **A-Z Browser & Lexicon Search**: Kamus lengkap dengan sinonim, rima kata, dan konteks budaya.
-- **Paraphrase Challenge**: Uji kemampuan memparafrase kalimat tingkat tinggi.
-- **Pronunciation Clinic**: Latih dan uji pelafalan bahasa Inggris Anda dengan penilaian skor cerdas berbasis teknologi *Voice-to-Text* (mendukung *Browser Native* dan model AI Whisper).
-- **Writing Prompts (Input → Output Loop)**: Melengkapi siklus membaca dengan tantangan merangkum cerita menggunakan kosakata yang baru dipelajari, dievaluasi langsung oleh AI (Grammar, Vocab, Coherence).
-- **All Toolkits Hub**: Etalase visual (*App Drawer*) interaktif yang menampung 30+ alat analisis AI mini, dilengkapi bilah pencarian pintar (*search bar*) dan filter berbasis kategori (Transformers, Extractors, Lexicon).
+## Profil, tes, dan Kata hari ini
 
-### 3a. Alur Belajar v6 (Peta Belajar, Kata, dan Kala)
-Satu alur yang jelas untuk pemula, tanpa game, streak, poin, atau fitur terkunci.
-- **Navigasi utama**: Beranda · Belajar · Baca · Kata · Menu (bilah bawah di HP, Sidebar di desktop). Komunitas dan ruang lama ada di Menu → Lainnya.
-- **Peta Belajar (/belajar)**: satu peta dari Kursus Dasar (A0-A2, kode modul seperti `A1.3`) lalu tahap Modul Belajar (Fondasi, Transisi, Pendalaman, Lanjut, kode seperti `F.2`). Kartu ringkasan menampilkan "Modul N dari M", persen menuju level berikutnya, Selesai · Sekarang · Berikutnya, dan tombol **Lanjutkan**. Tidak ada yang dikunci; gerbang Tes Naik Level hanya informasi. Tiap modul menampilkan latihan pendukung.
-- **Beranda pemula** (level A2 ke bawah atau tanpa level): satu kartu Langkah berikutnya, paling banyak dua kartu sekunder, sisanya di "Jelajahi lainnya". B1 ke atas melihat Beranda lama.
-- **Onboarding** dengan tiga pilihan di layar pertama: Baru mulai dari nol, Sudah bisa sedikit (tes dulu), atau Sudah lancar (pilih level).
-- **Halaman pelajaran**: perkiraan waktu baca, kotak "Kenapa ini penting?" (hanya bila ada datanya), istilah yang bisa disentuh (`{{istilah|penjelasan}}`), diagram bertahap (blok ```langkah), audio normal dan pelan untuk kalimat Inggris, tombol Salin, dan tautan Berikutnya.
-- **Hub Kata (/kata)**: satu blok fokus untuk review (jumlah kata jatuh tempo dan tombol "Ulang N kata", atau catatan jujur bila belum ada), lalu daftar ringkas: Tersimpan, Kosakata Inti, Kamus, Idiom, dan Glosarium, serta alat kata. Vocab Lab, Grammar, dan Teks adalah tab pada hub yang sama.
-- **Cari di materi**: Ctrl+K punya mode untuk mencari judul dan isi unit dan pelajaran.
-- **Maskot Kala** (SVG manual di `public/illustrations/`, animasi mati saat *reduced motion*) dan **tutorial awal 5 langkah**, tersimpan per akun dan bisa diulang dari Pusat Bantuan.
+Profil menyatukan level, lima keterampilan beserta kemajuan dan bukti, langkah berikutnya, serta Tes Naik Level dalam **Rapor level**. Ringkasan dan aktivitas memakai bahasa Indonesia. Lencana dan penghitung idiom lama dihapus; informasi komunitas tampil terpisah. Tes Naik Level bisa diambil tanpa memenuhi semua saran kesiapan, mengikuti masa jeda yang tanggalnya ditampilkan. Tes penempatan membantu memilih level awal dan berbeda dari Tes Naik Level.
 
-### 3b. Ruang Belajar, Kursus, Modul, dan Latihan Terarah
-- **Ruang belajar**: fitur dikelompokkan menurut tujuan, yaitu Ruang I (belajar dasar), Ruang II (baca sastra), Ruang III (terjemah), ditambah Koleksi dan Komunitas. Semua fitur tetap ada; ruang hanya mempermudah menemukannya.
-- **Kursus Dasar**: unit bertema level A0-A2 dengan langkah berurutan; unit berikutnya disarankan, tidak dikunci.
-- **Modul Belajar**: pelajaran lengkap per mata pelajaran (penjelasan, contoh, latihan, rangkuman, tugas) sebagai pendamping belajar mandiri. Konten ditulis sebagai draf dan hanya tampil setelah ditinjau dan diterbitkan admin.
-- **Latihan Skimming & Scanning**: melatih menangkap gambaran umum dan mencari informasi tertentu, dengan timer opsional.
-- **Latihan penutur Indonesia**: Kesalahan Umum, Pasangan Bunyi, dan Frasa Harian.
-- **Grammar**: topik A1-B1 ditambah topik lanjutan bertema sastra B2-C1 (inversi, subjunctive, klausa partisipel).
-- **Translation Workspace**: proyek terjemahan per segmen dengan anotasi teknik, saran penyuntingan bahasa Indonesia dari AI (AI hanya mengusulkan; teks berubah setelah Anda menekan Terapkan), dan ringkasan statistik proyek beserta rumus dan data yang dikecualikan.
+Kartu Kata hari ini dan panelnya memakai kata serta arti yang sama. Pemilihan mengutamakan kata inti sesuai level yang belum disimpan, lalu kata tersimpan yang lemah, lalu daftar cadangan.
 
-### 3c. Pencarian Fitur
-- Tekan **Ctrl+K** (Cmd+K di Mac) atau **/** di halaman mana pun untuk membuka menu pencarian, lalu ketik kata seperti "kamus", "skimming", atau "terjemahan". Panah atas/bawah memilih, Enter membuka, Esc menutup.
-- Tombol **Cari** juga ada di sidebar dan bilah atas; di HP gunakan kotak pencarian di halaman Menu.
-- Indeks pencarian dibangun otomatis dari susunan menu dan ruang (`lib/feature-search.ts`), sehingga fitur baru yang didaftarkan di menu ikut tercari. Kursus dan Modul Belajar disembunyikan dari hasil sampai fiturnya dibuka.
+## Terjemahan, latihan, komunitas, dan privasi
 
-### 4. Bantuan & Panduan Otomatis (Settings)
-- **Pusat Bantuan (/help)**: pertanyaan umum yang bisa dicari, panduan fitur, dan chat dengan Liter AI.
-- **Liter AI di Bantuan**: asisten yang menjawab cara memakai aplikasi. Daftar halamannya dibuat otomatis dari menu, jadi tautan yang diberikan selalu mengarah ke halaman yang ada. Model AI diatur admin lewat Routing Fitur.
-- **Notifikasi dan konfirmasi** memakai SweetAlert2: hasil aksi tampil sebagai toast, tindakan berisiko meminta konfirmasi lewat dialog.
-- Semua pengaturan preferensi bacaan, tampilan antarmuka (termasuk micro-animations), dan akses bantuan sudah disinkronisasi secara **otomatis**.
-- UI/UX responsif yang dapat menyesuaikan diri sesuai ukuran layar (penggunaan Bottom Navigation Bar otomatis di *mobile*).
+Fitur lain tetap dapat ditemukan melalui Ruang atau Cari: Kursus Dasar, Modul Belajar, Frasa Harian, Kesalahan Umum, Pasangan Bunyi, Skimming & Scanning, Grammar Clinic, dialog, listening, alat terjemahan, dan Kotak alat. Translation Workspace bekerja per segmen; saran suntingan Indonesia baru mengubah teks setelah Terapkan dan bisa diurungkan. Statistik menjelaskan rumusnya dan bukan nilai resmi. Translation Workshop dan Translation Memory tetap terpisah.
 
-### 5. Liter AI (Reading Companion & Asisten Otomatis)
-- Asisten Liter AI bekerja sepenuhnya secara **otomatis** di setiap halaman bacaan. 
-- Mampu memberikan penjelasan kontekstual (Pop-up Companion) tanpa perlu menyalin teks secara manual.
-- Evaluasi penulisan dan analisis tata bahasa dilakukan seketika (otomatis) di latar belakang.
+Klub baca, forum, jejaring, pesan, dan anotasi komunitas tetap tersedia. Pengaturan memuat preferensi baca/animasi, ekspor CSV, serta kontrol privasi. PWA tidak membuat fitur AI bekerja offline.
 
-### 6. Jalur Belajar
-- Sistem merekomendasikan bacaan dan latihan berdasarkan tes penempatan (Placement Test) dan level CEFR per keterampilan Anda.
+## Admin: penyedia AI dan MCP
 
-### 7. Vocabulary Bank, Lexicon & Spaced Repetition
-- Simpan kosa kata apa pun yang Anda temui saat membaca buku.
-- **Idiom Library & Glossary Builder**: Direktori khusus penyimpan daftar idiom bahasa Inggris beserta terjemahan kontekstualnya, serta alat pembangun glosarium kustom per buku bacaan.
-- **Cultural Context Library**: Ensiklopedia tempat pengguna dapat mengelola referensi sejarah dan mitologi klasik yang dapat dilacak secara otomatis di dalam teks bacaan.
-- **Interactive Flashcards & SRS Unification**: Sistem kartu *flashcard* 3D terpadu menggunakan algoritma Spaced Repetition SM-2 untuk menguji ingatan Anda atas kosa kata yang dikumpulkan. Terintegrasi langsung dengan 4 mode belajar: Standard, Context, Dictation, dan Listening. Dilengkapi algoritma **Personalized Error-Based Priority** yang otomatis menyesuaikan interval kata yang sering salah digunakan pada sesi *grammar/writing*.
-- **Contextual Review Mode**: Mengingat kata dengan lebih baik melalui mode flashcard yang menampilkan kembali paragraf sastra utuh (lengkap dengan fitur Deep Link "Re-read Chapter") secara real-time.
-- **Pre-Reading Vocabulary Preview**: Tampilkan dan pelajari 8-12 kata kunci krusial (skema kosakata) sebelum membaca teks sastra untuk memudahkan pemahaman bacaan Anda (dapat diaktifkan/nonaktifkan dari pengaturan).
-- **Spaced Repetition Algorithm**: Sistem pengulangan cerdas yang akan mengingatkan Anda untuk mengulang (review) suatu kata tepat sebelum Anda hampir melupakannya.
-- Pantau statistik dan grafik pertumbuhan penguasaan kosa kata.
+Admin dapat memilih preset penyedia atau endpoint khusus, menguji koneksi, mengambil dan menyinkronkan model, menyunting kemampuan/harga, mengatur routing massal, serta menguji fitur. Metadata yang tidak disediakan penyedia dapat berupa perkiraan dan perlu ditinjau. Model yang hilang dinonaktifkan; routing dapat memakai cadangan. OCR memakai model vision aktif atau rute yang diatur, tanpa nama model tetap. OpenRouter mendukung OAuth PKCE.
 
-### 5. Komunitas, Forum & Jejaring
-- **Reading Clubs**: Bentuk atau gabung klub baca untuk berdiskusi per bab.
-- **Level CEFR per keterampilan**: Level Anda dihitung dari bukti belajar nyata (latihan, tes, penulisan) dan dinaikkan lewat Tes Naik Level. Tidak ada poin, peringkat, atau streak.
-- **Community Annotations**: Berbagi catatan untuk kutipan sulit dan beri dukungan pada catatan yang membantu.
-- **Jejaring Pembaca & Pesan Langsung**: Temukan pembaca lain, ikuti (follow) profil mereka, dan bertukar pikiran secara pribadi melalui fitur Direct Messaging.
-- **Role System & User Management**: Sistem hak akses berjenjang (*User, Curator, Moderator, Admin*). Admin memiliki panel kontrol khusus untuk mengangkat staf komunitas secara aman.
+Admin MCP di `POST /api/mcp` memakai Streamable HTTP. Halaman `/admin/mcp` membuat token pribadi berkedaluwarsa yang bisa dicabut, ditampilkan sekali dan disimpan sebagai hash, serta menyediakan konfigurasi klien. Alat mengelola konten, AI, dan data pengguna yang didukung, dengan pembatasan laju, pemeriksaan peran, serta audit. Alat tidak membuka API key penyedia atau menghapus akun; tindakan destruktif mengikuti batas tiap alat. Token wajib dirahasiakan.
 
-### 6. Analitik Pembelajaran Lanjut & Pengaturan Privasi
-- **Waktu Membaca (Time Spent)**: Lacak secara otomatis durasi Anda mempelajari teks (sistem mendeteksi saat Anda aktif membaca).
-- **Deteksi Area Lemah (Weak Area)**: Monitor berapa banyak kosa kata yang masih belum Anda kuasai dengan baik.
-- **Ekspor Data Menyeluruh**: Unduh seluruh daftar Vocabulary Bank, Riwayat Bacaan, dan Hasil Terjemahan (Translation Submissions) Anda ke dalam format CSV.
-- **Manajemen Privasi & Hapus Akun**: Kontrol penuh atas data Anda melalui menu Pengaturan Privasi, termasuk kemampuan untuk menghapus akun secara permanen.
-- **Developer Mode**: Fitur tersembunyi khusus Administrator untuk mengakses alat bantu *debugging*.
+Migrasi dan seed adalah prasyarat operasional yang status produksinya tidak bisa disahkan hanya oleh README: `0029` untuk pemetaan CEFR, `0031` idiom kurasi, `0032` riwayat Kala, dan `0033` Admin MCP. Tinjau lalu pasang berurutan sesuai kebutuhan. Skrip pemetaan CEFR hanya mencetak dry-run kecuali argumen penerapan serta konfirmasi host diberikan. Jangan commit kredensial.
 
-### 11. Dashboard & Profil
-- **Dashboard (/dashboard):** statistik (teks selesai, review mingguan, total kosa kata), grafik pertumbuhan, dan saran langkah berikutnya.
-- **Profile (/profile):** avatar, level CEFR per keterampilan, jumlah kosakata, portofolio publik
-
-### 7. English Lab (General English Learning)
-Fitur pembelajaran bahasa Inggris umum yang dirancang bagi mereka yang ingin berlatih bahasa Inggris sehari-hari tanpa harus selalu membaca sastra berat.
-- **Everyday Grammar Clinic**: Tempelkan teks apa pun (email, obrolan santai, tugas) dan AI akan menganalisis kesalahan tata bahasa Anda dengan skor 0-100 dan penjelasan bahasa Indonesia yang mudah dimengerti. Mendukung input suara (Voice Dictation).
-- **Writing Challenge (setelah membaca)**: Tantangan menulis ringkas dengan kosakata dari bacaan, dilengkapi evaluasi AI (skor, pujian kosakata, dan perbaikan grammar).
-- **Interactive Flashcards (SRS)**: Belajar menghafal kosakata yang Anda kumpulkan dari bacaan menggunakan tiga mode kuis interaktif (Tebak Arti, Tebak Kata, dan Dikte) yang ditenagai oleh algoritma Spaced Repetition (Leitner Box).
-- **Dialogue Simulator**: Berlatih berbicara langsung dengan AI dalam 8 skenario dunia nyata (seperti wawancara kerja, memesan kopi, check-in bandara, dsb). Menyediakan skor kelancaran, grammar, dan saran peningkatan kosa kata di akhir percakapan.
-- **Listening Comprehension Test**: Menguji kemampuan pendengaran dengan mode kuis pilihan ganda dan dikte (mengetik teks dari audio). Anda bisa mengatur level kesulitan (CEFR A1-B2) atau bahkan mengunggah file audio manual Anda sendiri.
-- **Modern Slang Decoder**: Membantu memecahkan dan menerjemahkan kalimat gaul, singkatan internet, atau referensi budaya pop (Gen Z lingo) ke dalam bahasa Indonesia sehari-hari, lengkap dengan tingkat formalitas dan contoh penggunaannya.
-
-### 10. Placement Test & Tes Naik Level
-- **Placement Test**: Tes adaptif singkat untuk mengukur kemampuan bahasa Inggris (Reading, Listening, Grammar, Vocabulary) dan mendapatkan rekomendasi level CEFR secara otomatis.
-- **Tes Naik Level**: Tes singkat yang dinilai di server untuk menaikkan level CEFR per keterampilan, tanpa poin atau peringkat.
-
----
+Lihat [CHANGELOG](CHANGELOG.md) dan [laporan implementasi](docs/v6/) untuk riwayat serta batas pengujian. Pembaruan dokumentasi ini tidak memasang migrasi, membuat akun, atau menguji jawaban AI produksi.
 
 ## Tech Stack & Arsitektur
 

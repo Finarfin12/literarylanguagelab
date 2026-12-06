@@ -1,5 +1,35 @@
 # Changelog
 
+
+## [0.5.2] - v6 Ruang tampil di sidebar desktop, menunggu review
+
+### Diubah
+- Sidebar desktop menampilkan Ruang I, II, III dan Koleksi saya langsung (tidak lagi tersembunyi di bawah "Lainnya"), tiap ruang bisa dibuka/ditutup dengan jumlah alatnya; pilihan diingat per perangkat (localStorage `lll.sidebar.rooms`) dan ruang yang memuat halaman aktif selalu terbuka. Isi ruang per seksi sama dengan /menu di HP.
+- "Lainnya" hanya berisi isi Komunitas, sama dengan /menu. Kotak alat tetap; tidak ada alat dihapus.
+- Sidebar yang diciutkan menjadi rel ikon: tiap ruang berupa ikon ber-tooltip yang membuka /ruang/<slug>.
+- Hitungan ruang diambil dari helper bersama lib/room-nav.ts yang juga dipakai /menu.
+- Dokumentasi #10 dipertahankan; README EN/ID, FAQ, kartu panduan dan Tips Cepat Pusat Bantuan, serta referensi Liter AI diselaraskan dengan Ruang desktop.
+
+## Documentation update — 2026-12-06
+
+- README EN/ID disusun ulang untuk seluruh perubahan 5 Desember: navigasi dan Ruang, Peta, CEFR, pelajaran, Baca dan Pinjam, ketuk kata, Vocab Lab, idiom, Kala, profil, serta admin AI/MCP.
+- Pusat Bantuan dan referensi Liter AI diperbarui; petunjuk flashcard lama, sumber buku, dan Tanya Kala diselaraskan.
+- Status Ruang desktop dan label ikon dibedakan dari fitur yang sudah tergabung; tidak mengklaim migrasi atau pengujian perangkat nyata.
+- Hanya dokumentasi dan teks bantuan; versi aplikasi tetap 0.5.1.
+
+## [0.5.1] - v6 perbaikan P0 ketuk kata di HP, menunggu review
+
+### Diperbaiki
+- Ketuk satu kata di teks bacaan sekarang membuka arti kata di HP dan desktop. Sebelumnya arti hanya muncul bila ada seleksi teks saat mouseup/touchend, sehingga ketukan di HP tidak melakukan apa-apa.
+- Seleksi frasa (2-5 kata) memakai selectionchange dengan debounce 400 ms, tidak lagi bergantung pada touchend (di Chrome Android tekan lama berakhir dengan touchcancel dan menggeser pegangan seleksi tidak memicu event sentuh).
+- Ketukan dibedakan dari gulir dan tekan lama (gerak > 10 px atau > 500 ms bukan ketukan); tautan, tombol, dan tooltip idiom/budaya tidak memicu arti kata; Tongkat Ajaib aktif tetap untuk analisis kalimat.
+- Kata yang dicari disorot sementara (CSS Highlight API) dan tanda baca di tepi dibuang. Tidak ada pembungkus span per kata.
+- Panel arti kata di HP: bisa dibesarkan ke layar penuh dan ditutup dengan geser ke bawah, "Simpan Kata" memakai area aman, isi lensa bisa digulir, judul frasa tidak terpotong. Ketukan yang membuka panel tidak lagi menutupnya lewat klik hantu pada latar.
+- Klik tunggal dengan mouse menunggu 250 ms agar klik ganda tidak membuka panel dan menggeser teks lebih dulu.
+
+### Ditambahkan
+- Petunjuk sekali per perangkat: "Ketuk kata untuk melihat artinya".
+
 ## [0.5.0] - v6 PR admin-mcp, menunggu review
 
 ### Ditambahkan

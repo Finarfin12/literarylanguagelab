@@ -1,172 +1,87 @@
-<div align="center">
-
 # Literary Language Lab
 
-**A comprehensive English e-learning platform built on classic literature**
+**Learn English through reading, guided lessons, vocabulary practice, and conversations with Kala.**
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-336791?logo=postgresql&logoColor=white)](https://postgresql.org/)
+[Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-[**Visit the website (live demo)**](https://www.literarylanguagelab.my.id)
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.2, including the changes made on December 5, 2026 and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
 
-*Indonesian version: [README.id.md](README.id.md)*
+## Start learning
 
-</div>
+1. Choose a starting level during onboarding or take the placement test.
+2. Open **Learn** at `/belajar`. Continue the current module or choose another; lessons are suggested, never locked.
+3. Read a book, tap unfamiliar words, and save the words you want to practise.
+4. Open **Words** for scheduled review or a short Vocab Lab session. Ask Kala when you need an explanation.
 
----
+The five-step first-run tour introduces the main destinations. Replay it from the Help Center at `/help`. Learning progress is personal: there are no points, streaks, rankings, or competitions.
 
-## About
+## Navigation and rooms
 
-### Version 0.5.0: admin MCP and AI providers without hard-coded models
+The main destinations are **Home, Learn, Read, Words, and Menu**. Phones use a bottom bar; desktop uses a sidebar. Translation, the toolkit, and Ask Kala also have sidebar entries. The three rooms group the wider feature collection by purpose: **Room I: English learning**, **Room II: reading and literature**, and **Room III: translation**. The toolkit contains text-analysis tools; it does not replace the rooms, course, study modules, daily phrases, or tests.
 
-**Admin MCP.** Administrators can manage the app from an AI client (Claude Desktop, Claude Code, Codex) over MCP (Streamable HTTP, JSON-RPC 2.0) at `POST /api/mcp`. In **Admin > MCP** an admin creates a personal access token (shown once, stored only as a SHA-256 hash, 7 days to 1 year, revocable, with a last-used time) and copies ready-made client configuration. Tools cover content (lessons, units, grammar topics, texts, curated idioms, core words), AI (providers, models, model sync, feature routing, usage summary) and users/data. Safety rules: no tool can read or write an API key, no account deletion, deletes are drafts/archives except `delete_text` with `confirm: true`, every call is audited (last 100 shown in the page and written to `admin_mcp_audit`), requests are rate limited per token, and non-admin tokens get 403.
+In version 0.5.2, the desktop sidebar shows **Room I, Room II, Room III, and My collection directly**. Each group shows its tool count and can be expanded or collapsed; that choice is remembered per device, while the group containing the current page opens automatically. The groups share their sections, links, and counts with the phone Menu at `/menu`. **More** contains Community items, and the toolkit remains available. Collapsing the sidebar leaves an icon rail whose room icons open their room pages. Use Menu or feature search to find any destination. Touch-friendly icon labels remain a separate pending change.
 
-**AI providers without hard-coded models.** Adding a provider needs only a preset (OpenAI, Anthropic, Gemini, OpenRouter, Groq, Mistral, DeepSeek, Together, Ollama, LM Studio, or custom) and an API key. After saving, the connection is tested and the model list is fetched automatically, with capabilities (text, vision, tools, speech, embedding) and prices filled from provider metadata where available (OpenRouter, Mistral, Together) or guessed from the model name, and editable. "Sync models" marks models that disappeared at the provider as inactive (routes fall back to their fallback model, with a warning). Routing only offers active models with the needed capability, supports bulk actions per capability or group, and each feature can be tested. The hard-coded vision model in `lib/ai/resolve.ts` is gone: OCR uses its route or the first active vision model, otherwise the admin sees a clear error. **OpenRouter** can be connected with OAuth PKCE, without copying an API key.
+Press **Ctrl+K** (Cmd+K on Mac), or use Search, to find a feature. Switch to **Search in lessons** to search lesson titles and content. Course and study-module visibility follows administrator publication settings.
 
-Migration `0033_admin_mcp.sql` adds the token and audit tables (written only; apply it manually).
+## Learning Map, lessons, and CEFR
 
-### Version 0.4.0: conversations with Kala
+The Learning Map combines Basic Course units at A0–A2 with study-module stages. It shows module codes, the current module, progress toward the next level, and a Continue action. Home uses the same next-step information. The storybook layout includes book shelves, a winding path, light and dark themes, and reduced-motion support; a complete list remains available.
 
-**Ask Kala** now opens a conversation by default, with the eight existing analysis tools in a separate tab. The tutor uses your CEFR level and optional lesson, reading, or vocabulary context. It offers four starter questions, safe Markdown, answer copying and stopping the wait. Kala changes pose while listening, thinking, answering or encountering an error; motion respects reduced-motion preferences, the display setting and tab visibility.
+Lessons support reading-time estimates, explanations of why a topic matters, tappable terms, step diagrams, normal or slow audio, copying, and the next lesson. These elements appear when the lesson includes the relevant content.
 
-History belongs to each account, with session-only fallback before migration 0032 is applied. The migration is included for review only; apply it separately, then configure `kala-chat` in AI routing. Stopping the wait does not guarantee provider cancellation. Help's Liter AI remains separate. Curated idioms have level filters, Indonesian meanings and dictionary sources alongside personal idioms; migration 0031 matches the coordinator's supplied file. Reading shelves use original covers with a spine fallback, and placeholder titles are neither displayed nor saved. See the [A4 verification report](docs/v6/A4-REPORT.md) for evidence and limits.
+CEFR references distinguish **learning outcomes**, **recommended prerequisites**, and **not applicable** for Indonesian-language lessons. References link to descriptors in the official 2020 Companion Volume. Course grouping at A0/A1/A2 is distinct from a unit's CEFR reference. Study stages are not CEFR certificates. Available lessons depend on published content and the installed database mappings.
 
-### Version 0.3.2: profile, word of the day, and borrowing modern books
+## Read: books, shelves, and the reader
 
-The **profile** follows the storybook design: a wavy green header, one **level report** card that merges the current level, five skills (each with a progress bar, plain-language evidence and one next-step link) and the level-up test, then a learning summary and recent activity in Indonesian. Badges, the idiom counter and the followers count in the header are gone (followers appear in a small community line only when there are any). The **level-up test can always be taken**: the readiness marks are information only, and the only thing that holds it back is the cool-down between tests, shown with an honest date.
+Read at `/baca` combines book search and a shelf of books already opened. Search sources are **OpenLibrary, Gutendex, and Internet Archive**. Shelf links retain the title and author; real source covers are used when available, with a titled book spine when a cover fails. Placeholder titles are not saved.
 
-**Word of the day** now has a single source for the sidebar card and its panel: a new word from Core Vocabulary at your level that you have not saved yet (falling back to your weakest saved word, then a fixed list), with a short Indonesian meaning. Opening a book from the reading shelf shows its real title and author even when Gutendex is down (the shelf link carries them, and the Project Gutenberg text header is a fallback).
+Internet Archive separates public-domain reading inside the app from **Borrow** results. Borrowing opens the book on archive.org, requires their account and lending availability, and does not include the app's word lookup or reading companion. In-app Archive reading checks copyright metadata, prefers clean text, and cleans scanned text into paragraphs; scanned books can still contain OCR errors. Clean poetry retains its verse structure. Previously opened texts can be cached for offline reading; AI requests still need connectivity and an available provider.
 
-**Borrowing**: under Read > Internet Archive a new "Pinjam" segment lists modern books that OpenLibrary marks as borrowable. The button opens the book on archive.org in a new tab; an archive.org account is required, the book is read on their site, and borrowed books are never opened in the app's reader.
+### Words and sentences while reading
 
-### Version 0.3.0: storybook learning paths and CEFR references
+- **Tap or click one word** to open its meaning panel. Selecting a phrase of **2–5 words** also opens it once selection settles. Mobile selection no longer depends on lifting the finger after a long press.
+- Scrolling, long presses, links, buttons, and idiom or culture tooltips retain their own behaviour. With the **Magic Wand** enabled, tapping analyses a sentence instead.
+- The word panel offers **16 analysis lenses**, pronunciation, context, and saving. On phones it opens from the bottom, can expand to full screen, scrolls internally, and keeps saving reachable above navigation. A temporary highlight marks the selected word.
+- A one-time hint introduces tapping words. The new tap and selection handling was checked with automated Chrome touch emulation; this does not establish behaviour on every physical Android or iOS device.
+- Reading tools also include the reading companion, sentence analysis, text-to-speech, simplified text, syntax highlighting, comprehension exercises, and pre-reading vocabulary where configured.
 
-The dashboard now uses warm paper surfaces, Kala's brief greeting, a focused next chapter, and a winding learning path. The learning map offers book shelves for course levels and study stages, with the complete list still available. Keyboard users can select books with Enter or Space. Both themes support reduced motion, and reading surfaces stay free of the paper pattern.
+## Words, Vocab Lab, grammar, and texts
 
-Lessons show three distinct CEFR relationships: learning outcomes, recommended prerequisites, or not applicable to Indonesian lessons. Course units keep their existing A0/A1/A2 grouping; `cefr_ref_level` stores the separate CEFR reference. Descriptor links open the official 2020 Companion Volume at the printed page. Existing lesson bodies, objectives, summaries, tasks and sources are preserved.
+Words at `/kata` groups four tabs: **Words, Vocab Lab, Grammar, and Texts**. Words contains scheduled review, saved vocabulary, core vocabulary, dictionary, idioms, glossary, and word tools. Grammar groups topics by their recorded level and hides empty groups. Texts contains the leveled text library, text creation and import, and OCR Lens. Older library, book-search, grammar, and flashcard URLs redirect to the reorganised destinations.
 
-Reading and words are reorganised as well. **Read** (`/baca`) is book search (OpenLibrary, Gutendex, Internet Archive) with a "Rak bacaan" shelf of the books you are reading. **Words** (`/kata`) became a hub with four URL-based tabs: **Kata** (review, saved words, core vocabulary, dictionary, idioms, glossary, and a short list of word tools), **Vocab Lab**, **Grammar** (Dasar A1 to A2, Intermediate B1 to B2, Pro C1 to C2, from `grammar_topics.cefr_level`; empty groups are hidden), and **Teks** (the leveled text library, "Buat & Tambah Teks", and OCR Lens). The old routes `/library`, `/gutenberg`, `/english-lab/grammar` and `/english-lab/flashcard` still work and redirect to the new places; the menu, sidebar and Ctrl+K point to the new locations. The idiom table is empty in production, so the Idiom card says so honestly instead of inventing content.
+**Vocab Lab** at `/kata/lab` is a short, 10-word practice without AI. Its seven formats are **cards, multiple choice, matching, word typing, sentence gaps, dictation, and translation**. Practice draws from saved words, prioritising due or weaker words, or core vocabulary at the learner's level. A shortage of saved words is filled from core vocabulary with an explanation. Saved-word results update the same SM-2 spaced-repetition schedule as Review; core words join that schedule only when saved. Dictation uses browser speech support. The old flashcard destination redirects here.
 
-**Vocab Lab** (`/kata/lab`) is a 10-word, five-minute practice with no AI, points, streaks or confetti. It has seven formats: Kartu, Pilihan ganda, Pasangkan, Ketik kata, Isi kalimat, Dikte (browser text-to-speech) and Terjemahkan (a short sentence, graded loosely by normalising case and punctuation). Words come from your saved words (due first, then weakest; any shortfall is filled from Core Vocabulary with a note) or from Core Vocabulary at your level. The format is chosen per word from how well you know it, and distractors come from `core_words` of the same part of speech and level. Results update the spaced-repetition schedule of saved words through the **same SM-2 function as Review** (`lib/srs-review.ts`); core words only enter the schedule if you choose "Simpan ke Kata". No migration is needed. The old Flashcard SRS page redirects to Vocab Lab.
+The idiom library separates **curated idioms** from **personal idioms**, with search, level filters, meanings, dictionary sources, and saving to Words. Level labels are estimates rather than official classifications. An empty collection is shown honestly; the presence of a feature does not imply every deployment has seeded content.
 
-Migration `0029_cefr_mapping.sql` and the reviewed mapping (150 lessons, 12 units, 94 descriptors) are supplied for a separate operator review. They have **not** been applied to production. Until the migration is installed, readers fall back to the previous queries and hide CEFR details. `node scripts/apply-cefr-mapping.mts` only prints a dry run. Writing requires `--apply --confirm-host <target-host>` and environment credentials; do not commit credentials or environment files. See [the A2 report](docs/v6/A2-REPORT.md) for validation and installation notes.
+## Ask Kala and Help
 
-Literary Language Lab is an e-learning app that helps people learn, understand, and master English by dissecting classic literature.
+Ask Kala at `/lingowise` (also `/tanya-kala`) opens a **conversation** with four starter questions and explanations informed by the learner's CEFR level and supplied lesson, reading, or vocabulary context. Replies support Markdown and copying. Users can stop waiting; this does not guarantee the provider has cancelled generation. Conversation history belongs to each account when the chat migration is installed, with a session-only fallback otherwise.
 
-Instead of an ordinary textbook curriculum, it uses immersive reading and AI-powered analysis. Learners can read tens of thousands of free books, break down any word with AI, collect vocabulary in a Vocabulary Bank, and memorize it for good with spaced repetition.
+The **Analysis tools** tab retains all eight tools: Dialect Diver, Tone & Grammar, Vibe Translator, Mood Transformer, Diction Lab, Era Translator, Sentence Architect, and Rhetorical Spotter. Conversation does not remove these tools. Kala's listening, thinking, reply, and error poses respect reduced motion, animation settings, and hidden tabs.
 
-The interface is in Indonesian (the main audience is Indonesian speakers learning English); this README describes the product in English.
+The Help Center at `/help` provides searchable questions, feature guides, tour replay, and **Liter AI**, which explains how to use the application. Its room guide and quick tip explain direct desktop access, remembered expansion, and automatic opening of the active room. Liter AI is separate from Ask Kala and the in-reader companion. Its feature links are generated from the registered menu.
 
----
+## Profile, level tests, and the daily word
 
-## Features
+The profile combines the current level, five skill reports with progress and evidence, a next action, and the level-up test in one level report. Learning summaries and recent activities use Indonesian. Badges and the old idiom counter are removed; community information appears separately. The level-up test is available without completing readiness suggestions, subject to the displayed cool-down between tests. The placement test helps choose an initial level; it is a separate test.
 
-### 1. Public domain books and the Text Library
-- Direct integration with public domain libraries: instant, free access to 70,000+ classic books.
-- **Three search sources** (underlined tabs) on the Classic Books page, with a book-spine fallback when a cover fails to load: **OpenLibrary**, **Gutendex**, and **Internet Archive** (v6). Internet Archive only lists English books that are safe to read in terms of copyright (Gutenberg collection or not-in-copyright status, never lending-library collections), prefers clean `.txt` files over scanned `_djvu.txt` text, cleans OCR output (scanned lines are joined into normal paragraphs, spacing before punctuation is fixed; real poems in clean texts stay verse), and shows a "scanned text, possible typos" notice for scanned books. All Internet Archive requests go through server routes with rate limits, an 8-second timeout, caching, and a generic User-Agent.
-- Search fallbacks keep books available when one source is down.
-- Offline reading for texts you have opened before.
-- OCR scanning: turn a photo of a physical book page into digital text.
+The daily-word card and its panel share one word and meaning. Selection prefers an unsaved core word at the learner's level, then a weaker saved word, then a fallback list.
 
-### 2. LingoWise AI (8 literary analysis modes)
-An assistant that dissects any English text through eight lenses:
-- **Dialect Diver**: dialects, accents, and archaic slang.
-- **Tone & Grammar**: grammatical structure and CEFR level.
-- **Vibe Translator**: carries emotional nuance across without losing the meaning.
-- **Mood Transformer**: recasts the mood of a text.
-- **Diction Lab**: why the author chose particular words.
-- **Era Translator**: archaic English to modern English and back.
-- **Sentence Architect**: syntactic analysis of complex sentences.
-- **Rhetorical Spotter**: figures of speech, metaphor, irony.
+## Translation, practice, community, and privacy
 
-In the v6 navigation this assistant is called **Tanya Kala** ("Ask Kala").
+Existing features remain available through rooms or search: Basic Course, Study Modules, Daily Phrases, Common Mistakes, Sound Pairs, skimming and scanning, Grammar Clinic, dialogue and listening practice, translation tools, and the text-analysis toolkit. Translation Workspace handles projects by segment; Indonesian editing suggestions change the text only after Apply and can be undone. Project statistics explain their formulas and are not official grades. Translation Workshop and Translation Memory remain separate tools.
 
-### 3. Interactive tools
-- **Reading Companion pop-up**: discuss any passage instantly with an AI assistant while reading.
-- **In-reader sentence analysis**: select a sentence on desktop, or use the **Magic Wand (inspect mode)** on mobile, to get translation, grammar (with a visual anatomy), idioms, and figurative language.
-- **Graded Reader (Simplify B1)**: rewrites archaic literary text into modern intermediate English.
-- **Pictionary mode**: turns a hard word or phrase into an icon or emoji.
-- **Text-to-speech**: hear sentences and paragraphs read aloud.
-- **Syntax highlighting (training wheels)**: colors each word by role (subject, verb, object).
-- **Comprehension quizzes and listening challenge**: dynamic quizzes and spoken tests after each chapter.
-- **Alter Ego Chat**: talk to a virtual agent playing a famous author.
-- **Story Quiz**: a short story built from the vocabulary you are studying, followed by questions.
-- **Translation Workshop**: split-screen translation with AI feedback (equivalence, register, back-translation).
-- **A-Z Browser and Lexicon Search**: a full dictionary with synonyms, rhymes, and cultural context.
-- **Paraphrase Challenge**, **Pronunciation Clinic** (browser-native or Whisper speech-to-text scoring), **Writing Prompts** (summarize a story with newly learned words; AI scores grammar, vocabulary, and coherence).
-- **All Toolkits Hub** (the "Kotak alat" in v6): a visual app drawer for 30+ mini analysis tools with search and category filters.
+Reading clubs, the forum, reader connections, messages, and shared annotations remain available. Settings include reading and animation preferences, CSV exports, and privacy controls. AI tools require a configured provider and network access; installing the PWA does not make AI available offline.
 
-### 3a. v6 learning flow (Learning Map, Words hub, and Kala)
-One clear path for beginners, with no games, streaks, points, or locked features.
-- **Primary navigation**: Home · Learn · Read · Words · Menu (bottom bar on phones, sidebar on desktop). Community and the older rooms live under Menu → More.
-- **Learning Map (`/belajar`)**: one map from the Basic Course (levels A0–A2, module codes such as `A1.3`) to the study-module stages (Foundation, Transition, Deepening, Advanced; codes such as `F.2`). The summary card shows "Module N of M", the percentage toward the next level, Done · Now · Next, and a **Continue** button. Nothing is locked; the level-up test gate is informational only. Every module lists supporting practice.
-- **Beginner home** (level A2 or below, or no level): one Next Step card, at most two secondary cards, and everything else under "Explore more". B1 and above keep the classic home.
-- **Onboarding** with three choices on the first screen: starting from zero, knowing a little (take a test first), or already fluent (pick a level).
-- **Lesson pages**: estimated reading time, a "Why this matters" box (only when the content provides it), touchable glossary terms (`{{term|explanation}}`), step-by-step diagrams (```` ```langkah ```` blocks), normal and slow audio for English sentences, a Copy button, and a Next link.
-- **Words hub (`/kata`)**: one focus block for review (the number of due words and an "Ulang N kata" button, or an honest "nothing to review" note), then a compact list: Saved, Core Vocabulary, Dictionary, Idioms and Glossary, plus the word tools. Vocab Lab, Grammar and Teks are tabs of the same hub.
-- **Search in lessons**: Ctrl+K has a mode that searches lesson and unit titles and bodies.
-- **Mascot Kala**: hand-made SVG illustrations in `public/illustrations/` (animations stop under `prefers-reduced-motion`), plus a **five-step first-run tour** that is saved per account and can be replayed from the Help Center.
+## Administration: AI providers and MCP
 
-### 3b. Rooms, course, modules, and guided practice
-- **Learning rooms** group features by goal: Room I (basics), Room II (literature), Room III (translation), plus Collection and Community. Every feature remains; rooms only make things easier to find.
-- **Basic Course**: themed units at levels A0–A2 with ordered steps; the next unit is suggested, never locked.
-- **Study Modules**: full lessons per subject (explanation, examples, exercises, summary, task) for self-study. Content is written as drafts and appears only after an admin reviews and publishes it.
-- **Skimming & Scanning practice** with an optional timer.
-- **Practice for Indonesian speakers**: Common Mistakes, Sound Pairs, and Daily Phrases.
-- **Grammar**: A1–B1 topics plus advanced literary topics at B2–C1 (inversion, subjunctive, participle clauses).
-- **Translation Workspace**: segment-by-segment projects with technique annotations, AI editing suggestions for Indonesian text (AI only proposes; the text changes after you press Apply), and project statistics with formulas and excluded data.
+Administrators configure providers from presets or a custom endpoint, test connections, fetch and synchronise model lists, edit detected capabilities and prices, assign feature routes in bulk, and test a feature. Metadata may be inferred when a provider does not supply it, so review it. Missing models become inactive and routes can use their configured fallback. OCR uses an assigned or active vision-capable model rather than a hard-coded model name. OpenRouter supports OAuth PKCE.
 
-### 3c. Feature search
-- Press **Ctrl+K** (Cmd+K on Mac) or **/** on any page to open search, then type a word such as "dictionary", "skimming", or "translation". Arrow keys choose, Enter opens, Esc closes, Tab switches between **Features** and **Search in lessons**.
-- The Search button is also in the sidebar and top bar; on phones use the search box on the Menu page.
-- The index is generated from the menu and room structure (`lib/feature-search.ts`), so any feature registered in the menu is searchable. The Course and Study Modules stay hidden from results until they are switched on.
+Admin MCP at `POST /api/mcp` uses Streamable HTTP. The admin page at `/admin/mcp` creates expiring, revocable personal tokens, shown once and stored as hashes, and supplies client configuration. Its tools manage supported content, AI configuration, and user data, with rate limits, role checks, and audit records. Tools do not expose provider API keys or delete accounts; destructive actions remain constrained by their individual tool contracts. Treat the access token as a secret.
 
-### 4. Help and automatic guidance (Settings)
-- **Help Center (`/help`)**: searchable FAQ, feature guides, a "Replay the first-run tour" button, and chat with Liter AI.
-- **Liter AI**: answers how-to questions about the app. Its page list is generated from the menu, so links always point at real pages. Admins pick the AI model through Feature Routing.
-- Notifications and confirmations use SweetAlert2: toasts for results, dialogs for risky actions.
-- Reading preferences, interface settings (including micro-animations), and help access sync automatically.
-- Responsive UI with an automatic bottom navigation bar on mobile.
+Database migrations and content seeds are operational prerequisites, not something this README can certify for a deployment: `0029` adds CEFR mapping, `0031` curated idioms, `0032` chat history, and `0033` admin MCP. Review and apply the appropriate migrations in order. The CEFR mapping script prints a dry run unless explicitly given its apply and host-confirmation arguments. Do not commit credentials.
 
-### 5. Liter AI (reading companion)
-- Works automatically on every reading page and gives contextual explanations without copying text.
-- Writing evaluation and grammar analysis run instantly in the background.
-
-### 6. Learning path
-- Reading and practice recommendations follow the placement test and your CEFR level per skill.
-
-### 7. Vocabulary Bank, Lexicon, and spaced repetition
-- Save any vocabulary you meet while reading.
-- **Idiom Library and Glossary Builder**: English idioms with contextual translations, and custom glossaries per book.
-- **Cultural Context Library**: manage historical and mythological references that are tracked automatically inside texts.
-- **Interactive flashcards and unified SRS**: 3D flashcards on the SM-2 algorithm with four study modes (Standard, Context, Dictation, Listening) and **personalized error-based priority** for words you often get wrong.
-- **Contextual Review Mode** shows the full literary paragraph (with a "Re-read Chapter" deep link) during review.
-- **Pre-reading vocabulary preview**: study 8–12 key words before a text (can be switched off in Settings).
-- Vocabulary growth statistics and charts.
-
-### 8. Community, forum, and networking
-- **Reading Clubs**, **Community Annotations**, **Reader Network and Direct Messages**.
-- **CEFR level per skill** is computed from real evidence (exercises, tests, writing) and raised through a level-up test. There are no points, rankings, or streaks.
-- **Roles and user management** (User, Curator, Moderator, Admin) with an admin panel.
-
-### 9. Advanced analytics and privacy
-- Reading time tracking, weak-area detection, full CSV export (vocabulary, reading history, translation submissions), privacy controls with permanent account deletion, and an admin-only developer mode.
-
-### 10. Dashboard and profile
-- **Dashboard (`/dashboard`)**: statistics, growth chart, and the next suggested step (the beginner layout described above for A2 and below).
-- **Profile (`/profile`)**: avatar, CEFR level per skill, vocabulary count, public portfolio.
-
-### 11. English Lab (general English)
-- **Everyday Grammar Clinic**, **Writing Challenge**, **Interactive Flashcards (now the Kartu format of Vocab Lab)**, **Dialogue Simulator** (8 real-world scenarios with scoring), **Listening Comprehension Test** (CEFR A1–B2, your own audio files), and **Modern Slang Decoder**.
-
-### 12. Placement test and level-up test
-- **Placement Test**: a short adaptive test (reading, listening, grammar, vocabulary) that recommends a CEFR level.
-- **Level-up Test**: a short server-graded test that raises a CEFR level per skill, without points or rankings.
-
----
+See [CHANGELOG](CHANGELOG.md) and the [implementation reports](docs/v6/) for change history and recorded validation limits. This documentation update does not install migrations, create accounts, or test live AI answers.
 
 ## Tech stack and architecture
 

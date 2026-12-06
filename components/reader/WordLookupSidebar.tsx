@@ -271,15 +271,16 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
   return (
     <div className="flex flex-col h-full bg-background relative overflow-hidden">
       <div className="p-4 border-b border-border flex items-center justify-between z-10 relative">
-        <div className="flex items-center gap-3">
-          <h2 className="text-xl font-serif font-medium text-foreground truncate max-w-[150px] flex items-center gap-2">
+        <div className="flex items-center gap-3 min-w-0 flex-1">
+          <h2 data-testid="lookup-word" title={word} className="text-xl font-serif font-medium text-foreground truncate min-w-0 flex items-center gap-2">
             {word}
             {emoji && <span className="text-2xl ml-1">{emoji}</span>}
           </h2>
           <button 
             onClick={speakWord} 
             className="w-11 h-11 flex items-center justify-center bg-brand-tint text-brand-ink rounded-full hover:bg-brand-tint/70 transition-colors"
-            title="Listen to pronunciation"
+            title="Dengarkan pengucapan"
+            aria-label="Dengarkan pengucapan"
           >
             <Volume2 className="w-4 h-4" />
           </button>
@@ -290,7 +291,7 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
       </div>
 
       {/* 12 Modes Grid */}
-      <div className="p-4 grid grid-cols-4 gap-2 border-b border-border z-10 relative overflow-y-auto max-h-[40vh]">
+      <div data-testid="lookup-modes" className="p-4 grid grid-cols-4 gap-2 border-b border-border z-10 relative overflow-y-auto overscroll-contain max-h-[34dvh] lg:max-h-[40vh] shrink-0">
         {MODES.map((m) => {
           const Icon = m.icon;
           const isActive = activeMode === m.id;
@@ -312,7 +313,7 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
         })}
       </div>
 
-      <div className="flex-1 overflow-y-auto p-6 z-10 relative">
+      <div data-testid="lookup-body" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 z-10 relative">
         <div className="bg-card border border-border rounded-card p-4 mb-6">
           <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wider font-bold">Konteks Kalimat</p>
           <p className="text-sm italic text-foreground/80 leading-relaxed">"{contextSentence}"</p>
@@ -348,7 +349,7 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
         )}
       </div>
 
-      <div className="p-4 border-t border-border bg-background z-10 relative">
+      <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-border bg-background z-10 relative shrink-0">
         <button 
           onClick={() => handleSaveToVocab()}
           disabled={saving || saved || loading}
