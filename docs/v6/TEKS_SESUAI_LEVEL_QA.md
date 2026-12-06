@@ -2,6 +2,8 @@
 
 Status: implementasi selesai, verifikasi Preview dan evaluasi AI nyata menunggu akses. Jangan merge sebelum butir tersebut ditutup. Migrasi 0035 belum dipasang; 0034 tetap dicadangkan untuk OAuth.
 
+Penyelarasan berikutnya menggabungkan main `4c53a24` (audit S6–S7, 0.5.5) tanpa menulis ulang riwayat branch. Versi 0.5.6 tetap tersedia; kedua README mempertahankan dokumentasi audit dan pembaca. TypeScript kembali exit 0, unit 66/66, lint tetap 334 dengan tambahan 0. Tanda baca UTF-8 pada dokumentasi level diperbaiki. Video promo tidak disentuh.
+
 ## 1. Aturan dan input
 
 `tests/simplify.test.mts` memeriksa default A1→A1, A2→A1, B1→A2, B2→B1, C1→B2, C2→C1, null/invalid→A2; prompt tiap level, aturan mempertahankan alur/dialog, daftar retry maksimal 12 kata, validasi A1–C1 dan teks maksimal 2.000 karakter. Band/target diimpor dari `graded-check`, tanpa mengubah angka admin. Batas kalimat merupakan panduan editorial produk, bukan sertifikasi CEFR.
@@ -15,6 +17,8 @@ Uji engine juga mencakup hash teks persis (spasi berbeda berarti miss), versi at
 ## 3. Evaluasi 15 keluaran AI nyata
 
 Belum dijalankan. Rencana: satu paragraf masing-masing Alice's Adventures in Wonderland (Gutenberg 11), Pride and Prejudice (1342), dan Frankenstein (84), dikirim ke kelima level pada Preview. Belum ada hasil rata-rata panjang kalimat/cakupan atau contoh A1/B2 nyata. Tidak menyatakan panjang kalimat monoton maupun target terpenuhi.
+
+Ketiga paragraf asli sudah diambil dari berkas teks publik Gutenberg dan disimpan bersama URL sumber dalam `level-work/evaluation-inputs.json`; masing-masing di bawah 2.000 karakter. Status berkas adalah prepared-not-executed. Browser Preview masih terkunci oleh login Vercel dan kartu takeover menunggu pengguna; tidak mencoba melewati proteksi.
 
 Panggilan provider nyata untuk sesi ini: 0 sejauh laporan awal; biaya nyata: 0. Semua keluaran pada screenshot lokal adalah fixture, bukan bukti kualitas AI. Jumlah panggilan, penggunaan token/biaya yang tersedia, dan contoh akan ditambahkan setelah Preview dapat diuji.
 
