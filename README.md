@@ -4,7 +4,15 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.3, including the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.4, including the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Ask Kala on phones and desktop
+
+Home shows an **Ask Kala** card directly after the next-step card. Tap **Write your question…** to open the chat with the message field focused, or choose one of two example questions to fill a draft. Drafts are never sent automatically.
+
+Words shows **Ask Kala about a word** after Review. Enter a word or phrase and tap **Ask** to open its word context; an empty field opens the regular chat. Ask Kala is also the first item in Menu. The five-button phone navigation and desktop sidebar remain available.
+
+Both /lingowise and its /tanya-kala alias accept ?tanya= (up to 300 characters, control characters removed). Word input is trimmed and limited to 60 characters. Only links with ?fokus=1 focus the composer on arrival; ordinary visits leave the phone keyboard closed. The word form also works without JavaScript. These entry points need no database migration or new environment variables.
 
 ## Start learning
 

@@ -8,10 +8,12 @@ import Composer from "./Composer";
 import StarterPrompts from "./StarterPrompts";
 import ChatHistory, { type ChatSummary } from "./ChatHistory";
 
+import { kalaDraft } from "@/lib/kala-entry";
+
 type DisplayMessage = KalaMessage & { error?: boolean };
-export default function ChatPanel({ initialContext }: { initialContext?: string }) {
+export default function ChatPanel({ initialContext, initialDraft, focusComposer = false }: { initialContext?: string; initialDraft?: string; focusComposer?: boolean }) {
   const [messages, setMessages] = useState<DisplayMessage[]>([]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(() => kalaDraft(initialDraft));
   const [state, setState] = useState<KalaState>("idle");
   const [context, setContext] = useState<KalaContext | null>(null);
   const [contextKey, setContextKey] = useState<string | null>(initialContext || null);
@@ -102,7 +104,7 @@ export default function ChatPanel({ initialContext }: { initialContext?: string 
       {notice && <p role="status" className="mb-4 text-sm text-muted-foreground">{notice}</p>}
       {!messages.length && <><p>Halo, aku Kala. Ada yang ingin kamu pahami hari ini?</p><StarterPrompts choose={s => { setInput(s); setState("listening"); document.getElementById("kala-message")?.focus(); }} /></>}
       <div role="log" aria-label="Percakapan dengan Kala" aria-live="polite" className="space-y-4 max-h-[55vh] overflow-y-auto py-3">{messages.map((m, i) => <MessageBubble key={i} message={m} error={m.error} />)}{busy && <p role="status" className="text-muted-foreground">Kala sedang berpikir…</p>}<div ref={end} /></div>
-      <Composer value={input} onChange={s => { setInput(s); setState(s ? "listening" : "idle"); }} busy={busy} send={() => void send()} stop={() => pending.current?.abort()} />
+      <Composer focusOnMount={focusComposer} value={input} onChange={s => { setInput(s); setState(s ? "listening" : "idle"); }} busy={busy} send={() => void send()} stop={() => pending.current?.abort()} />
       <p className="text-xs text-muted-foreground mt-3">Jawaban AI bisa keliru. Periksa kembali hal yang penting.</p>
     </section>
   </div>;

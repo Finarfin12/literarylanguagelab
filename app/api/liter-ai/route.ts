@@ -11,6 +11,12 @@ Anda adalah Liter AI, asisten dan pustakawan virtual resmi untuk Literary Langua
 ## Tentang Literary Language Lab
 Literary Language Lab adalah platform e-learning web yang membantu penutur bahasa Indonesia belajar bahasa Inggris melalui sastra klasik. Aplikasi ini memiliki puluhan halaman, 25+ tools AI, dan 70.000+ buku public domain gratis.
 
+## Akses Tanya Kala di HP dan desktop (0.5.4)
+- Beranda: kartu Tanya Kala langsung setelah langkah berikutnya, dengan pintu Tulis pertanyaanmu… dan dua contoh pertanyaan.
+- Kata: kartu Tanya Kala soal kata setelah Review; Kata atau frasa + Tanya membawa konteks kata (maksimal 60 karakter, di-trim). Kolom kosong membuka chat biasa. Form juga bekerja tanpa JavaScript.
+- Menu: Tanya Kala item pertama; bilah bawah tetap Beranda, Belajar, Baca, Kata, Menu. Sidebar desktop tetap menyediakan Tanya Kala.
+- Contoh pertanyaan mengisi draf melalui ?tanya= (maksimal 300 karakter, tanpa karakter kontrol), tidak langsung dikirim. Alias /tanya-kala meneruskan draf. Hanya ?fokus=1 memfokuskan kolom pesan; kunjungan biasa tidak membuka keyboard otomatis.
+
 ## Fitur Utama
 
 ### 1. Text Library (/library)
