@@ -4,7 +4,7 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.2, including the changes made on December 5, 2026 and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.3, including the changes made on December 5, 2026, desktop room navigation, and touch-friendly icon descriptions. Deployment-specific content and AI availability depend on administrator configuration.
 
 ## Start learning
 
@@ -19,7 +19,7 @@ The five-step first-run tour introduces the main destinations. Replay it from th
 
 The main destinations are **Home, Learn, Read, Words, and Menu**. Phones use a bottom bar; desktop uses a sidebar. Translation, the toolkit, and Ask Kala also have sidebar entries. The three rooms group the wider feature collection by purpose: **Room I: English learning**, **Room II: reading and literature**, and **Room III: translation**. The toolkit contains text-analysis tools; it does not replace the rooms, course, study modules, daily phrases, or tests.
 
-In version 0.5.2, the desktop sidebar shows **Room I, Room II, Room III, and My collection directly**. Each group shows its tool count and can be expanded or collapsed; that choice is remembered per device, while the group containing the current page opens automatically. The groups share their sections, links, and counts with the phone Menu at `/menu`. **More** contains Community items, and the toolkit remains available. Collapsing the sidebar leaves an icon rail whose room icons open their room pages. Use Menu or feature search to find any destination. Touch-friendly icon labels remain a separate pending change.
+In version 0.5.2, the desktop sidebar shows **Room I, Room II, Room III, and My collection directly**. Each group shows its tool count and can be expanded or collapsed; that choice is remembered per device, while the group containing the current page opens automatically. The groups share their sections, links, and counts with the phone Menu at `/menu`. **More** contains Community items, and the toolkit remains available. Collapsing the sidebar leaves an icon rail whose room icons open their room pages. Use Menu or feature search to find any destination.
 
 Press **Ctrl+K** (Cmd+K on Mac), or use Search, to find a feature. Switch to **Search in lessons** to search lesson titles and content. Course and study-module visibility follows administrator publication settings.
 
@@ -36,6 +36,12 @@ CEFR references distinguish **learning outcomes**, **recommended prerequisites**
 Read at `/baca` combines book search and a shelf of books already opened. Search sources are **OpenLibrary, Gutendex, and Internet Archive**. Shelf links retain the title and author; real source covers are used when available, with a titled book spine when a cover fails. Placeholder titles are not saved.
 
 Internet Archive separates public-domain reading inside the app from **Borrow** results. Borrowing opens the book on archive.org, requires their account and lending availability, and does not include the app's word lookup or reading companion. In-app Archive reading checks copyright metadata, prefers clean text, and cleans scanned text into paragraphs; scanned books can still contain OCR errors. Clean poetry retains its verse structure. Previously opened texts can be cached for offline reading; AI requests still need connectivity and an available provider.
+
+### Icon descriptions on phones and desktop
+
+Hover over an icon or focus it with the keyboard on desktop. On phones, hold it for **450 milliseconds** to display a short Indonesian description without activating it; a normal tap still acts immediately. Touch descriptions close after **1.5 seconds** or when touching elsewhere. Moving more than 10 pixels cancels the hold. Descriptions use a portal so scrolling containers do not clip them; each control has the same accessible label and no duplicate native title.
+
+The reader header labels **Chapter vocabulary** (the brain-shaped icon opens chapter vocabulary) and **Save**. Paragraph controls display **Listen** and **Syntax analysis**, and the draggable **Magic Wand** keeps a small label on phones. These labels remain visible. An expanded three-second first-use guide explains holding and dragging, then disappears; replay it with **Replay icon guide** in Help and reopen a book. It is remembered per device. The same gesture component serves shared navigation and other icon buttons outside administration.
 
 ### Words and sentences while reading
 

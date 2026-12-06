@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { useState, useRef, useEffect } from "react";
 import { User, Bot, Send, Loader2, X, MessageSquareQuote, Minimize2 } from "lucide-react";
@@ -69,13 +71,13 @@ export default function ReadingCompanionSidebar({ title, author, content, onClos
 
   if (isMinimized) {
     return (
-      <button 
+      <IconButton
         onClick={() => setIsMinimized(false)}
         className="fixed bottom-24 right-4 md:bottom-8 md:right-8 z-[100] bg-brand-solid hover:bg-brand-hover text-on-brand p-4 rounded-full transition-all hover:scale-110 flex items-center justify-center group animate-in slide-in-from-bottom-8"
-        title="Open Reading Companion"
+        tip="Tanya soal bacaan"
       >
         <MessageSquareQuote className="w-6 h-6" />
-      </button>
+      </IconButton>
     );
   }
 
@@ -93,12 +95,12 @@ export default function ReadingCompanionSidebar({ title, author, content, onClos
           </div>
         </div>
         <div className="flex items-center gap-1 shrink-0">
-          <button onClick={() => setIsMinimized(true)} className="p-2 hover:bg-muted rounded-full text-muted-foreground transition-colors" title="Minimize">
+          <IconButton onClick={() => setIsMinimized(true)} className="p-2 hover:bg-muted rounded-full text-muted-foreground transition-colors" tip="Kecilkan">
             <Minimize2 className="w-4 h-4" />
-          </button>
-          <button onClick={onClose} className="p-2 hover:bg-muted hover:text-foreground rounded-full text-muted-foreground transition-colors" title="Close">
+          </IconButton>
+          <IconButton onClick={onClose} className="p-2 hover:bg-muted hover:text-foreground rounded-full text-muted-foreground transition-colors" tip="Tutup">
             <X className="w-5 h-5" />
-          </button>
+          </IconButton>
         </div>
       </div>
 

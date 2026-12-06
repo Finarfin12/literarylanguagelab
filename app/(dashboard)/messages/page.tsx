@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { useEffect, useState, useRef, Suspense } from "react";
 import { createClient } from "@/utils/supabase/client";
@@ -399,16 +401,16 @@ function MessagesContent() {
                 )}
               </div>
               {messages.length > 0 && (
-                <button
+                <IconButton
                   type="button"
                   onClick={deleteConversation}
                   className="ml-auto min-h-[44px] px-3 rounded-control flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-danger hover:bg-danger-tint transition-colors"
-                  title="Hapus seluruh percakapan"
+                  tip="Hapus seluruh percakapan"
                 >
                   <Trash2 className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Hapus percakapan</span>
                   <span className="sm:hidden sr-only">Hapus percakapan</span>
-                </button>
+                </IconButton>
               )}
             </div>
 
@@ -434,15 +436,15 @@ function MessagesContent() {
                       )}
                       <div className={`group flex items-center gap-1 ${isMe ? 'justify-end' : 'justify-start'}`}>
                         {isMe && !msg.id.startsWith('temp-') && (
-                          <button
+                          <IconButton
                             type="button"
                             onClick={() => deleteMessage(msg)}
                             aria-label="Hapus pesan"
-                            title="Hapus pesan"
+                            tip="Hapus pesan"
                             className="w-11 h-11 shrink-0 flex items-center justify-center rounded-full text-muted-foreground hover:text-danger hover:bg-danger-tint opacity-70 hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                           >
                             <Trash2 className="w-4 h-4" />
-                          </button>
+                          </IconButton>
                         )}
                         <div className={`max-w-[70%] rounded-card p-4  ${
                           isMe 

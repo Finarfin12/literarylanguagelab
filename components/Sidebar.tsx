@@ -1,4 +1,6 @@
 "use client";
+import { IconButton, IconLink } from "@/components/ui/Tip";
+
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -123,28 +125,28 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
       {/* Mode diciutkan (R6): rel ikon sempit; tiap ruang tampil sebagai ikon ber-tooltip yang membuka /ruang/<slug> */}
       {!isSidebarOpen && (
         <nav aria-label="Navigasi ringkas" data-testid="sidebar-rail" className="hidden lg:flex w-14 shrink-0 flex-col items-center gap-2 py-4 border-r-2 border-foreground bg-muted z-40">
-          <button
+          <IconButton
             onClick={() => setIsSidebarOpen(true)}
             className="w-11 h-11 flex items-center justify-center rounded-control hover:bg-card transition-colors group"
-            title="Buka menu"
+            tip="Buka menu"
             aria-label="Buka menu"
           >
             <Menu className="w-5 h-5 text-foreground group-hover:text-brand-ink transition-colors" />
-          </button>
+          </IconButton>
           {rooms.map((room) => {
             const Icon = ROOM_NAV_ICONS[room.slug] ?? BookOpen;
             const active = pathname === `/ruang/${room.slug}` || roomHoldsPath(room, pathname);
             return (
-              <Link
+              <IconLink
                 key={room.slug}
                 href={`/ruang/${room.slug}`}
-                title={room.groupTitle}
+                tip={room.groupTitle.split(" · ")[0]}
                 aria-label={room.groupTitle}
                 aria-current={active ? "page" : undefined}
                 className={`w-11 h-11 flex items-center justify-center rounded-control transition-colors ${active ? "bg-brand-tint text-brand-ink" : "text-muted-foreground hover:bg-card hover:text-foreground"}`}
               >
                 <Icon className="w-5 h-5" aria-hidden="true" />
-              </Link>
+              </IconLink>
             );
           })}
         </nav>
@@ -159,13 +161,13 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
             Literary Lab
           </h2>
           <div className="flex items-center gap-1">
-            <button 
+            <IconButton
               onClick={() => setIsSidebarOpen(false)}
               className="p-2 bg-muted rounded-control hover:bg-muted transition-colors text-muted-foreground hover:text-danger"
-              title="Tutup Menu"
+              tip="Tutup Menu"
             >
               <PanelLeftClose className="w-4 h-4" />
-            </button>
+            </IconButton>
             <button 
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="p-2 bg-muted rounded-control hover:bg-muted transition-colors text-muted-foreground hover:text-brand-ink"
@@ -388,13 +390,13 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
           </div>
         </Link>
         <div className="shrink-0 flex items-center">
-          <Link href="/settings" className="p-2 rounded-control text-muted-foreground hover:text-brand-ink hover:bg-brand-tint transition-colors" title="Settings">
+          <IconLink href="/settings" className="p-2 rounded-control text-muted-foreground hover:text-brand-ink hover:bg-brand-tint transition-colors" tip="Pengaturan">
             <Settings className="w-4 h-4" />
-          </Link>
+          </IconLink>
           <form action="/auth/signout" method="post" className="m-0 p-0 flex">
-            <button type="submit" className="p-2 rounded-control text-muted-foreground hover:text-danger hover:bg-danger-tint transition-colors" title="Sign Out">
+            <IconButton type="submit" className="p-2 rounded-control text-muted-foreground hover:text-danger hover:bg-danger-tint transition-colors" tip="Keluar">
               <LogOut className="w-4 h-4" />
-            </button>
+            </IconButton>
           </form>
         </div>
       </div>

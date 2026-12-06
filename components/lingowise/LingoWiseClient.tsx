@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { useState } from "react";
 import { MessageSquareText, Glasses, FileText, Wind, Wand2, FlaskConical, Hourglass, Hammer, Search, Loader2, Mic, MicOff } from "lucide-react";
@@ -66,10 +68,10 @@ export default function LingoWiseClient() {
         <div className="bg-card border border-border rounded-card p-6 relative overflow-hidden group">
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-xl font-serif font-medium text-foreground">Input Teks Sastra</h2>
-            <button
+            <IconButton
               onClick={isRecording ? stopRecording : startRecording}
               disabled={isProcessing}
-              title="Dikte Teks (Voice to Text)"
+              tip="Dikte teks"
               className={`w-11 h-11 flex items-center justify-center rounded-control transition-all ${
                 isRecording
                   ? "bg-danger text-on-brand animate-pulse"
@@ -77,7 +79,7 @@ export default function LingoWiseClient() {
               }`}
             >
               {isProcessing ? <Loader2 className="w-5 h-5 animate-spin" /> : isRecording ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
-            </button>
+            </IconButton>
           </div>
           <textarea
             value={text + (isRecording ? (text.trim() ? " " : "") + transcript : "")}

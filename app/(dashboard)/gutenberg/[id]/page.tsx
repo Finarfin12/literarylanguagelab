@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { useState, useEffect, use, useRef, useCallback } from "react";
 import { Loader2, ArrowLeft, Book, BookmarkPlus, Highlighter, Download, Check, ScanSearch, BrainCircuit } from "lucide-react";
@@ -324,12 +326,12 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
         <div className="flex items-center gap-1 shrink-0">
           <TopActions className="hidden sm:flex items-center gap-1 mr-2" />
           {cached && <Check className="w-4 h-4 text-brand-ink" />}
-          <button onClick={handleGenerateVocab} className="p-2.5 bg-brand-tint text-brand-ink rounded-control hover:bg-brand-tint/70 transition-colors" title="Generate Chapter Vocab" aria-label="Kosa kata bab ini">
+          <IconButton showLabel onClick={handleGenerateVocab} className="min-w-11 min-h-11 p-1.5 flex flex-col sm:flex-row items-center justify-center bg-brand-tint text-brand-ink rounded-control hover:bg-brand-tint/70 transition-colors" tip="Kosakata bab">
             <BrainCircuit className="w-4 h-4" />
-          </button>
-          <button onClick={() => setBookmarkOpen(!bookmarkOpen)} className="p-2.5 bg-muted rounded-xl hover:bg-muted transition-colors text-muted-foreground hover:text-brand-ink" aria-label="Bookmark">
+          </IconButton>
+          <IconButton showLabel tip="Simpan" onClick={() => setBookmarkOpen(!bookmarkOpen)} className="min-w-11 min-h-11 p-1.5 flex flex-col items-center justify-center bg-muted rounded-xl hover:bg-muted transition-colors text-muted-foreground hover:text-brand-ink">
             <BookmarkPlus className="w-4 h-4" />
-          </button>
+          </IconButton>
         </div>
       </div>
 
@@ -357,17 +359,17 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
               top: Math.max(10, selectionCoords.y - 50) 
             }}
           >
-            <button onClick={addHighlight} className="p-2 hover:bg-muted text-warning-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" title="Highlight">
+            <IconButton onClick={addHighlight} className="p-2 hover:bg-muted text-warning-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" tip="Sorot">
               <Highlighter className="w-4 h-4" /> <span className="hidden sm:inline">Sorot</span>
-            </button>
+            </IconButton>
             <div className="w-px h-6 bg-border mx-1"></div>
-            <button onClick={addBookmark} className="p-2 hover:bg-muted text-brand-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" title="Bookmark">
+            <IconButton onClick={addBookmark} className="p-2 hover:bg-muted text-brand-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" tip="Simpan">
               <BookmarkPlus className="w-4 h-4" /> <span className="hidden sm:inline">Tandai</span>
-            </button>
+            </IconButton>
             <div className="w-px h-6 bg-border mx-1"></div>
-            <button onClick={openAnalysis} className="p-2 hover:bg-muted text-brand-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" title="Analisis">
+            <IconButton onClick={openAnalysis} className="p-2 hover:bg-muted text-brand-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" tip="Analisis">
               <ScanSearch className="w-4 h-4" /> <span className="hidden sm:inline">Analisis</span>
-            </button>
+            </IconButton>
           </div>
         )}
       </div>

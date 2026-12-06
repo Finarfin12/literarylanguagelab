@@ -1,9 +1,10 @@
 "use client";
+import { IconLink } from "@/components/ui/Tip";
+
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { Users, Search, UserPlus, UserCheck, Loader2, GraduationCap, MessageSquare } from "lucide-react";
-import Link from "next/link";
 import Swal from 'sweetalert2';
 
 interface PublicProfile {
@@ -143,13 +144,13 @@ export default function CommunityPage() {
                 )}
               </button>
               
-              <Link
+              <IconLink
                 href={`/messages?user_id=${profile.id}`}
                 className="w-12 h-11 flex items-center justify-center bg-brand-tint text-brand-ink hover:bg-brand hover:text-white rounded-control transition-all shrink-0"
-                title="Kirim Pesan"
+                tip="Kirim Pesan"
               >
                 <MessageSquare className="w-5 h-5" />
-              </Link>
+              </IconLink>
             </div>
           </div>
         ))}

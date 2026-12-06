@@ -4,7 +4,7 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.2, termasuk seluruh perubahan tanggal 5 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.3, termasuk seluruh perubahan tanggal 5 Desember 2026, navigasi Ruang desktop, dan keterangan ikon untuk layar sentuh. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
 
 ## Mulai belajar
 
@@ -19,7 +19,7 @@ Tutorial awal lima langkah mengenalkan tujuan utama aplikasi. Ulangi melalui Pus
 
 Tujuan utama: **Beranda, Belajar, Baca, Kata, dan Menu**. HP memakai bilah bawah, desktop memakai sidebar. Terjemahkan, Kotak alat, dan Tanya Kala juga tersedia di sidebar. **Ruang I · Belajar Bahasa Inggris**, **Ruang II · Membaca & Sastra**, dan **Ruang III · Menerjemahkan** mengelompokkan fitur menurut tujuan. Kotak alat berisi alat analisis teks; tidak menggantikan Ruang, Kursus Dasar, Modul Belajar, Frasa Harian, atau tes.
 
-Pada versi 0.5.2, sidebar desktop menampilkan **Ruang I, Ruang II, Ruang III, dan Koleksi saya langsung**. Tiap kelompok menampilkan jumlah alat dan bisa dibuka atau ditutup; pilihan diingat per perangkat, sedangkan kelompok yang memuat halaman aktif otomatis terbuka. Seksi, tautan, dan hitungannya memakai sumber yang sama dengan Menu HP di `/menu`. **Lainnya** berisi Komunitas, dan Kotak alat tetap tersedia. Sidebar yang diciutkan menjadi rel ikon yang membuka halaman tiap ruang. Gunakan Menu atau pencarian fitur untuk menemukan tujuan. Label ikon ramah sentuh masih dikerjakan terpisah.
+Pada versi 0.5.2, sidebar desktop menampilkan **Ruang I, Ruang II, Ruang III, dan Koleksi saya langsung**. Tiap kelompok menampilkan jumlah alat dan bisa dibuka atau ditutup; pilihan diingat per perangkat, sedangkan kelompok yang memuat halaman aktif otomatis terbuka. Seksi, tautan, dan hitungannya memakai sumber yang sama dengan Menu HP di `/menu`. **Lainnya** berisi Komunitas, dan Kotak alat tetap tersedia. Sidebar yang diciutkan menjadi rel ikon yang membuka halaman tiap ruang. Gunakan Menu atau pencarian fitur untuk menemukan tujuan.
 
 Tekan **Ctrl+K** (Cmd+K di Mac) atau tombol Cari. Pilih **Cari di materi** untuk mencari judul dan isi pelajaran. Kursus serta Modul mengikuti pengaturan publikasi admin.
 
@@ -36,6 +36,12 @@ Rujukan CEFR membedakan **capaian**, **prasyarat**, dan **tidak berlaku** untuk 
 **Baca** di `/baca` menggabungkan pencarian **OpenLibrary, Gutendex, dan Internet Archive** dengan Rak bacaan. Tautan rak membawa judul dan penulis; sampul asli ditampilkan bila tersedia, dengan punggung buku berjudul saat sampul gagal. Judul pengganti tidak disimpan.
 
 Internet Archive memisahkan **Baca di sini** untuk domain publik dan **Pinjam** untuk buku modern. Pinjam membuka archive.org, memerlukan akun dan ketersediaan pinjaman di sana, serta tidak menyertakan arti kata atau pendamping baca aplikasi. Pembacaan di aplikasi memeriksa metadata hak cipta, memilih teks bersih bila ada, dan merapikan teks pindaian menjadi paragraf; salah OCR masih mungkin terjadi. Puisi dalam teks bersih tetap berbait. Bacaan yang sudah dibuka dapat tersimpan untuk offline, tetapi AI tetap memerlukan koneksi dan penyedia aktif.
+
+### Keterangan ikon di HP dan desktop
+
+Di desktop, arahkan kursor atau fokuskan ikon dengan keyboard. Di HP, **tekan lama 450 milidetik** untuk menampilkan keterangan singkat tanpa menjalankan aksi; ketukan biasa tetap langsung bekerja. Keterangan sentuh hilang setelah **1,5 detik** atau saat menyentuh tempat lain. Gerakan lebih dari 10 piksel membatalkan tekan lama. Keterangan tidak terpotong wadah gulir; label aksesibilitas sama dengan keterangannya, tanpa tooltip bawaan ganda.
+
+Kepala pembaca menampilkan **Kosakata bab** (ikon otak membuka kosakata bab) dan **Simpan**. Kontrol paragraf menampilkan **Dengarkan** dan **Bedah sintaksis**, sedangkan **Tongkat Ajaib** yang bisa digeser memakai label kecil di HP. Label ini tetap terlihat. Panduan pertama selama tiga detik menjelaskan tekan lama dan geser, lalu menghilang; ulangi lewat **Ulangi panduan ikon** di Bantuan, lalu buka buku. Status diingat per perangkat. Komponen gestur yang sama dipakai navigasi bersama dan tombol ikon lain di luar admin.
 
 ### Arti kata dan analisis kalimat
 
@@ -89,7 +95,7 @@ Platform ini dibangun di atas infrastruktur modern dengan prinsip Server-Side Re
 
 ### Frontend & UI
 - **Framework**: Next.js (App Router, React Server Components)
-- **Library**: React 
+- **Library**: React
 - **Bahasa**: TypeScript
 - **Styling**: Tailwind CSS, Next-themes (Dark/Light mode)
 - **Visualisasi**: Recharts (Grafik)

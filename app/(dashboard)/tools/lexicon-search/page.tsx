@@ -1,4 +1,6 @@
 "use client";
+import { IconButton } from "@/components/ui/Tip";
+
 
 import { useState, useEffect, Suspense } from "react";
 import { Search, Volume2, BookMarked, Loader2, Sparkles, AlertCircle, Mic, MicOff } from "lucide-react";
@@ -164,10 +166,10 @@ export default function LexiconSearchPage() {
           className="w-full pl-14 pr-40 py-5 bg-card border border-foreground/20 rounded-card text-foreground text-xl focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all placeholder:text-muted-foreground"
         />
         <div className="absolute inset-y-2 right-2 flex items-center gap-2">
-          <button
+          <IconButton
             type="button"
             onClick={isRecording ? stopRecording : startRecording}
-            title="Dikte Kata"
+            tip="Dikte Kata"
             className={`p-3 rounded-control transition-all ${
               isRecording 
                 ? "bg-danger text-on-brand animate-pulse" 
@@ -175,7 +177,7 @@ export default function LexiconSearchPage() {
             }`}
           >
             {isProcessing ? <Loader2 className="w-5 h-5 animate-spin" /> : isRecording ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
-          </button>
+          </IconButton>
           <button
             type="submit"
             disabled={loading || !word.trim() || isRecording || isProcessing}
@@ -197,21 +199,21 @@ export default function LexiconSearchPage() {
                 <span className="font-mono text-lg">{result.dictionary[0].phonetic}</span>
                 
                 {result.dictionary[0].phonetics?.find((p:any) => p.audio)?.audio ? (
-                  <button 
+                  <IconButton
                     onClick={() => playAudio(result.dictionary[0].phonetics.find((p:any) => p.audio).audio, result.dictionary[0].word)}
                     className="p-2 hover:bg-muted rounded-full transition-colors text-brand-ink"
-                    title="Dengarkan Pelafalan"
+                    tip="Dengarkan pelafalan"
                   >
                     <Volume2 className="w-5 h-5" />
-                  </button>
+                  </IconButton>
                 ) : (
-                  <button 
+                  <IconButton
                     onClick={() => playAudio("", result.dictionary[0].word)}
                     className="p-2 hover:bg-muted rounded-full transition-colors text-brand-ink"
-                    title="Dengarkan Pelafalan"
+                    tip="Dengarkan pelafalan"
                   >
                     <Volume2 className="w-5 h-5" />
-                  </button>
+                  </IconButton>
                 )}
               </div>
             </div>
