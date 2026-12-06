@@ -4,7 +4,17 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.5, termasuk pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.7, termasuk pembaruan lensa kata, pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Pembaruan lensa kata
+
+Versi 0.5.7 mengelompokkan panel arti menjadi **11 lensa dalam 4 kelompok**: Makna (Fokus sastra, Terjemahan, Nuansa & sinonim), Bunyi (Pelafalan, Rima), Asal & budaya (Asal kata, Budaya, Kutipan di buku ini), dan Struktur (Grammar, Kolokasi, Peta makna). Id lensa lama tetap diterima lewat alias; Lyricism dan Metaphors pindah ke analisis kalimat.
+
+- **Kutipan di buku ini** menggantikan lensa Quote. Lensa ini mencari kalimat lain di buku yang sedang dibuka yang memuat kata terpilih (batas kata, bentuk turunan sederhana, atau frasa utuh), menampilkan jumlah kemunculan, lalu maksimal lima kutipan yang tersebar di buku beserta Bab dan Hal. Ketuk kutipan untuk lompat ke halamannya dan menyorot kalimat; panel tetap terbuka. Tanpa AI dan tanpa kutipan karangan. Tombol opsional membandingkan pemakaian hanya dari kutipan yang tampil.
+- Satu aturan bahasa: level Anda menentukan bahasa penjelasan, kecuali Anda memilih Selalu Indonesia atau Selalu English di Pengaturan; Terjemahan selalu Indonesia.
+- Pelafalan (IPA), Rima, Kolokasi, Peta makna, dan kandidat sinonim berasal dari data Datamuse lewat server (timeout 4 detik, cache sehari). Bila data tidak tersedia, lensa memakai AI dan diberi label perkiraan AI. Setiap jawaban menyebut apakah berbantuan AI atau berbasis data.
+- Galat tidak lagi fatal: jawaban Peta makna atau Kolokasi yang rusak menampilkan pesan dan tombol Coba lagi; batas pemakaian (429), AI tidak tersedia (503), dan galat lain punya pesan berbeda. Respons terlambat tidak menimpa kata yang lebih baru, dan pesan galat tidak mungkin tersimpan lewat Simpan Kata, yang kini menyimpan definisi ringkas.
+- Cache server untuk jawaban AI lensa disiapkan di migrasi `0036_lens_answers.sql`. Migrasi **belum diterapkan ke produksi**; kode tetap jalan tanpa tabel itu. Datamuse mengumumkan API key akan diwajibkan mulai 1 Februari 2027.
 
 ## Audit sumber: Bunyi Bahasa dan Bahasa Indonesia untuk Penerjemah
 
@@ -59,7 +69,7 @@ Internet Archive memisahkan **Baca di sini** untuk domain publik dan **Pinjam** 
 
 - **Ketuk atau klik satu kata** untuk membuka panel arti. Seleksi **2–5 kata** membuka panel setelah seleksi berhenti berubah; tidak lagi menunggu jari diangkat sesudah tekan lama.
 - Gulir, tekan lama, tautan, tombol, serta tooltip idiom/budaya menjalankan perilakunya sendiri. Saat **Tongkat Ajaib** aktif, ketukan menganalisis kalimat.
-- Panel menyediakan **16 lensa analisis**, suara, konteks, dan Simpan Kata. Di HP panel muncul dari bawah, bisa dibesarkan, isinya bisa digulir, dan tombol simpan tetap terjangkau di atas navigasi. Kata disorot sementara.
+- Panel menyediakan **11 lensa dalam 4 kelompok**, suara, konteks, dan Simpan Kata. Di HP panel muncul dari bawah, bisa dibesarkan, isinya bisa digulir, dan tombol simpan tetap terjangkau di atas navigasi. Kata disorot sementara.
 - Petunjuk sekali mengenalkan ketuk kata. Penanganan sentuh sudah diuji otomatis lewat emulasi Chrome; hasil ini tidak membuktikan perilaku semua perangkat Android/iOS nyata.
 - Alat baca lain tetap tersedia: pendamping baca, analisis kalimat, audio, penyederhanaan teks, pewarnaan sintaksis, kuis pemahaman, dan persiapan kosakata sesuai pengaturan.
 

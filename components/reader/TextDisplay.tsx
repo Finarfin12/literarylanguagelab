@@ -15,6 +15,8 @@ import InteractiveParagraph from "./InteractiveParagraph";
 import MagicWandButton from "./MagicWandButton";
 import ToneAnalysis from "@/components/tone/ToneAnalysis";
 import { paginate, pageOfBlock, chapterMarks } from "@/lib/reader-pages";
+import { flashSentence } from "@/lib/reader/flash-sentence";
+import type { BookQuote } from "@/lib/book-quotes";
 import { beginnerModeLevel } from "@/lib/cefr";
 import { Search } from "lucide-react";
 import { phraseFromSelection } from "@/lib/reader/word-at-point";
@@ -202,6 +204,12 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
     // Jika halamannya sama, efek pageIndex tidak jalan; gulir setelah frame berikutnya
     requestAnimationFrame(() => scrollToPendingBlock(smooth));
   }, [pages, units.length, scrollToPendingBlock]);
+
+  // "Kutipan di buku ini": lompat ke halaman kutipan dan sorot kalimatnya; sidebar tetap terbuka.
+  const jumpToQuote = useCallback((quote: BookQuote) => {
+    goToBlock(quote.blockIndex, true);
+    window.setTimeout(() => flashSentence(quote.blockIndex, quote.text), 400);
+  }, [goToBlock]);
 
   const goToPage = useCallback((next: number) => {
     const clamped = Math.max(0, Math.min(next, pages.length - 1));
@@ -1072,6 +1080,10 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
             positionOffset={positionOffset}
             dictionaryPrefs={prefs?.dictionary}
             learningPrefs={prefs?.learning}
+            units={units}
+            pages={pages}
+            chapters={chapters}
+            onJumpToQuote={jumpToQuote}
             onClose={closeLookup} 
           />
         )}

@@ -25,7 +25,7 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - Koleksi teks sastra untuk dibaca
 - Tambah teks via AI generator (tulis prompt, AI buatkan cerita) atau manual entry
 - OCR Lens: upload foto halaman buku, AI scan teksnya
-- Reader: baca teks dengan Word Lookup (klik kata untuk analisis 16 lensa) dan Reading Companion (chat AI tentang teks)
+- Reader: baca teks dengan Word Lookup (klik kata untuk 11 lensa dalam 4 kelompok: Makna, Bunyi, Asal & budaya, Struktur; Kutipan di buku ini mencari kalimat nyata di buku yang sedang dibuka tanpa AI) dan Reading Companion (chat AI tentang teks)
 - Pre-Reading Vocab Preview: belajar 8-12 kosa kata krusial via AI sebelum mulai membaca (bisa diaktifkan/matikan di Settings).
 - Listening Challenge: kuis pemahaman lisan via STT di akhir bab buku.
 
@@ -127,7 +127,7 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - Pusat Bantuan (/help) berisi pertanyaan umum yang bisa dicari, ditambah chat dengan Liter AI.
 
 ### Panduan perubahan 5 Desember 2026
-- Pembaca: ketuk satu kata untuk 16 lensa arti; seleksi frasa 2–5 kata terbuka setelah stabil 400 ms tanpa menunggu touchend. Gulir tidak memicu; Tongkat Ajaib aktif untuk kalimat. Panel HP bisa dibesarkan, digulir, dan menyimpan di atas navigasi.
+- Pembaca: ketuk satu kata untuk 11 lensa arti dalam 4 kelompok; seleksi frasa 2–5 kata terbuka setelah stabil 400 ms tanpa menunggu touchend. Gulir tidak memicu; Tongkat Ajaib aktif untuk kalimat. Panel HP bisa dibesarkan, digulir, dan menyimpan di atas navigasi.
 - Kata memiliki tab Kata, Vocab Lab, Grammar, Teks; Teks memuat library, tambah teks, dan OCR. Grammar dikelompokkan menurut level; kelompok kosong disembunyikan.
 - Idiom: Daftar idiom kurasi dan Idiom milikku, filter, arti, sumber kamus, Simpan ke Kata; level perkiraan. Jangan menjanjikan koleksi terisi tanpa data.
 - Profil: satu Rapor level untuk lima keterampilan, bukti, saran, Tes Naik Level; tes hanya dibatasi masa jeda, bukan saran kesiapan. Lencana dan penghitung idiom lama dihapus.

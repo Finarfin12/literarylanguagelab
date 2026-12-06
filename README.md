@@ -4,7 +4,17 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.5, including the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.7, including the word lens update, the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Word lens update
+
+Version 0.5.7 groups the word panel into **11 lenses in 4 groups**: Meaning (Literary focus, Translation, Nuance and synonyms), Sound (Pronunciation, Rhyme), Origin and culture (Word origin, Culture, Quotes in this book) and Structure (Grammar, Collocations, Meaning map). Old lens ids still work through aliases, and Lyricism and Metaphors moved to sentence analysis.
+
+- **Quotes in this book** replaces the former Quote lens. It searches the book you have open for other sentences with the selected word (whole words, simple word forms, or the whole phrase), shows how many times it appears, and lists up to five quotes spread across the book with their chapter and page. Tapping a quote jumps to its page and highlights the sentence; the panel stays open. No AI is involved and nothing is invented. An optional button compares the usage across the quotes shown, using only those quotes.
+- One language rule: your level decides the explanation language, unless you explicitly choose Always Indonesian or Always English in Settings; Translation is always Indonesian.
+- Pronunciation (IPA), Rhyme, Collocations, the Meaning map and synonym candidates come from Datamuse through the server (4 second timeout, one-day cache). When the data is unavailable the lens falls back to AI and is labelled as an AI estimate. Every answer says whether it is AI-assisted or data-based.
+- Errors are no longer fatal: a malformed Meaning map or Collocations answer shows a retry message, and rate-limit (429), AI-unavailable (503) and other failures have separate messages. Late responses no longer overwrite a newer word, and an error message can never be saved with Save Word, which now stores a short definition.
+- A server cache for AI lens answers is prepared in migration `0036_lens_answers.sql`. It is **not applied to production**; the code works without it. Datamuse announced that an API key will be required from February 1, 2027.
 
 ## Source audit update: speech sounds and Indonesian for translators
 
@@ -59,7 +69,7 @@ Internet Archive separates public-domain reading inside the app from **Borrow** 
 
 - **Tap or click one word** to open its meaning panel. Selecting a phrase of **2–5 words** also opens it once selection settles. Mobile selection no longer depends on lifting the finger after a long press.
 - Scrolling, long presses, links, buttons, and idiom or culture tooltips retain their own behaviour. With the **Magic Wand** enabled, tapping analyses a sentence instead.
-- The word panel offers **16 analysis lenses**, pronunciation, context, and saving. On phones it opens from the bottom, can expand to full screen, scrolls internally, and keeps saving reachable above navigation. A temporary highlight marks the selected word.
+- The word panel offers **11 lenses in 4 groups**, pronunciation, context, and saving. On phones it opens from the bottom, can expand to full screen, scrolls internally, and keeps saving reachable above navigation. A temporary highlight marks the selected word.
 - A one-time hint introduces tapping words. The new tap and selection handling was checked with automated Chrome touch emulation; this does not establish behaviour on every physical Android or iOS device.
 - Reading tools also include the reading companion, sentence analysis, text-to-speech, simplified text, syntax highlighting, comprehension exercises, and pre-reading vocabulary where configured.
 
