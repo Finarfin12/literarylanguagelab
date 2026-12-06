@@ -4,7 +4,15 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.3, termasuk pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.4, termasuk pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Tanya Kala di HP dan desktop
+
+Beranda menampilkan kartu **Tanya Kala** langsung setelah kartu langkah berikutnya. Ketuk **Tulis pertanyaanmu…** untuk membuka chat dan memfokuskan kolom pesan, atau pilih salah satu dari dua contoh untuk mengisi draf. Draf tidak langsung dikirim.
+
+Hub Kata menampilkan **Tanya Kala soal kata** setelah Review. Isi kata atau frasa lalu ketuk **Tanya** untuk membuka konteks kata; kolom kosong membuka chat biasa. Tanya Kala juga menjadi item pertama di Menu. Bilah bawah tetap lima tombol dan sidebar desktop tetap tersedia.
+
+/lingowise dan alias /tanya-kala menerima ?tanya= (maksimal 300 karakter, karakter kontrol dibuang). Kata di-trim dan dibatasi 60 karakter. Hanya tautan dengan ?fokus=1 yang memfokuskan kolom saat tiba; kunjungan biasa tidak membuka keyboard HP. Form kata tetap bekerja tanpa JavaScript. Tidak perlu migrasi atau environment variable baru.
 
 ## Mulai belajar
 

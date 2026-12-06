@@ -21,6 +21,7 @@ import Kala from "@/components/illustrations/Kala";
 import WavyBand from "@/components/learn/WavyBand";
 import FocusCard from "@/components/learn/FocusCard";
 import LearningPath from "@/components/learn/LearningPath";
+import AskKalaCard from "@/components/kala-chat/AskKalaCard";
 
 import { GOAL_LABELS, isLearningGoal, type LearningGoal } from "@/lib/learning-goals";
 
@@ -429,6 +430,8 @@ export default async function DashboardPage() {
                 <ButtonLink href={nextStep.href} className="w-full sm:w-auto min-h-[48px] px-6">{stepCta}</ButtonLink>
               </div>
             </FocusCard>
+
+            <AskKalaCard variant="home" />
 
             {dueCount > 0 && nextStep.href !== "/review" && (
               <Link href="/review" className="flex items-center gap-4 rounded-card border border-foreground/60 bg-warning-tint p-4 min-h-[64px]">

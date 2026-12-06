@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.4] - Tanya Kala terlihat di Beranda dan Kata
+
+### Ditambahkan
+- Kartu Tanya Kala sesudah fokus Beranda, dengan pintu tulis dan dua contoh pertanyaan; kartu konteks kata sesudah Review di hub Kata, dengan form GET yang bekerja tanpa JavaScript.
+- Draf pertanyaan dari ?tanya= pada /lingowise dan alias /tanya-kala: teks biasa maksimal 300 karakter tanpa karakter kontrol, tidak terkirim otomatis. Fokus kolom hanya melalui ?fokus=1; kata dibatasi 60 karakter dan di-encode.
+
+### Diubah
+- Tanya Kala menjadi item pertama Menu; bilah bawah tetap lima tombol dan sidebar desktop tetap menampilkan Kala.
+- README EN/ID, FAQ dan Tips Cepat Pusat Bantuan, serta referensi Liter AI diperbarui. Tidak ada migrasi, environment variable baru, atau perubahan API chat.
+
+
 
 ## [0.5.3] - Audit sumber & koreksi modul Struktur Kalimat Dasar
 
