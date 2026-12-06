@@ -4,7 +4,7 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.2, including the changes made on December 5, 2026 and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.3, including the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
 
 ## Start learning
 
@@ -79,7 +79,7 @@ Administrators configure providers from presets or a custom endpoint, test conne
 
 Admin MCP at `POST /api/mcp` uses Streamable HTTP. The admin page at `/admin/mcp` creates expiring, revocable personal tokens, shown once and stored as hashes, and supplies client configuration. Its tools manage supported content, AI configuration, and user data, with rate limits, role checks, and audit records. Tools do not expose provider API keys or delete accounts; destructive actions remain constrained by their individual tool contracts. Treat the access token as a secret.
 
-Database migrations and content seeds are operational prerequisites, not something this README can certify for a deployment: `0029` adds CEFR mapping, `0031` curated idioms, `0032` chat history, and `0033` admin MCP. Review and apply the appropriate migrations in order. The CEFR mapping script prints a dry run unless explicitly given its apply and host-confirmation arguments. Do not commit credentials.
+Database migrations and content seeds are operational prerequisites, not something this README can certify for a deployment: `0029` adds CEFR mapping, `0031` curated idioms, `0032` chat history, and `0033` admin MCP. Review and apply the appropriate migrations in order. The CEFR mapping script prints a dry run unless explicitly given its apply and host-confirmation arguments. Do not commit credentials. Corrections to already published module content ship as reviewed SQL files in `supabase/content-patches/` (generated from the module files with the same parser as `scripts/import-modules.mjs`, wrapped in a transaction with row-count guards); the maintainer runs them after merge, never CI.
 
 See [CHANGELOG](CHANGELOG.md) and the [implementation reports](docs/v6/) for change history and recorded validation limits. This documentation update does not install migrations, create accounts, or test live AI answers.
 

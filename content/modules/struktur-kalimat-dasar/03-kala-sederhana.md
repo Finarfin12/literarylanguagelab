@@ -11,9 +11,9 @@ objectives:
 - Membentuk kalimat positif, negatif, dan pertanyaan di ketiga kala
 - Mengenali dan memperbaiki kesalahan umum pada kata kerja tak beraturan dan negatif lampau
 sources:
-- Simple present (Wikipedia) | https://en.wikipedia.org/wiki/Simple_present | ok
-- English verbs (Wikipedia) | https://en.wikipedia.org/wiki/English_verbs | ok
-- Grammar Introduction (Purdue OWL) | https://owl.purdue.edu/owl/general_writing/grammar/index.html | ok
+- Present simple | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-simple | ok
+- Past simple | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/past-simple | ok
+- Talking about the future | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/talking-about-future | ok
 ---
 
 ## Waktu pada kata kerja
@@ -24,7 +24,7 @@ Perhatikan dua kalimat bahasa Indonesia ini: *Saya makan nasi*. *Kemarin saya ma
 > I ate rice yesterday. (sudah terjadi)
 > I will eat rice tomorrow. (akan terjadi)
 
-Itulah arti **kala** (*tense*). Pelajaran ini membahas tiga yang paling dasar: simple present, simple past, dan simple future. Kesalahan paling umum penutur bahasa Indonesia adalah memakai bentuk dasar untuk semua waktu, misalnya *Yesterday I eat rice*, karena kata *yesterday* sudah terasa cukup. Dalam bahasa Inggris, kata penanda waktu **dan** bentuk kata kerja keduanya harus sesuai.
+Itulah arti **kala** (*tense*). Secara teknis bahasa Inggris hanya memiliki dua tense dasar (present dan past), tetapi dalam pengajaran kita sering membahas tiga pola waktu dasar: simple present, simple past, dan simple future. Kesalahan paling umum penutur bahasa Indonesia adalah memakai bentuk dasar untuk semua waktu, misalnya *Yesterday I eat rice*, karena kata *yesterday* sudah terasa cukup. Dalam bahasa Inggris, kata penanda waktu **dan** bentuk kata kerja keduanya harus sesuai.
 
 ## Simple present: kebiasaan, fakta, dan jadwal
 
@@ -86,7 +86,7 @@ Perbaiki kalimat-kalimat berikut.
 
 **Kalimat 2.** *Didn't* sudah menandai lampau, jadi kata kerja kembali dasar: *She didn't go to the party last night.*
 
-**Kalimat 3.** Dalam bahasa Indonesia *Besok kami mengunjungi nenek* wajar. Dalam bahasa Inggris, kita menandai masa depan: *Tomorrow we will visit our grandmother.* (Present simple untuk masa depan memang ada, tetapi hanya untuk jadwal tetap seperti *The train leaves tomorrow*.)
+**Kalimat 3.** Dalam bahasa Indonesia *Besok kami mengunjungi nenek* wajar. Dalam bahasa Inggris, kita menandai masa depan: *Tomorrow we will visit our grandmother.* (Present simple untuk masa depan memang ada, misalnya untuk jadwal tetap seperti *The train leaves tomorrow*, atau setelah *when* dan *if*; bentuk lain seperti *be going to* dan *present continuous* juga dipakai sesuai konteks.)
 
 Strategi memeriksa: **(1)** cari penanda waktu, **(2)** tentukan kalanya, **(3)** pasang bentuk kata kerja dan kata bantu yang sesuai, **(4)** untuk negatif dan pertanyaan, pastikan kata kerja utama kembali ke bentuk dasar.
 
@@ -101,7 +101,7 @@ Strategi memeriksa: **(1)** cari penanda waktu, **(2)** tentukan kalanya, **(3)*
 ```
 
 ```exercise
-{ "type": "match", "prompt": { "lefts": ["every morning", "last week", "tomorrow"], "rights": ["Simple present", "Simple past", "Simple future"], "instruction": "Pasangkan penanda waktu dengan kala yang paling sesuai." }, "answer": { "pairs": [{ "left": "every morning", "right": "Simple present" }, { "left": "last week", "right": "Simple past" }, { "left": "tomorrow", "right": "Simple future" }] }, "explanation_id": "Every morning menunjukkan kebiasaan (present), last week menunjukkan kejadian yang sudah selesai (past), dan tomorrow menunjukkan masa depan (future)." }
+{ "type": "match", "prompt": { "lefts": ["every morning", "last week", "tomorrow"], "rights": ["Simple present", "Simple past", "Simple future"], "instruction": "Pasangkan penanda waktu dengan kala yang paling sesuai sebagai petunjuk dalam latihan ini." }, "answer": { "pairs": [{ "left": "every morning", "right": "Simple present" }, { "left": "last week", "right": "Simple past" }, { "left": "tomorrow", "right": "Simple future" }] }, "explanation_id": "Every morning menunjukkan kebiasaan (present), last week menunjukkan kejadian yang sudah selesai (past), dan tomorrow umumnya menjadi petunjuk masa depan (future), meski bentuk lain bisa dipakai tergantung konteks." }
 ```
 
 ```exercise

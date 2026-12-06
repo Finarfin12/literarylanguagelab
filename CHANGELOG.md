@@ -1,6 +1,14 @@
 # Changelog
 
 
+## [0.5.3] - Audit sumber & koreksi modul Struktur Kalimat Dasar
+
+### Diubah
+- Memperbarui blok `sources` pada 6 berkas modul `content/modules/struktur-kalimat-dasar` (01–05 dan `_subject.md`) dengan sumber pendidikan tingkat B (Purdue OWL, British Council LearnEnglish, Cambridge Dictionary); dua entri lintas bahasa di pelajaran 01 dan 02 ditandai `perlu-cek`.
+- Menerapkan 6 temuan koreksi ke isi pelajaran 03–05 (terminologi tense, future & penanda waktu, pertanyaan subjek dengan *do/does* penegasan, superlative informal untuk dua hal, pengecualian *the* pada superlative, dan adjective dua suku kata dengan *-er/-est*) beserta penyesuaian instruksi/penjelasan latihan di pelajaran 03.
+- Menambahkan FAQ singkat "Dari mana sumber modul?" di Pusat Bantuan (`/help`).
+- Menyiapkan patch SQL produksi di `supabase/content-patches/2026-12-06-struktur-sumber.sql` (belum dijalankan ke produksi). Berkas dihasilkan dari berkas modul memakai parser `scripts/lib/load-modules.mjs` (sama dengan `import-modules.mjs`), hanya mengubah kolom yang berbeda dari `main` (6 baris modul + 1 baris latihan), dibungkus `BEGIN/COMMIT` dengan pengaman 1 baris per `UPDATE`; `.gitignore` diberi pengecualian `supabase/content-patches/**`. Isi produksi 5 pelajaran terbukti sama dengan `main` (md5 `body_md`).
+
 ## [0.5.2] - v6 Ruang tampil di sidebar desktop, menunggu review
 
 ### Diubah
