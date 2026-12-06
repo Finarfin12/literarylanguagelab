@@ -17,13 +17,13 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - Koleksi teks sastra untuk dibaca
 - Tambah teks via AI generator (tulis prompt, AI buatkan cerita) atau manual entry
 - OCR Lens: upload foto halaman buku, AI scan teksnya
-- Reader: baca teks dengan Word Lookup (klik kata untuk analisis 13 mode) dan Reading Companion (chat AI tentang teks)
+- Reader: baca teks dengan Word Lookup (klik kata untuk analisis 16 lensa) dan Reading Companion (chat AI tentang teks)
 - Pre-Reading Vocab Preview: belajar 8-12 kosa kata krusial via AI sebelum mulai membaca (bisa diaktifkan/matikan di Settings).
 - Listening Challenge: kuis pemahaman lisan via STT di akhir bab buku.
 
 ### 2. Public Domain Books (/gutenberg)
 - 70.000+ buku klasik GRATIS dari Project Gutenberg
-- Dual provider: OpenLibrary (default, lebih cepat, cover HD) atau Gutendex (fallback)
+- Tiga sumber: OpenLibrary, Gutendex, Internet Archive; hasil Pinjam membuka archive.org dan membutuhkan akun di sana, bukan dibaca di pembaca aplikasi.
 - Search buku, lihat cover + metadata, baca full teks
 - Bookmark & Highlight: select teks untuk menandai bagian penting
 - Reading Progress: posisi baca otomatis tersimpan, lanjut di lain waktu
@@ -41,7 +41,8 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - Level kesulitan: Lupa Total, Hampir Lupa, Ingat Ragu, Sangat Mudah
 
 ### 5. Tanya Kala (/lingowise)
-- Analisis teks sastra dengan 8 mode AI:
+- Tab awal Ngobrol: percakapan sesuai CEFR dan konteks pelajaran/bacaan/kata, empat pertanyaan pembuka, Markdown, salin, dan berhenti menunggu. Riwayat pribadi jika migrasi chat terpasang, cadangan sesi bila belum. Berhenti menunggu tidak menjamin pembatalan di penyedia.
+- Tab Alat analisis tetap menyediakan 8 mode AI:
   - Dialect Diver: deteksi dialek & variasi bahasa
   - Tone & Grammar: analisis struktur grammar + level CEFR
   - Vibe Translator: terjemahkan dengan mempertahankan nuansa sastra
@@ -92,7 +93,7 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 ### 12. English Lab (General English)
 - Kumpulan fitur untuk berlatih bahasa Inggris sehari-hari.
 - **Grammar Clinic (/english-lab/grammar-clinic):** Cek grammar teks dengan skor & penjelasan.
-- **Flashcard SRS (/english-lab/flashcard):** Hafalkan kosa kata dengan metode SM-2 tersinkronisasi. Dilengkapi Personalized Error-Based Priority yang memprioritaskan kata yang sering salah digunakan saat latihan writing. Ada 4 mode: Standard, Context, Dictation, Listening.
+- **Vocab Lab (/kata/lab):** latihan 10 kata tanpa AI, tujuh format (Kartu, Pilihan ganda, Pasangkan, Ketik kata, Isi kalimat, Dikte, Terjemahkan); hasil kata tersimpan memperbarui SM-2 Review. Kata inti baru ikut jadwal jika disimpan. Rute flashcard lama mengalihkan ke sini.
 - **Dialogue Simulator (/english-lab/dialogue-simulator):** Berlatih ngobrol langsung dengan AI di berbagai skenario kehidupan nyata.
 - **Listening Test (/english-lab/listening-test):** Uji pendengaran (kuis & dikte) dengan audio AI atau upload manual.
 - **Slang Decoder (/english-lab/slang-decoder):** Terjemahkan bahasa gaul internet / Gen Z ke bahasa Indonesia kasual.
@@ -116,6 +117,18 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 ### 15. Cara mencari fitur
 - Tekan Ctrl+K (Cmd+K di Mac) atau tombol / di halaman mana pun untuk membuka menu pencarian fitur. Tombol Cari ada di sidebar dan bilah atas; di HP gunakan kotak pencarian di halaman Menu (/menu).
 - Pusat Bantuan (/help) berisi pertanyaan umum yang bisa dicari, ditambah chat dengan Liter AI.
+
+### Panduan perubahan 5 Desember 2026
+- Pembaca: ketuk satu kata untuk 16 lensa arti; seleksi frasa 2–5 kata terbuka setelah stabil 400 ms tanpa menunggu touchend. Gulir tidak memicu; Tongkat Ajaib aktif untuk kalimat. Panel HP bisa dibesarkan, digulir, dan menyimpan di atas navigasi.
+- Kata memiliki tab Kata, Vocab Lab, Grammar, Teks; Teks memuat library, tambah teks, dan OCR. Grammar dikelompokkan menurut level; kelompok kosong disembunyikan.
+- Idiom: Daftar idiom kurasi dan Idiom milikku, filter, arti, sumber kamus, Simpan ke Kata; level perkiraan. Jangan menjanjikan koleksi terisi tanpa data.
+- Profil: satu Rapor level untuk lima keterampilan, bukti, saran, Tes Naik Level; tes hanya dibatasi masa jeda, bukan saran kesiapan. Lencana dan penghitung idiom lama dihapus.
+- Kata hari ini memakai satu kata pada kartu dan panel, mengutamakan kata inti sesuai level yang belum disimpan.
+- Pelajaran: waktu baca, alasan penting, istilah sentuh, diagram, audio normal/pelan, salin, berikutnya bila konten tersedia. CEFR membedakan capaian/prasyarat/tidak berlaku; tahap Modul bukan sertifikasi.
+- Sampul asli dengan cadangan punggung buku; judul/penulis dibawa dari rak. OCR dirapikan tetapi mungkin salah; puisi bersih tetap berbait.
+- Ruang I/II/III tetap mengumpulkan seluruh fitur menurut tujuan. Kotak alat bukan pengganti. Di desktop, ketiga Ruang dan Koleksi saya tampil langsung di sidebar beserta jumlah alat. Tiap kelompok bisa dibuka atau ditutup; statusnya diingat per perangkat dan kelompok yang memuat halaman aktif otomatis terbuka. Sidebar yang diciutkan menampilkan ikon untuk membuka halaman tiap ruang. Di HP, gunakan Menu atau Cari. Label ikon sentuh masih dikerjakan; jangan katakan sudah dirilis.
+- Admin: preset penyedia, uji/sinkron model, tinjau kemampuan/harga perkiraan, routing/cadangan, uji fitur, OAuth OpenRouter; OCR butuh model vision. Admin MCP memakai token rahasia berkedaluwarsa, role admin, pembatasan laju dan audit; alat tidak membuka API key atau menghapus akun. Jangan minta token atau kunci di chat bantuan.
+- Status migrasi dan konten produksi tidak diketahui dari panduan ini. Jangan mengklaim sudah terpasang atau diuji di HP nyata.
 
 ## Prinsip Aplikasi
 - Literary Language Lab adalah ruang belajar fokus: tidak ada XP, peringkat, leaderboard, streak, atau kompetisi. Progres bersifat pribadi.
