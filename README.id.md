@@ -8,6 +8,10 @@ Panduan ini mencakup versi 0.5.4, termasuk pembaruan audit sumber modul Struktur
 
 ## Tanya Kala di HP dan desktop
 
+Halaman chat memilih empat contoh dari kategori berbeda dalam bank 48 pertanyaan: grammar, koreksi kalimat, kosakata dan idiom, bacaan dan sastra, terjemahan, serta menulis. Rentang CEFR adalah perkiraan editorial kesulitan pertanyaan; pemilihan mengikuti level pengguna ±1 tingkat, atau A2–B1 bila belum punya level.
+
+Set dipilih saat halaman dibuka; ketuk **Contoh lain** untuk menggantinya. Tidak ada pergantian dengan timer. Browser menyimpan hanya ID contoh terakhir per akun untuk menghindari set yang sama; penyimpanan yang diblokir tidak menghalangi pemakaian. Maksimal dua contoh memakai kata tersimpan terbaru, kata jatuh tempo review, atau judul buku di rak akun yang login. Server hanya membaca data akun tersebut; data baru dikirim ke AI ketika pengguna mengirim pesan. Enam sapaan mencakup pagi, siang, dan malam menurut jam perangkat. Beranda dan Kata memakai bank yang sama.
+
 Beranda menampilkan kartu **Tanya Kala** langsung setelah kartu langkah berikutnya. Ketuk **Tulis pertanyaanmu…** untuk membuka chat dan memfokuskan kolom pesan, atau pilih salah satu dari dua contoh untuk mengisi draf. Draf tidak langsung dikirim.
 
 Hub Kata menampilkan **Tanya Kala soal kata** setelah Review. Isi kata atau frasa lalu ketuk **Tanya** untuk membuka konteks kata; kolom kosong membuka chat biasa. Tanya Kala juga menjadi item pertama di Menu. Bilah bawah tetap lima tombol dan sidebar desktop tetap tersedia.

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Kala from "@/components/illustrations/Kala";
-import { KALA_STARTERS } from "@/lib/kala-chat";
+import { loadKalaStarters } from "@/lib/kala-starters-server";
 import { kalaStarterHref } from "@/lib/kala-entry";
 
-export default function AskKalaCard({ variant }: { variant: "home" | "kata" }) {
+export default async function AskKalaCard({ variant }: { variant: "home" | "kata" }) {
   const home = variant === "home";
+  const { starters } = await loadKalaStarters({ count: home ? 2 : 1, categories: home ? undefined : ["kosakata"], includePersonal: false });
   const titleId = "ask-kala-" + variant;
   return (
     <section aria-labelledby={titleId} className="min-w-0 rounded-card border border-border bg-card p-4 md:p-5">
@@ -25,8 +26,8 @@ export default function AskKalaCard({ variant }: { variant: "home" | "kata" }) {
         </form>
       )}
       <div className="mt-2 flex flex-wrap gap-2" aria-label="Contoh pertanyaan">
-        {(home ? KALA_STARTERS.slice(0, 2) : KALA_STARTERS.slice(0, 1)).map(starter => (
-          <Link key={starter} href={kalaStarterHref(starter)} className="flex min-h-11 max-w-full items-center rounded-control border border-border px-3 py-2 text-sm text-brand-ink hover:bg-brand-tint focus-visible:outline-2 focus-visible:outline-brand">{starter}</Link>
+        {starters.map(starter => (
+          <Link key={starter.id} href={kalaStarterHref(starter.text)} className="flex min-h-11 max-w-full items-center rounded-control border border-border px-3 py-2 text-sm text-brand-ink hover:bg-brand-tint focus-visible:outline-2 focus-visible:outline-brand">{starter.text}</Link>
         ))}
       </div>
     </section>
