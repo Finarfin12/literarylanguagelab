@@ -133,7 +133,7 @@ export default function SemanticMapViewer({ data }: SemanticMapViewerProps) {
           const paddingY = fontSize * 0.5;
           const bckgDimensions = [textWidth + paddingX * 2, fontSize + paddingY * 2];
           
-          const colorIndex = (node.group || 1) % colors.nodeColors.length;
+          const colorIndex = (node.group ?? 1) % colors.nodeColors.length;
           const baseColor = colors.nodeColors[colorIndex];
           
           ctx.globalAlpha = isDimmed ? colors.dimmedNodeOpacity : 1;

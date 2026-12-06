@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { X, Languages, BookOpen, Search, GitMerge, Zap } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { X, Languages, BookOpen, Search, GitMerge, Zap, Music } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { lookupErrorKind, lookupErrorMessage } from "@/lib/lens-safe";
 
 interface SentenceAnalysisSidebarProps {
   sentence: string | null;
@@ -16,6 +17,7 @@ const MODES = [
   { id: "sentence-translation", label: "Terjemahan", icon: Languages },
   { id: "sentence-grammar", label: "Tata Bahasa", icon: BookOpen },
   { id: "sentence-idioms", label: "Idiom & Kiasan", icon: Search },
+  { id: "sentence-sound", label: "Bunyi", icon: Music },
   { id: "simplify", label: "Simplify (B1)", icon: Zap },
 ];
 
@@ -24,10 +26,13 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<string | null>(null);
   const [cache, setCache] = useState<Record<string, string>>({});
+  // Respons lama (kalimat/lensa sebelumnya) tidak boleh menimpa hasil terbaru.
+  const requestRef = useRef(0);
 
   useEffect(() => {
     if (sentence) {
       setCache({});
+      requestRef.current++; // batalkan respons kalimat sebelumnya
       setResult(null);
       fetchAnalysis(sentence, "sentence-translation", true);
     }
@@ -37,12 +42,15 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
     setActiveMode(mode);
     
     if (cache[mode] && !initialLoad) {
+      requestRef.current++;
+      setLoading(false);
       setResult(cache[mode]);
       return;
     }
 
     setLoading(true);
     setResult(null);
+    const token = ++requestRef.current;
 
     try {
       if (mode === "sentence-grammar") {
@@ -53,6 +61,8 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
+        
+        if (token !== requestRef.current) return;
         
         setResult(data as any); // Storing the JSON object
         setCache(prev => ({ ...prev, [mode]: data }));
@@ -69,17 +79,29 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
           }),
         });
 
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error);
+        const data = await res.json().catch(() => null);
+        if (!res.ok) {
+          if (token !== requestRef.current) return;
+          setResult(lookupErrorMessage(lookupErrorKind(res.status)));
+          return;
+        }
+        if (typeof data?.result !== "string" || !data.result.trim()) {
+          if (token !== requestRef.current) return;
+          setResult(lookupErrorMessage("invalid"));
+          return;
+        }
+
+        if (token !== requestRef.current) return;
 
         setResult(data.result);
         setCache(prev => ({ ...prev, [mode]: data.result }));
       }
     } catch (err) {
       console.error(err);
+      if (token !== requestRef.current) return;
       setResult("Terjadi kesalahan saat memproses permintaan. Silakan coba lagi." as any);
     } finally {
-      setLoading(false);
+      if (token === requestRef.current) setLoading(false);
     }
   };
 
