@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { X, Languages, BookOpen, Search, GitMerge, Zap } from "lucide-react";
+import { X, Languages, BookOpen, Search, GitMerge, Zap, Music } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { lookupErrorKind, lookupErrorMessage } from "@/lib/lens-safe";
 
 import { coverageLabel, type ReaderLevel } from "@/lib/simplify-rules";
 
@@ -19,6 +20,7 @@ const MODES = [
   { id: "sentence-translation", label: "Terjemahan", icon: Languages },
   { id: "sentence-grammar", label: "Tata Bahasa", icon: BookOpen },
   { id: "sentence-idioms", label: "Idiom & Kiasan", icon: Search },
+  { id: "sentence-sound", label: "Bunyi", icon: Music },
   { id: "simplify", label: "Simplify", icon: Zap },
 ];
 
@@ -66,6 +68,7 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
         
+        // Respons lama (kalimat/lensa/level sebelumnya) tidak boleh menimpa hasil terbaru.
         if (controller.signal.aborted) return;
         setResult(data as any); // Storing the JSON object
         setCache(prev => ({ ...prev, [cacheKey]: data }));
@@ -83,8 +86,17 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
           }),
         });
 
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error);
+        const data = await res.json().catch(() => null);
+        if (!res.ok) {
+          if (controller.signal.aborted) return;
+          setResult(lookupErrorMessage(lookupErrorKind(res.status)));
+          return;
+        }
+        if (typeof data?.result !== "string" || !data.result.trim()) {
+          if (controller.signal.aborted) return;
+          setResult(lookupErrorMessage("invalid"));
+          return;
+        }
 
         if (controller.signal.aborted) return;
         const output = mode === "simplify" ? `${data.result}\n\n${coverageLabel(data.level, data.coveragePct, data.meetsTarget)}` : data.result;

@@ -61,7 +61,7 @@ interface UserPreferences {
 
 const defaultPreferences: UserPreferences = {
   reading: { font_family: "serif", font_size: 16, line_height: 1.75, text_width: "medium", theme: "light", auto_save: true, highlight_color: "#FFD700", line_numbers: false, highlight_idioms: true, tts_enabled: false, tts_provider: "browser", enable_quizzes: true, enable_writing_prompts: true, enable_vocab_preview: true, enable_listening_challenge: true },
-  dictionary: { auto_lookup: true, show_register: true, show_etymology: false, def_language: "id" },
+  dictionary: { auto_lookup: true, show_register: true, show_etymology: false, def_language: "auto" },
   learning: { default_mastery: 0, auto_add_vocab: false, cards_per_session: 20, show_context: true },
   display: { show_reading_time: true, high_contrast: false, screen_reader: false, keyboard_shortcuts: true, enable_animations: true },
   privacy: { allow_analytics: true, share_anonymous_data: true, public_profile: false, show_online_status: true },
@@ -578,8 +578,9 @@ export default function SettingsPage() {
                   <div className="space-y-1">
                     <label className="text-sm font-medium">Bahasa Definisi Kamus</label>
                     <select value={preferences.dictionary.def_language} onChange={e => updatePref('dictionary', 'def_language', e.target.value)} className="w-full bg-foreground/5 border border-foreground/10 rounded-control min-h-[44px] px-3 py-2 text-sm">
-                      <option value="id">Indonesia</option>
-                      <option value="en">English (Monolingual)</option>
+                      <option value="auto">Ikuti level saya (disarankan)</option>
+                      <option value="id">Selalu Indonesia</option>
+                      <option value="en">Selalu English</option>
                     </select>
                   </div>
                 </div>

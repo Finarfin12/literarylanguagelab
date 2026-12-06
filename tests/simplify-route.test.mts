@@ -59,11 +59,21 @@ assert.equal((await route.POST(new Request("http://local", { method: "POST", bod
 const lookup = await import(compile("app/api/lookup/route.ts", {
   "../simplify-text/route": compile("app/api/simplify-text/route.ts", { "next/server": nextModule, "@/lib/auth": authModule, "@/lib/simplify-rules": rulesUrl, "@/lib/simplify-service": service }),
   "next/server": nextModule, "@/lib/ai/run": mockModule,
-  "@/lib/ai/guard": dataModule("export function guardAIRoute(){throw Error('simplify must bypass lookup quota')}"),
-  "@/lib/ai-config": dataModule("export function getRateLimit(){}"),
+  // Simplify harus melewati auth, validasi, dan kuota lookup (dipegang rute simplify-text).
+  "@/lib/auth": dataModule("export async function requireUser(){throw Error('simplify must bypass lookup auth')}"),
+  "@/lib/rate-limit": dataModule("export async function checkRateLimit(){throw Error('simplify must bypass lookup quota')}"),
+  "@/lib/ai/flags": dataModule("export async function isFeatureOn(){return true}"),
+  "@/lib/ai/guard-rules": dataModule("export function validateBody(){throw Error('simplify must bypass lookup validation')}"),
   "@/lib/ai-output": dataModule("export function formatAITextResponse(t){return t};export function withAITextOutputRules(t){return t}"),
   "@/lib/user-level": dataModule("export function getUserCefr(){}"),
-  "@/lib/cefr": dataModule("export function explanationInstruction(){}"),
+  "@/lib/lens-prompts": dataModule("export const LENS_PROMPTS={};export const LANGUAGE_EXEMPT_MODES=new Set();export const PROMPT_VERSION='t';export const RAW_OUTPUT_MODES=new Set()"),
+  "@/lib/lenses": dataModule("export function resolveLensId(m){return m}"),
+  "@/lib/lens-language": dataModule("export function lensLanguageKey(){};export function lensLanguageRule(){};export function normalizeLanguagePref(){}"),
+  "@/lib/lens-cache": dataModule("export function lensCacheKey(){}"),
+  "@/lib/lens-cache-server": dataModule("export async function getCachedLens(){};export async function putCachedLens(){}"),
+  "@/lib/lens-safe": dataModule("export function splitBrief(t){return {brief:null,body:t}}"),
+  "@/lib/datamuse-server": dataModule("export async function datamuseGet(){};export async function datamuseGetAll(){return []}"),
+  "@/lib/datamuse": dataModule("export function lexiconPaths(){return []};export function mapIpa(){};export function mapSynonymCandidates(){return []};export function sanitizeLexiconWord(w){return w};export function isSingleWord(){return true}"),
 }));
 const analysis = await lookup.POST(new Request("http://local/api/lookup", { method: "POST", body: JSON.stringify({ word: "analysis paragraph", mode: "simplify", level: "B2" }) }));
 const output = await analysis.json();

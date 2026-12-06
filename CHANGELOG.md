@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.5.7] - Perbaikan lensa kata
+
+### Diperbaiki
+- Peta makna dan Kolokasi tidak lagi membuat panel arti rusak bila jawaban bukan JSON: satu parser aman, pesan "Hasil tidak bisa ditampilkan. Coba lagi." dan tombol **Coba lagi**. Pesan galat dibedakan: batas pemakaian (429), AI tidak tersedia (503), dan galat lain.
+- Respons lama tidak lagi menimpa kata baru, hasil dari kalimat konteks lama tidak dipakai ulang, dan pesan galat tidak pernah tersimpan lewat **Simpan Kata** (yang kini menyimpan definisi ringkas 1–2 kalimat dari Fokus sastra, bukan seluruh Markdown).
+- Analisis kalimat juga membuang respons basi saat kalimat atau lensa berganti, dan membedakan pesan galat.
+
+### Diubah
+- 16 lensa menjadi **11 lensa dalam 4 kelompok** berlabel Indonesia: Makna (Fokus sastra, Terjemahan, Nuansa & sinonim), Bunyi (Pelafalan, Rima), Asal & budaya (Asal kata, Budaya, Kutipan di buku ini), Struktur (Grammar, Kolokasi, Peta makna). Id lama tetap diterima API lewat alias. Lyricism dan Metaphors pindah ke ✨ Analisis kalimat (tab **Bunyi** baru dan Idiom & Kiasan).
+- **Kutipan di buku ini** menggantikan Quote: kalimat nyata dari buku yang sedang dibuka (batas kata, bentuk turunan sederhana, frasa utuh; jumlah kemunculan, maksimal 5 kutipan tersebar dengan Bab dan Hal, tombol Muat lagi, ketuk untuk lompat dan menyorot kalimat). Tanpa AI dan tanpa kutipan karangan; tombol opsional **Bandingkan pemakaiannya** hanya membahas kutipan yang dikirim.
+- Satu aturan bahasa jawaban (lib/lens-language.ts): level pengguna menentukan bahasa, kecuali pilihan eksplisit **Selalu Indonesia/English** di Pengaturan (baru: **Ikuti level saya**, bawaan); Terjemahan selalu Indonesia. Prompt lensa tidak lagi menyebut bahasa sendiri. Pengguna yang pernah menyimpan pilihan Indonesia tetap memakainya sampai mengubahnya.
+- Pelafalan (IPA), Rima, Kolokasi, Peta makna, dan kandidat sinonim kini berasal dari data Datamuse lewat `/api/lexicon` (timeout 4 detik, cache 1 hari); bila gagal, lensa memakai AI berlabel "perkiraan AI". Peta makna berwarna per jenis hubungan dengan legenda. Lensa yang kurang cocok (Rima/Pelafalan untuk frasa lebih dari 3 kata; Budaya/Asal kata untuk kata tugas) diredupkan dengan keterangan; kata tugas membuka Grammar. Setiap jawaban berlabel "berbantuan AI" atau sumbernya.
+- Cache jawaban AI lensa di server per (kata, hash kalimat konteks, lensa, bahasa, versi prompt): migrasi `0036_lens_answers.sql` (RLS hanya service role, rollback di komentar; 0034 dicadangkan OAuth, 0035 dipakai PR Teks sesuai level). Kode tetap jalan tanpa tabel. Migrasi 0035 dan 0036 diterapkan ke produksi pada 7 Desember 2026.
+- Catatan: Datamuse akan mewajibkan API key mulai 1 Februari 2027; sampai saat itu layanan dipakai tanpa key dan bila ditolak lensa jatuh ke AI.
+
 ## [0.5.6] - Teks sesuai level
 
 - Mengganti Beginner Mode menjadi Teks sesuai level dengan A1–C1, level awal satu di bawah profil (minimal A1, tanpa profil A2), dan pilihan per buku di perangkat.
