@@ -162,13 +162,13 @@ export function LessonCompanion({ lessonSlug }: { lessonSlug: string }) {
     <Card>
       <CardTitle icon={<LifeBuoy className="w-5 h-5 text-brand-ink" />}>Butuh bantuan memahami?</CardTitle>
       <Link href={`/lingowise?konteks=${encodeURIComponent(`pelajaran:${lessonSlug}`)}`} className="inline-flex min-h-11 items-center text-brand-ink underline mb-4">Tanya Kala tentang pelajaran ini</Link>
-      <p className="text-sm text-muted-foreground -mt-2 mb-4">Dibuat AI, jadi periksa kembali dengan isi pelajaran di atas.</p>
+      <p className="text-sm text-muted-foreground -mt-2 mb-4">Periksa kembali dengan isi pelajaran di atas.</p>
 
       <div className="space-y-5">
         <div>
           {simple ? (
             <div className="rounded-control border border-border bg-muted/40 p-4">
-              <p className="text-xs font-semibold text-muted-foreground mb-2">Penjelasan lebih sederhana. Dibuat AI, periksa kembali.</p>
+              <p className="text-xs font-semibold text-muted-foreground mb-2">Penjelasan lebih sederhana. Periksa kembali.</p>
               <div className="text-foreground leading-relaxed"><Markdown>{simple}</Markdown></div>
             </div>
           ) : (
@@ -185,7 +185,7 @@ export function LessonCompanion({ lessonSlug }: { lessonSlug: string }) {
             <ul className="space-y-3 mb-3" aria-live="polite">
               {messages.map((m, i) => (
                 <li key={i} className={`rounded-control p-3 text-sm ${m.role === "user" ? "bg-brand-tint text-foreground" : "bg-muted/40 border border-border text-foreground"}`}>
-                  <span className="block text-xs font-bold text-muted-foreground mb-1">{m.role === "user" ? "Kamu" : "Pendamping (dibuat AI, periksa kembali)"}</span>
+                  <span className="block text-xs font-bold text-muted-foreground mb-1">{m.role === "user" ? "Kamu" : "Pendamping"}</span>
                   <Markdown>{m.content}</Markdown>
                 </li>
               ))}

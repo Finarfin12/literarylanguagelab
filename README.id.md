@@ -4,7 +4,11 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.8, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.9, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Catatan pendamping modul (0.5.9)
+
+Pelajaran modul tetap meminta pembaca memeriksa penjelasan dengan isi pelajaran. Panel bantuan menampilkan ?Periksa kembali dengan isi pelajaran di atas.?, hasil sederhana menampilkan ?Penjelasan lebih sederhana. Periksa kembali.?, dan nama pengirim menjadi ?Pendamping?. Tidak ada klaim dibuat manusia atau jawaban terverifikasi; materi, sumber, tata letak, dan perilaku tetap sama.
 
 ## Keterangan ikon sentuh (0.5.8)
 
