@@ -151,6 +151,8 @@ Endpoint: `POST /api/mcp` (Streamable HTTP, JSON-RPC 2.0; `GET` dijawab 405).
 
 ### Hubungkan dengan login (OAuth)
 
+OAuth bisa dinonaktifkan lewat `MCP_OAUTH_ENABLED`; metadata, endpoint token, dan halaman izin lalu menjawab 404, sementara token manual tetap tersedia. State klien dikembalikan utuh saat persetujuan maupun penolakan.
+
 Tempel URL server di aplikasi AI, lalu login dan izinkan. Tidak ada token yang perlu disalin. Hanya akun admin yang bisa mengizinkan; halaman izin menampilkan nama aplikasi dan alamat tujuannya, dan izin baca dengan izin mengubah data dipilih terpisah. Cabut satu aplikasi, atau semuanya, di **Admin > MCP > Aplikasi terhubung**.
 
 ```bash

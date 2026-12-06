@@ -1,12 +1,13 @@
 // GET /oauth/authorize: halaman izin untuk aplikasi AI yang ingin memakai MCP admin (OAuth 2.1 + PKCE).
 // Belum login -> /login?next=...; bukan admin -> penolakan tanpa kode; client_id atau alamat kembali tidak valid -> galat tanpa redirect.
 
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Plug, ShieldAlert } from "lucide-react";
 import { getServiceClient } from "@/lib/ai/admin-client";
 import { evaluateConsent, paramsFrom, PARAM_KEYS } from "@/lib/mcp/oauth-consent";
 import { decide } from "./actions";
 import { requestOrigin, sessionUser } from "./session";
+import { MCP_OAUTH_ENABLED } from "@/lib/mcp/oauth";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 export default async function AuthorizePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  if (!MCP_OAUTH_ENABLED) notFound();
   const raw = await searchParams;
   const params = paramsFrom(raw);
   const info = await requestOrigin();

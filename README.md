@@ -141,6 +141,8 @@ Endpoint: `POST /api/mcp` (Streamable HTTP, JSON-RPC 2.0; `GET` answers 405).
 
 ### Connect with a login (OAuth)
 
+OAuth can be disabled with `MCP_OAUTH_ENABLED`; discovery, token endpoints, and the consent page then return 404 while manual tokens remain available. The client state is returned unchanged on approval and denial.
+
 Paste the server URL into the AI app, then log in and allow. There is no token to copy. Only admin accounts can allow; the consent page shows the app name and where it returns to, and read access and write access are chosen separately. Revoke any app, or all of them, in **Admin > MCP > Connected apps**.
 
 ```bash

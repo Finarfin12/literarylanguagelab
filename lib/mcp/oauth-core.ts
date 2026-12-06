@@ -92,7 +92,7 @@ export async function checkAuthorizeRequest(supabase: SupabaseClient, p: Authori
     return { type: "page-error", message: "Alamat kembali aplikasi tidak cocok dengan yang didaftarkan." };
   }
   const redirectUri = p.redirect_uri;
-  const state = typeof p.state === "string" ? p.state.slice(0, 500) : undefined;
+  const state = typeof p.state === "string" ? p.state : undefined;
   const fail = (error: string, description: string): AuthorizeCheck => ({ type: "redirect-error", redirectUri, error, description, state });
   if (p.response_type !== "code") return fail("unsupported_response_type", "response_type must be \"code\".");
   if (!isValidCodeChallenge(p.code_challenge) || p.code_challenge_method !== "S256") return fail("invalid_request", "PKCE with code_challenge_method=S256 is required.");

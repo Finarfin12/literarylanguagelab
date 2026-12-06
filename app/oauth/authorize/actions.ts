@@ -3,16 +3,17 @@
 // Server action halaman izin OAuth: Izinkan atau Tolak. Semua parameter divalidasi ulang dari awal (field tersembunyi tidak dipercaya);
 // pengguna harus login sebagai admin. Batas laju 20 per menit per pengguna.
 
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { getServiceClient } from "@/lib/ai/admin-client";
 import { createRateLimiter } from "@/lib/mcp/auth";
-import { RATE_LIMITS } from "@/lib/mcp/oauth";
+import { MCP_OAUTH_ENABLED, RATE_LIMITS } from "@/lib/mcp/oauth";
 import { decideConsent, paramsFrom } from "@/lib/mcp/oauth-consent";
 import { requestOrigin, sessionUser } from "./session";
 
 const limiter = createRateLimiter(RATE_LIMITS.authorizePerUser, 60_000);
 
 export async function decide(formData: FormData): Promise<void> {
+  if (!MCP_OAUTH_ENABLED) notFound();
   const info = await requestOrigin();
   const supabase = getServiceClient();
   if (!info || !supabase) redirect("/oauth/error?reason=server");

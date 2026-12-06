@@ -35,7 +35,7 @@ const badHost = () => json(400, { error: "invalid_request", error_description: "
 const tooMany = () => json(429, { error: "rate_limited", error_description: "Too many requests. Try again in a minute." }, { "Cache-Control": "no-store", "Retry-After": "60" });
 const unavailable = () => json(503, { error: "temporarily_unavailable", error_description: "The server has no Supabase service role configured." }, { "Cache-Control": "no-store" });
 
-export const handleOptions = () => new Response(null, { status: 204, headers: CORS });
+export const handleOptions = () => MCP_OAUTH_ENABLED ? new Response(null, { status: 204, headers: CORS }) : disabled();
 
 // ---------------------------------------------------------------- metadata
 export function handleProtectedResourceMetadata(request: Request): Response {

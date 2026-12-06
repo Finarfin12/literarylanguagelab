@@ -231,6 +231,18 @@ await test("B7 Tolak: redirect error=access_denied dengan state asli dan iss", a
   assert.equal(fake.tables.mcp_oauth_codes.length, 0);
   assert.equal(fake.tables.mcp_oauth_grants.length, 0);
 });
+await test("state panjang dipertahankan utuh pada persetujuan dan penolakan", async () => {
+  const fake = world();
+  const clientId = await registerClient(fake);
+  const state = "st:" + "x".repeat(900) + "+/=%";
+  for (const allow of [true, false]) {
+    const a = await authorize(fake, clientId);
+    const params = { ...a.params, state };
+    const view = await consent.decideConsent(fake.client, params, a.info, { id: ADMIN, isAdmin: true }, { allow, allowWrite: true });
+    assert.equal(view.kind, "redirect");
+    assert.equal(codeFrom(view.to).state, state);
+  }
+});
 await test("B8 client_id tak dikenal atau redirect_uri tak terdaftar: halaman galat tanpa redirect", async () => {
   const fake = world();
   const info = oauth.deriveOrigin({ host: HOST_A });
