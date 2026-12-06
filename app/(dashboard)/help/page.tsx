@@ -19,7 +19,6 @@ function FaqAnswer({ text }: { text: string }) {
     "/kata": { label: "Kata", href: "/kata" },
     "/menu": { label: "Menu", href: "/menu" },
     "/belajar": { label: "Peta Belajar", href: "/belajar" },
-    "/admin/mcp": { label: "Admin MCP", href: "/admin/mcp" },
     "/review": { label: "Spaced Repetition", href: "/review" },
     "/baca": { label: "Baca Buku", href: "/baca" },
     "/translation-workshop": { label: "Translation Workshop", href: "/translation-workshop" },
