@@ -59,7 +59,7 @@ Ask Kala at `/lingowise` (also `/tanya-kala`) opens a **conversation** with four
 
 The **Analysis tools** tab retains all eight tools: Dialect Diver, Tone & Grammar, Vibe Translator, Mood Transformer, Diction Lab, Era Translator, Sentence Architect, and Rhetorical Spotter. Conversation does not remove these tools. Kala's listening, thinking, reply, and error poses respect reduced motion, animation settings, and hidden tabs.
 
-The Help Center at `/help` provides searchable questions, feature guides, tour replay, and **Liter AI**, which explains how to use the application. Liter AI is separate from Ask Kala and the in-reader companion. Its feature links are generated from the registered menu.
+The Help Center at `/help` provides searchable questions, feature guides, tour replay, and **Liter AI**, which explains how to use the application. Its room guide and quick tip explain direct desktop access, remembered expansion, and automatic opening of the active room. Liter AI is separate from Ask Kala and the in-reader companion. Its feature links are generated from the registered menu.
 
 ## Profile, level tests, and the daily word
 

@@ -59,7 +59,7 @@ Tanya Kala di `/lingowise` (juga `/tanya-kala`) membuka tab **Ngobrol**, dengan 
 
 Tab **Alat analisis** tetap memuat delapan alat: Dialect Diver, Tone & Grammar, Vibe Translator, Mood Transformer, Diction Lab, Era Translator, Sentence Architect, dan Rhetorical Spotter. Ngobrol tidak menghapus alat lama. Pose mendengar, berpikir, menjawab, dan galat mengikuti preferensi animasi, pengurangan gerak, serta jeda saat tab tersembunyi.
 
-Pusat Bantuan `/help` berisi FAQ yang bisa dicari, panduan, pengulangan tutorial, dan **Liter AI** untuk cara memakai aplikasi. Liter AI terpisah dari Tanya Kala serta pendamping baca. Daftar tautannya dibuat dari menu yang terdaftar.
+Pusat Bantuan `/help` berisi FAQ yang bisa dicari, panduan, pengulangan tutorial, dan **Liter AI** untuk cara memakai aplikasi. Panduan Ruang dan Tips Cepat menjelaskan akses langsung di desktop, status buka/tutup yang diingat, dan ruang aktif yang otomatis terbuka. Liter AI terpisah dari Tanya Kala serta pendamping baca. Daftar tautannya dibuat dari menu yang terdaftar.
 
 ## Profil, tes, dan Kata hari ini
 

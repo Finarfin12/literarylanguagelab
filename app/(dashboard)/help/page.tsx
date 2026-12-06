@@ -310,6 +310,7 @@ export default function HelpPage() {
               { icon: BookOpen, label: "Baca Buku", desc: "Buku klasik gratis dari OpenLibrary, Gutendex, dan Internet Archive", href: "/baca", color: "text-foreground" },
               { icon: BrainCircuit, label: "Tanya Kala", desc: "Ngobrol sesuai level dan delapan alat analisis teks", href: "/lingowise", color: "text-brand-ink" },
               { icon: BookOpen, label: "Peta Belajar", desc: "Kursus, Modul, dan pelajaran berikutnya", href: "/belajar", color: "text-foreground" },
+              { icon: BookOpen, label: "Ruang belajar", desc: "Ruang I–III langsung di sidebar desktop; di HP buka Menu", href: "/ruang", color: "text-foreground" },
               { icon: GraduationCap, label: "Vocab Lab", desc: "Latihan 10 kata dalam tujuh format", href: "/kata/lab", color: "text-brand-ink" },
               { icon: MessageCircle, label: "Forum & Community", desc: "Diskusi forum, klub baca, dan anotasi bersama", href: "/forum", color: "text-foreground" },
               { icon: GraduationCap, label: "Translation Workshop", desc: "Latihan terjemahan English→Indonesia dengan evaluasi AI", href: "/translation-workshop", color: "text-foreground" },
@@ -337,6 +338,7 @@ export default function HelpPage() {
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">3.</span> Bacaan yang tersimpan di perangkat dapat dibaca offline. AI dan peminjaman di Internet Archive tetap memerlukan internet.</li>
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">4.</span> Buka Kata untuk review terjadwal atau latihan singkat di Vocab Lab.</li>
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">5.</span> Sesuaikan pencahayaan antarmuka (gelap/terang) melalui ikon tema di bagian navigasi.</li>
+            <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">6.</span> Di desktop, buka Ruang I, II, atau III langsung dari sidebar. Pilihan buka/tutup diingat; ruang halaman aktif otomatis terbuka. Di HP, buka Menu.</li>
           </ul>
         </section>
 
