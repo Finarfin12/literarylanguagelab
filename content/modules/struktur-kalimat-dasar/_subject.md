@@ -12,8 +12,8 @@ outcomes:
 - Memakai kata kerja bantu dan modal untuk bertanya, menolak, memberi saran, dan menyatakan kewajiban
 - Membandingkan dua hal atau lebih dengan bentuk perbandingan sifat dan keterangan
 sources:
-- English grammar (Wikipedia) | https://en.wikipedia.org/wiki/English_grammar | ok
-- Grammar Introduction (Purdue OWL) | https://owl.purdue.edu/owl/general_writing/grammar/index.html | ok
+- Present simple | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-simple | ok
+- Parts of Speech Overview | https://owl.purdue.edu/owl/general_writing/mechanics/parts_of_speech_overview.html | ok
 ---
 
 Mata pelajaran Fase 25. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

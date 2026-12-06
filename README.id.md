@@ -4,7 +4,7 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.2, termasuk seluruh perubahan tanggal 5 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.3, termasuk pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026 dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
 
 ## Mulai belajar
 

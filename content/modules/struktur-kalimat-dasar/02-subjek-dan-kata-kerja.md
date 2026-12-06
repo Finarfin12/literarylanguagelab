@@ -11,8 +11,8 @@ objectives:
 - Memakai am, is, are, has, have, does, dan do dengan benar
 - Menghindari kesalahan umum: menghilangkan verb to be dan lupa akhiran -s
 sources:
-- Subject/Verb Agreement (Purdue OWL) | https://owl.purdue.edu/owl/general_writing/grammar/subject_verb_agreement.html | ok
-- English verbs (Wikipedia) | https://en.wikipedia.org/wiki/English_verbs | ok
+- Making Subjects and Verbs Agree | https://owl.purdue.edu/owl/general_writing/grammar/subject_verb_agreement.html | ok
+- Present simple | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-simple | perlu-cek
 ---
 
 ## Pola kalimat dasar

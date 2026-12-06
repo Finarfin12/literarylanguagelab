@@ -11,8 +11,9 @@ objectives:
 - Memakai can, could, may, should, dan must untuk kemampuan, izin, saran, dan kewajiban
 - Membedakan must not (dilarang) dari do not have to (tidak perlu)
 sources:
-- English auxiliary verbs (Wikipedia) | https://en.wikipedia.org/wiki/English_auxiliary_verbs | ok
-- English modal auxiliary verbs (Wikipedia) | https://en.wikipedia.org/wiki/English_modal_verbs | ok
+- Questions and negatives | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/questions-negatives | ok
+- Modal verbs | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/modal-verbs | ok
+- Modals - permission and obligation | https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/modals-permission-obligation | ok
 ---
 
 ## Apa itu kata kerja bantu?
@@ -45,7 +46,7 @@ Taruh kata tanya (*what, where, when, why, who, how*) di depan, lalu lanjutkan d
 
 > Where **does** she work? ... When **did** they arrive? ... What **can** you see?
 
-Pengecualian: bila kata tanya itu sendiri adalah subjek, tidak ada kata bantu tambahan. *Who lives here?* (bukan *Who does live here?*).
+Pengecualian: bila kata tanya itu sendiri adalah subjek, pertanyaan biasa tidak memakai kata bantu tambahan (*Who lives here?*). Bentuk *do/does* hanya muncul bila ingin memberi penegasan khusus (*Who does live here?*).
 
 ## Negatif
 
