@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.6] - Teks sesuai level
+
+- Mengganti Beginner Mode menjadi Teks sesuai level dengan A1–C1, level awal satu di bawah profil (minimal A1, tanpa profil A2), dan pilihan per buku di perangkat.
+- Menyatukan aturan editorial, pemeriksaan seluruh NGSL, satu retry dengan hasil terbaik, lencana jujur, dan cache service role per hash/level/versi sebelum kuota AI. C1 tanpa angka cakupan.
+- Simplify pada Analisis mengikuti pilihan pembaca; respons lama dibatalkan saat level berubah. Validasi level dan batas teks 2.000 karakter.
+- Migrasi 0035 disiapkan dengan RLS/rollback dan fallback sebelum pemasangan; dokumentasi EN/ID, FAQ/panduan, APP_DOCS dan versi package diselaraskan.
+
 ## [0.5.5] - Audit sumber S6–S7
 
 ### Diubah
