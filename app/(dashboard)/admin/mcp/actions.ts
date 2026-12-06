@@ -7,6 +7,7 @@ import { revalidatePath } from "next/cache";
 import { getServiceClient } from "@/lib/ai/admin-client";
 import { logAdminAction } from "@/lib/admin-audit";
 import { expiryFromDays, generateToken, hashToken, MAX_ACTIVE_TOKENS_PER_ADMIN, TOKEN_LIFETIMES_DAYS } from "@/lib/mcp/auth";
+import { revokeGrantById } from "@/lib/mcp/oauth-core";
 import { assertAdmin, toErrorMessage, type ActionResult } from "../_lib/guard";
 
 export async function createMcpToken(name: string, days: number): Promise<ActionResult<{ token: string; expiresAt: string }>> {
@@ -65,6 +66,42 @@ export async function revokeMcpToken(id: string): Promise<ActionResult> {
     await logAdminAction({ actorId: user.id, action: "mcp.token_revoke", target: data[0].name });
     revalidatePath("/admin/mcp");
     return { ok: true };
+  } catch (error) {
+    return { ok: false, error: toErrorMessage(error) };
+  }
+}
+
+/** Cabut satu aplikasi terhubung (grant OAuth): token akses dan refresh miliknya berhenti bekerja pada permintaan berikutnya. */
+export async function revokeMcpGrant(id: string): Promise<ActionResult> {
+  try {
+    const { user } = await assertAdmin();
+    const supabase = getServiceClient();
+    if (!supabase) return { ok: false, error: "SUPABASE_SERVICE_ROLE_KEY belum dikonfigurasi di server." };
+    const { data } = await supabase.from("mcp_oauth_grants").select("id, client_id").eq("id", id).eq("user_id", user.id).is("revoked_at", null).maybeSingle();
+    if (!data) return { ok: false, error: "Aplikasi tidak ditemukan atau sudah dicabut." };
+    const { data: client } = await supabase.from("mcp_oauth_clients").select("client_name").eq("id", (data as { client_id: string }).client_id).maybeSingle();
+    await revokeGrantById(supabase, id);
+    await logAdminAction({ actorId: user.id, action: "mcp.grant_revoke", target: (client as { client_name?: string } | null)?.client_name ?? id });
+    revalidatePath("/admin/mcp");
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: toErrorMessage(error) };
+  }
+}
+
+/** Kill switch: cabut semua aplikasi terhubung milik admin ini. */
+export async function revokeAllMcpGrants(): Promise<ActionResult<{ count: number }>> {
+  try {
+    const { user } = await assertAdmin();
+    const supabase = getServiceClient();
+    if (!supabase) return { ok: false, error: "SUPABASE_SERVICE_ROLE_KEY belum dikonfigurasi di server." };
+    const { data, error } = await supabase.from("mcp_oauth_grants").select("id").eq("user_id", user.id).is("revoked_at", null);
+    if (error) return { ok: false, error: error.message };
+    const ids = ((data as { id: string }[] | null) || []).map((g) => g.id);
+    for (const id of ids) await revokeGrantById(supabase, id);
+    await logAdminAction({ actorId: user.id, action: "mcp.grant_revoke_all", target: `${ids.length} aplikasi` });
+    revalidatePath("/admin/mcp");
+    return { ok: true, data: { count: ids.length } };
   } catch (error) {
     return { ok: false, error: toErrorMessage(error) };
   }

@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.6.0] - v6 OAuth untuk MCP admin, menunggu review
+
+### Ditambah
+- Hubungkan aplikasi AI ke MCP admin dengan login: tempel URL server (`/api/mcp`), login sebagai admin, lalu Izinkan. Tanpa menyalin token. Server otorisasi OAuth 2.1 ada di dalam aplikasi: metadata penemuan (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`), pendaftaran klien otomatis untuk klien publik (`/api/oauth/register`), kode otorisasi + PKCE S256 (`/oauth/authorize`, `/api/oauth/token`), refresh dengan rotasi, dan pencabutan (`/api/oauth/revoke`).
+- Halaman izin `/oauth/authorize`: nama aplikasi, domain tujuan, izin baca dan izin mengubah data (kotak centang), Izinkan dan Tolak. Non-admin melihat penolakan tanpa kode; client_id atau alamat kembali yang tidak valid tidak pernah di-redirect.
+- Admin > MCP disusun ulang: Hubungkan aplikasi AI (URL + contoh Claude Code, Claude Desktop/claude.ai, Codex yang dicek ke dokumentasi resmi), Aplikasi terhubung (Cabut, Cabut semua), Token manual, Riwayat panggilan dengan kolom sumber.
+- Login mendukung `next` yang aman (hanya path relatif), supaya kembali ke halaman izin setelah login.
+- Migrasi `0034_mcp_oauth.sql` (klien, grant, kode, token, kolom `grant_id` di audit; RLS aktif; ada ROLLBACK).
+
+### Keamanan
+- Sakelar `MCP_OAUTH_ENABLED` juga menutup halaman izin, server action, dan preflight; `state` klien dipertahankan utuh saat Izinkan maupun Tolak.
+- Token akses `lllat_` berlaku 1 jam, refresh `lllrt_` 30 hari dan dirotasi; refresh lama yang dipakai lagi mencabut seluruh grant; kode berlaku 60 detik dan sekali pakai. Hanya hash SHA-256 yang disimpan. Token terikat ke origin penerbit.
+- Alat tulis hanya untuk izin `mcp:write`; peran admin dicek di setiap permintaan.
+- Token manual `lllmcp_` tidak berubah. Tanpa env var baru dan tanpa dependensi auth baru. Tombol kill switch: Cabut semua, dan konstanta `MCP_OAUTH_ENABLED`.
+
 
 ## [0.5.3] - Audit sumber & koreksi modul Struktur Kalimat Dasar
 

@@ -79,7 +79,7 @@ Administrators configure providers from presets or a custom endpoint, test conne
 
 Admin MCP at `POST /api/mcp` uses Streamable HTTP. The admin page at `/admin/mcp` creates expiring, revocable personal tokens, shown once and stored as hashes, and supplies client configuration. Its tools manage supported content, AI configuration, and user data, with rate limits, role checks, and audit records. Tools do not expose provider API keys or delete accounts; destructive actions remain constrained by their individual tool contracts. Treat the access token as a secret.
 
-Database migrations and content seeds are operational prerequisites, not something this README can certify for a deployment: `0029` adds CEFR mapping, `0031` curated idioms, `0032` chat history, and `0033` admin MCP. Review and apply the appropriate migrations in order. The CEFR mapping script prints a dry run unless explicitly given its apply and host-confirmation arguments. Do not commit credentials. Corrections to already published module content ship as reviewed SQL files in `supabase/content-patches/` (generated from the module files with the same parser as `scripts/import-modules.mjs`, wrapped in a transaction with row-count guards); the maintainer runs them after merge, never CI.
+Database migrations and content seeds are operational prerequisites, not something this README can certify for a deployment: `0029` adds CEFR mapping, `0031` curated idioms, `0032` chat history, `0033` admin MCP, and `0034` MCP OAuth. Review and apply the appropriate migrations in order. The CEFR mapping script prints a dry run unless explicitly given its apply and host-confirmation arguments. Do not commit credentials. Corrections to already published module content ship as reviewed SQL files in `supabase/content-patches/` (generated from the module files with the same parser as `scripts/import-modules.mjs`, wrapped in a transaction with row-count guards); the maintainer runs them after merge, never CI.
 
 See [CHANGELOG](CHANGELOG.md) and the [implementation reports](docs/v6/) for change history and recorded validation limits. This documentation update does not install migrations, create accounts, or test live AI answers.
 
@@ -137,7 +137,32 @@ You need Node.js installed (22.18+, 24, or 26; TypeScript test files run nativel
 
 ## Admin MCP
 
-Endpoint: `POST /api/mcp` (Streamable HTTP, JSON-RPC 2.0; `GET` answers 405). Create a token in **Admin > MCP**, then:
+Endpoint: `POST /api/mcp` (Streamable HTTP, JSON-RPC 2.0; `GET` answers 405).
+
+### Connect with a login (OAuth)
+
+OAuth can be disabled with `MCP_OAUTH_ENABLED`; discovery, token endpoints, and the consent page then return 404 while manual tokens remain available. The client state is returned unchanged on approval and denial.
+
+Paste the server URL into the AI app, then log in and allow. There is no token to copy. Only admin accounts can allow; the consent page shows the app name and where it returns to, and read access and write access are chosen separately. Revoke any app, or all of them, in **Admin > MCP > Connected apps**.
+
+```bash
+# Claude Code (then type /mcp to log in, or run: claude mcp login lll-admin)
+claude mcp add --transport http lll-admin https://YOUR-HOST/api/mcp
+```
+
+```toml
+# Codex: ~/.codex/config.toml, then run: codex mcp login lll-admin
+[mcp_servers.lll-admin]
+url = "https://YOUR-HOST/api/mcp"
+```
+
+Claude Desktop and claude.ai: Customize > Connectors > + Add > Add custom connector, paste the URL, and set the sign-in method to OAuth. ChatGPT is not covered because its official page does not describe the OAuth steps.
+
+How it works: the app is its own OAuth 2.1 authorization server (authorization code with PKCE S256, dynamic client registration for public clients, token revocation) and publishes discovery metadata at `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`. Access tokens (`lllat_…`) last one hour; refresh tokens (`lllrt_…`) last 30 days and rotate on every use, and reusing an old refresh token revokes the whole connection. Only SHA-256 hashes are stored. The `mcp:write` permission is required for tools that change data. Requires migration `0034_mcp_oauth.sql`; no new environment variables.
+
+### Manual token
+
+For scripts and apps without login support, create a token in **Admin > MCP > Manual token**, then:
 
 ```bash
 # Claude Code

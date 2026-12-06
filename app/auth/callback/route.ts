@@ -1,14 +1,12 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/utils/supabase/server';
+import { safeNext } from '@/lib/mcp/oauth';
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
-  let next = searchParams.get('next') ?? '/tools';
-  
-  if (!next.startsWith('/') || next.startsWith('//')) {
-    next = '/tools';
-  }
+  // Hanya path relatif milik situs (tanpa //, backslash, atau karakter kontrol); selain itu ke /tools.
+  const next = safeNext(searchParams.get('next')) ?? '/tools';
 
   if (code) {
     const supabase = await createClient();

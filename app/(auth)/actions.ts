@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+import { safeNext } from "@/lib/mcp/oauth";
 
 export async function login(formData: FormData) {
   const supabase = await createClient();
@@ -14,12 +15,15 @@ export async function login(formData: FormData) {
 
   const { error } = await supabase.auth.signInWithPassword(data);
 
+  // `next` hanya path relatif milik situs (mis. halaman izin OAuth); selain itu ke dashboard.
+  const next = safeNext(formData.get("next"));
+
   if (error) {
-    redirect(`/login?error=${encodeURIComponent(error.message)}`);
+    redirect(`/login?error=${encodeURIComponent(error.message)}${next ? `&next=${encodeURIComponent(next)}` : ""}`);
   }
 
   revalidatePath("/", "layout");
-  redirect("/dashboard");
+  redirect(next ?? "/dashboard");
 }
 
 export async function signup(formData: FormData) {
