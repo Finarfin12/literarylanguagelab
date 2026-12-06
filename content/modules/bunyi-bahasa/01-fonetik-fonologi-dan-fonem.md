@@ -10,9 +10,9 @@ objectives:
 - Menyebutkan organ alat ucap utama dan fungsinya
 - Menjelaskan mengapa tulisan Inggris tidak mencerminkan bunyinya secara langsung
 sources:
-- Phonetics (Wikipedia) | https://en.wikipedia.org/wiki/Phonetics | ok
-- Phonology (Wikipedia) | https://en.wikipedia.org/wiki/Phonology | ok
-- Phoneme (Wikipedia) | https://en.wikipedia.org/wiki/Phoneme | ok
+- Phonemes | https://www.teachingenglish.org.uk/professional-development/teachers/teaching-knowledge-database/n-p/phonemes | ok
+- Allophone | https://www.teachingenglish.org.uk/professional-development/teachers/teaching-knowledge-database/c/allophone | ok
+- The Sound Structure of English - An Introduction | https://assets.cambridge.org/97805216/15495/excerpt/9780521615495_excerpt.pdf | ok
 ---
 
 ## Mengapa penerjemah dan pembelajar sastra perlu tahu bunyi

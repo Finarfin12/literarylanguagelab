@@ -10,9 +10,8 @@ objectives:
 - Memperbaiki kalimat bermakna ganda dan subjek yang hilang
 - Menyusun ulang kalimat terjemahan yang terlalu mengikuti struktur Inggris
 sources:
-- Kalimat efektif (Wikipedia) | https://id.wikipedia.org/wiki/Kalimat_efektif | ok
-- Bahasa Indonesia (Wikipedia) | https://id.wikipedia.org/wiki/Bahasa_Indonesia | ok
-- Indonesian language (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_language | ok
+- Kalimat - Seri Penyuluhan Bahasa Indonesia | https://repositori.kemendikdasmen.go.id/32804/1/Buku_Seri_Penyuluhan_2019_Kalimat.pdf | ok
+- Panduan Pustaka - Kalimat Efektif Bahasa Indonesia | https://repositori.kemendikdasmen.go.id/27298/2/KALIMAT%20EFEKTIF%20BAHASA%20INDONESIA.pdf | ok
 ---
 
 ## Mengapa penerjemah perlu kalimat efektif

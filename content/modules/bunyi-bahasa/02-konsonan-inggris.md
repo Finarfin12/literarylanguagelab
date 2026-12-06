@@ -10,9 +10,11 @@ objectives:
 - Mengenali konsonan dan gugus konsonan yang sulit bagi penutur Indonesia
 - Memakai kamus berbunyi untuk memeriksa pengucapan kata dan nama
 sources:
-- International Phonetic Alphabet (Wikipedia) | https://en.wikipedia.org/wiki/International_Phonetic_Alphabet | ok
-- English phonology (Wikipedia) | https://en.wikipedia.org/wiki/English_phonology | ok
-- Indonesian phonology (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_phonology | ok
+- Pronunciation symbols | https://dictionary.cambridge.org/help/phonetics.html | perlu-cek
+- Voiced and unvoiced consonants | https://www.teachingenglish.org.uk/teaching-resources/teaching-secondary/activities/beginner-a1/voiced-and-unvoiced-consonants | ok
+- The International Phonetic Alphabet - revised to 2015 | https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_HHD/IPA_chart_HHD_2015.pdf | ok
+- Interferensi fonologi pemelajar BIPA dengan bahasa pertama bahasa Prancis dalam pelafalan kosakata bahasa Indonesia | https://ojs.badanbahasa.kemendikdasmen.go.id/jurnal/index.php/bipa/article/download/6096/2064 | ok
+- An Introduction to American English Phonetics - Initial and final devoicing | https://opentextbooks.rug.nl/americanenglishphonetics2/chapter/10-1-1-initial-and-final-devoicing/ | ok
 ---
 
 ## Alfabet fonetik: satu simbol, satu bunyi
@@ -54,7 +56,7 @@ Bahasa Indonesia punya banyak konsonan yang sama, tetapi beberapa perbedaan seri
 
 **/v/ dan /f/.** Bunyi /v/ dalam bahasa Indonesia berasal dari serapan dan sering diucapkan seperti /f/ atau /p/. Dalam bahasa Inggris, *vine* dan *fine* berbeda makna, jadi bunyi /v/ yang bersuara perlu dibedakan.
 
-**Konsonan akhir bersuara.** Dalam bahasa Inggris, *bag*, *bad*, *rib* berakhir dengan konsonan bersuara yang jelas. Dalam banyak ucapan Indonesia, konsonan akhir cenderung diucapkan tak bersuara (*abad* terdengar seperti *abat*). Akibatnya *bag* dapat terdengar seperti *back* dan *bed* seperti *bet*. Latihan: pertahankan getaran pita suara sampai akhir kata.
+**Konsonan akhir bersuara.** Kata *bag*, *bad*, dan *rib* berakhir dengan fonem konsonan bersuara, tetapi getaran pita suara tidak harus bertahan sampai akhir. Dalam American English, realisasi konsonan akhir ini dapat mengalami pelemahan suara atau kehilangan sebagian getarannya. Pembedaan *bag/back* dan *bed/bet* melibatkan beberapa petunjuk, termasuk durasi vokal sebelumnya, bukan getaran saja. Latihan: dengarkan pasangan kata dalam rekaman kamus dan bandingkan durasi vokal serta bunyi akhirnya; jangan memaksakan getaran sampai akhir. Rincian realisasi bergantung pada aksen, sehingga contoh American English ini tidak otomatis berlaku untuk semua aksen.
 
 **Gugus konsonan.** Bahasa Inggris memperbolehkan beberapa konsonan berturut-turut di awal dan akhir kata (*street*, *strengths*, *asked*). Penutur Indonesia sering menyisipkan vokal di antaranya (*sitreet*, *askid*) atau menghilangkan satu konsonan. Latihan: ucapkan gugus perlahan, lalu percepat tanpa menyisipkan bunyi.
 
@@ -74,7 +76,9 @@ Untuk nama diri, jangan menebak dari ejaan. Nama seperti *Leicester* /ˈlestə/ 
 
 ## Contoh dan pembahasan
 
-Transkripsikan secara kasar kata *choose* dan *shoes*. Bunyi awal *choose* adalah /tʃ/ (afrikatif), sedangkan *shoes* diawali /ʃ/ (frikatif). Keduanya akhir dengan /z/ dan vokal panjang /uː/: *choose* /tʃuːz/, *shoes* /ʃuːz/. Pasangan ini hampir minimal; perbedaannya adalah /tʃ/ lawan /ʃ/, dan penutur yang menyamakan keduanya dapat membuat *I like these shoes* terdengar seperti *I like these choose*.
+Transkripsikan secara kasar kata *choose* dan *shoes*. Bunyi awal *choose* adalah /tʃ/ (afrikatif), sedangkan *shoes* diawali /ʃ/ (frikatif). Keduanya akhir dengan /z/ dan vokal panjang /uː/: *choose* /tʃuːz/, *shoes* /ʃuːz/. Berdasarkan transkripsi yang digunakan di sini, pasangan ini minimal: hanya fonem awal /tʃ/ lawan /ʃ/ yang berbeda, dan penutur yang menyamakan keduanya dapat membuat *I like these shoes* terdengar seperti *I like these choose*.
+
+Catatan bukti: Cambridge *choose* memberi /tʃuːz/, sedangkan halaman *shoe* memberi bentuk tunggal /ʃuː/. Halaman itu tidak menampilkan transkripsi *shoes*; pelafalan bentuk jamak /ʃuːz/ yang digunakan materi ini masih perlu diverifikasi langsung.
 
 Cara membedakan: /tʃ/ dimulai dengan penutupan total lalu dilepas dengan gesekan; /ʃ/ tidak pernah menutup total, hanya menyempit dan terus berdesis. Bayangkan *c* dalam *cinta* untuk /tʃ/ dan *sy* dalam *syarat* untuk /ʃ/.
 
@@ -93,7 +97,7 @@ Cara membedakan: /tʃ/ dimulai dengan penutupan total lalu dilepas dengan geseka
 ```
 
 ```exercise
-{ "type": "mcq", "prompt": { "question": "Apa risiko konsonan akhir bersuara yang diucapkan tak bersuara?", "options": ["bag dapat terdengar seperti back", "bag menjadi lebih panjang", "bag menjadi pasif", "tidak ada risiko"] }, "answer": { "correct": "bag dapat terdengar seperti back" }, "explanation_id": "Konsonan akhir bersuara perlu mempertahankan getaran agar tidak menyerupai pasangan tak bersuaranya." }
+{"type": "mcq", "prompt": {"question": "Apa yang perlu diperhatikan saat membedakan konsonan akhir bersuara dan tak bersuara dalam American English?", "options": ["Beberapa petunjuk, termasuk durasi vokal sebelumnya", "Getaran harus bertahan sampai akhir", "Hanya ejaan kata", "Semua aksen selalu sama"]}, "answer": {"correct": "Beberapa petunjuk, termasuk durasi vokal sebelumnya"}, "explanation_id": "Konsonan akhir bersuara dapat mengalami pelemahan suara; durasi vokal sebelumnya juga membantu membedakan pasangan. Getaran sampai akhir tidak wajib, dan rincian bergantung pada aksen."}
 ```
 
 ```exercise

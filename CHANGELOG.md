@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.5] - Audit sumber S6–S7
+
+### Diubah
+- Mengganti 12 blok sumber Bunyi Bahasa dan Bahasa Indonesia untuk Penerjemah: 28 + 15 kemunculan, tanpa Wikipedia; status perlu-cek tetap.
+- Memperbaiki pasangan minimal berdasarkan transkripsi materi, pelemahan suara akhir dalam American English, serta kapital judul/jabatan, koma perincian, bilangan satu kata, dan huruf miring menurut EYD V. Tiga latihan terkait diperbarui, termasuk satu soal kuis.
+- README EN/ID, FAQ sumber, dan laporan penerapan mencatat batas bukti shoes dan audit sebagian; tiga catatan QA Indonesia diperjelas.
+- SQL produksi dan pembaliknya dihasilkan parser resmi: 15 UPDATE terjaga baseline, setiap UPDATE wajib tepat satu baris. Disiapkan untuk tinjauan; belum diterapkan ke produksi.
+
 ## [0.5.4] - Tanya Kala terlihat di Beranda dan Kata
 
 ### Ditambahkan

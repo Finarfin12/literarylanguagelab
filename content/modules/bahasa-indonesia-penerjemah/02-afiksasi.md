@@ -10,9 +10,8 @@ objectives:
 - Membedakan makna imbuhan -kan dan -i, serta ber- dan ter-
 - Memilih turunan kata yang tepat saat menerjemahkan kata kerja dan kata benda Inggris
 sources:
-- Afiks (Wikipedia) | https://id.wikipedia.org/wiki/Afiks | ok
-- Bahasa Indonesia (Wikipedia) | https://id.wikipedia.org/wiki/Bahasa_Indonesia | ok
-- Indonesian language (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_language | ok
+- Bentuk dan Pilihan Kata - Seri Penyuluhan Bahasa Indonesia | https://repositori.kemendikdasmen.go.id/32802/1/Buku_Seri_Penyuluhan_2019_Bentuk_dan_Pilihan_Kata.pdf | ok
+- Penerjemahan Frasa Verbal dari Bahasa Inggris ke Bahasa Indonesia | https://ojs.badanbahasa.kemendikdasmen.go.id/jurnal/index.php/jurnal_ranah/article/download/862/1198 | ok
 ---
 
 ## Imbuhan membawa makna, bukan hiasan

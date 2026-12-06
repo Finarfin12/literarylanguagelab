@@ -1,0 +1,9 @@
+{
+  "initial": {
+    "errors": 232,
+    "warnings": 103
+  },
+  "fixedNewWarning": "generator unused tags removed",
+  "changedCodeRecheck": "npx eslint scripts/generate-s6-s7-patch.mjs app/(dashboard)/help/page.tsx exit 0",
+  "baselineReference": "Opustine PR13 reports 232 errors + 102 warnings on existing main; unchanged files retain those findings"
+}
