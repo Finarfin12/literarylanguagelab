@@ -4,7 +4,50 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.3, termasuk seluruh perubahan tanggal 5 Desember 2026, navigasi Ruang desktop, dan keterangan ikon untuk layar sentuh. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.8, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Keterangan ikon sentuh (0.5.8)
+
+Ikon pembaca dan navigasi bersama menampilkan keterangan Indonesia saat hover, fokus keyboard, atau tekan lama 450 ms. Ketuk biasa langsung menjalankan aksi; tekan lama menahan aksi, gerakan lebih dari 10 piksel membatalkan, dan keterangan sentuh tutup setelah 1,5 detik atau sentuhan di luar. Label utama pembaca tetap terlihat di HP. Panduan pertama tiga detik bisa diulang dari Bantuan. Susunan 11 lensa dalam 4 kelompok, tab Bunyi analisis kalimat, dan Teks sesuai level dipertahankan. Lihat [verifikasi dan batasnya](docs/v6/L-REPORT.md).
+
+## Pembaruan lensa kata
+
+Versi 0.5.7 mengelompokkan panel arti menjadi **11 lensa dalam 4 kelompok**: Makna (Fokus sastra, Terjemahan, Nuansa & sinonim), Bunyi (Pelafalan, Rima), Asal & budaya (Asal kata, Budaya, Kutipan di buku ini), dan Struktur (Grammar, Kolokasi, Peta makna). Id lensa lama tetap diterima lewat alias; Lyricism dan Metaphors pindah ke analisis kalimat.
+
+- **Kutipan di buku ini** menggantikan lensa Quote. Lensa ini mencari kalimat lain di buku yang sedang dibuka yang memuat kata terpilih (batas kata, bentuk turunan sederhana, atau frasa utuh), menampilkan jumlah kemunculan, lalu maksimal lima kutipan yang tersebar di buku beserta Bab dan Hal. Ketuk kutipan untuk lompat ke halamannya dan menyorot kalimat; panel tetap terbuka. Tanpa AI dan tanpa kutipan karangan. Tombol opsional membandingkan pemakaian hanya dari kutipan yang tampil.
+- Satu aturan bahasa: level Anda menentukan bahasa penjelasan, kecuali Anda memilih Selalu Indonesia atau Selalu English di Pengaturan; Terjemahan selalu Indonesia.
+- Pelafalan (IPA), Rima, Kolokasi, Peta makna, dan kandidat sinonim berasal dari data Datamuse lewat server (timeout 4 detik, cache sehari). Bila data tidak tersedia, lensa memakai AI dan diberi label perkiraan AI. Setiap jawaban menyebut apakah berbantuan AI atau berbasis data.
+- Galat tidak lagi fatal: jawaban Peta makna atau Kolokasi yang rusak menampilkan pesan dan tombol Coba lagi; batas pemakaian (429), AI tidak tersedia (503), dan galat lain punya pesan berbeda. Respons terlambat tidak menimpa kata yang lebih baru, dan pesan galat tidak mungkin tersimpan lewat Simpan Kata, yang kini menyimpan definisi ringkas.
+- Cache server untuk jawaban AI lensa disiapkan di migrasi `0036_lens_answers.sql`. Migrasi ini sudah diterapkan ke produksi pada 7 Desember 2026; kode tetap jalan tanpa tabel itu. Datamuse mengumumkan API key akan diwajibkan mulai 1 Februari 2027.
+
+## Audit sumber: Bunyi Bahasa dan Bahasa Indonesia untuk Penerjemah
+
+Versi 0.5.5 mengganti daftar sumber pada dua belas berkas modul dengan 43 rujukan dari lembar audit yang disetujui. Dua penjelasan konsonan dan lima kaidah ejaan diperbaiki bersama latihan terkait. Lencana **Perlu dicek** mempertahankan kesenjangan bukti; status **OK** hanya berlaku pada bagian yang dicatat dalam audit, bukan seluruh isi pelajaran. Pelafalan bentuk jamak dalam contoh choose/shoes masih perlu verifikasi langsung.
+
+[Laporan penerapan](docs/content-audits/s6-s7/REPORT.md) mencatat tujuh koreksi, batas cakupan, hasil parser dan bukti uji. SQL dari parser dan patch pembaliknya disiapkan untuk tinjauan koordinator; pembukaan PR tidak menjalankannya ke produksi.
+
+## Teks sesuai level (0.5.6)
+
+Pembaca menyediakan A1 · Pemula, A2 · Dasar, B1 · Menengah, B2 · Menengah atas, dan C1 · Mahir. Level awal satu di bawah profil, minimal A1; tanpa profil memakai A2. Pilihan terakhir diingat per buku di perangkat. Aktifkan **Teks sesuai level**, pilih level dan tampilan ganti teks, bawah, atau layar belah. **Simplify** dalam ✨ Analisis mengikuti pilihan ini meski mode baca dimatikan.
+
+Penulisan ulang mempertahankan alur, urutan, nama, emosi, dan dialog tanpa meringkas. A1–B2 memakai panduan editorial batas kalimat 10/14/20/28 kata serta band dan target NGSL yang sama dengan pemeriksa teks berjenjang. Ini bukan sertifikasi CEFR. C1 memodernkan kata arkais sambil mempertahankan gaya sastra, tanpa persentase cakupan.
+
+A1–B2 diperiksa terhadap seluruh halaman Kosakata Inti. Bila di bawah target, AI mencoba sekali lagi dan hasil dengan cakupan terbaik dipakai. Lencana menunjukkan cakupan terukur, sebagian kata di atas level, atau belum diperiksa bila daftar kata tidak tersedia. Cache memakai hash teks persis, level, dan versi aturan; cache hit tidak memakai batas AI. Server hanya menerima level A1–C1 dan teks tidak kosong maksimal 2.000 karakter.
+
+Migrasi `0035_simplified_paragraphs.sql` menyediakan cache khusus service role server, dengan RLS dan tanpa akses browser. Migrasi ini sudah diterapkan ke produksi pada 7 Desember 2026; tanpa tabel itu, penyederhanaan berjalan tanpa cache persisten. Tidak ada dependency atau environment variable baru.
+
+
+## Tanya Kala di HP dan desktop
+
+Halaman chat memilih empat contoh dari kategori berbeda dalam bank 48 pertanyaan: grammar, koreksi kalimat, kosakata dan idiom, bacaan dan sastra, terjemahan, serta menulis. Rentang CEFR adalah perkiraan editorial kesulitan pertanyaan; pemilihan mengikuti level pengguna ±1 tingkat, atau A2–B1 bila belum punya level.
+
+Set dipilih saat halaman dibuka; ketuk **Contoh lain** untuk menggantinya. Tidak ada pergantian dengan timer. Browser menyimpan hanya ID contoh terakhir per akun untuk menghindari set yang sama; penyimpanan yang diblokir tidak menghalangi pemakaian. Maksimal dua contoh memakai kata tersimpan terbaru, kata jatuh tempo review, atau judul buku di rak akun yang login. Server hanya membaca data akun tersebut; data baru dikirim ke AI ketika pengguna mengirim pesan. Enam sapaan mencakup pagi, siang, dan malam menurut jam perangkat. Beranda dan Kata memakai bank yang sama.
+
+Beranda menampilkan kartu **Tanya Kala** langsung setelah kartu langkah berikutnya. Ketuk **Tulis pertanyaanmu…** untuk membuka chat dan memfokuskan kolom pesan, atau pilih salah satu dari dua contoh untuk mengisi draf. Draf tidak langsung dikirim.
+
+Hub Kata menampilkan **Tanya Kala soal kata** setelah Review. Isi kata atau frasa lalu ketuk **Tanya** untuk membuka konteks kata; kolom kosong membuka chat biasa. Tanya Kala juga menjadi item pertama di Menu. Bilah bawah tetap lima tombol dan sidebar desktop tetap tersedia.
+
+/lingowise dan alias /tanya-kala menerima ?tanya= (maksimal 300 karakter, karakter kontrol dibuang). Kata di-trim dan dibatasi 60 karakter. Hanya tautan dengan ?fokus=1 yang memfokuskan kolom saat tiba; kunjungan biasa tidak membuka keyboard HP. Form kata tetap bekerja tanpa JavaScript. Tidak perlu migrasi atau environment variable baru.
 
 ## Mulai belajar
 
@@ -19,7 +62,7 @@ Tutorial awal lima langkah mengenalkan tujuan utama aplikasi. Ulangi melalui Pus
 
 Tujuan utama: **Beranda, Belajar, Baca, Kata, dan Menu**. HP memakai bilah bawah, desktop memakai sidebar. Terjemahkan, Kotak alat, dan Tanya Kala juga tersedia di sidebar. **Ruang I · Belajar Bahasa Inggris**, **Ruang II · Membaca & Sastra**, dan **Ruang III · Menerjemahkan** mengelompokkan fitur menurut tujuan. Kotak alat berisi alat analisis teks; tidak menggantikan Ruang, Kursus Dasar, Modul Belajar, Frasa Harian, atau tes.
 
-Pada versi 0.5.2, sidebar desktop menampilkan **Ruang I, Ruang II, Ruang III, dan Koleksi saya langsung**. Tiap kelompok menampilkan jumlah alat dan bisa dibuka atau ditutup; pilihan diingat per perangkat, sedangkan kelompok yang memuat halaman aktif otomatis terbuka. Seksi, tautan, dan hitungannya memakai sumber yang sama dengan Menu HP di `/menu`. **Lainnya** berisi Komunitas, dan Kotak alat tetap tersedia. Sidebar yang diciutkan menjadi rel ikon yang membuka halaman tiap ruang. Gunakan Menu atau pencarian fitur untuk menemukan tujuan.
+Pada versi 0.5.2, sidebar desktop menampilkan **Ruang I, Ruang II, Ruang III, dan Koleksi saya langsung**. Tiap kelompok menampilkan jumlah alat dan bisa dibuka atau ditutup; pilihan diingat per perangkat, sedangkan kelompok yang memuat halaman aktif otomatis terbuka. Seksi, tautan, dan hitungannya memakai sumber yang sama dengan Menu HP di `/menu`. **Lainnya** berisi Komunitas, dan Kotak alat tetap tersedia. Sidebar yang diciutkan menjadi rel ikon yang membuka halaman tiap ruang. Gunakan Menu atau pencarian fitur untuk menemukan tujuan. Label ikon ramah sentuh masih dikerjakan terpisah.
 
 Tekan **Ctrl+K** (Cmd+K di Mac) atau tombol Cari. Pilih **Cari di materi** untuk mencari judul dan isi pelajaran. Kursus serta Modul mengikuti pengaturan publikasi admin.
 
@@ -37,17 +80,11 @@ Rujukan CEFR membedakan **capaian**, **prasyarat**, dan **tidak berlaku** untuk 
 
 Internet Archive memisahkan **Baca di sini** untuk domain publik dan **Pinjam** untuk buku modern. Pinjam membuka archive.org, memerlukan akun dan ketersediaan pinjaman di sana, serta tidak menyertakan arti kata atau pendamping baca aplikasi. Pembacaan di aplikasi memeriksa metadata hak cipta, memilih teks bersih bila ada, dan merapikan teks pindaian menjadi paragraf; salah OCR masih mungkin terjadi. Puisi dalam teks bersih tetap berbait. Bacaan yang sudah dibuka dapat tersimpan untuk offline, tetapi AI tetap memerlukan koneksi dan penyedia aktif.
 
-### Keterangan ikon di HP dan desktop
-
-Di desktop, arahkan kursor atau fokuskan ikon dengan keyboard. Di HP, **tekan lama 450 milidetik** untuk menampilkan keterangan singkat tanpa menjalankan aksi; ketukan biasa tetap langsung bekerja. Keterangan sentuh hilang setelah **1,5 detik** atau saat menyentuh tempat lain. Gerakan lebih dari 10 piksel membatalkan tekan lama. Keterangan tidak terpotong wadah gulir; label aksesibilitas sama dengan keterangannya, tanpa tooltip bawaan ganda.
-
-Kepala pembaca menampilkan **Kosakata bab** (ikon otak membuka kosakata bab) dan **Simpan**. Kontrol paragraf menampilkan **Dengarkan** dan **Bedah sintaksis**, sedangkan **Tongkat Ajaib** yang bisa digeser memakai label kecil di HP. Label ini tetap terlihat. Panduan pertama selama tiga detik menjelaskan tekan lama dan geser, lalu menghilang; ulangi lewat **Ulangi panduan ikon** di Bantuan, lalu buka buku. Status diingat per perangkat. Komponen gestur yang sama dipakai navigasi bersama dan tombol ikon lain di luar admin.
-
 ### Arti kata dan analisis kalimat
 
 - **Ketuk atau klik satu kata** untuk membuka panel arti. Seleksi **2–5 kata** membuka panel setelah seleksi berhenti berubah; tidak lagi menunggu jari diangkat sesudah tekan lama.
 - Gulir, tekan lama, tautan, tombol, serta tooltip idiom/budaya menjalankan perilakunya sendiri. Saat **Tongkat Ajaib** aktif, ketukan menganalisis kalimat.
-- Panel menyediakan **16 lensa analisis**, suara, konteks, dan Simpan Kata. Di HP panel muncul dari bawah, bisa dibesarkan, isinya bisa digulir, dan tombol simpan tetap terjangkau di atas navigasi. Kata disorot sementara.
+- Panel menyediakan **11 lensa dalam 4 kelompok**, suara, konteks, dan Simpan Kata. Di HP panel muncul dari bawah, bisa dibesarkan, isinya bisa digulir, dan tombol simpan tetap terjangkau di atas navigasi. Kata disorot sementara.
 - Petunjuk sekali mengenalkan ketuk kata. Penanganan sentuh sudah diuji otomatis lewat emulasi Chrome; hasil ini tidak membuktikan perilaku semua perangkat Android/iOS nyata.
 - Alat baca lain tetap tersedia: pendamping baca, analisis kalimat, audio, penyederhanaan teks, pewarnaan sintaksis, kuis pemahaman, dan persiapan kosakata sesuai pengaturan.
 
@@ -85,7 +122,7 @@ Admin dapat memilih preset penyedia atau endpoint khusus, menguji koneksi, menga
 
 Admin MCP di `POST /api/mcp` memakai Streamable HTTP. Halaman `/admin/mcp` membuat token pribadi berkedaluwarsa yang bisa dicabut, ditampilkan sekali dan disimpan sebagai hash, serta menyediakan konfigurasi klien. Alat mengelola konten, AI, dan data pengguna yang didukung, dengan pembatasan laju, pemeriksaan peran, serta audit. Alat tidak membuka API key penyedia atau menghapus akun; tindakan destruktif mengikuti batas tiap alat. Token wajib dirahasiakan.
 
-Migrasi dan seed adalah prasyarat operasional yang status produksinya tidak bisa disahkan hanya oleh README: `0029` untuk pemetaan CEFR, `0031` idiom kurasi, `0032` riwayat Kala, dan `0033` Admin MCP. Tinjau lalu pasang berurutan sesuai kebutuhan. Skrip pemetaan CEFR hanya mencetak dry-run kecuali argumen penerapan serta konfirmasi host diberikan. Jangan commit kredensial.
+Migrasi dan seed adalah prasyarat operasional yang status produksinya tidak bisa disahkan hanya oleh README: `0029` untuk pemetaan CEFR, `0031` idiom kurasi, `0032` riwayat Kala, dan `0033` Admin MCP. Tinjau lalu pasang berurutan sesuai kebutuhan. Skrip pemetaan CEFR hanya mencetak dry-run kecuali argumen penerapan serta konfirmasi host diberikan. Jangan commit kredensial. Koreksi pada konten modul yang sudah terbit dikirim sebagai berkas SQL yang ditinjau di `supabase/content-patches/` (dihasilkan dari berkas modul dengan parser yang sama seperti `scripts/import-modules.mjs`, dibungkus transaksi dengan pengaman jumlah baris); dijalankan pemelihara setelah merge, bukan oleh CI.
 
 Lihat [CHANGELOG](CHANGELOG.md) dan [laporan implementasi](docs/v6/) untuk riwayat serta batas pengujian. Pembaruan dokumentasi ini tidak memasang migrasi, membuat akun, atau menguji jawaban AI produksi.
 

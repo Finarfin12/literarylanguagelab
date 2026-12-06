@@ -1,0 +1,68 @@
+
+> app_temp@0.5.5 test
+> node scripts/run-tests.mjs
+
+LULUS  ai-helpers.test.mts
+LULUS  ai-limits-flags.test.mts
+LULUS  ai-providers.test.mts
+LULUS  ai-route-guard.test.mts
+LULUS  alter-ego.test.mts
+LULUS  antislop-a7.test.mts
+LULUS  beginner-units.test.mts
+LULUS  book-blocks.test.mts
+LULUS  cefr-mapping.test.mts
+LULUS  cefr-schema-fallback.test.mts
+LULUS  cefr-seed-http.test.mts
+LULUS  cefr-ui.test.mts
+LULUS  cefr.test.mts
+LULUS  contrast.test.mts
+LULUS  core-words.test.mts
+LULUS  course-content.test.mts
+LULUS  course.test.mts
+LULUS  drag-fab.test.mts
+LULUS  exercises.test.mts
+LULUS  feature-search.test.mts
+LULUS  graded-check.test.mts
+LULUS  grammar-literary.test.mts
+LULUS  ia-lending.test.mts
+LULUS  idioms-view.test.mts
+LULUS  idioms.test.mts
+LULUS  illustrations.test.mts
+LULUS  internet-archive.test.mts
+LULUS  kala-chat.test.mts
+LULUS  kala-entry.test.mts
+LULUS  kata-tabs.test.mts
+LULUS  l1.test.mts
+LULUS  learning-path.test.mts
+LULUS  lesson-markup.test.mts
+LULUS  levels.test.mts
+LULUS  material-search.test.mts
+LULUS  mcp-server.test.mts
+LULUS  mcp-tools.test.mts
+LULUS  menu-coverage.test.mts
+LULUS  next-step.test.mts
+LULUS  ngsl-enrich.test.mts
+LULUS  patterns.test.mts
+LULUS  phrases-help.test.mts
+LULUS  primary-nav.test.mts
+LULUS  profile-a3.test.mts
+LULUS  rak-judul.test.mts
+LULUS  rak-sampul.test.mts
+LULUS  reading-drill.test.mts
+LULUS  room-nav.test.mts
+LULUS  sentence-chunks.test.mts
+LULUS  story-design.test.mts
+LULUS  study.test.mts
+LULUS  sw.test.mts
+LULUS  syntax-align.test.mts
+LULUS  tap-word.test.mts
+LULUS  tool-categories.test.mts
+LULUS  tour.test.mts
+LULUS  translation-edit-suggest.test.mts
+LULUS  translation-summary.test.mts
+LULUS  translation.test.mts
+LULUS  vocab-hub.test.mts
+LULUS  vocab-lab.test.mts
+LULUS  wotd.test.mts
+
+62/62 berkas uji lulus.

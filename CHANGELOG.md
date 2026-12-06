@@ -1,13 +1,62 @@
 # Changelog
 
-## [0.5.3] - v6 label ikon sentuh, menunggu review
+## [0.5.8] - Label ikon sentuh pada pembaca terbaru
+
+- IconButton/IconLink menyediakan hover, fokus keyboard, tekan lama 450 ms tanpa aksi, pembatalan gerakan, dan penutupan sentuh 1,5 detik. Ketuk biasa langsung bekerja.
+- Label HP dan panduan tiga detik yang bisa diulang dari Bantuan; keterangan Indonesia dan aria-label tanpa title ganda.
+- Diselaraskan dengan panel 11 lensa/4 kelompok, kutipan buku asli, tab Bunyi, pembatalan respons lama, dan Teks sesuai level dari 0.5.7; tidak mengembalikan lensa lama.
+- README EN/ID, APP_DOCS, FAQ dan laporan uji diperbarui. Tidak ada migrasi atau perubahan database.
+
+## [0.5.7] - Perbaikan lensa kata
+
+### Diperbaiki
+- Peta makna dan Kolokasi tidak lagi membuat panel arti rusak bila jawaban bukan JSON: satu parser aman, pesan "Hasil tidak bisa ditampilkan. Coba lagi." dan tombol **Coba lagi**. Pesan galat dibedakan: batas pemakaian (429), AI tidak tersedia (503), dan galat lain.
+- Respons lama tidak lagi menimpa kata baru, hasil dari kalimat konteks lama tidak dipakai ulang, dan pesan galat tidak pernah tersimpan lewat **Simpan Kata** (yang kini menyimpan definisi ringkas 1–2 kalimat dari Fokus sastra, bukan seluruh Markdown).
+- Analisis kalimat juga membuang respons basi saat kalimat atau lensa berganti, dan membedakan pesan galat.
+
+### Diubah
+- 16 lensa menjadi **11 lensa dalam 4 kelompok** berlabel Indonesia: Makna (Fokus sastra, Terjemahan, Nuansa & sinonim), Bunyi (Pelafalan, Rima), Asal & budaya (Asal kata, Budaya, Kutipan di buku ini), Struktur (Grammar, Kolokasi, Peta makna). Id lama tetap diterima API lewat alias. Lyricism dan Metaphors pindah ke ✨ Analisis kalimat (tab **Bunyi** baru dan Idiom & Kiasan).
+- **Kutipan di buku ini** menggantikan Quote: kalimat nyata dari buku yang sedang dibuka (batas kata, bentuk turunan sederhana, frasa utuh; jumlah kemunculan, maksimal 5 kutipan tersebar dengan Bab dan Hal, tombol Muat lagi, ketuk untuk lompat dan menyorot kalimat). Tanpa AI dan tanpa kutipan karangan; tombol opsional **Bandingkan pemakaiannya** hanya membahas kutipan yang dikirim.
+- Satu aturan bahasa jawaban (lib/lens-language.ts): level pengguna menentukan bahasa, kecuali pilihan eksplisit **Selalu Indonesia/English** di Pengaturan (baru: **Ikuti level saya**, bawaan); Terjemahan selalu Indonesia. Prompt lensa tidak lagi menyebut bahasa sendiri. Pengguna yang pernah menyimpan pilihan Indonesia tetap memakainya sampai mengubahnya.
+- Pelafalan (IPA), Rima, Kolokasi, Peta makna, dan kandidat sinonim kini berasal dari data Datamuse lewat `/api/lexicon` (timeout 4 detik, cache 1 hari); bila gagal, lensa memakai AI berlabel "perkiraan AI". Peta makna berwarna per jenis hubungan dengan legenda. Lensa yang kurang cocok (Rima/Pelafalan untuk frasa lebih dari 3 kata; Budaya/Asal kata untuk kata tugas) diredupkan dengan keterangan; kata tugas membuka Grammar. Setiap jawaban berlabel "berbantuan AI" atau sumbernya.
+- Cache jawaban AI lensa di server per (kata, hash kalimat konteks, lensa, bahasa, versi prompt): migrasi `0036_lens_answers.sql` (RLS hanya service role, rollback di komentar; 0034 dicadangkan OAuth, 0035 dipakai PR Teks sesuai level). Kode tetap jalan tanpa tabel. Migrasi 0035 dan 0036 diterapkan ke produksi pada 7 Desember 2026.
+- Catatan: Datamuse akan mewajibkan API key mulai 1 Februari 2027; sampai saat itu layanan dipakai tanpa key dan bila ditolak lensa jatuh ke AI.
+
+## [0.5.6] - Teks sesuai level
+
+- Mengganti Beginner Mode menjadi Teks sesuai level dengan A1–C1, level awal satu di bawah profil (minimal A1, tanpa profil A2), dan pilihan per buku di perangkat.
+- Menyatukan aturan editorial, pemeriksaan seluruh NGSL, satu retry dengan hasil terbaik, lencana jujur, dan cache service role per hash/level/versi sebelum kuota AI. C1 tanpa angka cakupan.
+- Simplify pada Analisis mengikuti pilihan pembaca; respons lama dibatalkan saat level berubah. Validasi level dan batas teks 2.000 karakter.
+- Migrasi 0035 disiapkan dengan RLS/rollback dan fallback sebelum pemasangan; dokumentasi EN/ID, FAQ/panduan, APP_DOCS dan versi package diselaraskan.
+
+## [0.5.5] - Audit sumber S6–S7
+
+### Diubah
+- Mengganti 12 blok sumber Bunyi Bahasa dan Bahasa Indonesia untuk Penerjemah: 28 + 15 kemunculan, tanpa Wikipedia; status perlu-cek tetap.
+- Memperbaiki pasangan minimal berdasarkan transkripsi materi, pelemahan suara akhir dalam American English, serta kapital judul/jabatan, koma perincian, bilangan satu kata, dan huruf miring menurut EYD V. Tiga latihan terkait diperbarui, termasuk satu soal kuis.
+- README EN/ID, FAQ sumber, dan laporan penerapan mencatat batas bukti shoes dan audit sebagian; tiga catatan QA Indonesia diperjelas.
+- SQL produksi dan pembaliknya dihasilkan parser resmi: 15 UPDATE terjaga baseline, setiap UPDATE wajib tepat satu baris. Disiapkan untuk tinjauan; belum diterapkan ke produksi.
+
+## [0.5.4] - Tanya Kala terlihat di Beranda dan Kata
 
 ### Ditambahkan
-- Komponen bersama IconButton/IconLink: hover dan fokus keyboard, tekan lama sentuh 450 ms, batal saat bergeser lebih dari 10 px, tutup sentuh 1,5 detik atau sentuhan di luar. Tekan lama menahan aksi; ketuk biasa tetap langsung bekerja. Tooltip portal dan aria-label sama, tanpa title ganda.
-- Label HP pada Kosakata bab, Simpan, Dengarkan, Bedah sintaksis, dan Tongkat Ajaib. Fungsi ikon otak diverifikasi membuka kosakata bab.
-- Panduan ikon pertama selama tiga detik, disimpan per perangkat dan bisa diulang dari Bantuan. Label utama tetap terlihat; panduan geser yang diperluas menghilang.
-- Keterangan Indonesia singkat pada tombol ikon pembaca, navigasi bersama, dan halaman non-admin terkait; title elemen non-tombol dipertahankan. README EN/ID, FAQ dan referensi Liter AI diselaraskan.
+- Bank 48 contoh Tanya Kala dalam enam kategori dan rentang CEFR; empat kategori berbeda per kunjungan, maksimal dua contoh pribadi dari data akun sendiri, ID set terakhir per akun, tombol Contoh lain tanpa panggilan AI, dan enam sapaan termasuk waktu perangkat. Beranda/Kata memakai bank yang sama. Tidak ada timer pergantian.
+- Kartu Tanya Kala sesudah fokus Beranda, dengan pintu tulis dan dua contoh pertanyaan; kartu konteks kata sesudah Review di hub Kata, dengan form GET yang bekerja tanpa JavaScript.
+- Draf pertanyaan dari ?tanya= pada /lingowise dan alias /tanya-kala: teks biasa maksimal 300 karakter tanpa karakter kontrol, tidak terkirim otomatis. Fokus kolom hanya melalui ?fokus=1; kata dibatasi 60 karakter dan di-encode.
 
+### Diubah
+- Tanya Kala menjadi item pertama Menu; bilah bawah tetap lima tombol dan sidebar desktop tetap menampilkan Kala.
+- README EN/ID, FAQ dan Tips Cepat Pusat Bantuan, serta referensi Liter AI diperbarui. Tidak ada migrasi, environment variable baru, atau perubahan API chat.
+
+
+
+## [0.5.3] - Audit sumber & koreksi modul Struktur Kalimat Dasar
+
+### Diubah
+- Memperbarui blok `sources` pada 6 berkas modul `content/modules/struktur-kalimat-dasar` (01–05 dan `_subject.md`) dengan sumber pendidikan tingkat B (Purdue OWL, British Council LearnEnglish, Cambridge Dictionary); dua entri lintas bahasa di pelajaran 01 dan 02 ditandai `perlu-cek`.
+- Menerapkan 6 temuan koreksi ke isi pelajaran 03–05 (terminologi tense, future & penanda waktu, pertanyaan subjek dengan *do/does* penegasan, superlative informal untuk dua hal, pengecualian *the* pada superlative, dan adjective dua suku kata dengan *-er/-est*) beserta penyesuaian instruksi/penjelasan latihan di pelajaran 03.
+- Menambahkan FAQ singkat "Dari mana sumber modul?" di Pusat Bantuan (`/help`).
+- Menyiapkan patch SQL produksi di `supabase/content-patches/2026-12-06-struktur-sumber.sql` (belum dijalankan ke produksi). Berkas dihasilkan dari berkas modul memakai parser `scripts/lib/load-modules.mjs` (sama dengan `import-modules.mjs`), hanya mengubah kolom yang berbeda dari `main` (6 baris modul + 1 baris latihan), dibungkus `BEGIN/COMMIT` dengan pengaman 1 baris per `UPDATE`; `.gitignore` diberi pengecualian `supabase/content-patches/**`. Isi produksi 5 pelajaran terbukti sama dengan `main` (md5 `body_md`).
 
 ## [0.5.2] - v6 Ruang tampil di sidebar desktop, menunggu review
 

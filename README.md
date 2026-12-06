@@ -4,7 +4,50 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.3, including the changes made on December 5, 2026, desktop room navigation, and touch-friendly icon descriptions. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.8, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Touch-friendly icon descriptions (0.5.8)
+
+Reader and shared navigation icons show Indonesian descriptions on hover, keyboard focus, or a 450 ms touch hold. A normal tap performs the action immediately; holding suppresses the action, moving more than 10 pixels cancels the hold, and touch descriptions close after 1.5 seconds or an outside touch. Core reader labels remain visible on phones. A three-second first-use guide can be replayed from Help. The current 11 lenses in 4 groups, sentence Sound tab, and level-based text adaptation are preserved. See [verification and limitations](docs/v6/L-REPORT.md).
+
+## Word lens update
+
+Version 0.5.7 groups the word panel into **11 lenses in 4 groups**: Meaning (Literary focus, Translation, Nuance and synonyms), Sound (Pronunciation, Rhyme), Origin and culture (Word origin, Culture, Quotes in this book) and Structure (Grammar, Collocations, Meaning map). Old lens ids still work through aliases, and Lyricism and Metaphors moved to sentence analysis.
+
+- **Quotes in this book** replaces the former Quote lens. It searches the book you have open for other sentences with the selected word (whole words, simple word forms, or the whole phrase), shows how many times it appears, and lists up to five quotes spread across the book with their chapter and page. Tapping a quote jumps to its page and highlights the sentence; the panel stays open. No AI is involved and nothing is invented. An optional button compares the usage across the quotes shown, using only those quotes.
+- One language rule: your level decides the explanation language, unless you explicitly choose Always Indonesian or Always English in Settings; Translation is always Indonesian.
+- Pronunciation (IPA), Rhyme, Collocations, the Meaning map and synonym candidates come from Datamuse through the server (4 second timeout, one-day cache). When the data is unavailable the lens falls back to AI and is labelled as an AI estimate. Every answer says whether it is AI-assisted or data-based.
+- Errors are no longer fatal: a malformed Meaning map or Collocations answer shows a retry message, and rate-limit (429), AI-unavailable (503) and other failures have separate messages. Late responses no longer overwrite a newer word, and an error message can never be saved with Save Word, which now stores a short definition.
+- A server cache for AI lens answers is prepared in migration `0036_lens_answers.sql`. It was applied to production on December 7, 2026; the code also works without it. Datamuse announced that an API key will be required from February 1, 2027.
+
+## Text at your level (0.5.6)
+
+The reader now offers A1, A2, B1, B2, and C1. Its initial level is one below your profile, with A1 as the minimum and A2 when no profile level is available. Your last selection is remembered per book on this device. Enable **Text at your level**, then choose a level and an inline, below, or split layout. The analysis panel's **Simplify** follows this selection even when the reading mode is off.
+
+Rewrites preserve events, order, names, emotions, and dialogue rather than summarising. A1–B2 use editorial sentence limits of 10/14/20/28 words and the existing NGSL bands and coverage targets from the graded-text checker. These are product guidelines, not certified CEFR assessments. C1 modernises archaic wording while preserving literary style; it has no numeric coverage badge.
+
+The server checks A1–B2 against all core vocabulary pages. Below-target output gets at most one retry; the better coverage is retained. Badges show measured coverage, above-level vocabulary, or an unchecked status when vocabulary is unavailable. Cache keys include the exact source text hash, selected level, and rules version; cache hits consume no AI rate-limit allowance. Requests require A1–C1 and nonblank text of at most 2,000 characters.
+
+Migration `0035_simplified_paragraphs.sql` creates a cache accessible only by the server service role, with RLS enabled and no browser grants. It was applied to production on December 7, 2026; without it, the reader falls back to uncached generation. No dependencies or environment variables were added.
+
+
+## Source audit update: speech sounds and Indonesian for translators
+
+Version 0.5.5 replaces source lists in twelve module files with 43 references from the approved audit. It corrects two consonant explanations and five spelling rules, including dependent exercises. A **Needs checking** badge preserves gaps in coverage; an **OK** source status applies only to the passages described in the audit, not to the whole lesson. The plural pronunciation used in the choose/shoes example still needs direct verification.
+
+The [implementation report](docs/content-audits/s6-s7/REPORT.md) records the seven corrections, limited source coverage, parser output and test evidence. Parser-generated SQL and its guarded reverse patch are prepared for coordinator review; opening this PR does not apply them to production.
+
+## Ask Kala on phones and desktop
+
+The chat selects four examples from different categories in a bank of 48 Indonesian prompts: grammar, sentence correction, vocabulary and idioms, reading and literature, translation, and writing. Each prompt has an editorial CEFR range; selection uses the learner's level plus or minus one band, or A2–B1 when no level is set. These ranges guide prompt difficulty and are not certified assessments.
+
+A new set is selected on entry. Use **More examples** to replace it; examples never rotate on a timer. The browser remembers only the last example IDs per account to avoid repeating the previous set, and blocked storage does not prevent use. Up to two examples can draw on the signed-in learner's latest saved word, a word due for review, or a book in their reading shelf. The server reads only that account's records. These details reach the AI only after the learner sends a message. Six opening greetings include morning, afternoon and evening variants based on the device clock. Home and Words use the same bank.
+
+Home shows an **Ask Kala** card directly after the next-step card. Tap **Write your question…** to open the chat with the message field focused, or choose one of two example questions to fill a draft. Drafts are never sent automatically.
+
+Words shows **Ask Kala about a word** after Review. Enter a word or phrase and tap **Ask** to open its word context; an empty field opens the regular chat. Ask Kala is also the first item in Menu. The five-button phone navigation and desktop sidebar remain available.
+
+Both /lingowise and its /tanya-kala alias accept ?tanya= (up to 300 characters, control characters removed). Word input is trimmed and limited to 60 characters. Only links with ?fokus=1 focus the composer on arrival; ordinary visits leave the phone keyboard closed. The word form also works without JavaScript. These entry points need no database migration or new environment variables.
 
 ## Start learning
 
@@ -19,7 +62,7 @@ The five-step first-run tour introduces the main destinations. Replay it from th
 
 The main destinations are **Home, Learn, Read, Words, and Menu**. Phones use a bottom bar; desktop uses a sidebar. Translation, the toolkit, and Ask Kala also have sidebar entries. The three rooms group the wider feature collection by purpose: **Room I: English learning**, **Room II: reading and literature**, and **Room III: translation**. The toolkit contains text-analysis tools; it does not replace the rooms, course, study modules, daily phrases, or tests.
 
-In version 0.5.2, the desktop sidebar shows **Room I, Room II, Room III, and My collection directly**. Each group shows its tool count and can be expanded or collapsed; that choice is remembered per device, while the group containing the current page opens automatically. The groups share their sections, links, and counts with the phone Menu at `/menu`. **More** contains Community items, and the toolkit remains available. Collapsing the sidebar leaves an icon rail whose room icons open their room pages. Use Menu or feature search to find any destination.
+In version 0.5.2, the desktop sidebar shows **Room I, Room II, Room III, and My collection directly**. Each group shows its tool count and can be expanded or collapsed; that choice is remembered per device, while the group containing the current page opens automatically. The groups share their sections, links, and counts with the phone Menu at `/menu`. **More** contains Community items, and the toolkit remains available. Collapsing the sidebar leaves an icon rail whose room icons open their room pages. Use Menu or feature search to find any destination. Touch-friendly icon labels remain a separate pending change.
 
 Press **Ctrl+K** (Cmd+K on Mac), or use Search, to find a feature. Switch to **Search in lessons** to search lesson titles and content. Course and study-module visibility follows administrator publication settings.
 
@@ -37,17 +80,11 @@ Read at `/baca` combines book search and a shelf of books already opened. Search
 
 Internet Archive separates public-domain reading inside the app from **Borrow** results. Borrowing opens the book on archive.org, requires their account and lending availability, and does not include the app's word lookup or reading companion. In-app Archive reading checks copyright metadata, prefers clean text, and cleans scanned text into paragraphs; scanned books can still contain OCR errors. Clean poetry retains its verse structure. Previously opened texts can be cached for offline reading; AI requests still need connectivity and an available provider.
 
-### Icon descriptions on phones and desktop
-
-Hover over an icon or focus it with the keyboard on desktop. On phones, hold it for **450 milliseconds** to display a short Indonesian description without activating it; a normal tap still acts immediately. Touch descriptions close after **1.5 seconds** or when touching elsewhere. Moving more than 10 pixels cancels the hold. Descriptions use a portal so scrolling containers do not clip them; each control has the same accessible label and no duplicate native title.
-
-The reader header labels **Chapter vocabulary** (the brain-shaped icon opens chapter vocabulary) and **Save**. Paragraph controls display **Listen** and **Syntax analysis**, and the draggable **Magic Wand** keeps a small label on phones. These labels remain visible. An expanded three-second first-use guide explains holding and dragging, then disappears; replay it with **Replay icon guide** in Help and reopen a book. It is remembered per device. The same gesture component serves shared navigation and other icon buttons outside administration.
-
 ### Words and sentences while reading
 
 - **Tap or click one word** to open its meaning panel. Selecting a phrase of **2–5 words** also opens it once selection settles. Mobile selection no longer depends on lifting the finger after a long press.
 - Scrolling, long presses, links, buttons, and idiom or culture tooltips retain their own behaviour. With the **Magic Wand** enabled, tapping analyses a sentence instead.
-- The word panel offers **16 analysis lenses**, pronunciation, context, and saving. On phones it opens from the bottom, can expand to full screen, scrolls internally, and keeps saving reachable above navigation. A temporary highlight marks the selected word.
+- The word panel offers **11 lenses in 4 groups**, pronunciation, context, and saving. On phones it opens from the bottom, can expand to full screen, scrolls internally, and keeps saving reachable above navigation. A temporary highlight marks the selected word.
 - A one-time hint introduces tapping words. The new tap and selection handling was checked with automated Chrome touch emulation; this does not establish behaviour on every physical Android or iOS device.
 - Reading tools also include the reading companion, sentence analysis, text-to-speech, simplified text, syntax highlighting, comprehension exercises, and pre-reading vocabulary where configured.
 
@@ -85,7 +122,7 @@ Administrators configure providers from presets or a custom endpoint, test conne
 
 Admin MCP at `POST /api/mcp` uses Streamable HTTP. The admin page at `/admin/mcp` creates expiring, revocable personal tokens, shown once and stored as hashes, and supplies client configuration. Its tools manage supported content, AI configuration, and user data, with rate limits, role checks, and audit records. Tools do not expose provider API keys or delete accounts; destructive actions remain constrained by their individual tool contracts. Treat the access token as a secret.
 
-Database migrations and content seeds are operational prerequisites, not something this README can certify for a deployment: `0029` adds CEFR mapping, `0031` curated idioms, `0032` chat history, and `0033` admin MCP. Review and apply the appropriate migrations in order. The CEFR mapping script prints a dry run unless explicitly given its apply and host-confirmation arguments. Do not commit credentials.
+Database migrations and content seeds are operational prerequisites, not something this README can certify for a deployment: `0029` adds CEFR mapping, `0031` curated idioms, `0032` chat history, and `0033` admin MCP. Review and apply the appropriate migrations in order. The CEFR mapping script prints a dry run unless explicitly given its apply and host-confirmation arguments. Do not commit credentials. Corrections to already published module content ship as reviewed SQL files in `supabase/content-patches/` (generated from the module files with the same parser as `scripts/import-modules.mjs`, wrapped in a transaction with row-count guards); the maintainer runs them after merge, never CI.
 
 See [CHANGELOG](CHANGELOG.md) and the [implementation reports](docs/v6/) for change history and recorded validation limits. This documentation update does not install migrations, create accounts, or test live AI answers.
 

@@ -16,7 +16,9 @@ import InteractiveParagraph from "./InteractiveParagraph";
 import MagicWandButton from "./MagicWandButton";
 import ToneAnalysis from "@/components/tone/ToneAnalysis";
 import { paginate, pageOfBlock, chapterMarks } from "@/lib/reader-pages";
-import { beginnerModeLevel } from "@/lib/cefr";
+import { flashSentence } from "@/lib/reader/flash-sentence";
+import type { BookQuote } from "@/lib/book-quotes";
+import { defaultReaderLevel, isReaderLevel, READER_LEVELS, READER_LEVEL_LABELS, type ReaderLevel } from "@/lib/simplify-rules";
 import { Search } from "lucide-react";
 import { phraseFromSelection } from "@/lib/reader/word-at-point";
 import { isInteractiveTarget, isTap, SELECTION_DEBOUNCE_MS, type PointerSample } from "@/lib/reader/tap";
@@ -36,6 +38,7 @@ interface TextDisplayProps {
   content?: string;
   blocks?: BookBlock[];
   onTextSelect?: () => void;
+  onReaderLevelChange?: (level: ReaderLevel) => void;
   /** Dipanggil (debounce) saat blok teratas yang terlihat berubah */
   onPositionChange?: (blockIndex: number) => void;
   /** Minta reader melompat ke blok tertentu; ganti `nonce` untuk lompatan berulang ke blok yang sama */
@@ -68,7 +71,7 @@ function sentenceAround(paragraph: string, word: string) {
   return (sentences.find((sentence) => sentence.toLowerCase().includes(lower)) || paragraph).trim().slice(0, 500);
 }
 
-export default function TextDisplay({ textId, title, author, content, blocks, onTextSelect, onPositionChange, jumpTo }: TextDisplayProps) {
+export default function TextDisplay({ textId, title, author, content, blocks, onTextSelect, onPositionChange, jumpTo, onReaderLevelChange }: TextDisplayProps) {
   const [selectedWord, setSelectedWord] = useState<string | null>(null);
   const [contextSentence, setContextSentence] = useState<string | null>(null);
   const [positionOffset, setPositionOffset] = useState<number | null>(null);
@@ -91,7 +94,15 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
 
   // Beginner Features State
   const [isBeginnerMode, setIsBeginnerMode] = useState(false);
-  const [beginnerLevel, setBeginnerLevel] = useState("B1");
+  const [beginnerLevel, setBeginnerLevel] = useState<ReaderLevel>("A2");
+  const levelChosenRef = useRef(false);
+  const levelBookRef = useRef(textId);
+  const changeReaderLevel = (level: ReaderLevel) => {
+    levelChosenRef.current = true;
+    setBeginnerLevel(level);
+    try { localStorage.setItem(`reader-level:${textId}`, level); } catch { /* Penyimpanan perangkat tidak tersedia. */ }
+  };
+  useEffect(() => { onReaderLevelChange?.(beginnerLevel); }, [beginnerLevel, onReaderLevelChange]);
   const [beginnerLayout, setBeginnerLayout] = useState<"inline" | "below" | "split">("below");
   const [activeSyntaxIndex, setActiveSyntaxIndex] = useState<number | null>(null);
 
@@ -205,6 +216,12 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
     requestAnimationFrame(() => scrollToPendingBlock(smooth));
   }, [pages, units.length, scrollToPendingBlock]);
 
+  // "Kutipan di buku ini": lompat ke halaman kutipan dan sorot kalimatnya; sidebar tetap terbuka.
+  const jumpToQuote = useCallback((quote: BookQuote) => {
+    goToBlock(quote.blockIndex, true);
+    window.setTimeout(() => flashSentence(quote.blockIndex, quote.text), 400);
+  }, [goToBlock]);
+
   const goToPage = useCallback((next: number) => {
     const clamped = Math.max(0, Math.min(next, pages.length - 1));
     pendingScrollBlock.current = null;
@@ -303,6 +320,14 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
   useEffect(() => {
     if (!textId) return;
 
+    let cancelled = false;
+    levelChosenRef.current = false;
+    levelBookRef.current = textId;
+    let stored: string | null = null;
+    try { stored = localStorage.getItem(`reader-level:${textId}`); } catch { /* Abaikan. */ }
+    levelChosenRef.current = isReaderLevel(stored);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- pulihkan pilihan buku dari penyimpanan perangkat setelah mount.
+    setBeginnerLevel(isReaderLevel(stored) ? stored : "A2");
     // Fetch Cultural References and Preferences
     async function initData() {
       const supabase = createClient();
@@ -319,8 +344,8 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
         if (profile?.preferences) {
           setPrefs(profile.preferences);
         }
-        // Beginner Mode default = satu level di bawah level pengguna (minimal A2)
-        if (profile?.cefr_level) setBeginnerLevel(beginnerModeLevel(profile.cefr_level));
+        // Jangan menimpa pilihan perangkat saat profil masih dimuat.
+        if (!cancelled && levelBookRef.current === textId && !levelChosenRef.current) setBeginnerLevel(defaultReaderLevel(profile?.cefr_level));
 
         // Posisi dari perangkat lain (F-02), dipakai jika perangkat ini belum punya posisi
         let hasLocal = false;
@@ -366,7 +391,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
       }
     }, intervalSeconds * 1000);
 
-    return () => clearInterval(interval);
+    return () => { cancelled = true; clearInterval(interval); };
   }, [textId]);
 
   // ---- Arti kata di HP dan desktop (docs/v6/19) ----
@@ -973,21 +998,19 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
           </div>
         )}
 
-        {/* Global Controls for Beginner Mode */}
+        {/* Global Controls for Teks sesuai level */}
         <div className="bg-muted/30 border-b border-border px-4 md:px-6 py-2 md:py-3 flex flex-wrap items-center justify-center gap-3 md:gap-4 text-sm z-10 relative">
           <label className="flex items-center gap-2 cursor-pointer min-h-[44px]">
             <input type="checkbox" checked={isBeginnerMode} onChange={e => setIsBeginnerMode(e.target.checked)} className="w-4 h-4 accent-brand" />
-            <span className="font-bold">Beginner Mode</span>
+            <span className="font-bold">Teks sesuai level</span>
           </label>
           
           {isBeginnerMode && (
-            <div className="flex items-center gap-4 animate-in fade-in slide-in-from-left-4">
-              <select value={beginnerLevel} onChange={e => setBeginnerLevel(e.target.value)} className="bg-card border border-border rounded-control px-2 py-1 min-h-[44px] text-sm focus:outline-none focus:border-brand-solid">
-                <option value="A2">Level A2 (Dasar)</option>
-                <option value="B1">Level B1 (Menengah)</option>
-                <option value="B2">Level B2 (Menengah atas)</option>
+            <div className="flex flex-wrap items-center gap-4 animate-in fade-in slide-in-from-left-4">
+              <select value={beginnerLevel} aria-label="Level teks" onChange={e => changeReaderLevel(e.target.value as ReaderLevel)} className="bg-card border border-border rounded-control px-2 py-1 min-h-[44px] text-sm focus:outline-none focus:border-brand-solid">
+                {READER_LEVELS.map(level => <option key={level} value={level}>{READER_LEVEL_LABELS[level]}</option>)}
               </select>
-              <select value={beginnerLayout} onChange={e => setBeginnerLayout(e.target.value as any)} className="bg-card border border-border rounded-control px-2 py-1 min-h-[44px] text-sm focus:outline-none focus:border-brand-solid">
+              <select aria-label="Tampilan teks" value={beginnerLayout} onChange={e => setBeginnerLayout(e.target.value as any)} className="bg-card border border-border rounded-control px-2 py-1 min-h-[44px] text-sm focus:outline-none focus:border-brand-solid">
                 <option value="inline">Ganti Teks (Inline)</option>
                 <option value="below">Berdampingan (Bawah)</option>
                 <option value="split">Layar Belah (Split)</option>
@@ -1089,6 +1112,10 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
             positionOffset={positionOffset}
             dictionaryPrefs={prefs?.dictionary}
             learningPrefs={prefs?.learning}
+            units={units}
+            pages={pages}
+            chapters={chapters}
+            onJumpToQuote={jumpToQuote}
             onClose={closeLookup} 
           />
         )}
@@ -1398,7 +1425,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
               <Wand2 className="w-5 h-5 text-brand" />
               Mode Inspeksi
             </h3>
-            <IconButton tip="Tutup" onClick={() => setInspectedSentence(null)} className="p-2 bg-muted rounded-full text-muted-foreground hover:text-foreground">
+            <IconButton tip="Tutup" onClick={() => setInspectedSentence(null)} className="w-11 h-11 flex items-center justify-center bg-muted rounded-full text-muted-foreground hover:text-foreground">
               <X className="w-4 h-4" />
             </IconButton>
           </div>
@@ -1428,7 +1455,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
                 text={inspectedSentence}
                 culturalRefs={culturalRefs}
                 isBeginnerMode={false}
-                beginnerLevel="B1"
+                beginnerLevel={beginnerLevel}
                 beginnerLayout="inline"
                 showSyntax={true}
               />

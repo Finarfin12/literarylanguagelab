@@ -2,12 +2,19 @@
 import { IconButton } from "@/components/ui/Tip";
 
 
-import { useState, useEffect, useRef } from "react";
-import { X, BookOpen, BookmarkPlus, Loader2, Globe, Wind, Sparkles, Languages, Music, Quote, PenTool, GitMerge, Hourglass, Network, Volume2 } from "lucide-react";
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { X, BookOpen, BookmarkPlus, Loader2, Globe, Wind, Languages, Music, Quote, GitMerge, Network, Volume2, RotateCcw, Sparkles } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Swal from "sweetalert2";
 import dynamic from "next/dynamic";
+import { findQuotes, type BookQuote, type QuoteChapter, type QuotePage, type QuoteUnit } from "@/lib/book-quotes";
+import { initialLens, LENS_GROUPS, LENSES, lensRelevance } from "@/lib/lenses";
+import {
+  initialLensState, lensReducer, savableDefinition, viewFromLexicon, viewFromLookup, viewLabel,
+  type BuildResult, type LensView,
+} from "@/lib/lens-state";
+import { lookupErrorMessage } from "@/lib/lens-safe";
 
 const SemanticMapViewer = dynamic(() => import("./SemanticMapViewer"), { ssr: false, loading: () => <div className="h-[350px] flex items-center justify-center bg-foreground/5 rounded-2xl animate-pulse"><Loader2 className="w-6 h-6 animate-spin text-brand" /></div> });
 
@@ -20,185 +27,195 @@ interface WordLookupSidebarProps {
   author: string;
   dictionaryPrefs?: any;
   learningPrefs?: any;
+  /** Isi buku yang sedang dibuka, untuk lensa "Kutipan di buku ini". */
+  units?: QuoteUnit[];
+  pages?: QuotePage[];
+  chapters?: QuoteChapter[];
+  onJumpToQuote?: (quote: BookQuote) => void;
   onClose: () => void;
 }
 
-const MODES = [
-  { id: "literary-focus", label: "Literary Focus", icon: BookOpen },
-  { id: "dictionary", label: "Dictionary", icon: BookOpen },
-  { id: "translate", label: "Translate", icon: Languages },
-  { id: "nuance", label: "Nuance", icon: Wind },
-  { id: "synonyms", label: "Synonyms", icon: Sparkles },
-  { id: "cultural", label: "Culture", icon: Globe },
-  { id: "etymology", label: "Etymology", icon: GitMerge },
-  { id: "lyricism", label: "Lyricism", icon: Music },
-  { id: "metaphors", label: "Metaphors", icon: PenTool },
-  { id: "quote", label: "Quote", icon: Quote },
-  { id: "time-traveler", label: "Time Travel", icon: Hourglass },
-  { id: "grammar", label: "Grammar", icon: BookOpen },
-  { id: "phonetics", label: "Phonetics", icon: Volume2 },
-  { id: "rhyme", label: "Rhyme", icon: Music },
-  { id: "semantic-map", label: "Semantic Map", icon: Network },
-  { id: "collocations", label: "Collocations", icon: BookmarkPlus }
+const ICONS: Record<string, typeof BookOpen> = {
+  "literary-focus": BookOpen,
+  translate: Languages,
+  nuance: Wind,
+  phonetics: Volume2,
+  rhyme: Music,
+  etymology: GitMerge,
+  cultural: Globe,
+  "book-quotes": Quote,
+  grammar: BookOpen,
+  collocations: BookmarkPlus,
+  "semantic-map": Network,
+};
+
+// Warna node peta makna (urutan = group di lib/lens-safe.ts) beserta legenda.
+const MAP_LEGEND = [
+  { label: "Kata ini", color: "#10b981" },
+  { label: "Sinonim", color: "#8b5cf6" },
+  { label: "Lawan kata", color: "#3b82f6" },
+  { label: "Asosiasi", color: "#f59e0b" },
+  { label: "Makna serupa", color: "#ef4444" },
 ];
 
-export default function WordLookupSidebar({ word, contextSentence, textId, positionOffset, title, author, dictionaryPrefs, learningPrefs, onClose }: WordLookupSidebarProps) {
-  const [activeMode, setActiveMode] = useState("literary-focus");
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<string | null>(null);
+export default function WordLookupSidebar({ word, contextSentence, textId, positionOffset, title, author, dictionaryPrefs, learningPrefs, units = [], pages = [], chapters = [], onJumpToQuote, onClose }: WordLookupSidebarProps) {
+  const [state, dispatch] = useReducer(lensReducer, initialLensState);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [emoji, setEmoji] = useState<string | null>(null);
 
-  const [cache, setCache] = useState<Record<string, string>>({});
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const propsRef = useRef({ word, contextSentence, title, author, dictionaryPrefs });
+  propsRef.current = { word, contextSentence, title, author, dictionaryPrefs };
+  // Epoch naik tiap kata ATAU kalimat konteks berganti; respons dari epoch lama dibuang (bug respons lama menimpa kata baru).
+  const epochRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
+  const autoSavedEpoch = useRef(-1);
 
-  const fetchEmoji = async (targetWord: string) => {
+  const postLookup = useCallback(async (lens: string, signal: AbortSignal, extra?: Record<string, unknown>): Promise<BuildResult> => {
+    const p = propsRef.current;
     try {
       const res = await fetch("/api/lookup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ word: targetWord, mode: "pictionary", contextSentence, title, author }),
+        signal,
+        body: JSON.stringify({ word: p.word, contextSentence: p.contextSentence, title: p.title, author: p.author, mode: lens, dictionaryPrefs: p.dictionaryPrefs, ...extra }),
       });
-      const data = await res.json();
-      if (res.ok && data.result) {
-        setEmoji(data.result);
-      }
+      const json = await res.json().catch(() => null);
+      return viewFromLookup(lens, res.status, json);
     } catch (e) {
-      // ignore
+      if ((e as Error)?.name === "AbortError") throw e;
+      return { ok: false, message: lookupErrorMessage("other") };
     }
-  };
+  }, []);
+
+  const fetchView = useCallback(async (lens: string, signal: AbortSignal): Promise<BuildResult> => {
+    const p = propsRef.current;
+    const lexiconKind = lens === "rhyme" ? "rhyme" : lens === "collocations" ? "collocations" : lens === "semantic-map" ? "semantic" : null;
+    if (lexiconKind && p.word) {
+      try {
+        const res = await fetch(`/api/lexicon?kind=${lexiconKind}&word=${encodeURIComponent(p.word)}`, { signal });
+        const json = await res.json().catch(() => null);
+        if (res.ok && json?.unsupported === "phrase") return { ok: false, message: "Lensa ini dirancang untuk satu kata. Pilih satu kata untuk melihat hasilnya." };
+        const view = viewFromLexicon(lens, p.word, res.status, json);
+        if (view) return { ok: true, view };
+      } catch (e) {
+        if ((e as Error)?.name === "AbortError") throw e;
+      }
+      // Data kamus tidak tersedia → AI berlabel "perkiraan AI".
+    }
+    return postLookup(lens, signal);
+  }, [postLookup]);
+
+  const runLens = useCallback(async (lens: string, force = false) => {
+    dispatch({ type: "select", lens });
+    if (lens === "book-quotes") return;
+    const epoch = epochRef.current;
+    const existing = stateRef.current.entries[lens];
+    if (existing && existing.status !== "error" && !force) return;
+    dispatch({ type: "start", lens, epoch });
+    const controller = abortRef.current ?? new AbortController();
+    abortRef.current = controller;
+    try {
+      const built = await fetchView(lens, controller.signal);
+      if (epoch !== epochRef.current) return;
+      if (built.ok) dispatch({ type: "done", lens, epoch, view: built.view });
+      else dispatch({ type: "fail", lens, epoch, message: built.message });
+    } catch {
+      // dibatalkan karena kata/konteks berganti
+    }
+  }, [fetchView]);
 
   useEffect(() => {
-    if (word) {
-      setCache({});
-      setResult(null);
-      setSaved(false);
-      setEmoji(null);
-      fetchAnalysis(word, "literary-focus", true);
-      fetchEmoji(word);
-    }
-  }, [word]);
-
-  const fetchAnalysis = async (targetWord: string, mode: string, initialLoad: boolean = false) => {
-    setActiveMode(mode);
-    
-    if (cache[mode] && !initialLoad) {
-      setResult(cache[mode]);
-      return;
-    }
-
-    setLoading(true);
-    setResult(null);
-
-    try {
-      const res = await fetch("/api/lookup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          word: targetWord, 
-          contextSentence, 
-          title, 
-          author, 
-          mode,
-          dictionaryPrefs 
-        }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
-
-      // Simple parsing if it's semantic map or collocations
-      let finalResult = data.result;
-      let parsedMapData = null;
-      if (mode === "semantic-map") {
-        try {
-          const start = finalResult.indexOf('{');
-          const end = finalResult.lastIndexOf('}');
-          if (start !== -1 && end !== -1) {
-            parsedMapData = JSON.parse(finalResult.substring(start, end + 1));
-            finalResult = JSON.stringify(parsedMapData);
-          }
-        } catch (e) {
-          console.error("Failed to parse map data", e);
-        }
-      } else if (mode === "collocations") {
-        try {
-          const start = finalResult.indexOf('[');
-          const end = finalResult.lastIndexOf(']');
-          if (start !== -1 && end !== -1) {
-            const parsedArray = JSON.parse(finalResult.substring(start, end + 1));
-            finalResult = JSON.stringify(parsedArray);
-          }
-        } catch (e) {
-          console.error("Failed to parse collocations data", e);
-        }
+    if (!word) return;
+    abortRef.current?.abort();
+    abortRef.current = new AbortController();
+    epochRef.current += 1;
+    const epoch = epochRef.current;
+    const lens = initialLens(word);
+    dispatch({ type: "open", epoch, word, context: contextSentence ?? "", lens });
+    setSaved(false);
+    setEmoji(null);
+    void runLens(lens, true);
+    void (async () => {
+      try {
+        const res = await fetch("/api/lookup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: abortRef.current?.signal,
+          body: JSON.stringify({ word, mode: "pictionary", contextSentence, title, author }),
+        });
+        const data = await res.json().catch(() => null);
+        if (epoch === epochRef.current && res.ok && typeof data?.result === "string") setEmoji(data.result);
+      } catch {
+        // abaikan
       }
+    })();
+    return () => abortRef.current?.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [word, contextSentence]);
 
-      setResult(finalResult);
-      setCache(prev => ({ ...prev, [mode]: finalResult }));
-
-      // Auto-add to vocab if enabled, only when initially loading literary-focus or dictionary
-      if (initialLoad && learningPrefs?.auto_add_vocab && !saved && !saving) {
-        // Wait a small tick then save
-        setTimeout(() => {
-          handleSaveToVocab(finalResult);
-        }, 500);
-      }
-    } catch (error) {
-      setResult("Terjadi kesalahan saat menganalisis kata.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleSaveToVocab = async (overrideResult?: string) => {
-    const finalDefinition = overrideResult || cache["literary-focus"] || cache["dictionary"] || result;
-    if (!word || !finalDefinition) return;
-    
+  const postVocabulary = useCallback(async (payload: Record<string, unknown>) => {
     setSaving(true);
     try {
-      // Handle bulk saving for collocations
-      if (activeMode === "collocations") {
-        let cols = [];
-        try { cols = JSON.parse(result || "[]"); } catch(e) {}
-        if (cols.length === 0) throw new Error("No collocations to save");
-
-        const res = await fetch("/api/vocabulary", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            word,
-            collocations: cols,
-            contextSentence,
-            contextSource: `${title} by ${author}`,
-            masteryLevel: learningPrefs?.default_mastery || 0,
-            text_id: textId,
-            position_offset: positionOffset
-          })
-        });
-        if (res.ok) setSaved(true);
-      } else {
-        const res = await fetch("/api/vocabulary", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            word,
-            definition: finalDefinition,
-            contextSentence,
-            contextSource: `${title} by ${author}`,
-            masteryLevel: learningPrefs?.default_mastery || 0,
-            text_id: textId,
-            position_offset: positionOffset
-          })
-        });
-        if (res.ok) setSaved(true);
-      }
+      const res = await fetch("/api/vocabulary", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          word, contextSentence, contextSource: `${title} by ${author}`,
+          masteryLevel: learningPrefs?.default_mastery || 0, text_id: textId, position_offset: positionOffset, ...payload,
+        }),
+      });
+      if (res.ok) setSaved(true);
+      else throw new Error("save failed");
     } catch (error) {
       console.error(error);
-      Swal.fire("Gagal", "Failed to save vocabulary", "error");
+      Swal.fire("Gagal", "Gagal menyimpan kata. Coba lagi.", "error");
     } finally {
       setSaving(false);
     }
+  }, [word, contextSentence, title, author, learningPrefs, textId, positionOffset]);
+
+  // Simpan kata otomatis (pengaturan belajar) setelah Fokus sastra pertama berhasil.
+  useEffect(() => {
+    const entry = state.entries["literary-focus"];
+    if (!learningPrefs?.auto_add_vocab || saved || saving) return;
+    if (entry?.status !== "ok" || autoSavedEpoch.current === state.epoch) return;
+    const definition = savableDefinition(state);
+    if (!definition) return;
+    autoSavedEpoch.current = state.epoch;
+    void postVocabulary({ definition });
+  }, [state, learningPrefs, saved, saving, postVocabulary]);
+
+  const handleSave = async () => {
+    if (!word) return;
+    const active = stateRef.current.entries[stateRef.current.active];
+    if (active?.status === "ok" && active.view.kind === "collocations" && active.view.phrases.length) {
+      await postVocabulary({ collocations: active.view.phrases });
+      return;
+    }
+    // Definisi ringkas dari Fokus sastra yang BERHASIL. Pesan galat tidak pernah disimpan.
+    let definition = savableDefinition(stateRef.current);
+    if (!definition) {
+      const epoch = epochRef.current;
+      setSaving(true);
+      try {
+        const built = await fetchView("literary-focus", abortRef.current?.signal ?? new AbortController().signal);
+        if (epoch !== epochRef.current) return;
+        if (!built.ok) {
+          Swal.fire("Belum bisa disimpan", built.message, "info");
+          return;
+        }
+        dispatch({ type: "done", lens: "literary-focus", epoch, view: built.view });
+        definition = built.view.kind === "markdown" ? savableDefinition({ ...stateRef.current, entries: { "literary-focus": { status: "ok", view: built.view } } }) : null;
+      } catch {
+        return;
+      } finally {
+        setSaving(false);
+      }
+    }
+    if (definition) await postVocabulary({ definition });
   };
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -215,15 +232,15 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
 
   const speakWord = async () => {
     if (!word || typeof window === "undefined") return;
-    
+
     let ttsProvider = "browser";
     try {
-      const saved = localStorage.getItem("user_preferences");
-      if (saved) {
-        const p = JSON.parse(saved);
+      const savedPrefs = localStorage.getItem("user_preferences");
+      if (savedPrefs) {
+        const p = JSON.parse(savedPrefs);
         if (p.reading?.tts_provider) ttsProvider = p.reading.tts_provider;
       }
-    } catch(e) {}
+    } catch (e) {}
 
     window.speechSynthesis.cancel();
     if (audioRef.current) {
@@ -231,44 +248,45 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
       audioRef.current = null;
     }
 
+    const speakBrowser = () => {
+      if (!window.speechSynthesis) return;
+      const utterance = new SpeechSynthesisUtterance(word);
+      utterance.lang = "en-US";
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    };
+
     if (ttsProvider === "groq") {
       try {
         const res = await fetch("/api/tts", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: word })
+          body: JSON.stringify({ text: word }),
         });
         if (!res.ok) throw new Error("TTS failed");
-        
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         const audio = new Audio(url);
         audioRef.current = audio;
-        
         audio.onended = () => URL.revokeObjectURL(url);
         audio.onerror = () => URL.revokeObjectURL(url);
-        
         await audio.play();
       } catch (err) {
         console.error("Groq TTS Error:", err);
-        if (window.speechSynthesis) {
-          const utterance = new SpeechSynthesisUtterance(word);
-          utterance.lang = "en-US";
-          utterance.rate = 0.9;
-          window.speechSynthesis.speak(utterance);
-        }
+        speakBrowser();
       }
     } else {
-      if (window.speechSynthesis) {
-        const utterance = new SpeechSynthesisUtterance(word);
-        utterance.lang = "en-US";
-        utterance.rate = 0.9;
-        window.speechSynthesis.speak(utterance);
-      }
+      speakBrowser();
     }
   };
 
   if (!word) return null;
+
+  const active = state.active;
+  const entry = state.entries[active];
+  const activeLens = LENSES.find((l) => l.id === active);
+  const activeRelevance = lensRelevance(active, word);
+  const activeLoading = entry?.status === "loading";
 
   return (
     <div className="flex flex-col h-full bg-background relative overflow-hidden">
@@ -279,7 +297,7 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
             {emoji && <span className="text-2xl ml-1">{emoji}</span>}
           </h2>
           <IconButton
-            onClick={speakWord} 
+            onClick={speakWord}
             className="w-11 h-11 flex items-center justify-center bg-brand-tint text-brand-ink rounded-full hover:bg-brand-tint/70 transition-colors"
             tip="Dengarkan pengucapan"
             aria-label="Dengarkan pengucapan"
@@ -287,77 +305,92 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
             <Volume2 className="w-4 h-4" />
           </IconButton>
         </div>
-        <IconButton tip="Tutup" onClick={onClose} className="w-11 h-11 flex items-center justify-center hover:bg-muted rounded-full text-muted-foreground transition-colors" aria-label="Tutup Word Lookup">
+        <IconButton tip="Tutup" onClick={onClose} className="w-11 h-11 flex items-center justify-center hover:bg-muted rounded-full text-muted-foreground transition-colors" aria-label="Tutup">
           <X className="w-5 h-5" />
         </IconButton>
       </div>
 
-      {/* 12 Modes Grid */}
-      <div data-testid="lookup-modes" className="p-4 grid grid-cols-4 gap-2 border-b border-border z-10 relative overflow-y-auto overscroll-contain max-h-[34dvh] lg:max-h-[40vh] shrink-0">
-        {MODES.map((m) => {
-          const Icon = m.icon;
-          const isActive = activeMode === m.id;
-          return (
-            <button
-              key={m.id}
-              onClick={() => fetchAnalysis(word, m.id)}
-              disabled={loading && !isActive}
-              className={`flex flex-col items-center justify-center gap-0.5 min-h-[56px] p-1.5 rounded-control text-[11px] font-medium transition-colors text-center ${
-                isActive 
-                  ? "bg-brand-tint text-brand-ink border border-brand-solid" 
-                  : "bg-muted text-muted-foreground hover:text-foreground border border-transparent"
-              } ${(loading && !isActive) ? "opacity-50 cursor-not-allowed" : ""}`}
-            >
-              <Icon className="w-4 h-4 mb-1" />
-              <span className="leading-tight">{m.label}</span>
-            </button>
-          );
-        })}
+      {/* 4 kelompok, 11 lensa */}
+      <div data-testid="lookup-modes" className="p-3 space-y-2 border-b border-border z-10 relative overflow-y-auto overscroll-contain max-h-[34dvh] lg:max-h-[40vh] shrink-0">
+        {LENS_GROUPS.map((group) => (
+          <div key={group.id} role="group" aria-label={group.label} data-testid={`lens-group-${group.id}`}>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1">{group.label}</p>
+            <div className="grid grid-cols-3 gap-2">
+              {LENSES.filter((l) => l.group === group.id).map((lens) => {
+                const Icon = ICONS[lens.id] ?? BookOpen;
+                const isActive = active === lens.id;
+                const rel = lensRelevance(lens.id, word);
+                return (
+                  <button
+                    key={lens.id}
+                    data-testid={`lens-${lens.id}`}
+                    aria-pressed={isActive}
+                    aria-describedby={rel.note ? `lens-note-${lens.id}` : undefined}
+                    onClick={() => void runLens(lens.id)}
+                    className={`flex flex-col items-center justify-center gap-0.5 min-h-[56px] p-1.5 rounded-control text-[11px] font-medium transition-colors text-center ${
+                      isActive
+                        ? "bg-brand-tint text-brand-ink border border-brand-solid"
+                        : "bg-muted text-muted-foreground hover:text-foreground border border-transparent"
+                    } ${rel.dim && !isActive ? "opacity-55" : ""}`}
+                  >
+                    <Icon className="w-4 h-4 mb-1" />
+                    <span className="leading-tight">{lens.label}</span>
+                    {rel.note && <><span className="text-[10px] leading-tight font-normal">Kurang cocok</span><span id={`lens-note-${lens.id}`} className="sr-only">{rel.note}</span></>}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
 
       <div data-testid="lookup-body" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 z-10 relative">
         <div className="bg-card border border-border rounded-card p-4 mb-6">
           <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wider font-bold">Konteks Kalimat</p>
-          <p className="text-sm italic text-foreground/80 leading-relaxed">"{contextSentence}"</p>
+          <p data-testid="lookup-context" className="text-sm italic text-foreground/80 leading-relaxed">"{contextSentence}"</p>
         </div>
 
-        {loading ? (
+        {activeRelevance.dim && (
+          <p data-testid="lens-relevance-note" className="text-xs text-muted-foreground mb-4 border-l-2 border-border pl-3">{activeRelevance.note}</p>
+        )}
+
+        {active === "book-quotes" ? (
+          <BookQuotesPanel
+            key={`${word}|${contextSentence}`}
+            word={word}
+            contextSentence={contextSentence}
+            blockIndex={positionOffset ?? null}
+            units={units}
+            pages={pages}
+            chapters={chapters}
+            onJump={onJumpToQuote}
+          />
+        ) : activeLoading || !entry ? (
           <div className="flex flex-col items-center justify-center py-12 text-brand-ink">
             <Loader2 className="w-10 h-10 animate-spin mb-4" />
-            <p className="text-sm font-medium animate-pulse">Menjalankan {MODES.find(m => m.id === activeMode)?.label}...</p>
+            <p className="text-sm font-medium animate-pulse">Menjalankan {activeLens?.label}...</p>
+          </div>
+        ) : entry.status === "error" ? (
+          <div role="alert" data-testid="lens-error" className="rounded-card border border-border bg-card p-4 text-center">
+            <p className="text-sm text-foreground mb-3">{entry.message}</p>
+            {entry.retryable && (
+              <button onClick={() => void runLens(active, true)} className="min-h-[44px] px-4 rounded-control bg-brand-solid text-on-brand text-sm font-semibold inline-flex items-center gap-2">
+                <RotateCcw className="w-4 h-4" /> Coba lagi
+              </button>
+            )}
           </div>
         ) : (
-          <>
-            {activeMode === "semantic-map" ? (
-              <div className="mt-4">
-                <SemanticMapViewer data={result ? JSON.parse(result) : null} />
-                <p className="text-xs text-center text-muted-foreground mt-4 italic">Bisa di-*drag*, *zoom*, dan digeser.</p>
-              </div>
-            ) : activeMode === "collocations" ? (
-              <div className="space-y-3 mt-4">
-                <p className="text-sm font-medium text-foreground mb-4">Literary Collocations for <strong>{word}</strong>:</p>
-                {result && JSON.parse(result).map((col: string, idx: number) => (
-                  <div key={idx} className="p-3 bg-brand-tint border border-brand/30 rounded-control text-brand-ink font-serif text-lg text-center">
-                    {col}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="prose prose-sm dark:prose-invert prose-brand max-w-none prose-p:leading-relaxed prose-headings:text-brand-ink prose-headings:font-serif">
-                {result && <ReactMarkdown remarkPlugins={[remarkGfm]}>{result}</ReactMarkdown>}
-              </div>
-            )}
-          </>
+          <LensResult view={entry.view} word={word} />
         )}
       </div>
 
       <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-border bg-background z-10 relative shrink-0">
-        <button 
-          onClick={() => handleSaveToVocab()}
-          disabled={saving || saved || loading}
+        <button
+          onClick={() => void handleSave()}
+          disabled={saving || saved || activeLoading}
           className={`w-full min-h-[48px] py-3 rounded-control flex items-center justify-center gap-2 font-semibold text-sm transition-colors ${
-            saved 
-              ? "bg-brand-tint text-brand-ink border border-brand/30" 
+            saved
+              ? "bg-brand-tint text-brand-ink border border-brand/30"
               : "bg-brand-solid text-on-brand"
           } disabled:opacity-50`}
         >
@@ -365,6 +398,173 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
           {saved ? "Tersimpan di Kamus!" : "Simpan Kata"}
         </button>
       </div>
+    </div>
+  );
+}
+
+function SourceLabel({ view }: { view: LensView }) {
+  return <p data-testid="lens-source" className="mt-4 text-[11px] text-muted-foreground italic">{viewLabel(view.source, view.kind)}</p>;
+}
+
+function LensResult({ view, word }: { view: LensView; word: string }) {
+  if (view.kind === "map") {
+    return (
+      <div className="mt-4">
+        <SemanticMapViewer data={view.data} />
+        <ul className="flex flex-wrap gap-3 mt-3 text-xs text-muted-foreground" aria-label="Legenda warna" data-testid="map-legend">
+          {MAP_LEGEND.map((l) => (
+            <li key={l.label} className="inline-flex items-center gap-1.5"><span className="w-3 h-3 rounded-full" style={{ background: l.color }} aria-hidden="true" />{l.label}</li>
+          ))}
+        </ul>
+        <p className="text-xs text-center text-muted-foreground mt-3 italic">Bisa di-drag, zoom, dan digeser.</p>
+        <SourceLabel view={view} />
+      </div>
+    );
+  }
+  if (view.kind === "collocations") {
+    return (
+      <div className="space-y-3 mt-4">
+        <p className="text-sm font-medium text-foreground mb-2">Kolokasi untuk <strong>{word}</strong>:</p>
+        {view.phrases.map((col, idx) => (
+          <div key={idx} className="p-3 bg-brand-tint border border-brand/30 rounded-control text-brand-ink font-serif text-lg text-center">{col}</div>
+        ))}
+        <SourceLabel view={view} />
+      </div>
+    );
+  }
+  if (view.kind === "rhyme") {
+    const groups = (title: string, list: { syllables: number; words: string[] }[]) =>
+      list.length > 0 && (
+        <div className="mb-4">
+          <h3 className="text-sm font-bold text-foreground mb-2">{title}</h3>
+          {list.map((g) => (
+            <p key={g.syllables} className="text-sm text-foreground/90 mb-1.5">
+              <span className="text-xs text-muted-foreground mr-2">{g.syllables ? `${g.syllables} suku kata` : "Lainnya"}</span>
+              {g.words.join(", ")}
+            </p>
+          ))}
+        </div>
+      );
+    return (
+      <div className="mt-2">
+        {groups("Rima sempurna", view.data.perfect)}
+        {groups("Rima mendekati", view.data.near)}
+        <SourceLabel view={view} />
+      </div>
+    );
+  }
+  if (view.kind === "phonetics") {
+    return (
+      <div>
+        {view.ipa && (
+          <p data-testid="lens-ipa" className="text-2xl font-serif text-foreground mb-4">/{view.ipa}/</p>
+        )}
+        <div className="prose prose-sm dark:prose-invert prose-brand max-w-none prose-p:leading-relaxed prose-headings:text-brand-ink prose-headings:font-serif">
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>{view.text}</ReactMarkdown>
+        </div>
+        <SourceLabel view={view} />
+      </div>
+    );
+  }
+  return (
+    <div>
+      <div className="prose prose-sm dark:prose-invert prose-brand max-w-none prose-p:leading-relaxed prose-headings:text-brand-ink prose-headings:font-serif">
+        <ReactMarkdown remarkPlugins={[remarkGfm]}>{view.text}</ReactMarkdown>
+      </div>
+      <SourceLabel view={view} />
+    </div>
+  );
+}
+
+function highlight(text: string, start: number, end: number) {
+  return (
+    <>
+      {text.slice(0, start)}
+      <mark className="bg-brand-tint text-brand-ink rounded px-0.5">{text.slice(start, end)}</mark>
+      {text.slice(end)}
+    </>
+  );
+}
+
+function BookQuotesPanel({ word, contextSentence, blockIndex, units, pages, chapters, onJump }: {
+  word: string; contextSentence: string | null; blockIndex: number | null; units: QuoteUnit[]; pages: QuotePage[]; chapters: QuoteChapter[];
+  onJump?: (quote: BookQuote) => void;
+}) {
+  const first = useMemo(
+    () => findQuotes(units, pages, chapters, word, { exclude: contextSentence, excludeBlockIndex: blockIndex, limit: 5 }),
+    [units, pages, chapters, word, contextSentence, blockIndex],
+  );
+  const [more, setMore] = useState<BookQuote[]>([]);
+  const [compare, setCompare] = useState<{ status: "idle" | "loading" | "ok" | "error"; text?: string; message?: string }>({ status: "idle" });
+  const shown = [...first.items, ...more];
+
+  const loadMore = () => {
+    const skip = new Set(shown.map((q) => q.key));
+    const next = findQuotes(units, pages, chapters, word, { exclude: contextSentence, excludeBlockIndex: blockIndex, limit: 5, skip });
+    setMore((m) => [...m, ...next.items]);
+  };
+
+  const runCompare = async () => {
+    setCompare({ status: "loading" });
+    try {
+      const res = await fetch("/api/lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ word, mode: "compare-usage", quotes: shown.map((q) => q.text) }),
+      });
+      const json = await res.json().catch(() => null);
+      const built = viewFromLookup("compare-usage", res.status, json);
+      if (built.ok && built.view.kind === "markdown") setCompare({ status: "ok", text: built.view.text });
+      else setCompare({ status: "error", message: built.ok ? lookupErrorMessage("invalid") : built.message });
+    } catch {
+      setCompare({ status: "error", message: lookupErrorMessage("other") });
+    }
+  };
+
+  if (first.total === 0) {
+    return <p data-testid="quotes-empty" className="text-sm text-muted-foreground">Kata ini hanya muncul di kalimat ini.</p>;
+  }
+
+  return (
+    <div data-testid="book-quotes">
+      <p data-testid="quotes-count" className="text-sm font-medium text-foreground mb-3">Muncul {first.total} kali di buku ini <span className="text-muted-foreground font-normal">(di kalimat lain)</span></p>
+      <ul className="space-y-2">
+        {shown.map((q) => (
+          <li key={q.key}>
+            <button
+              type="button"
+              data-testid="quote-item"
+              onClick={() => onJump?.(q)}
+              className="w-full text-left min-h-[44px] p-3 rounded-control border border-border bg-card hover:bg-muted transition-colors"
+            >
+              <span className="block text-[11px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                {q.chapter ? `${q.chapter} · ` : ""}Hal {q.page}
+              </span>
+              <span className="block text-sm font-serif leading-relaxed text-foreground">{highlight(q.text, q.matchStart, q.matchEnd)}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {shown.length < first.total && (
+        <button type="button" onClick={loadMore} className="mt-3 w-full min-h-[44px] rounded-control border border-border text-sm font-semibold text-foreground hover:bg-muted">
+          Muat lagi
+        </button>
+      )}
+      {shown.length >= 2 && (
+        <div className="mt-4">
+          <button type="button" onClick={() => void runCompare()} disabled={compare.status === "loading"} className="w-full min-h-[44px] rounded-control bg-brand-tint text-brand-ink text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-60">
+            {compare.status === "loading" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />} Bandingkan pemakaiannya
+          </button>
+          {compare.status === "ok" && (
+            <div className="mt-3">
+              <div className="prose prose-sm dark:prose-invert prose-brand max-w-none"><ReactMarkdown remarkPlugins={[remarkGfm]}>{compare.text ?? ""}</ReactMarkdown></div>
+              <p className="mt-2 text-[11px] text-muted-foreground italic">Berbantuan AI, hanya dari kutipan di atas.</p>
+            </div>
+          )}
+          {compare.status === "error" && <p role="alert" className="mt-2 text-sm text-foreground">{compare.message}</p>}
+        </div>
+      )}
+      <p data-testid="quotes-source" className="mt-4 text-[11px] text-muted-foreground italic">Sumber: dari buku ini</p>
     </div>
   );
 }

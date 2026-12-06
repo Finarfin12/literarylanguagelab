@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { saveBookToCache, getCachedBook } from "@/utils/indexeddb";
 import BookmarkSidebar from "@/components/reader/BookmarkSidebar";
+import type { ReaderLevel } from "@/lib/simplify-rules";
 import TextDisplay from "@/components/reader/TextDisplay";
 import ResponsivePanel from "@/components/ui/ResponsivePanel";
 import SentenceAnalysisSidebar from "@/components/reader/SentenceAnalysisSidebar";
@@ -65,6 +66,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
   const [cached, setCached] = useState(false);
   const [selection, setSelection] = useState<{ text: string; position: number } | null>(null);
   const [selectionCoords, setSelectionCoords] = useState<{ x: number; y: number } | null>(null);
+  const [readerLevel, setReaderLevel] = useState<ReaderLevel>("A2");
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const closeAnalysis = useCallback(() => setAnalysisOpen(false), []);
   const closeBookmarks = useCallback(() => setBookmarkOpen(false), []);
@@ -347,6 +349,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
           author={bookMeta.author}
           blocks={bookBlocks}
           onTextSelect={onTextSelect}
+          onReaderLevelChange={setReaderLevel}
           onPositionChange={handlePositionChange}
           jumpTo={jumpTo}
         />
@@ -378,6 +381,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
       <ResponsivePanel open={analysisOpen} onClose={closeAnalysis} label="Analisis Kalimat" width="450px" desktop="absolute">
         <SentenceAnalysisSidebar
           sentence={analysisSentence}
+          level={readerLevel}
           title={bookMeta.title}
           author={bookMeta.author}
           onClose={closeAnalysis}

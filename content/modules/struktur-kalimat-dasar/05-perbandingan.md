@@ -11,8 +11,9 @@ objectives:
 - Membentuk perbandingan untuk adverb
 - Menghindari kesalahan umum seperti more taller dan gooder
 sources:
-- Degrees of comparison of adjectives and adverbs (Wikipedia) | https://en.wikipedia.org/wiki/Comparison_(grammar) | ok
-- English grammar (Wikipedia) | https://en.wikipedia.org/wiki/English_grammar | ok
+- Comparison - adjectives (bigger, biggest, more interesting) | https://dictionary.cambridge.org/grammar/british-grammar/comparison-adjectives-bigger-biggest-more-i | ok
+- Comparative and superlative adjectives | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/comparative-superlative-adjectives | ok
+- Comparative and superlative adverbs | https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/comparative-superlative-adverbs | ok
 ---
 
 ## Tiga tingkat perbandingan
@@ -23,7 +24,7 @@ Bahasa Indonesia membandingkan dengan kata tambahan: *tinggi*, *lebih tinggi*, *
 |---|---|---|
 | *Positive* (dasar) | menyebut sifat | *The tower is tall.* |
 | *Comparative* | membandingkan dua hal | *The tower is taller than the house.* |
-| *Superlative* | membandingkan tiga hal atau lebih, menunjuk yang tertinggi | *This is the tallest tower in the city.* |
+| *Superlative* | membandingkan tiga hal atau lebih, menunjuk yang tertinggi (dalam percakapan santai kadang juga dipakai untuk dua hal) | *This is the tallest tower in the city.* |
 
 ## Adjective pendek: tambah -er dan -est
 
@@ -38,7 +39,7 @@ Adjective satu suku kata, dan banyak yang dua suku kata berakhir *-y*, menambah 
 
 ## Adjective panjang: more dan most
 
-Adjective dengan dua suku kata atau lebih (umumnya yang tidak berakhir *-y*) memakai *more* dan *most* di depannya, dan bentuk dasarnya tidak berubah.
+Adjective dengan dua suku kata atau lebih (umumnya yang tidak berakhir *-y*) banyak memakai *more* dan *most* di depannya, meski beberapa adjective dua suku kata seperti *clever, quiet, narrow, simple* juga bisa memakai *-er/-est*. Bentuk dasarnya tidak berubah saat memakai *more/most*.
 
 > expensive → **more** expensive → **the most** expensive
 > interesting → **more** interesting → **the most** interesting
@@ -63,7 +64,7 @@ Kesalahan khas: *gooder* atau *badder*. Yang benar adalah *better* dan *worse*.
 
 > My bag is heavier than your bag. ... This exam was more difficult than the last one.
 
-**Superlative didahului *the*** dan biasanya diikuti kelompok pembanding dengan *in* atau *of*.
+**Superlative biasanya didahului *the*** dan diikuti kelompok pembanding dengan *in* atau *of* (kecuali bila memakai kata ganti kepunyaan seperti *my best*, atau setelah *linking verb* tanpa kata benda seperti *This one is best*).
 
 > She is the best player in the team. ... It was the worst day of my life.
 
@@ -106,7 +107,7 @@ Perbaiki kalimat-kalimat berikut.
 
 **Kalimat 4.** *Good* tak beraturan: *better*. Hasil: *My cooking is better than yours.*
 
-Pola memeriksa: **(1)** berapa hal yang dibandingkan? Dua berarti comparative, tiga atau lebih berarti superlative. **(2)** Adjective pendek atau panjang atau tak beraturan? **(3)** Pasang pola kalimatnya: *than*, *the*, atau *as ... as*.
+Pola memeriksa: **(1)** berapa hal yang dibandingkan? Dua umumnya memakai comparative (meski dalam percakapan santai kadang terdengar superlative), tiga atau lebih memakai superlative. **(2)** Adjective pendek atau panjang atau tak beraturan? **(3)** Pasang pola kalimatnya: *than*, *the*, atau *as ... as*.
 
 ## Latihan
 

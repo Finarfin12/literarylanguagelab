@@ -10,9 +10,9 @@ objectives:
 - Mengenali bentuk lemah dan penyingkatan dalam ucapan alami
 - Menggunakan tanda tekanan kamus untuk memeriksa pengucapan
 sources:
-- Stress (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Stress_(linguistics) | ok
-- English phonology (Wikipedia) | https://en.wikipedia.org/wiki/English_phonology | ok
-- Indonesian phonology (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_phonology | ok
+- Evaluating speaking — Part 1 | https://www.teachingenglish.org.uk/professional-development/teachers/assessing-learning/evaluating-speaking-part-1 | perlu-cek
+- Rhythm | https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/rhythm | ok
+- English Phonetics and Phonology - Speech Rhythm | https://www.cambridge.org/highereducation/books/english-phonetics-and-phonology/70DA321F274B7A14D475C9856D23F490/speech-rhythm/F56749FF4EF58C2A1D49503294D67A5F | ok
 ---
 
 ## Bahasa Inggris punya irama sendiri

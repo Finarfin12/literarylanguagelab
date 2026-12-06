@@ -10,9 +10,11 @@ objectives:
 - Menjelaskan mengapa jumlah huruf vokal tidak sama dengan jumlah bunyi vokal
 - Menggunakan pasangan minimal vokal untuk melatih telinga dan lidah
 sources:
-- English phonology (Wikipedia) | https://en.wikipedia.org/wiki/English_phonology | ok
-- International Phonetic Alphabet (Wikipedia) | https://en.wikipedia.org/wiki/International_Phonetic_Alphabet | ok
-- Indonesian phonology (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_phonology | ok
+- Pronunciation symbols | https://dictionary.cambridge.org/help/phonetics.html | perlu-cek
+- Schwa | https://www.teachingenglish.org.uk/professional-development/teachers/teaching-knowledge-database/q-s/schwa | ok
+- English phonemic chart | https://www.teachingenglish.org.uk/sites/teacheng/files/PhonemicCharts.pdf | ok
+- The International Phonetic Alphabet - revised to 2015 | https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_HHD/IPA_chart_HHD_2015.pdf | ok
+- Interferensi fonologi pemelajar BIPA dengan bahasa pertama bahasa Prancis dalam pelafalan kosakata bahasa Indonesia | https://ojs.badanbahasa.kemendikdasmen.go.id/jurnal/index.php/bipa/article/download/6096/2064 | ok
 ---
 
 ## Lima huruf, banyak bunyi

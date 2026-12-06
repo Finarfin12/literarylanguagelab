@@ -6,6 +6,7 @@ import FocusCard from "@/components/learn/FocusCard";
 import PageTitle from "@/components/PageTitle";
 import KataTabs from "@/components/kata/KataTabs";
 import { KATA_TOOLS } from "@/lib/kata-tabs";
+import AskKalaCard from "@/components/kala-chat/AskKalaCard";
 import type { VocabHub } from "@/lib/vocab-hub";
 
 /** Tampilan hub Kata. Murni presentasi: data dari lib/vocab-hub.ts. Review jadi fokus, pintu lain daftar ringkas (S6). */
@@ -36,6 +37,8 @@ export default function VocabHubView({ hub }: { hub: VocabHub }) {
           </div>
         )}
       </FocusCard>
+
+      <div className="mb-8"><AskKalaCard variant="kata" /></div>
 
       <ul className="border-t border-rule">
         {hub.cards.map((c) => {

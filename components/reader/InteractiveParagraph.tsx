@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef, memo } from "react";
 import CulturalTextRenderer, { CulturalReference, type IdiomMark } from "./CulturalTextRenderer";
 import { Loader2 } from "lucide-react";
+import { coverageLabel } from "@/lib/simplify-rules";
+import type { SimplifyResult } from "@/lib/simplify-engine";
 import { chunkText } from "@/lib/reader/sentence-chunks";
 import { alignTokens } from "@/lib/reader/syntax-align";
 
@@ -54,7 +56,10 @@ function InteractiveParagraph({
   isInspectMode = false,
   onSentenceInspect
 }: InteractiveParagraphProps) {
-  const [simplifiedText, setSimplifiedText] = useState<string | null>(null);
+  const [simplified, setSimplified] = useState<(SimplifyResult & { source: string }) | null>(null);
+  const current = simplified?.source === text && simplified.level === beginnerLevel ? simplified : null;
+  const simplifiedText = current?.simplifiedText ?? null;
+  const badge = current ? <span className="block mt-2 text-xs font-sans text-muted-foreground" title="Cakupan Kosakata Inti NGSL; panduan editorial, bukan sertifikasi CEFR.">{coverageLabel(current.level, current.coveragePct, current.meetsTarget)}</span> : null;
   const [syntaxTokens, setSyntaxTokens] = useState<SyntaxToken[] | null>(null);
   
   const [loadingSimplified, setLoadingSimplified] = useState(false);
@@ -63,15 +68,13 @@ function InteractiveParagraph({
   const [errorSimplified, setErrorSimplified] = useState<string | null>(null);
   const [errorSyntax, setErrorSyntax] = useState<string | null>(null);
   
-  const simplifiedRef = useRef(false);
-  const loadingSimplifiedRef = useRef(false);
   const syntaxTokensRef = useRef(false);
   const loadingSyntaxRef = useRef(false);
   
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
-  // Intersection Observer untuk lazy-load teks sederhana. Hanya dibuat saat Beginner Mode
+  // Intersection Observer untuk lazy-load teks sederhana. Hanya dibuat saat Teks sesuai level
   // aktif agar halaman panjang tidak membawa ratusan observer yang tidak dipakai.
   useEffect(() => {
     if (!isBeginnerMode || isVisible) return;
@@ -88,37 +91,31 @@ function InteractiveParagraph({
     return () => observer.disconnect();
   }, [isBeginnerMode, isVisible]);
 
-  // Fetch Simplified Text
+  // Batalkan respons lama saat teks/level berubah agar hasil tidak salah label.
   useEffect(() => {
-    if (!isBeginnerMode || !isVisible || simplifiedRef.current || loadingSimplifiedRef.current || text.split(" ").length < 5) return;
-    
-    let isMounted = true;
+    if (!isBeginnerMode || !isVisible || text.split(" ").length < 5) return;
+    const controller = new AbortController();
     const fetchSimplified = async () => {
-      loadingSimplifiedRef.current = true;
       setLoadingSimplified(true);
+      setErrorSimplified(null);
       try {
         const res = await fetch("/api/simplify-text", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text, level: beginnerLevel })
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text, level: beginnerLevel }), signal: controller.signal,
         });
         const data = await res.json();
-        if (isMounted && data.simplifiedText) {
-          simplifiedRef.current = true;
-          setSimplifiedText(data.simplifiedText);
-        } else if (isMounted) {
-          setErrorSimplified("Gagal menyederhanakan teks. Server sibuk.");
-        }
-      } catch (e) {
-        console.error("Failed to simplify text", e);
-        if (isMounted) setErrorSimplified("Gagal menyederhanakan teks.");
+        if (controller.signal.aborted) return;
+        if (!res.ok || !data.simplifiedText || data.level !== beginnerLevel) throw new Error(data.error || "Hasil level tidak sesuai.");
+        setSimplified({ ...data, source: text });
+      } catch (error) {
+        if (!controller.signal.aborted) setErrorSimplified(error instanceof Error ? error.message : "Gagal menyederhanakan teks.");
       } finally {
-        if (isMounted) setLoadingSimplified(false);
+        if (!controller.signal.aborted) setLoadingSimplified(false);
       }
     };
-    fetchSimplified();
-    return () => { isMounted = false; };
-  }, [isBeginnerMode, isVisible, beginnerLevel, text]); // removed loadingSimplified and simplifiedText to prevent infinite loops
+    void fetchSimplified();
+    return () => controller.abort();
+  }, [isBeginnerMode, isVisible, beginnerLevel, text]);
 
   // Fetch Syntax
   useEffect(() => {
@@ -199,7 +196,7 @@ function InteractiveParagraph({
     );
   }
 
-  // Render Beginner Mode
+  // Render Teks sesuai level
   if (isBeginnerMode) {
     if (loadingSimplified) {
       return (
@@ -228,6 +225,7 @@ function InteractiveParagraph({
         return (
           <div ref={containerRef} className="text-brand dark:text-brand-hover">
             <CulturalTextRenderer text={simplifiedText} references={[]} />
+            {badge}
           </div>
         );
       }
@@ -239,6 +237,7 @@ function InteractiveParagraph({
             <div className="mt-3 p-4 bg-brand/10 border-l-4 border-brand rounded-r-xl text-brand dark:text-brand-hover">
               <span className="text-xs font-bold uppercase tracking-wider block mb-1 opacity-70">Sederhana ({beginnerLevel})</span>
               <CulturalTextRenderer text={simplifiedText} references={[]} />
+            {badge}
             </div>
           </div>
         );
@@ -252,6 +251,7 @@ function InteractiveParagraph({
             </div>
             <div className="text-brand dark:text-brand-hover">
               <CulturalTextRenderer text={simplifiedText} references={[]} />
+            {badge}
             </div>
           </div>
         );

@@ -1,0 +1,181 @@
+{
+  "baseline": "e2b86dc",
+  "hashes": [
+    {
+      "slug": "bunyi-bahasa-1-fonetik-fonologi-dan-fonem",
+      "baseline": "2a92db3a56c6dcdbd15b3e2c8d96dfc9",
+      "result": "2a92db3a56c6dcdbd15b3e2c8d96dfc9",
+      "sources": 3
+    },
+    {
+      "slug": "bunyi-bahasa-2-konsonan-inggris",
+      "baseline": "a6cfea8aab0f5b514ea76d0d21111f8b",
+      "result": "5bb71624ab82ad8582366a91511a5ba9",
+      "sources": 5
+    },
+    {
+      "slug": "bunyi-bahasa-3-vokal-dan-diftong",
+      "baseline": "f4e5b3f5f346d40e652d3636008fb2ce",
+      "result": "f4e5b3f5f346d40e652d3636008fb2ce",
+      "sources": 5
+    },
+    {
+      "slug": "bunyi-bahasa-4-tekanan-ritme-dan-bentuk-lemah",
+      "baseline": "4fd48ec4011c8684ba98a855bd26cea0",
+      "result": "4fd48ec4011c8684ba98a855bd26cea0",
+      "sources": 3
+    },
+    {
+      "slug": "bunyi-bahasa-5-intonasi-dan-bunyi-dalam-sastra",
+      "baseline": "7f58dc88f774ebf3d43b9acceb3cdabe",
+      "result": "7f58dc88f774ebf3d43b9acceb3cdabe",
+      "sources": 9
+    },
+    {
+      "slug": "bahasa-indonesia-penerjemah-1-kalimat-efektif",
+      "baseline": "11c095e3bc6d0d091ad5554ed1666a5d",
+      "result": "11c095e3bc6d0d091ad5554ed1666a5d",
+      "sources": 2
+    },
+    {
+      "slug": "bahasa-indonesia-penerjemah-2-afiksasi",
+      "baseline": "a9f1631552dda48778ae15ce88435573",
+      "result": "a9f1631552dda48778ae15ce88435573",
+      "sources": 2
+    },
+    {
+      "slug": "bahasa-indonesia-penerjemah-3-ejaan-dan-tanda-baca",
+      "baseline": "41c165ba5e97d0b568c377f348cd9578",
+      "result": "f2ab1eb2a083d81a1a37ba45891e45e6",
+      "sources": 5
+    },
+    {
+      "slug": "bahasa-indonesia-penerjemah-4-pilihan-kata-baku-dan-wajar",
+      "baseline": "3c46c1c3b4a228058a1636fb8252e9e8",
+      "result": "3c46c1c3b4a228058a1636fb8252e9e8",
+      "sources": 2
+    },
+    {
+      "slug": "bahasa-indonesia-penerjemah-5-menyunting-kalimat-terjemahan",
+      "baseline": "c0953b43f0d15bf0e4d8eae4ee361f9c",
+      "result": "c0953b43f0d15bf0e4d8eae4ee361f9c",
+      "sources": 2
+    }
+  ],
+  "operations": [
+    {
+      "table": "study_subjects",
+      "label": "bunyi-bahasa",
+      "columns": [
+        "sources"
+      ]
+    },
+    {
+      "table": "study_lessons",
+      "label": "bunyi-bahasa-1-fonetik-fonologi-dan-fonem",
+      "columns": [
+        "sources"
+      ]
+    },
+    {
+      "table": "study_lessons",
+      "label": "bunyi-bahasa-2-konsonan-inggris",
+      "columns": [
+        "body_md",
+        "sources"
+      ]
+    },
+    {
+      "table": "exercises",
+      "label": "mod:bunyi-bahasa-2-konsonan-inggris:4",
+      "columns": [
+        "explanation_id",
+        "prompt",
+        "answer"
+      ]
+    },
+    {
+      "table": "study_lessons",
+      "label": "bunyi-bahasa-3-vokal-dan-diftong",
+      "columns": [
+        "sources"
+      ]
+    },
+    {
+      "table": "study_lessons",
+      "label": "bunyi-bahasa-4-tekanan-ritme-dan-bentuk-lemah",
+      "columns": [
+        "sources"
+      ]
+    },
+    {
+      "table": "study_lessons",
+      "label": "bunyi-bahasa-5-intonasi-dan-bunyi-dalam-sastra",
+      "columns": [
+        "sources"
+      ]
+    },
+    {
+      "table": "exercises",
+      "label": "mod:bunyi-bahasa:kuis:5",
+      "columns": [
+        "explanation_id",
+        "prompt",
+        "answer"
+      ]
+    },
+    {
+      "table": "study_subjects",
+      "label": "bahasa-indonesia-penerjemah",
+      "columns": [
+        "sources"
+      ]
+    },
+    {
+      "table": "study_lessons",
+      "label": "bahasa-indonesia-penerjemah-1-kalimat-efektif",
+      "columns": [
+        "sources"
+      ]
+    },
+    {
+      "table": "study_lessons",
+      "label": "bahasa-indonesia-penerjemah-2-afiksasi",
+      "columns": [
+        "sources"
+      ]
+    },
+    {
+      "table": "study_lessons",
+      "label": "bahasa-indonesia-penerjemah-3-ejaan-dan-tanda-baca",
+      "columns": [
+        "body_md",
+        "summary_md",
+        "sources"
+      ]
+    },
+    {
+      "table": "exercises",
+      "label": "mod:bahasa-indonesia-penerjemah-3-ejaan-dan-tanda-baca:2",
+      "columns": [
+        "explanation_id",
+        "prompt",
+        "answer"
+      ]
+    },
+    {
+      "table": "study_lessons",
+      "label": "bahasa-indonesia-penerjemah-4-pilihan-kata-baku-dan-wajar",
+      "columns": [
+        "sources"
+      ]
+    },
+    {
+      "table": "study_lessons",
+      "label": "bahasa-indonesia-penerjemah-5-menyunting-kalimat-terjemahan",
+      "columns": [
+        "sources"
+      ]
+    }
+  ]
+}

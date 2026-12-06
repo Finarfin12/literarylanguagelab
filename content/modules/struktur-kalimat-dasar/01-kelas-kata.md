@@ -11,9 +11,8 @@ objectives:
 - Menjelaskan perbedaan utama susunan kata bahasa Inggris dan bahasa Indonesia pada frasa benda
 - Menyusun kalimat sederhana dari kelas kata yang tepat
 sources:
-- Part of speech (Wikipedia) | https://en.wikipedia.org/wiki/Part_of_speech | ok
-- English grammar (Wikipedia) | https://en.wikipedia.org/wiki/English_grammar | ok
-- Grammar Introduction (Purdue OWL) | https://owl.purdue.edu/owl/general_writing/grammar/index.html | ok
+- Parts of Speech Overview | https://owl.purdue.edu/owl/general_writing/mechanics/parts_of_speech_overview.html | ok
+- Word classes and phrase classes | https://dictionary.cambridge.org/grammar/british-grammar/word-classes-and-phrase- | perlu-cek
 ---
 
 ## Mengapa perlu mengenal kelas kata?

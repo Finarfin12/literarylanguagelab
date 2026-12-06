@@ -39,6 +39,7 @@ yarn-error.log*
 # Ignore database schemas, migrations, and markdown notes
 *.sql
 !supabase/migrations/**
+!supabase/content-patches/**
 *.md
 !README.md
 !docs/**

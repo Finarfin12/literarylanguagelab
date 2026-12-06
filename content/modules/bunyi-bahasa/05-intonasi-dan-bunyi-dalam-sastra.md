@@ -10,9 +10,15 @@ objectives:
 - Menganalisis bagaimana bunyi mendukung makna dalam kutipan puisi domain publik
 - Menimbang bagaimana efek bunyi diperlakukan dalam terjemahan
 sources:
-- Intonation (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Intonation_(linguistics) | ok
-- Phonology (Wikipedia) | https://en.wikipedia.org/wiki/Phonology | ok
-- Phonetics (Wikipedia) | https://en.wikipedia.org/wiki/Phonetics | ok
+- Evaluating speaking — Part 1 | https://www.teachingenglish.org.uk/professional-development/teachers/assessing-learning/evaluating-speaking-part-1 | perlu-cek
+- Alliteration | https://www.poetryfoundation.org/education/glossary/Alliteration | ok
+- Assonance | https://www.poetryfoundation.org/education/glossary/assonance | ok
+- The Raven | https://www.poetryfoundation.org/poems/48860/the-raven | ok
+- English Phonetics and Phonology - Intonation | https://www.cambridge.org/highereducation/books/english-phonetics-and-phonology/70DA321F274B7A14D475C9856D23F490/intonation/3CEF1DFB2F4BB6D81E8136F2CE7D5C7B | ok
+- Consonance | https://www.poetryfoundation.org/education/glossary/consonance | ok
+- Rhyme | https://www.poetryfoundation.org/education/glossary/Rhyme | ok
+- Onomatopoeia | https://www.poetryfoundation.org/education/glossary/Onomatopoeia | ok
+- Rhythm | https://www.poetryfoundation.org/education/glossary/rhythm | ok
 ---
 
 ## Nada yang mengubah makna

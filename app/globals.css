@@ -296,3 +296,7 @@ textarea::placeholder {
 /* Papan rak buku di Peta Belajar (D3); versi gelap lebih redup. */
 :root { --shelf: #8c6a45; }
 .dark { --shelf: #5b4429; }
+
+/* v6 L2: kalimat yang disorot setelah lompat dari "Kutipan di buku ini". */
+::highlight(quote-hit) { background-color: color-mix(in srgb, var(--brand, #2f7d5b) 28%, transparent); }
+[data-quote-flash="true"] { outline: 2px solid color-mix(in srgb, var(--brand, #2f7d5b) 55%, transparent); outline-offset: 4px; border-radius: 6px; }
