@@ -1,5 +1,6 @@
 "use client";
 import { IconButton, IconLink } from "@/components/ui/Tip";
+import BrandIcon from "@/components/BrandIcon";
 
 
 import { useState, useEffect } from "react";
@@ -10,7 +11,7 @@ import { createClient } from "@/utils/supabase/client";
 import {
   ChevronDown, ChevronRight, LogOut,
   Sun, Moon, Library, Wrench, Settings, BookOpen, BookMarked, Languages, Map, Users,
-  Menu, PanelLeftClose, LayoutDashboard, GraduationCap, ShieldAlert, BrainCircuit, MessageSquareText, Search,
+  Menu, PanelLeftClose, LayoutDashboard, GraduationCap, ShieldAlert, MessageSquareText, Search,
   type LucideIcon,
 } from "lucide-react";
 import { MENU_GROUPS } from "@/lib/menu-config";
@@ -161,7 +162,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
       }`}>
         <div className="p-6 shrink-0 flex items-center justify-between">
           <h2 className="text-2xl font-serif font-medium text-brand-ink flex items-center gap-2 whitespace-nowrap">
-            <BrainCircuit className="w-6 h-6" />
+            <BrandIcon size={24} />
             Literary Lab
           </h2>
           <div className="flex items-center gap-1">

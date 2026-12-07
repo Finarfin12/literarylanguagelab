@@ -3,6 +3,7 @@ import Link from "next/link";
 import AuthAlert from "@/components/ui/AuthAlert";
 import SubmitButton from "@/components/ui/SubmitButton";
 import OAuthButtons from "@/components/ui/OAuthButtons";
+import BrandIcon from "@/components/BrandIcon";
 
 export default async function LoginPage({
   searchParams,
@@ -16,6 +17,7 @@ export default async function LoginPage({
       <AuthAlert error={error} />
       <div className="w-full max-w-md rounded-card bg-card p-4 md:p-8 border border-border transition-all duration-500 hover:shadow-brand/20">
         <div className="text-center mb-8">
+          <BrandIcon size={48} className="mx-auto mb-3" />
           <h1 className="text-[28px] md:text-4xl leading-[1.15] font-serif font-medium text-foreground mb-3">
             Literary Lab
           </h1>

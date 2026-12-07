@@ -4,7 +4,13 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.25, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.27, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Ikon merek buku terbuka dan pena (0.5.27)
+
+SVG hijau?emas terpilih menjadi sumber favicon, ikon aplikasi, ikon instalasi dan merek di beranda, login serta sidebar. Ikon navigasi dan fitur tetap. Turunan kompatibilitas meliputi PNG192/512, Apple180 dan ICO16/32/48. Ikon maskable memakai kanvas hijau penuh dengan seluruh simbol di dalam lingkaran aman tengah. Buat ulang turunannya dengan `node scripts/export-brand-icons.mjs`.
+
+Service worker manual menyegarkan aset merek berversi tanpa menghapus cache buku, progres atau offline. Plugin pembuat worker dinonaktifkan agar build webpack tidak menimpa kebijakan tersebut atau mendaftarkan worker pesaing. Tiap URL ikon punya satu pemilik. Launcher OS dapat memperbarui ikon lebih lambat; launcher perangkat asli belum diverifikasi.
 
 ## Sumber modul, gelombang 4 (0.5.25)
 
