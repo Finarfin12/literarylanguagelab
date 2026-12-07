@@ -11,10 +11,9 @@ objectives:
 - Menjelaskan pentingnya penilai ganda, pelatihan penilai, dan sampel penilaian
 - Membedakan penilaian manusia dari metrik otomatis dan membaca batas masing-masing
 sources:
-- Translation studies (Wikipedia) | https://en.wikipedia.org/wiki/Translation_studies | ok
-- Inter-rater reliability (Wikipedia) | https://en.wikipedia.org/wiki/Inter-rater_reliability | ok
-- BLEU (Wikipedia) | https://en.wikipedia.org/wiki/BLEU | ok
-- Machine translation (Wikipedia) | https://en.wikipedia.org/wiki/Machine_translation | ok
+- Papineni dkk. (2002), BLEU: a Method for Automatic Evaluation of Machine Translation (ACL P02-1040) | https://aclanthology.org/P02-1040/ | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- McHugh (2012), Interrater reliability: the kappa statistic (PMC3900052) | https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052/ | ok
 ---
 
 ## Mengapa menilai kualitas itu sulit

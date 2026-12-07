@@ -12,12 +12,12 @@ outcomes:
 - Mengenali prosedur dan pergeseran penerjemahan dalam pasangan Inggris dan Indonesia
 - Memadukan teori untuk menjelaskan dan membela keputusan penerjemahan
 sources:
-- Translation studies (Wikipedia) | https://en.wikipedia.org/wiki/Translation_studies | ok
-- Domestication and foreignization (Wikipedia) | https://en.wikipedia.org/wiki/Domestication_and_foreignization | ok
-- Dynamic and formal equivalence (Wikipedia) | https://en.wikipedia.org/wiki/Dynamic_and_formal_equivalence | ok
-- Equivalence (translation) (Wikipedia) | https://en.wikipedia.org/wiki/Equivalence_(translation) | ok
-- Skopos theory (Wikipedia) | https://en.wikipedia.org/wiki/Skopos_theory | ok
-- Lawrence Venuti (Wikipedia) | https://en.wikipedia.org/wiki/Lawrence_Venuti | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- ERIC EJ1285172, False Friends and Lexical Borrowing | https://eric.ed.gov/?id=EJ1285172 | ok
+- ERIC ED574181, A Comparative Analysis of Translation Strategies | https://eric.ed.gov/?id=ED574181 | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 Mata pelajaran Fase 27. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan. Nama tokoh dan tahun disebut seperlunya; periksa sumber primer sebelum mengutip.

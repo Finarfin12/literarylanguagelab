@@ -11,9 +11,9 @@ objectives:
 - Menganalisis register dengan tiga variabel: bidang, hubungan peserta, dan sarana
 - Menyimpulkan prioritas penerjemahan dari jenis teks dan register
 sources:
-- Register (sociolinguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Register_(sociolinguistics) | ok
-- Genre (Wikipedia) | https://en.wikipedia.org/wiki/Genre | ok
-- Text type (Wikipedia) | https://en.wikipedia.org/wiki/Text_type | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Tidak semua teks menuntut hal yang sama

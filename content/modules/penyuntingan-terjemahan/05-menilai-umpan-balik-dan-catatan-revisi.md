@@ -11,9 +11,8 @@ objectives:
 - Mencatat revisi (apa, mengapa, siapa) dan melacak versi
 - Menyusun laporan penyuntingan dan menarik pelajaran untuk proyek berikutnya
 sources:
-- Quality assurance (Wikipedia) | https://en.wikipedia.org/wiki/Quality_assurance | ok
-- Copy editing (Wikipedia) | https://en.wikipedia.org/wiki/Copy_editing | ok
-- Style guide (Wikipedia) | https://en.wikipedia.org/wiki/Style_guide | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
 ---
 
 ## Dari memperbaiki ke menilai

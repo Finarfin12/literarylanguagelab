@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.23] - Sumber modul, gelombang 2
+
+- 116 referensi Wikipedia di lima modul penerjemahan dan riset diganti sumber hasil audit; isi dan kuis tetap. Basis data belum disinkronkan.
+
 ## [0.5.22] - Pelengkap di Bedah Sintaks
 
 - Peran baru Pelengkap (sian) terpisah dari Objek; prompt menyatukan frasa verba majemuk; versi cache syntax-v4.

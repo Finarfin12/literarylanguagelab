@@ -11,9 +11,9 @@ objectives:
 - Memilih strategi untuk idiom: padanan, parafrasa, atau pertahankan dengan penjelasan
 - Mencatat keputusan agar konsisten sepanjang teks
 sources:
-- Idiom (Wikipedia) | https://en.wikipedia.org/wiki/Idiom | ok
-- Tone (literature) (Wikipedia) | https://en.wikipedia.org/wiki/Tone_(literature) | ok
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
 ---
 
 ## Apa yang dikatakan dan bagaimana dikatakan

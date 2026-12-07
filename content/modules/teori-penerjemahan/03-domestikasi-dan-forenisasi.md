@@ -11,9 +11,9 @@ objectives:
 - Menerapkan kedua strategi pada nama, makanan, satuan, dan idiom budaya
 - Mengambil keputusan terdokumentasi dengan mempertimbangkan pembaca dan tujuan
 sources:
-- Domestication and foreignization (Wikipedia) | https://en.wikipedia.org/wiki/Domestication_and_foreignization | ok
-- Lawrence Venuti (Wikipedia) | https://en.wikipedia.org/wiki/Lawrence_Venuti | ok
-- Friedrich Schleiermacher (Wikipedia) | https://en.wikipedia.org/wiki/Friedrich_Schleiermacher | ok
+- ERIC ED574181, A Comparative Analysis of Translation Strategies | https://eric.ed.gov/?id=ED574181 | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Dua arah yang berlawanan

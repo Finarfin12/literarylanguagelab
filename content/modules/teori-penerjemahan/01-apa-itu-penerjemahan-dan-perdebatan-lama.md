@@ -11,9 +11,8 @@ objectives:
 - Menjelaskan dua jalan Schleiermacher dan relevansinya hari ini
 - Menjelaskan mengapa teori berguna sebagai alat keputusan, bukan hukum
 sources:
-- Translation studies (Wikipedia) | https://en.wikipedia.org/wiki/Translation_studies | ok
-- Friedrich Schleiermacher (Wikipedia) | https://en.wikipedia.org/wiki/Friedrich_Schleiermacher | ok
-- Equivalence (translation) (Wikipedia) | https://en.wikipedia.org/wiki/Equivalence_(translation) | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Mengapa penerjemah perlu teori

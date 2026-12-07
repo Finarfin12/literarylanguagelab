@@ -11,8 +11,9 @@ objectives:
 - Menyusun pertanyaan pembuka (brief) yang jelas untuk pemesan atau dosen
 - Menjelaskan bagaimana tujuan mengubah strategi: setia, bebas, atau adaptif
 sources:
-- Skopos theory (Wikipedia) | https://en.wikipedia.org/wiki/Skopos_theory | ok
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- ERIC ED574181, A Comparative Analysis of Translation Strategies | https://eric.ed.gov/?id=ED574181 | ok
 ---
 
 ## Menerjemahkan dimulai sebelum kalimat pertama

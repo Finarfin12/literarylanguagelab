@@ -11,9 +11,8 @@ objectives:
 - Menentukan tingkat keparahan kesalahan dan prioritas perbaikan
 - Menyunting hasil mesin dengan memeriksa kesalahan tersembunyi
 sources:
-- Quality assurance (Wikipedia) | https://en.wikipedia.org/wiki/Quality_assurance | ok
-- Machine translation (Wikipedia) | https://en.wikipedia.org/wiki/Machine_translation | ok
-- Back-translation (Wikipedia) | https://en.wikipedia.org/wiki/Back-translation | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Concision | https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/index.html | ok
 ---
 
 ## Pemeriksaan isi adalah pemeriksaan yang paling bernilai

@@ -11,9 +11,9 @@ objectives:
 - Memperbaiki kewajaran dengan intervensi sekecil yang cukup
 - Menjaga suara penerjemah dan konsistensi gaya dalam naskah panjang
 sources:
-- Copy editing (Wikipedia) | https://en.wikipedia.org/wiki/Copy_editing | ok
-- Style guide (Wikipedia) | https://en.wikipedia.org/wiki/Style_guide | ok
-- Editing (Wikipedia) | https://en.wikipedia.org/wiki/Editing | ok
+- Purdue OWL, Concision | https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/index.html | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- Purdue OWL, Transitions and Transitional Devices | https://owl.purdue.edu/owl/general_writing/mechanics/transitions_and_transitional_devices/index.html | ok
 ---
 
 ## Terjemahan yang benar belum tentu wajar

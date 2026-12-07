@@ -12,11 +12,14 @@ outcomes:
 - Menerapkan alur kerja menerjemahkan dan memakai kamus, glosarium, dan alat bantu dengan bijak dan jujur
 - Memeriksa mutu terjemahan dengan terjemahan balik dan daftar periksa
 sources:
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
-- Translation studies (Wikipedia) | https://en.wikipedia.org/wiki/Translation_studies | ok
-- Dynamic and formal equivalence (Wikipedia) | https://en.wikipedia.org/wiki/Dynamic_and_formal_equivalence | ok
-- Back-translation (Wikipedia) | https://en.wikipedia.org/wiki/Back-translation | ok
-- Skopos theory (Wikipedia) | https://en.wikipedia.org/wiki/Skopos_theory | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- ERIC EJ1285172, False Friends and Lexical Borrowing | https://eric.ed.gov/?id=EJ1285172 | ok
+- ERIC ED574181, A Comparative Analysis of Translation Strategies | https://eric.ed.gov/?id=ED574181 | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
+- PMC9796320, Is traditional back translation enough?... (2022) | https://pmc.ncbi.nlm.nih.gov/articles/PMC9796320/ | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
 ---
 
 Mata pelajaran Fase 26. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

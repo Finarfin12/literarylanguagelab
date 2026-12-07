@@ -11,10 +11,9 @@ objectives:
 - Menentukan pembaca dan tujuan terjemahan sebelum menerjemahkan
 - Menjelaskan peran penerjemah sebagai pengambil keputusan
 sources:
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
-- Dynamic and formal equivalence (Wikipedia) | https://en.wikipedia.org/wiki/Dynamic_and_formal_equivalence | ok
-- Skopos theory (Wikipedia) | https://en.wikipedia.org/wiki/Skopos_theory | ok
-- Translation studies (Wikipedia) | https://en.wikipedia.org/wiki/Translation_studies | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- ERIC ED574181, A Comparative Analysis of Translation Strategies | https://eric.ed.gov/?id=ED574181 | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Menerjemahkan bukan mengganti kata
