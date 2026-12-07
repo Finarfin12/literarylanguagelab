@@ -4,6 +4,7 @@
 
 - Kunci, penilaian dan alur adaptif lama pindah ke sesi server berversi; endpoint generate/finalize/skor klien lama ditolak.
 - Ownership, expiry satu jam, resume, batas sesi baru, validasi generator/opsi/index, CAS jawaban dan finalisasi atomik idempoten.
+- Pemeriksaan resume awal menahan tindakan sampai selesai agar respons lama tidak menimpa pilihan manual baru.
 - Hasil berlabel estimasi; tidak mengklaim validitas CEFR. Pilih level manual tetap tersedia; Tes Naik Level tidak berubah.
 - Migrasi aditif 0037 harus dipasang sebelum merge/deploy. Hasil resmi di sesi baru; tabel hasil lama tidak dipercaya atau dibaca alur ini. README EN/ID, FAQ dan APP_DOCS diperbarui.
 

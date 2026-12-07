@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS public.placement_sessions (
  submitted_at timestamptz
 );
 CREATE UNIQUE INDEX IF NOT EXISTS placement_one_open ON public.placement_sessions(user_id) WHERE status='open';
+CREATE INDEX IF NOT EXISTS placement_sessions_user_created ON public.placement_sessions(user_id,created_at DESC);
 ALTER TABLE public.placement_sessions ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.placement_sessions FROM PUBLIC, anon, authenticated;
 GRANT ALL ON public.placement_sessions TO service_role;

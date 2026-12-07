@@ -48,7 +48,7 @@ export default function PlacementTestPage() {
   const [manualResult, setManualResult] = useState(false);
   const [question, setQuestion] = useState<Question | null>(null);
   const [serverData, setServerData] = useState<{ correct: string; explanation_id: string } | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
   const [finalResult, setFinalResult] = useState<{
@@ -82,7 +82,7 @@ export default function PlacementTestPage() {
   const fetchQuestion = () => requestSession(sessionId?'next':'start');
   useEffect(() => {
     let cancelled=false;let id: string|null=null;try{id=localStorage.getItem('lll.placement-session.v1');}catch{}
-    if(!id)return;
+    if(!id){queueMicrotask(()=>{if(!cancelled)setLoading(false);});return ()=>{cancelled=true;};}
     fetch('/api/placement-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'resume',sessionId:id})}).then(async res=>{const data=await res.json();if(cancelled)return;if(res.ok)applySnapshot(data);else {setError(data.error||'Sesi tidak tersedia.');try{localStorage.removeItem('lll.placement-session.v1');}catch{}}}).catch(()=>{if(!cancelled)setError('Sesi belum dapat dimuat. Mulai untuk melanjutkan.');}).finally(()=>{if(!cancelled)setLoading(false);});
     return ()=>{cancelled=true;};
     // Resume once; all subsequent state is supplied by the authenticated server.
@@ -164,6 +164,7 @@ export default function PlacementTestPage() {
                 </select>
                 <button
                   onClick={handleSetManual}
+                  aria-label="Pilih level manual"
                   disabled={loading}
                   className="px-4 py-2 min-h-[44px] bg-muted border border-border rounded-control text-sm font-bold text-foreground hover:bg-muted/80 transition-colors"
                 >

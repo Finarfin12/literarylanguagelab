@@ -8,7 +8,7 @@ Panduan ini mencakup versi 0.5.10, termasuk pembaruan lensa kata, Teks sesuai le
 
 ## Keamanan sesi Placement Test (0.5.10)
 
-Soal dan kunci disimpan dalam sesi khusus server. Server mencatat jawaban, menolak skor/level kiriman klien, melanjutkan sesi belum selesai, dan menyimpan hasil, level profil serta riwayat dalam satu transaksi. Submit bersamaan mengembalikan hasil tersimpan yang sama. Sesi berlaku satu jam; maksimal tiga sesi baru per hari ditambah batas permintaan yang sudah ada. Aturan adaptif 10 soal lama tetap dan belum dikalibrasi: hasil berlabel estimasi, bukan sertifikasi CEFR. Pilihan level manual tetap ada. Migrasi 0037 wajib dipasang sebelum kode ini diterapkan. Hasil resmi ada di sesi baru; alur baru tidak membaca atau mempercayai tabel hasil penempatan lama yang bisa ditulis pengguna.
+Soal dan kunci disimpan dalam sesi khusus server. Server mencatat jawaban, menolak skor/level kiriman klien, melanjutkan sesi belum selesai, dan menyimpan hasil, level profil serta riwayat dalam satu transaksi. Submit bersamaan mengembalikan hasil tersimpan yang sama. Sesi berlaku satu jam; maksimal tiga sesi baru per hari ditambah batas permintaan yang sudah ada. Aturan adaptif 10 soal lama tetap dan belum dikalibrasi: hasil berlabel estimasi, bukan sertifikasi CEFR. Pilihan level manual tetap ada. Selama pemeriksaan sesi awal, tindakan dinonaktifkan sampai server menjawab agar respons resume lama tidak menimpa pilihan manual baru. Migrasi 0037 wajib dipasang sebelum kode ini diterapkan. Hasil resmi ada di sesi baru; alur baru tidak membaca atau mempercayai tabel hasil penempatan lama yang bisa ditulis pengguna.
 
 ## Catatan pendamping modul (0.5.9)
 

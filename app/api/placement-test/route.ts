@@ -7,8 +7,8 @@ import { NextResponse } from "next/server";
 import { evaluatePlacement, nextPlacementLevel, PLACEMENT_ORDER, publicPlacement, validPlacementQuestion, type PlacementSession } from "@/lib/placement-session";
 const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 async function resetSkillLevels(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
-  const {error} = await supabase.from('profiles').update({skill_levels:{}}).eq('id',userId);
-  if(error) throw error;
+  // Preserve the legacy best-effort manual reset. Secured test finalization uses the atomic RPC instead.
+  try { await supabase.from('profiles').update({skill_levels:{}}).eq('id',userId); } catch { /* Legacy schema fallback for manual selection. */ }
 }
 const fail = (error: string, status: number) => NextResponse.json({error}, {status});
 function dbFailure(message: string) {
