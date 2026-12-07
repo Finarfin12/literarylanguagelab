@@ -95,7 +95,8 @@ test("O3 route teks: teks bersih tidak melewati cleanOcrText/joinOcrLines; hanya
   const route = read("app/api/gutenberg/text/route.ts");
   assert.match(route, /buildReadableBlocks\(ocr \? cleanOcrText\(raw\) : raw\)/);
   assert.match(route, /from "@\/lib\/book-blocks"/);
-  const gut = route.split("if (!sourceUrl || !isAllowedGutenbergUrl(sourceUrl))")[1];
+  assert.match(route, /return gutenbergTextResponse\(req\)/);
+  const gut = read("lib/gutenberg-text-response.ts");
   assert.ok(!/cleanOcrText|joinOcrLines/.test(gut), "jalur Gutenberg/Gutendex tidak menyentuh pembersih OCR");
 });
 

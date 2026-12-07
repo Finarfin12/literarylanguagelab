@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.28] - Integrasi route Gutenberg, fase 2 (lokal)
+
+- Helper bounded dipasang ke route Gutenberg dengan validasi MIME/UTF-8/identitas dan penanda teks penuh; metadata parsial tidak wajib penanda akhir.
+- Galat berkode dan no-store, log aman, bentuk/cache sukses tetap; fixture route cold/warm/error, abort, cap dan regresi IA.
+- Fallback tetap nonaktif, reader fase3 belum diubah, IA tetap transport lama. Push/Preview/deploy ditahan sampai batas runtime platform terverifikasi.
+
 ## [0.5.27] - Ikon buku terbuka dan pena
 
 - SVG konsep A hijau?emas diterapkan ke merek, favicon, metadata, manifest/PWA; turunan PNG/ICO dan safe-area maskable.

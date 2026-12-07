@@ -66,11 +66,11 @@ test("href rak bacaan membawa ?title= dan ?author= (di-encode); teks Library tan
 });
 
 test("route teks mengembalikan title dan author dari header (dan mode meta=1 hanya awal berkas); /api/gutenberg/[id] berbatas 5 detik", () => {
-  const route = read("app/api/gutenberg/text/route.ts");
-  assert.match(route, /parseGutenbergHeader/);
+  const route = read("lib/gutenberg-text-response.ts");
+  assert.match(read("lib/gutenberg-text-validation.ts"), /parseGutenbergHeader/);
   assert.match(route, /title: header\.title, author: header\.author/);
   assert.match(route, /meta"\) === "1"/);
-  assert.match(route, /Range: "bytes=0-8191"/);
+  assert.match(read("lib/gutenberg-fetch.ts"), /Range: "bytes=0-8191"/);
   assert.match(read("app/api/gutenberg/[id]/route.ts"), /abort\(\), 5000\)/);
 });
 

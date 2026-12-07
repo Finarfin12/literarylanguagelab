@@ -117,7 +117,7 @@ test("P1/P3/P4/P6/P8 UI: segmen Baca di sini | Pinjam di tab IA, kartu Pinjam ke
 test("T-P4 regresi: route teks IA tetap menolak buku pinjaman (403) dan parameter pinjaman tidak membuka pembaca", () => {
   const text = read("app/api/gutenberg/text/route.ts");
   assert.match(text, /IA_FORBIDDEN_MESSAGE/);
-  assert.match(text, /status: 403/);
+  assert.match(text, /archiveError\(IA_FORBIDDEN_MESSAGE, 403/);
   assert.match(text, /isAllowedIaItem/);
   const info = read("app/api/ia/[id]/route.ts");
   assert.match(info, /403/);

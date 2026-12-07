@@ -1,4 +1,4 @@
-/** Phase 1 transport only. Not wired to the route; no fallback or cache policy. */
+/** Bounded Gutenberg transport. No fallback or cache policy. */
 export const GUTENBERG_LIMITS = Object.freeze({
   attemptMs: 8_000, totalMs: 20_000, attempts: 3, redirects: 3, requests: 12,
   fullBytes: 16_777_216, metadataBytes: 8_192, characters: 6_000_000,
@@ -82,7 +82,8 @@ export interface GutenbergReadOptions<T> {
   mode: "full" | "metadata";
   signal?: AbortSignal;
   /** Synchronous parser/validator, timed within the total budget. No async work. */
-  parse: (text: string) => T;
+  parse: (text: string, context: { partial: boolean }) => T;
+  validateHeaders?: (response: Response) => void;
   runtime?: Partial<GutenbergRuntime>;
   trace?: (event: FetchTrace) => void;
 }
@@ -93,7 +94,7 @@ export interface GutenbergReadResult<T> {
 }
 
 /** Reads and decodes before disposing the attempt timer. Parse counts toward total time.
- * The caller must still validate Gutenberg identity/end markers in phase 2.
+ * The caller validates headers and Gutenberg identity/end markers.
  * Synchronous CPU work cannot be interrupted, but an over-budget parse never succeeds.
  */
 export async function readGutenbergText<T>(source: string, options: GutenbergReadOptions<T>): Promise<GutenbergReadResult<T>> {
@@ -115,13 +116,19 @@ export async function readGutenbergText<T>(source: string, options: GutenbergRea
       phase = "backoff";
       const delay = (attempt === 2 ? 250 : 750) + Math.floor(Math.max(0, Math.min(0.999999, r.random())) * 101);
       if (r.now() + delay >= deadline) throw new GutenbergFetchError("DEADLINE_EXCEEDED");
-      await new Promise<void>((resolve, reject) => {
-        const abort = () => { r.clearTimer(timer); options.signal?.removeEventListener("abort", abort); reject(new GutenbergFetchError("CLIENT_ABORTED")); };
-        const timer = r.setTimer(() => { options.signal?.removeEventListener("abort", abort); resolve(); }, delay);
-        options.signal?.addEventListener("abort", abort, { once: true });
-        if (options.signal?.aborted) abort();
-      });
-      check();
+      try {
+        await new Promise<void>((resolve, reject) => {
+          const abort = () => { r.clearTimer(timer); options.signal?.removeEventListener("abort", abort); reject(new GutenbergFetchError("CLIENT_ABORTED")); };
+          const timer = r.setTimer(() => { options.signal?.removeEventListener("abort", abort); resolve(); }, delay);
+          options.signal?.addEventListener("abort", abort, { once: true });
+          if (options.signal?.aborted) abort();
+        });
+        check();
+      } catch (error) {
+        const failure = options.signal?.aborted ? new GutenbergFetchError("CLIENT_ABORTED") : new GutenbergFetchError("DEADLINE_EXCEEDED");
+        emit({ attempt: attempt - 1, requests, redirects: 0, phase, elapsedMs: elapsed(), errorCode: failure.code });
+        throw error instanceof GutenbergFetchError ? error : failure;
+      }
     }
     const controller = new AbortController();
     const attemptDeadline = Math.min(deadline, r.now() + GUTENBERG_LIMITS.attemptMs);
@@ -184,6 +191,7 @@ export async function readGutenbergText<T>(source: string, options: GutenbergRea
         status === 429 ? validRetryAfter(response.headers.get("retry-after"), r.wallNow()) : undefined);
       }
       phase = "body";
+      options.validateHeaders?.(response);
       const cap = options.mode === "metadata" ? GUTENBERG_LIMITS.metadataBytes : GUTENBERG_LIMITS.fullBytes;
       const length = response.headers.get("content-length");
       if (options.mode === "full" && length && /^\d+$/.test(length) && Number(length) > cap) throw new GutenbergFetchError("TEXT_TOO_LARGE");
@@ -225,7 +233,7 @@ export async function readGutenbergText<T>(source: string, options: GutenbergRea
       const text = pieces.join("");
       if (!text.trim()) throw new GutenbergFetchError("INVALID_TEXT");
       check();
-      const value = options.parse(text);
+      const value = options.parse(text, { partial });
       check();
       emit({ attempt, requests, redirects, phase, elapsedMs: elapsed(), upstreamStatus: status });
       return { value, attempts: attempt, requests, elapsedMs: elapsed(), bytes, partial };

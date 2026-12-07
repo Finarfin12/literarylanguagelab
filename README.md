@@ -4,7 +4,15 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.27, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.28, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Gutenberg route resilience, phase 2 (0.5.28)
+
+The text endpoint now uses the bounded Gutenberg transport locally: eight seconds per attempt, twenty seconds overall including parsing and JSON serialization, at most three attempts and twelve network requests. It checks plain-text UTF-8 responses, the requested ebook identity and full-text start/end markers before returning readable blocks. Saved official headers pin the identities of Great Expectations (1400, English) and Kaksi kaupunkia (48023, Finnish); no replacement translation or fallback source is used. Metadata reads stop at 8,192 bytes and return only complete available fields without requiring an end marker.
+
+Success responses retain their existing shape and public cache durations. Errors add stable codes and retry eligibility and are not cached as books. Logs contain only bounded identity, timing, status and phase fields. The reader and retry controls are unchanged pending phase 3. Internet Archive keeps its existing copyright, ownership and OCR checks, transport and text slicing; the new Gutenberg body deadline and byte cap do not apply to that path yet.
+
+This integration is a local, undeployed preparation. The effective platform runtime limit of at least twenty-three seconds is still unverified, so pushing, previewing and deployment remain held. Tests use synthetic bodies with saved historical headers; no new live book probes, database writes or paid AI calls were made.
 
 ## Open book and quill brand icon (0.5.27)
 
@@ -16,7 +24,7 @@ The manual service worker refreshes the versioned brand assets without deleting 
 
 Phase 1 adds an isolated, tested text transport helper. Each attempt is limited to eight seconds; the twenty-second total includes backoff and synchronous parsing. It allows at most three logical attempts, three redirects per attempt and twelve network requests. Full text has a 16 MiB byte limit and a six-million-character limit. Metadata stops at 8,192 bytes without treating a split UTF-8 character as corrupt input. Cancellation disposes timers and streams.
 
-The API and reader do not use this helper yet, so production behaviour is unchanged. Identity validation, route error mapping, cache integration and the retry control remain later phases. Fallback stays disabled. The effective platform runtime limit has not been verified; deployment is held pending that gate and review.
+At the end of phase 1, the helper was isolated from the API and reader. Phase 2 now integrates the route locally; the retry control remains a later phase. Fallback stays disabled. The effective platform runtime limit has not been verified; deployment is held pending that gate and review.
 
 
 ## Module sources, wave 4 (0.5.25)

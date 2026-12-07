@@ -4,7 +4,15 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.27, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.28, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Ketahanan route Gutenberg, fase 2 (0.5.28)
+
+Endpoint teks kini memakai transport Gutenberg bounded secara lokal: delapan detik per attempt, dua puluh detik total termasuk parsing dan serialisasi JSON, maksimal tiga attempt dan dua belas request jaringan. Respons harus berupa plain-text UTF-8; identitas ebook serta penanda awal/akhir teks penuh diperiksa sebelum blok bacaan dikembalikan. Header resmi tersimpan mengunci identitas Great Expectations (1400, English) dan Kaksi kaupunkia (48023, Finnish); tidak ada penggantian terjemahan atau fallback. Metadata berhenti pada8.192byte dan hanya mengembalikan field lengkap yang tersedia, tanpa wajib penanda akhir.
+
+Bentuk sukses dan durasi cache publik tetap. Galat mendapat kode stabil dan kelayakan retry serta tidak dicache sebagai buku. Log hanya memuat identitas, waktu, status dan fase yang dibatasi. Reader dan tombol retry belum berubah, menunggu fase3. Internet Archive mempertahankan pemeriksaan hak cipta, kepemilikan berkas dan OCR serta transport/pemotongan teks lamanya; deadline body dan cap byte Gutenberg baru belum berlaku di jalur IA.
+
+Integrasi masih lokal, belum dideploy. Batas runtime platform efektif minimal23detik belum terbukti sehingga push/Preview/deployment tetap ditahan. Uji memakai body sintetis dengan header historis tersimpan; tidak ada probe buku live baru, DB write atau AI berbayar.
 
 ## Ikon merek buku terbuka dan pena (0.5.27)
 
@@ -16,7 +24,7 @@ Service worker manual menyegarkan aset merek berversi tanpa menghapus cache buku
 
 Fase 1 menambahkan helper pengambilan teks terisolasi yang sudah diuji. Batas tiap attempt delapan detik dan total dua puluh detik termasuk backoff dan parsing sinkron. Maksimal tiga attempt logis, tiga redirect per attempt dan dua belas request jaringan. Teks penuh dibatasi 16 MiB dan enam juta karakter; metadata berhenti pada 8.192 byte tanpa menganggap karakter UTF-8 terpotong sebagai data rusak. Pembatalan membersihkan timer dan stream.
 
-API dan reader belum memakai helper ini sehingga perilaku produksi tetap. Validasi identitas, pemetaan galat route, integrasi cache dan tombol coba lagi masuk fase berikutnya. Fallback tetap nonaktif. Batas runtime platform efektif belum terverifikasi; deployment ditahan sampai gerbang tersebut dan review selesai.
+Pada akhir fase 1 helper masih terisolasi dari API dan reader. Fase 2 kini mengintegrasikan route secara lokal; tombol coba lagi tetap fase berikutnya. Fallback tetap nonaktif. Batas runtime platform efektif belum terverifikasi; deployment ditahan sampai gerbang tersebut dan review selesai.
 
 
 ## Sumber modul, gelombang 4 (0.5.25)
