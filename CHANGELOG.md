@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.30] - Konfigurasi durasi fungsi Gutenberg
+
+- Route teks mengekspor maxDuration 30 detik; budget aplikasi 20 detik dan attempt 8 detik tetap. IA tetap transport legacy.
+- Adendum mengizinkan PR/Preview setelah build, suite akhir dan QA; menggantikan penahanan push/Preview pada catatan fase lama. Merge tetap koordinator setelah bukti runtime deployment minimal 23 detik.
+- Deklarasi sumber dan manifest lokal dibedakan dari bukti deployment resmi; fallback nonaktif, tanpa migrasi atau perubahan data pengguna.
+
 ## [0.5.29] - Reader Gutenberg, fase 3 (lokal)
 
 - Galat bertipe dengan pesan Indonesia, retry manual, pencegahan klik ganda, abort dan pengabaian respons basi; Retry-After429 dihormati tanpa loop.

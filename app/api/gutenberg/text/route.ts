@@ -6,6 +6,8 @@ import { buildReadableBlocks } from "@/lib/book-blocks";
 
 import { gutenbergTextResponse } from "@/lib/gutenberg-text-response";
 
+export const maxDuration = 30;
+
 const MAX_TEXT_CHARS = 6_000_000;
 
 // IA retains its existing transport; the Gutenberg deadline/cap does not apply here.

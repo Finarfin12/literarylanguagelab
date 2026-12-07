@@ -4,7 +4,13 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.29, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.30, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Durasi fungsi Gutenberg (0.5.30)
+
+Route teks meminta durasi fungsi tiga puluh detik secara eksplisit. Budget aplikasi tetap dua puluh detik, dengan delapan detik per attempt. Route bersama juga melayani Internet Archive yang transportnya tetap. Deklarasi dan manifest build lokal membuktikan konfigurasi yang diminta, belum membuktikan durasi efektif fungsi deployment.
+
+Adendum rilis mengizinkan PR GitHub dan Preview otomatis setelah pemeriksaan lokal serta QA independen lulus. Merge produksi tetap memerlukan review koordinator dan bukti resmi deployment minimal dua puluh tiga detik pada commit yang sama. Catatan fase lama di bawah menggambarkan status saat itu; proses rilis ini menggantikan penahanan push dan Preview sebelumnya. Fallback tetap nonaktif. Tidak memerlukan akun, DB write atau AI berbayar.
 
 ## Ketahanan reader Gutenberg, fase 3 (0.5.29)
 

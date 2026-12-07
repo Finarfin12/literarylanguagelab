@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.29, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.30, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Gutenberg function duration (0.5.30)
+
+The text route explicitly requests a thirty-second function duration. The application budget remains twenty seconds, with eight seconds per attempt. This shared route also serves Internet Archive, whose transport remains unchanged. The declaration and local build manifest establish configuration intent; they do not prove the effective duration of a deployed function.
+
+The release addendum permits a GitHub pull request and automatic Preview after local checks and independent QA pass. Production merge remains subject to coordinator review and official deployment evidence of at least twenty-three seconds on the same commit. Earlier phase notes below describe their status at the time; this release process supersedes their push and Preview holds. Fallback remains disabled. No accounts, database writes or paid AI calls are needed.
 
 ## Gutenberg reader resilience, phase 3 (0.5.29)
 
