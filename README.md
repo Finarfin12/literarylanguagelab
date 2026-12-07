@@ -4,7 +4,11 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.9, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.10, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Placement session security (0.5.10)
+
+Placement questions and keys now stay in a server-only session. The server records each answer, rejects client scores and levels, resumes an unfinished session, and saves the result, profile level and level history in one transaction. Concurrent submissions return the same saved result. Sessions expire after one hour; at most three new sessions can be started per day, in addition to the existing request limits. The legacy 10-question adaptive rule is unchanged and is not calibrated: results are labelled as estimates, not certified CEFR assessments. Manual level selection remains available. The initial resume check disables actions until the server responds, so an older resume response cannot replace a new manual choice. Migration 0037 must be installed before deploying this code. Its new session result is canonical; the new flow never reads or trusts the old, user-writable placement result table.
 
 ## Module companion notes (0.5.9)
 

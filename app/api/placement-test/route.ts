@@ -1,120 +1,40 @@
 import { generatePlacementQuestion } from "@/lib/placement";
 import { recordLevelChange } from "@/lib/skill-evidence";
 import { createClient } from "@/utils/supabase/server";
+import { getServiceClient } from "@/lib/ai/admin-client";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
-
+import { evaluatePlacement, nextPlacementLevel, PLACEMENT_ORDER, publicPlacement, validPlacementQuestion, type PlacementSession } from "@/lib/placement-session";
 const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
-
-// Pengguna sendiri yang memilih level (tes ulang atau manual), jadi level per keterampilan mengikuti.
-// Kolom skill_levels dari migrasi 0008: jika belum ada, update diabaikan.
 async function resetSkillLevels(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
-  try {
-    await supabase.from('profiles').update({ skill_levels: {} }).eq('id', userId);
-  } catch {
-    // abaikan
-  }
+  // Preserve the legacy best-effort manual reset. Secured test finalization uses the atomic RPC instead.
+  try { await supabase.from('profiles').update({skill_levels:{}}).eq('id',userId); } catch { /* Legacy schema fallback for manual selection. */ }
 }
-
-function getAdaptiveLevel(currentEstimate: string, wasCorrect: boolean): string {
-  const idx = CEFR_LEVELS.indexOf(currentEstimate as typeof CEFR_LEVELS[number]);
-  if (idx === -1) return 'B1';
-  if (wasCorrect && idx < CEFR_LEVELS.length - 1) return CEFR_LEVELS[idx + 1];
-  if (!wasCorrect && idx > 0) return CEFR_LEVELS[idx - 1];
-  return currentEstimate;
+const fail = (error: string, status: number) => NextResponse.json({error}, {status});
+function dbFailure(message: string) {
+  if(message.includes('placement_start_limit')) return fail('Batas tiga sesi baru per hari tercapai.',429);
+  if(message.includes('placement_not_found')) return fail('Sesi tidak ditemukan.',404);
+  if(message.includes('placement_expired')) return fail('Sesi kedaluwarsa. Mulai sesi baru.',410);
+  if(message.includes('placement_conflict')) return fail('Sesi berubah. Muat ulang untuk melanjutkan.',409);
+  if(message.includes('placement_incomplete')) return fail('Jawab seluruh soal terlebih dahulu.',409);
+  return fail('Sesi belum dapat disimpan. Coba lagi.',503);
 }
-
-function calculateFinalLevel(scores: Record<string, { correct: number; total: number; lastLevel: string }>): string {
-  const levels = Object.values(scores).map(s => s.lastLevel);
-  const levelCounts: Record<string, number> = {};
-  for (const l of levels) {
-    levelCounts[l] = (levelCounts[l] || 0) + 1;
-  }
-  // Pick the most common level, or the median
-  let best = 'A1';
-  let bestCount = 0;
-  for (const [level, count] of Object.entries(levelCounts)) {
-    if (count > bestCount) {
-      best = level;
-      bestCount = count;
-    }
-  }
-  return best;
-}
-
 export async function POST(req: Request) {
-  try {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
-    const body = await req.json();
-    const { action } = body;
-
-    // === GENERATE A QUESTION ===
-    if (action === 'generate') {
-      const { section, currentEstimate = 'B1' } = body;
-      let question;
-      try {
-        question = await generatePlacementQuestion(section, currentEstimate, user?.id);
-      } catch (e) {
-        const message = e instanceof Error ? e.message : "";
-        if (message === "Invalid section") return NextResponse.json({ error: "Invalid section" }, { status: 400 });
-        return NextResponse.json({ error: "AI response parse error" }, { status: 500 });
-      }
-      // Don't send correct answer to client during test
-      const { correct, explanation_id, ...clientQuestion } = question;
-
-      return NextResponse.json({
-        question: clientQuestion,
-        _server: { correct, explanation_id }, // stored server-side conceptually; sent for client-side eval in this simple impl
-      });
-    }
-
-    // === FINALIZE TEST ===
-    if (action === 'finalize') {
-      const { scores } = body;
-      // scores: { reading: { correct, total, lastLevel }, grammar: {...}, ... }
-
-      const finalLevel = calculateFinalLevel(scores);
-
-      const readingScore = Math.round((scores.reading?.correct / Math.max(scores.reading?.total, 1)) * 100);
-      const grammarScore = Math.round((scores.grammar?.correct / Math.max(scores.grammar?.total, 1)) * 100);
-      const vocabularyScore = Math.round((scores.vocabulary?.correct / Math.max(scores.vocabulary?.total, 1)) * 100);
-      const listeningScore = Math.round((scores.listening?.correct / Math.max(scores.listening?.total, 1)) * 100);
-      const totalScore = Math.round((readingScore + grammarScore + vocabularyScore + listeningScore) / 4);
-
-      // Save result
-      await supabase.from('placement_test_results').insert({
-        user_id: user.id,
-        result_level: finalLevel,
-        reading_score: readingScore,
-        grammar_score: grammarScore,
-        vocabulary_score: vocabularyScore,
-        listening_score: listeningScore,
-        total_score: totalScore,
-        details: scores,
-      });
-
-      // Update profile. Level per keterampilan diatur ulang ke level hasil tes (Placement Test diulang atas kemauan pengguna).
-      const { data: before } = await supabase.from('profiles').select('cefr_level').eq('id', user.id).maybeSingle();
-      await supabase.from('profiles').update({
-        cefr_level: finalLevel,
-      }).eq('id', user.id);
-      await resetSkillLevels(supabase, user.id);
-      if (before?.cefr_level !== finalLevel) {
-        await recordLevelChange(supabase, user.id, { from: before?.cefr_level ?? null, to: finalLevel, source: 'placement' });
-      }
-
-      return NextResponse.json({
-        finalLevel,
-        scores: { reading: readingScore, grammar: grammarScore, vocabulary: vocabularyScore, listening: listeningScore, total: totalScore },
-      });
-    }
-
+ try {
+  const supabase=await createClient();
+  const {data:{user}}=await supabase.auth.getUser();
+  if(!user) return fail('Unauthorized',401);
+  let body: Record<string, unknown>;
+  try { const parsed=await req.json(); if(!parsed || typeof parsed!=='object' || Array.isArray(parsed)) return fail('Permintaan tidak valid.',400); body=parsed; } catch { return fail('JSON tidak valid.',400); }
+  const {action}=body;
+  // Deny legacy scoring/generation payloads, rather than ignoring supplied scores.
+  const allowed: Record<string,string[]>={start:['action'],resume:['action','sessionId'],next:['action','sessionId'],answer:['action','sessionId','index','option'],submit:['action','sessionId'],set_level:['action','level']};
+  if(typeof action!=='string' || !Object.hasOwn(allowed,action) || Object.keys(body).some(k=>!allowed[action].includes(k))) return fail('Kontrak tes berubah. Muat ulang halaman; skor klien tidak diterima.',400);
     // === SET LEVEL MANUALLY ===
     if (action === 'set_level') {
       const { level } = body;
-      if (!CEFR_LEVELS.includes(level)) return NextResponse.json({ error: "Invalid level" }, { status: 400 });
+      if (typeof level !== 'string') return fail('Invalid level',400);
+      if (!CEFR_LEVELS.includes(level as typeof CEFR_LEVELS[number])) return NextResponse.json({ error: "Invalid level" }, { status: 400 });
 
       const { data: before } = await supabase.from('profiles').select('cefr_level').eq('id', user.id).maybeSingle();
       await supabase.from('profiles').update({
@@ -128,9 +48,43 @@ export async function POST(req: Request) {
       return NextResponse.json({ level });
     }
 
-    return NextResponse.json({ error: "Invalid action" }, { status: 400 });
-  } catch (error) {
-    console.error("Placement test error:", error);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
+
+  if(action==='answer' && (typeof body.index!=='number'||!Number.isInteger(body.index)||body.index<0||body.index>=10||typeof body.option!=='string'||!/^[A-D]$/.test(body.option)))return fail('Index atau opsi tidak valid.',400);
+  const service=getServiceClient();
+  if(!service) return fail('Tes membutuhkan layanan sesi server.',503);
+  let session: PlacementSession;
+  if(action==='start') {
+   const limit=await checkRateLimit(user.id,'placement-test');if(limit)return limit;
+   const res=await service.rpc('placement_begin',{p_user_id:user.id});if(res.error)return dbFailure(res.error.message);session=res.data as PlacementSession;
+  } else {
+   if(typeof body.sessionId!=='string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.sessionId)) return fail('Sesi tidak valid.',400);
+   const res=await service.from('placement_sessions').select('*').eq('id',body.sessionId).eq('user_id',user.id).maybeSingle();
+   if(res.error)return dbFailure(res.error.message);if(!res.data)return fail('Sesi tidak ditemukan.',404);session=res.data as PlacementSession;
   }
+  if(session.status==='submitted'){if(action==='answer' && session.state.answers[body.index as number]!==body.option)return fail('Jawaban sudah tersimpan.',409);return NextResponse.json(publicPlacement(session));}
+  if(session.status!=='open'||new Date(session.expires_at).getTime()<=Date.now())return fail('Sesi kedaluwarsa. Mulai sesi baru.',410);
+  const write=async(state: PlacementSession['state'],result: ReturnType<typeof evaluatePlacement>|null=null)=>service.rpc('placement_write',{p_user_id:user.id,p_session_id:session.id,p_version:session.version,p_state:state,p_result:result});
+  if(action==='answer') {
+   const {index,option}=body;
+   if(!Number.isInteger(index)||typeof index!=='number'||index<0||index>=10||typeof option!=='string'||!/^[A-D]$/.test(option))return fail('Index atau opsi tidak valid.',400);
+   const limit=await checkRateLimit(user.id,'placement-test');if(limit)return limit;
+   const s=session.state;
+   if(index<s.answers.length){if(s.answers[index]!==option)return fail('Jawaban sudah tersimpan.',409);return NextResponse.json(publicPlacement(session));}
+   if(index!==s.answers.length||index!==s.questions.length-1)return fail('Urutan soal tidak valid.',409);
+   const res=await write({...s,answers:[...s.answers,option]});if(res.error)return dbFailure(res.error.message);return NextResponse.json(publicPlacement(res.data as PlacementSession));
+  }
+  if(action==='submit') {
+   if(session.state.answers.length!==10)return fail('Jawab seluruh soal terlebih dahulu.',409);
+   const limit=await checkRateLimit(user.id,'placement-test');if(limit)return limit;
+   const res=await write(session.state,evaluatePlacement(session.state));if(res.error)return dbFailure(res.error.message);return NextResponse.json(publicPlacement(res.data as PlacementSession));
+  }
+  // Unanswered questions are reused on next/resume/start. No key is exposed by projection.
+  if(session.state.questions.length>session.state.answers.length||session.state.answers.length===10||action==='resume') return NextResponse.json(publicPlacement(session));
+  if(action==='next') {const limit=await checkRateLimit(user.id,'placement-test');if(limit)return limit;}
+  const index=session.state.answers.length,section=PLACEMENT_ORDER[index],level=nextPlacementLevel(session.state);
+  let question;
+  try {question=validPlacementQuestion(await generatePlacementQuestion(section,level,user.id),section);}catch{return fail('Generator soal gagal atau format tidak valid. Coba lagi.',502);}
+  const res=await write({...session.state,questions:[...session.state.questions,{...question,index,section,level}]});if(res.error)return dbFailure(res.error.message);
+  return NextResponse.json(publicPlacement(res.data as PlacementSession));
+ } catch(error) { console.error('Placement session error:',error);return fail('Tes belum dapat diproses. Coba lagi.',503); }
 }
