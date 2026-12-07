@@ -21,10 +21,15 @@ export interface RunAIParams {
 export interface RunAIContext {
   userId?: string;
   timeoutMs?: number;
+  /** Syntax actions must not trigger an automatic second provider attempt. */
+  singleAttempt?: boolean;
+  /** Keep syntax diagnostics free of raw upstream errors or user identifiers. */
+  redactUsage?: boolean;
 }
 
 export interface RunAIResult {
   content: string;
+  finishReason?: string;
   reasoning?: string;
   model: string;
   provider: string;
@@ -71,7 +76,7 @@ export async function runAI(featureKey: string, params: RunAIParams, ctx: RunAIC
   const route = await resolveFeature(featureKey);
   const overrides = { temperature: route.temperature, maxTokens: route.maxTokens };
   const timeoutMs = ctx.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-  const attempts = route.fallback ? [route.primary, route.fallback] : [route.primary];
+  const attempts = route.fallback && !ctx.singleAttempt ? [route.primary, route.fallback] : [route.primary];
 
   let lastError: unknown;
   for (let i = 0; i < attempts.length; i++) {
@@ -80,7 +85,7 @@ export async function runAI(featureKey: string, params: RunAIParams, ctx: RunAIC
     try {
       const result = await callModel(target, params, overrides, timeoutMs);
       await logUsage({
-        user_id: ctx.userId ?? null,
+        user_id: ctx.redactUsage ? null : ctx.userId ?? null,
         feature_key: featureKey,
         provider_id: target.providerId,
         model_id: target.model,
@@ -92,6 +97,7 @@ export async function runAI(featureKey: string, params: RunAIParams, ctx: RunAIC
       });
       return {
         content: result.content,
+        finishReason: result.finishReason,
         reasoning: result.reasoning,
         model: target.model,
         provider: target.providerName,
@@ -100,13 +106,13 @@ export async function runAI(featureKey: string, params: RunAIParams, ctx: RunAIC
     } catch (error) {
       lastError = error;
       await logUsage({
-        user_id: ctx.userId ?? null,
+        user_id: ctx.redactUsage ? null : ctx.userId ?? null,
         feature_key: featureKey,
         provider_id: target.providerId,
         model_id: target.model,
         latency_ms: Date.now() - started,
         status: "error",
-        error: error instanceof Error ? error.message.slice(0, 500) : "Unknown error",
+        error: ctx.redactUsage ? "UPSTREAM_ERROR" : error instanceof Error ? error.message.slice(0, 500) : "Unknown error",
         used_fallback: i > 0,
       });
       const retryable = error instanceof ProviderError && error.retryable;

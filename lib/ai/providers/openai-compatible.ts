@@ -26,6 +26,7 @@ export interface ChatRequest {
 
 export interface ChatResult {
   content: string;
+  finishReason?: string;
   reasoning?: string;
   tokensIn?: number;
   tokensOut?: number;
@@ -99,6 +100,7 @@ export async function chat(req: ChatRequest): Promise<ChatResult> {
   const reasoning: string | undefined = typeof message.reasoning === "string" ? message.reasoning : undefined;
 
   return {
+    finishReason: typeof data?.choices?.[0]?.finish_reason === "string" ? data.choices[0].finish_reason : undefined,
     // Model reasoning (GPT-OSS) kadang mengembalikan jawaban di field 'reasoning' saja.
     content: content || reasoning || "",
     reasoning,

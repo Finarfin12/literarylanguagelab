@@ -4,7 +4,13 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.18, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.19, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Keandalan Bedah Sintaks (0.5.19)
+
+Teks asli tetap terlihat saat loading, gagal, atau hasil sebagian. Status terpisah membedakan selesai secara teknis, bagian gagal, dan analisis terbatas akibat token tidak cocok. Other tetap netral; tidak semua kata perlu warna atau pola SVO. Coba lagi hanya mengulang bagian gagal/terbatas, maksimal tiga request paralel dengan batas client20detik dan pembatalan saat ditutup/sumber berubah. Segmentasi menjaga offset dan konteks kalimat; kalimat lebih dari6.000karakter tetap terlihat tanpa request AI. Kontrak API satu object dengan token text/role dan pesan error aman. Model, budget token dan konfigurasi produksi tetap; tanpa repair/fallback otomatis.
+
+Golden fixture sintetis diperiksa independen untuk klausa utama, pasif, subordinat, koordinasi dan intransitif. QA fixture tidak membuktikan validitas atau akurasi keluaran provider nyata. Tidak ada panggilan AI berbayar saat QA.
 
 ## Navigasi Word Lookup (0.5.18)
 

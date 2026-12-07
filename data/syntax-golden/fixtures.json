@@ -1,0 +1,305 @@
+{
+  "kind": "synthetic golden proposals, NOT real model output",
+  "source": "https://www.gutenberg.org/cache/epub/1400/pg1400.txt",
+  "analysisLevel": "main clause; subordinate phrases may remain neutral",
+  "entries": [
+    {
+      "id": "great-expectations-1",
+      "text": "My father’s family name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip. So, I called myself Pip, and came to be called Pip.",
+      "tokens": [
+        {
+          "text": "My father’s family name being Pirrip, and my Christian name Philip, ",
+          "role": "Other"
+        },
+        {
+          "text": "my infant tongue",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "could make",
+          "role": "Verb"
+        },
+        {
+          "text": " of both names ",
+          "role": "Other"
+        },
+        {
+          "text": "nothing longer or more explicit than Pip",
+          "role": "Object"
+        },
+        {
+          "text": ". So, ",
+          "role": "Other"
+        },
+        {
+          "text": "I",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "called",
+          "role": "Verb"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "myself",
+          "role": "Object"
+        },
+        {
+          "text": " Pip, and ",
+          "role": "Other"
+        },
+        {
+          "text": "came to be called",
+          "role": "Verb"
+        },
+        {
+          "text": " Pip.",
+          "role": "Other"
+        }
+      ],
+      "note": "Synthetic pedagogical main-clause analysis; initial absolute construction and predicative Pip remain neutral. Not production model output."
+    },
+    {
+      "id": "great-expectations-2",
+      "text": "I give Pirrip as my father’s family name, on the authority of his tombstone and my sister,—Mrs. Joe Gargery, who married the blacksmith. As I never saw my father or my mother, and never saw any likeness of either of them (for their days were long before the days of photographs), my first fancies regarding what they were like were unreasonably derived from their tombstones. The shape of the letters on my father’s, gave me an odd idea that he was a square, stout, dark man, with curly black hair. From the character and turn of the inscription, “Also Georgiana Wife of the Above,” I drew a childish conclusion that my mother was freckled and sickly. To five little stone lozenges, each about a foot and a half long, which were arranged in a neat row beside their grave, and were sacred to the memory of five little brothers of mine,—who gave up trying to get a living, exceedingly early in that universal struggle,—I am indebted for a belief I religiously entertained that they had all been born on their backs with their hands in their trousers-pockets, and had never taken them out in this state of existence.",
+      "tokens": [
+        {
+          "text": "I",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "give",
+          "role": "Verb"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "Pirrip",
+          "role": "Object"
+        },
+        {
+          "text": " as my father’s family name, on the authority of his tombstone and my sister,—Mrs. Joe Gargery, who married the blacksmith. As I never saw my father or my mother, and never saw any likeness of either of them (for their days were long before the days of photographs), ",
+          "role": "Other"
+        },
+        {
+          "text": "my first fancies regarding what they were like",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "were unreasonably derived",
+          "role": "Verb"
+        },
+        {
+          "text": " from their tombstones. ",
+          "role": "Other"
+        },
+        {
+          "text": "The shape of the letters on my father’s,",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "gave",
+          "role": "Verb"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "me",
+          "role": "Object"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "an odd idea that he was a square, stout, dark man, with curly black hair.",
+          "role": "Object"
+        },
+        {
+          "text": " From the character and turn of the inscription, “Also Georgiana Wife of the Above,” ",
+          "role": "Other"
+        },
+        {
+          "text": "I",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "drew",
+          "role": "Verb"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "a childish conclusion that my mother was freckled and sickly.",
+          "role": "Object"
+        },
+        {
+          "text": " To five little stone lozenges, each about a foot and a half long, which were arranged in a neat row beside their grave, and were sacred to the memory of five little brothers of mine,—who gave up trying to get a living, exceedingly early in that universal struggle,—",
+          "role": "Other"
+        },
+        {
+          "text": "I",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "am",
+          "role": "Verb"
+        },
+        {
+          "text": " indebted for a belief I religiously entertained that they had all been born on their backs with their hands in their trousers-pockets, and had never taken them out in this state of existence.",
+          "role": "Other"
+        }
+      ],
+      "note": "Synthetic main-clause level: passive has no object; me and an odd idea are separate recipient/theme spans; content clauses remain within object phrase; copular indebted complement is Other. Subordinate clauses are not individually labeled."
+    },
+    {
+      "id": "passive",
+      "text": "The ideas were derived from the letters.",
+      "tokens": [
+        {
+          "text": "The ideas",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "were derived",
+          "role": "Verb"
+        },
+        {
+          "text": " from the letters.",
+          "role": "Other"
+        }
+      ],
+      "note": "Passive: no direct object."
+    },
+    {
+      "id": "coordination",
+      "text": "She read the book and smiled.",
+      "tokens": [
+        {
+          "text": "She",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "read",
+          "role": "Verb"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "the book",
+          "role": "Object"
+        },
+        {
+          "text": " and ",
+          "role": "Other"
+        },
+        {
+          "text": "smiled",
+          "role": "Verb"
+        },
+        {
+          "text": ".",
+          "role": "Other"
+        }
+      ],
+      "note": "Shared subject; smiled is intransitive."
+    },
+    {
+      "id": "subordinate",
+      "text": "When the rain stopped, we left.",
+      "tokens": [
+        {
+          "text": "When the rain stopped, ",
+          "role": "Other"
+        },
+        {
+          "text": "we",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "left",
+          "role": "Verb"
+        },
+        {
+          "text": ".",
+          "role": "Other"
+        }
+      ],
+      "note": "Main-clause analysis; subordinate adverbial left neutral."
+    },
+    {
+      "id": "complement",
+      "text": "He became quiet.",
+      "tokens": [
+        {
+          "text": "He",
+          "role": "Subject"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "became",
+          "role": "Verb"
+        },
+        {
+          "text": " quiet.",
+          "role": "Other"
+        }
+      ],
+      "note": "quiet is a subject complement, not an object."
+    }
+  ]
+}

@@ -417,7 +417,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
     if (lookupRef.current.open && lookupRef.current.word?.toLowerCase() === word.toLowerCase()) return;
     const idx = block ? parseInt(block.getAttribute("data-block-idx") || "-1") : -1;
     setSelectedWord(word);
-    setContextSentence(sentenceAround(block?.textContent || fallbackContext, word));
+    setContextSentence(sentenceAround(block?.querySelector("[data-syntax-source]")?.textContent || block?.textContent || fallbackContext, word));
     setPositionOffset(idx >= 0 ? idx : null);
     setActiveSidebar("lookup");
     setTapHint(false);
@@ -434,7 +434,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
       const anchorEl = selection.anchorNode instanceof Element ? selection.anchorNode : selection.anchorNode?.parentElement;
       const active = document.activeElement;
       if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || (active as HTMLElement).isContentEditable)) return;
-      if (!anchorEl || anchorEl.closest("input,textarea,[contenteditable='true']")) return;
+      if (!anchorEl || anchorEl.closest("input,textarea,[contenteditable='true'],[data-reader-status]")) return;
       if (!rootRef.current?.contains(anchorEl)) return;
       const phrase = phraseFromSelection(selection.toString());
       if (!phrase) return;
@@ -1419,9 +1419,9 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
 
       {/* Inspect Mode Bottom Sheet */}
       {isInspectMode && inspectedSentence && (
-        <div className="fixed inset-x-0 bottom-0 md:inset-auto md:bottom-8 md:left-1/2 md:-translate-x-1/2 z-[100] bg-card border-t md:border border-border rounded-t-[20px] md:rounded-card shadow-[0_-8px_32px_rgba(31,36,32,0.18)] p-6 md:w-[600px] animate-in slide-in-from-bottom-8">
+        <div role="dialog" aria-labelledby="syntax-inspect-title" className="fixed inset-x-0 bottom-0 md:inset-auto md:bottom-8 md:left-1/2 md:-translate-x-1/2 z-[100] bg-card border-t md:border border-border rounded-t-[20px] md:rounded-card shadow-[0_-8px_32px_rgba(31,36,32,0.18)] p-6 md:w-[600px] max-h-[85dvh] overflow-y-auto animate-in slide-in-from-bottom-8">
           <div className="flex justify-between items-start mb-4">
-            <h3 className="font-bold text-foreground flex items-center gap-2">
+            <h3 id="syntax-inspect-title" className="font-bold text-foreground flex items-center gap-2">
               <Wand2 className="w-5 h-5 text-brand" />
               Mode Inspeksi
             </h3>

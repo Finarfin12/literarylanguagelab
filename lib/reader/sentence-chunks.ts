@@ -1,48 +1,44 @@
-// Memecah paragraf menjadi potongan pendek (default 2 kalimat) untuk Bedah Sintaksis.
-// Paragraf buku klasik panjang membuat AI mengembalikan JSON yang terlalu besar/terpotong (Groq: "Failed to validate JSON"),
-// jadi tiap potongan dikirim terpisah lalu hasilnya disambung. Menggabungkan semua potongan selalu menghasilkan teks asli
-// (spasi dipertahankan), sehingga token hasil analisis tetap bisa direkonstruksi.
+﻿import { MAX_SYNTAX_INPUT } from "./syntax-contract.ts";
 
 export const SENTENCES_PER_CHUNK = 2;
-/** Batas kata per potongan; kalimat yang lebih panjang dipotong di batas kata. */
-export const MAX_WORDS_PER_CHUNK = 45;
+const ABBREVIATIONS = new Set(["mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs", "e.g", "i.e", "etc"]);
 
-const SENTENCE_RE = /[^.!?]+(?:[.!?]+["'”’)\]]*)?\s*/g;
-
-function wordCount(s: string): number {
-  const t = s.trim();
-  return t ? t.split(/\s+/).length : 0;
-}
-
-/** Pecah satu kalimat yang terlalu panjang menjadi bagian ≤ maxWords kata (spasi ikut bagian sebelumnya). */
-function splitLongSentence(sentence: string, maxWords: number): string[] {
-  if (wordCount(sentence) <= maxWords) return [sentence];
-  const parts = sentence.match(/\S+\s*/g) ?? [sentence];
+/** Exact source slices, including whitespace. Never cut a sentence into word quotas. */
+export function splitSentences(text: string): string[] {
+  if (!text) return [];
   const out: string[] = [];
-  for (let i = 0; i < parts.length; i += maxWords) out.push(parts.slice(i, i + maxWords).join(""));
+  const boundary = /[.!?]+["'”’)\]]*\s+(?=["'“‘(\[]?[\p{L}\p{N}])/gu;
+  let start = 0;
+  for (const m of text.matchAll(boundary)) {
+    // Keep a closing quotation with its reporting clause ("Go!" she said.).
+    if (/["”’]/u.test(m[0]) && /^(?:he|she|they|we|i|said|asked|cried|replied)\b/.test(text.slice(m.index + m[0].length))) continue;
+    if (m[0].startsWith(".") && !m[0].startsWith("..")) {
+      const token = text.slice(0, m.index).match(/[A-Za-z.]+$/)?.[0] ?? "";
+      if (ABBREVIATIONS.has(token.toLowerCase()) || /^[A-Z]$/.test(token) || /^(?:[A-Za-z]\.)+[A-Za-z]$/.test(token)) continue;
+    }
+    if (!/[\p{L}\p{N}]/u.test(text.slice(start, m.index))) continue;
+    const end = m.index + m[0].length;
+    out.push(text.slice(start, end)); start = end;
+  }
+  if (start < text.length) out.push(text.slice(start));
   return out;
 }
-
-/** Kalimat (dengan spasi/baris baru di belakangnya). Teks tanpa tanda akhir kalimat tetap menjadi satu kalimat. */
-export function splitSentences(text: string): string[] {
-  return text.match(SENTENCE_RE) ?? (text ? [text] : []);
-}
-
-export function chunkText(text: string, perChunk = SENTENCES_PER_CHUNK, maxWords = MAX_WORDS_PER_CHUNK): string[] {
-  const sentences = splitSentences(text).flatMap((s) => splitLongSentence(s, maxWords));
-  const chunks: string[] = [];
-  let current = "";
-  let count = 0;
-  for (const s of sentences) {
-    const fits = count < perChunk && wordCount(current) + wordCount(s) <= maxWords;
-    if (current && !fits) {
-      chunks.push(current);
-      current = "";
-      count = 0;
-    }
-    current += s;
-    count++;
+export interface SyntaxSlice { start: number; end: number; text: string; unsupported: boolean }
+export function segmentSyntax(text: string, perChunk = SENTENCES_PER_CHUNK, maxChars = MAX_SYNTAX_INPUT): SyntaxSlice[] {
+  const slices: SyntaxSlice[] = [];
+  let current = "", count = 0, offset = 0;
+  const push = () => {
+    if (!current) return;
+    slices.push({ start: offset, end: offset + current.length, text: current, unsupported: current.length > maxChars });
+    offset += current.length; current = ""; count = 0;
+  };
+  for (const sentence of splitSentences(text)) {
+    if (current && (count >= perChunk || current.length + sentence.length > maxChars)) push();
+    current += sentence; count++;
+    if (current.length > maxChars) push();
   }
-  if (current) chunks.push(current);
-  return chunks;
+  push(); return slices;
+}
+export function chunkText(text: string, perChunk = SENTENCES_PER_CHUNK, maxChars = MAX_SYNTAX_INPUT): string[] {
+  return segmentSyntax(text, perChunk, maxChars).map(s => s.text);
 }
