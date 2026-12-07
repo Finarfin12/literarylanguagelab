@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.29] - Reader Gutenberg, fase 3 (lokal)
+
+- Galat bertipe dengan pesan Indonesia, retry manual, pencegahan klik ganda, abort dan pengabaian respons basi; Retry-After429 dihormati tanpa loop.
+- State per buku dan penahan penulisan bookmark saat pemuatan awal; urutan metadata/cache dan peran sintaks tetap.
+- Kompatibilitas marker lama koma-by-author serta judul multibaris, dengan validasi ID/judul/penulis tetap ketat.
+- Bukti fixture375/1280 terang/gelap; fallback nonaktif dan IA legacy tetap. Push/Preview/deploy ditahan menunggu bukti runtime platform.
+
 ## [0.5.28] - Integrasi route Gutenberg, fase 2 (lokal)
 
 - Helper bounded dipasang ke route Gutenberg dengan validasi MIME/UTF-8/identitas dan penanda teks penuh; metadata parsial tidak wajib penanda akhir.

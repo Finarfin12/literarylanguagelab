@@ -4,13 +4,21 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.28, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.29, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Gutenberg reader resilience, phase 3 (0.5.29)
+
+The reader displays safe Indonesian error messages and a manual retry control only for eligible failures. A synchronous request latch prevents duplicate clicks. Book changes and unmounts abort pending requests; late responses cannot replace the current book or save stale results. A valid Retry-After on HTTP429 disables retry until its deadline; an unknown wait keeps retry disabled with an explanation. There is no automatic retry loop. Cached books remain readable without a network request.
+
+The loading pipeline preserves the existing metadata and book-cache order. Per-book component identity and a bookmark hydration barrier protect bookmark state during navigation. Existing reading, syntax roles, navigation, branding and service-worker policy are preserved. Compatibility checks now accept wrapped titles and the older comma-by-author markers only when the title, author and ebook ID agree.
+
+This remains a local candidate. Platform runtime of at least twenty-three seconds has not been proved, so there is no push, preview or deployment. Tests use isolated component/transport fixtures without accounts, database writes or paid AI. Authenticated reader sessions and physical phones have not been tested. Internet Archive retains its legacy transport limits; fallback remains disabled.
 
 ## Gutenberg route resilience, phase 2 (0.5.28)
 
 The text endpoint now uses the bounded Gutenberg transport locally: eight seconds per attempt, twenty seconds overall including parsing and JSON serialization, at most three attempts and twelve network requests. It checks plain-text UTF-8 responses, the requested ebook identity and full-text start/end markers before returning readable blocks. Saved official headers pin the identities of Great Expectations (1400, English) and Kaksi kaupunkia (48023, Finnish); no replacement translation or fallback source is used. Metadata reads stop at 8,192 bytes and return only complete available fields without requiring an end marker.
 
-Success responses retain their existing shape and public cache durations. Errors add stable codes and retry eligibility and are not cached as books. Logs contain only bounded identity, timing, status and phase fields. The reader and retry controls are unchanged pending phase 3. Internet Archive keeps its existing copyright, ownership and OCR checks, transport and text slicing; the new Gutenberg body deadline and byte cap do not apply to that path yet.
+Success responses retain their existing shape and public cache durations. Errors add stable codes and retry eligibility and are not cached as books. Logs contain only bounded identity, timing, status and phase fields. The reader and retry controls were unchanged at the end of phase 2; phase 3 now adds the manual control locally. Internet Archive keeps its existing copyright, ownership and OCR checks, transport and text slicing; the new Gutenberg body deadline and byte cap do not apply to that path yet.
 
 This integration is a local, undeployed preparation. The effective platform runtime limit of at least twenty-three seconds is still unverified, so pushing, previewing and deployment remain held. Tests use synthetic bodies with saved historical headers; no new live book probes, database writes or paid AI calls were made.
 

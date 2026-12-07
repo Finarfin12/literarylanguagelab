@@ -75,14 +75,14 @@ test("route teks mengembalikan title dan author dari header (dan mode meta=1 han
 });
 
 test("pembaca: pemulihan urut parameter rak, Gutendex, lalu header teks; placeholder dari cache dipulihkan; header dipakai bila meta kosong", () => {
-  const page = read("app/(dashboard)/gutenberg/[id]/page.tsx");
+  const page = read("app/(dashboard)/gutenberg/[id]/page.tsx") + read("components/reader/useGutenbergBook.ts");
   assert.match(page, /fetchMetaFromHeader/);
   assert.match(page, /resolveMeta = async/);
   assert.match(page, /paramTitle \? \{ title: paramTitle, author: paramAuthor \|\| meta\.author \} : await resolveMeta\(\)/);
-  assert.match(page, /isPlaceholder\(data\.title\)/);
+  assert.match(page, /isPlaceholder\(typeof data\.title/);
   assert.match(page, /isPlaceholderMeta/);
-  const heal = page.split("isPlaceholder(meta.title)")[1].slice(0, 600);
-  assert.match(heal, /saveBookToCache/, "hasil pemulihan disimpan kembali ke cache");
+  const heal = page.split("if (isPlaceholder(meta.title))")[1].slice(0, 600);
+  assert.match(heal, /save\(/, "hasil pemulihan disimpan kembali ke cache");
 });
 
 test("Beranda: tautan Lanjutkan membaca juga membawa judul dan penulis (shelfHref)", () => {

@@ -4,13 +4,21 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.28, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.29, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Ketahanan reader Gutenberg, fase 3 (0.5.29)
+
+Reader menampilkan pesan galat Indonesia yang aman dan tombol Coba lagi hanya untuk kegagalan yang layak diulang. Pengunci request sinkron mencegah klik ganda. Pergantian buku dan unmount membatalkan request; respons lama tidak boleh menimpa buku baru atau menyimpan hasil basi. Retry-After valid pada HTTP429 menahan retry sampai waktunya; waktu tunggu yang tidak diketahui membuat tombol tetap nonaktif dengan penjelasan. Tidak ada loop retry otomatis. Buku cache tetap dapat dibaca tanpa request jaringan.
+
+Urutan metadata dan cache buku tetap. Identitas komponen per buku dan penahan penulisan sebelum bookmark selesai dimuat melindungi bookmark saat navigasi. Reader bacaan, peran sintaks, navigasi, logo dan kebijakan service worker tetap. Validator kini menerima judul terbungkus serta marker lama koma-by-author hanya jika judul, penulis dan ID ebook cocok.
+
+Masih kandidat lokal. Runtime platform minimal23detik belum terbukti sehingga tidak ada push, Preview atau deploy. Pengujian memakai fixture komponen/transport terisolasi tanpa akun, DB write atau AI berbayar. Sesi reader terautentikasi dan HP fisik belum diuji. IA mempertahankan batas transport lamanya; fallback tetap nonaktif.
 
 ## Ketahanan route Gutenberg, fase 2 (0.5.28)
 
 Endpoint teks kini memakai transport Gutenberg bounded secara lokal: delapan detik per attempt, dua puluh detik total termasuk parsing dan serialisasi JSON, maksimal tiga attempt dan dua belas request jaringan. Respons harus berupa plain-text UTF-8; identitas ebook serta penanda awal/akhir teks penuh diperiksa sebelum blok bacaan dikembalikan. Header resmi tersimpan mengunci identitas Great Expectations (1400, English) dan Kaksi kaupunkia (48023, Finnish); tidak ada penggantian terjemahan atau fallback. Metadata berhenti pada8.192byte dan hanya mengembalikan field lengkap yang tersedia, tanpa wajib penanda akhir.
 
-Bentuk sukses dan durasi cache publik tetap. Galat mendapat kode stabil dan kelayakan retry serta tidak dicache sebagai buku. Log hanya memuat identitas, waktu, status dan fase yang dibatasi. Reader dan tombol retry belum berubah, menunggu fase3. Internet Archive mempertahankan pemeriksaan hak cipta, kepemilikan berkas dan OCR serta transport/pemotongan teks lamanya; deadline body dan cap byte Gutenberg baru belum berlaku di jalur IA.
+Bentuk sukses dan durasi cache publik tetap. Galat mendapat kode stabil dan kelayakan retry serta tidak dicache sebagai buku. Log hanya memuat identitas, waktu, status dan fase yang dibatasi. Pada akhir fase2 reader belum berubah; fase3 kini menambahkan retry manual secara lokal. Internet Archive mempertahankan pemeriksaan hak cipta, kepemilikan berkas dan OCR serta transport/pemotongan teks lamanya; deadline body dan cap byte Gutenberg baru belum berlaku di jalur IA.
 
 Integrasi masih lokal, belum dideploy. Batas runtime platform efektif minimal23detik belum terbukti sehingga push/Preview/deployment tetap ditahan. Uji memakai body sintetis dengan header historis tersimpan; tidak ada probe buku live baru, DB write atau AI berbayar.
 

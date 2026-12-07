@@ -42,7 +42,7 @@ export function validateGutenbergText(text: string, bookId: string, metadata: bo
   if (/<\s*(?:!doctype\s+html|html|head|body|script)\b/i.test(text) || text.includes("\0")) {
     throw new GutenbergFetchError("INVALID_TEXT");
   }
-  const start = /\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK\s+([^\r\n]*?)\s*\*\*\*/i.exec(text);
+  const start = /\*\*\*\s*START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK\s+([\s\S]*?)\s*\*\*\*/i.exec(text);
   let head = text.slice(0, start?.index ?? 8192).replace(/\r\n?/g, "\n");
   const ids = [...head.matchAll(/\[e-?book\s*#\s*(\d+)\]/gi)].map(m => m[1]);
   if (ids.some(id => id !== bookId)) throw new GutenbergFetchError("INVALID_TEXT");
@@ -61,12 +61,16 @@ export function validateGutenbergText(text: string, bookId: string, metadata: bo
     throw new GutenbergFetchError("INVALID_TEXT");
   }
   if (metadata) return header;
-  const end = /\*\*\*\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK\s+([^\r\n]*?)\s*\*\*\*/i.exec(text);
+  const end = /\*\*\*\s*END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK\s+([\s\S]*?)\s*\*\*\*/i.exec(text);
   if (!ids.includes(bookId) || !header.title || !header.author || !language || !start || !end || end.index <= start.index + start[0].length) {
     throw new GutenbergFetchError("INVALID_TEXT");
   }
   for (const marker of [start[1], end[1]]) {
-    if (normal(marker) !== normal(header.title) && marker.trim() !== bookId) throw new GutenbergFetchError("INVALID_TEXT");
+    if (normal(marker) === normal(header.title) || marker.trim() === bookId) continue;
+    // Older official wrappers append ", by Author". Validate both parts rather than
+    // blindly removing an arbitrary suffix (which could hide another title/edition).
+    const credited = /^([\s\S]*),\s+by\s+([\s\S]+)$/i.exec(marker);
+    if (!credited || normal(credited[1]) !== normal(header.title) || normal(credited[2]) !== normal(header.author)) throw new GutenbergFetchError("INVALID_TEXT");
   }
   if (!text.slice(start.index + start[0].length, end.index).trim()) throw new GutenbergFetchError("INVALID_TEXT");
   return header;

@@ -199,7 +199,7 @@ test("IA1/IA8/T-IA4 halaman Buku klasik: tab Internet Archive menggantikan Guten
 });
 
 test("IA4/IA5/IA9 pembaca: id ia:, pemberitahuan OCR, jalur Gutenberg lama utuh", () => {
-  const page = read("app/(dashboard)/gutenberg/[id]/page.tsx");
+  const page = read("app/(dashboard)/gutenberg/[id]/page.tsx") + read("components/reader/useGutenbergBook.ts");
   assert.match(page, /iaIdFromReaderId\(gutenbergId\)/);
   assert.match(page, /IA_NOTICE_OCR/);
   assert.match(page, /\/api\/ia\//);
