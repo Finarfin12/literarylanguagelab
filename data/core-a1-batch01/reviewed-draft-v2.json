@@ -1,0 +1,726 @@
+{
+  "batch": "core-a1-01",
+  "version": 2,
+  "baselineSha": "a4548a82719cf7919ba36389e408af40cbd7b8ac",
+  "author": "Sonnettia",
+  "status": "draft-review-only",
+  "scope": "25 existing lemmas; translation_id/example/pos and EN correction for he only",
+  "source": {
+    "title": "NGSL 1.2",
+    "authors": "Browne, Culligan and Phillips",
+    "url": "https://www.newgeneralservicelist.com/new-general-service-list",
+    "license": "CC BY-SA 4.0",
+    "adaptation": "Original Indonesian learning glosses, sense notes, POS choices and examples by Sonnettia; not copied from dictionary examples. Application A1 frequency band is not validated CEFR."
+  },
+  "entries": [
+    {
+      "word": "the",
+      "band": 1,
+      "cefr_estimate": "A1",
+      "sense": "rujukan tertentu yang jelas dalam konteks",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "used to refer to something already mentioned"
+      },
+      "proposed": {
+        "translation_id": "penanda orang atau benda yang sudah jelas atau sudah disebut",
+        "example": "I see a door. Please close the door.",
+        "pos": "determiner",
+        "definition_en": "used to refer to something already mentioned"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "be",
+      "band": 2,
+      "cefr_estimate": "A1",
+      "sense": "linking verb untuk lokasi",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "To exist; to be alive; used to give information about someone or something"
+      },
+      "proposed": {
+        "translation_id": "berada; bentuk am, is, atau are dapat menunjukkan lokasi",
+        "example": "My bag is on the chair.",
+        "pos": "verb",
+        "definition_en": "To exist; to be alive; used to give information about someone or something"
+      },
+      "preserve": {
+        "forms": [
+          "am",
+          "is",
+          "are",
+          "been",
+          "was",
+          "were",
+          "being",
+          "beings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "and",
+      "band": 3,
+      "cefr_estimate": "A1",
+      "sense": "menggabungkan dua benda",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "used to refer to two or more things"
+      },
+      "proposed": {
+        "translation_id": "dan; menghubungkan dua hal",
+        "example": "I have a pen and a book.",
+        "pos": "conjunction",
+        "definition_en": "used to refer to two or more things"
+      },
+      "preserve": {
+        "forms": [
+          "ands"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "of",
+      "band": 4,
+      "cefr_estimate": "A1",
+      "sense": "hubungan suatu nama dengan pemiliknya",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "belonging to or connected with something"
+      },
+      "proposed": {
+        "translation_id": "menunjukkan hubungan, misalnya antara nama dan sesuatu yang dinamai",
+        "example": "What is the name of your school?",
+        "pos": "preposition",
+        "definition_en": "belonging to or connected with something"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "to",
+      "band": 5,
+      "cefr_estimate": "A1",
+      "sense": "tujuan perpindahan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "move towards; in the direction of"
+      },
+      "proposed": {
+        "translation_id": "ke; menunjukkan tempat tujuan",
+        "example": "We walk to school.",
+        "pos": "preposition",
+        "definition_en": "move towards; in the direction of"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "a",
+      "band": 6,
+      "cefr_estimate": "A1",
+      "sense": "indefinite article untuk benda tunggal",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "one (of something)"
+      },
+      "proposed": {
+        "translation_id": "penanda satu benda tunggal yang belum disebut secara khusus",
+        "example": "I need a new pen.",
+        "pos": "determiner",
+        "definition_en": "one (of something)"
+      },
+      "preserve": {
+        "forms": [
+          "an"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "in",
+      "band": 7,
+      "cefr_estimate": "A1",
+      "sense": "posisi di dalam ruang atau wadah",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "being inside something"
+      },
+      "proposed": {
+        "translation_id": "di dalam",
+        "example": "The keys are in my bag.",
+        "pos": "preposition",
+        "definition_en": "being inside something"
+      },
+      "preserve": {
+        "forms": [
+          "ins"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "have",
+      "band": 8,
+      "cefr_estimate": "A1",
+      "sense": "kepemilikan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "to own, possess, or hold something"
+      },
+      "proposed": {
+        "translation_id": "memiliki; mempunyai",
+        "example": "She has a red bag.",
+        "pos": "verb",
+        "definition_en": "to own, possess, or hold something"
+      },
+      "preserve": {
+        "forms": [
+          "has",
+          "had",
+          "having",
+          "hafta"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "it",
+      "band": 9,
+      "cefr_estimate": "A1",
+      "sense": "kata ganti subjek untuk benda yang telah disebut",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "a thing that has been previously mentioned"
+      },
+      "proposed": {
+        "translation_id": "kata ganti untuk benda tunggal yang sudah disebut",
+        "example": "My bag is small. It is blue.",
+        "pos": "pronoun",
+        "definition_en": "a thing that has been previously mentioned"
+      },
+      "preserve": {
+        "forms": [
+          "its"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "you",
+      "band": 10,
+      "cefr_estimate": "A1",
+      "sense": "orang yang diajak bicara sebagai subjek",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "person someone is speaking or writing to"
+      },
+      "proposed": {
+        "translation_id": "kamu atau Anda; orang yang diajak bicara",
+        "example": "You can sit here.",
+        "pos": "pronoun",
+        "definition_en": "person someone is speaking or writing to"
+      },
+      "preserve": {
+        "forms": [
+          "y",
+          "ye",
+          "your",
+          "yours"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "he",
+      "band": 11,
+      "cefr_estimate": "A1",
+      "sense": "kata ganti subjek untuk laki-laki",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "object form of a male person you are talking about"
+      },
+      "proposed": {
+        "translation_id": "dia; kata ganti subjek untuk laki-laki",
+        "example": "My brother is here. He has a book.",
+        "pos": "pronoun",
+        "definition_en": "a subject pronoun for a male person"
+      },
+      "preserve": {
+        "forms": [
+          "him",
+          "im",
+          "his"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "for",
+      "band": 12,
+      "cefr_estimate": "A1",
+      "sense": "tujuan penggunaan atau kebutuhan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "used to show the purpose, or need of something"
+      },
+      "proposed": {
+        "translation_id": "untuk; menunjukkan tujuan penggunaan atau kebutuhan",
+        "example": "I need a bag for school.",
+        "pos": "preposition",
+        "definition_en": "used to show the purpose, or need of something"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "they",
+      "band": 13,
+      "cefr_estimate": "A1",
+      "sense": "kata ganti subjek untuk beberapa orang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "used to refer to two or more people, animals, or things"
+      },
+      "proposed": {
+        "translation_id": "mereka; kata ganti untuk beberapa orang yang sudah disebut",
+        "example": "My friends are here. They are happy.",
+        "pos": "pronoun",
+        "definition_en": "used to refer to two or more people, animals, or things"
+      },
+      "preserve": {
+        "forms": [
+          "them",
+          "em",
+          "their",
+          "theirs"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "not",
+      "band": 14,
+      "cefr_estimate": "A1",
+      "sense": "negasi pada pernyataan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "word indicating the negative of verbs, adjectives, etc."
+      },
+      "proposed": {
+        "translation_id": "tidak; membentuk pernyataan yang menyangkal sesuatu",
+        "example": "I am not tired.",
+        "pos": "adverb",
+        "definition_en": "word indicating the negative of verbs, adjectives, etc."
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "that",
+      "band": 15,
+      "cefr_estimate": "A1",
+      "sense": "menunjuk benda tunggal yang tidak dekat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "used to show which person or thing we are talking about"
+      },
+      "proposed": {
+        "translation_id": "itu; menunjuk benda tunggal yang tidak dekat pembicara",
+        "example": "That house is my home.",
+        "pos": "determiner",
+        "definition_en": "used to show which person or thing we are talking about"
+      },
+      "preserve": {
+        "forms": [
+          "those"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "we",
+      "band": 16,
+      "cefr_estimate": "A1",
+      "sense": "pembicara bersama orang lain sebagai subjek",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "used to refer to the speaker and other people together"
+      },
+      "proposed": {
+        "translation_id": "kami atau kita; pembicara bersama orang lain",
+        "example": "We eat lunch at home.",
+        "pos": "pronoun",
+        "definition_en": "used to refer to the speaker and other people together"
+      },
+      "preserve": {
+        "forms": [
+          "us",
+          "our",
+          "ours"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "on",
+      "band": 17,
+      "cefr_estimate": "A1",
+      "sense": "posisi yang menyentuh permukaan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "located on the surface of something (e.g., a table or wall)"
+      },
+      "proposed": {
+        "translation_id": "di atas; menyentuh permukaan sesuatu",
+        "example": "The cup is on the table.",
+        "pos": "preposition",
+        "definition_en": "located on the surface of something (e.g., a table or wall)"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "with",
+      "band": 18,
+      "cefr_estimate": "A1",
+      "sense": "ditemani orang lain",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "used to express that people or things are together"
+      },
+      "proposed": {
+        "translation_id": "bersama; menyatakan ditemani orang lain",
+        "example": "I walk with my sister.",
+        "pos": "preposition",
+        "definition_en": "used to express that people or things are together"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "this",
+      "band": 19,
+      "cefr_estimate": "A1",
+      "sense": "menunjuk benda tunggal yang dekat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "person, thing, or idea near you"
+      },
+      "proposed": {
+        "translation_id": "ini; menunjuk benda tunggal dekat pembicara",
+        "example": "This book is new.",
+        "pos": "determiner",
+        "definition_en": "person, thing, or idea near you"
+      },
+      "preserve": {
+        "forms": [
+          "these"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "i",
+      "band": 20,
+      "cefr_estimate": "A1",
+      "sense": "pembicara sebagai subjek",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "the person who is speaking or writing"
+      },
+      "proposed": {
+        "translation_id": "saya atau aku; orang yang sedang berbicara",
+        "example": "I live near the school.",
+        "pos": "pronoun",
+        "definition_en": "the person who is speaking or writing"
+      },
+      "preserve": {
+        "forms": [
+          "me",
+          "my",
+          "mine"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "do",
+      "band": 21,
+      "cefr_estimate": "A1",
+      "sense": "mengerjakan kegiatan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "to act; to perform actions"
+      },
+      "proposed": {
+        "translation_id": "melakukan; mengerjakan suatu kegiatan",
+        "example": "I do my homework after lunch.",
+        "pos": "verb",
+        "definition_en": "to act; to perform actions"
+      },
+      "preserve": {
+        "forms": [
+          "does",
+          "did",
+          "doing",
+          "done",
+          "doin"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "as",
+      "band": 22,
+      "cefr_estimate": "A1",
+      "sense": "penanda tingkat yang sama dalam pola as ... as",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "a word used to compare two equal things"
+      },
+      "proposed": {
+        "translation_id": "dipakai dalam pola as ... as untuk menyatakan tingkat yang sama",
+        "example": "I am as tall as my brother.",
+        "pos": "adverb",
+        "definition_en": "a word used to compare two equal things"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "at",
+      "band": 23,
+      "cefr_estimate": "A1",
+      "sense": "lokasi pada suatu tempat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "in the place where something is"
+      },
+      "proposed": {
+        "translation_id": "di; menunjukkan lokasi pada suatu tempat",
+        "example": "My father is at home.",
+        "pos": "preposition",
+        "definition_en": "in the place where something is"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "she",
+      "band": 24,
+      "cefr_estimate": "A1",
+      "sense": "kata ganti subjek untuk perempuan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "female person or animal mentioned before"
+      },
+      "proposed": {
+        "translation_id": "dia; kata ganti subjek untuk perempuan",
+        "example": "My sister is here. She has a book.",
+        "pos": "pronoun",
+        "definition_en": "female person or animal mentioned before"
+      },
+      "preserve": {
+        "forms": [
+          "her",
+          "hers"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "but",
+      "band": 25,
+      "cefr_estimate": "A1",
+      "sense": "menghubungkan dua hal yang berlawanan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "used before you say something different, opposite"
+      },
+      "proposed": {
+        "translation_id": "tetapi; menghubungkan dua hal yang bertentangan atau menunjukkan kontras",
+        "example": "The bag is small, but it is heavy.",
+        "pos": "conjunction",
+        "definition_en": "used before you say something different, opposite"
+      },
+      "preserve": {
+        "forms": [
+          "buts"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    }
+  ]
+}

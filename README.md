@@ -4,7 +4,15 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.11, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.12, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Core vocabulary: first A1 batch (0.5.12)
+
+This release prepares 25 existing A1 entries, frequency ranks 1-25, with one explicit learning sense, part of speech, an original Indonesian explanation and a natural English example. Both editorial reviews passed for all 25 entries. Only the incorrect English subject-pronoun definition for he is corrected; ranks, estimated levels, forms and themes stay unchanged. This is a limited learning selection, not a validated CEFR classification or a complete dictionary of every word form.
+
+The level view shows available Indonesian meanings, supporting English definitions and examples. Add next ten words copies Indonesian when available and falls back to English otherwise. Ownership-read errors stop the operation. Insert-on-conflict-do-nothing preserves existing words and review schedules, including concurrent duplicates; the reported count reflects rows actually inserted.
+
+The reviewed data, attribution, guarded forward/reverse SQL and approval evidence are in data/core-a1-batch01 and supabase/content-patches. The coordinator applies the data patch after review; deploying the application does not publish the data automatically. Existing saved vocabulary is not rewritten. Never rerun the generic importers to publish this batch: they can replace enriched fields. Lab pool limits, homographs, the generic Lab save endpoint and irregular-form exercises remain separate work.
 
 ## Placement suggestions (0.5.11)
 

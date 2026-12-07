@@ -22,11 +22,13 @@ type CoreRow = {
   pos: string | null;
   example: string | null;
   definition_en?: string | null;
+  translation_id?: string | null;
   forms?: string[] | null;
 };
 
 const BASE_COLUMNS = "word, band, cefr_estimate, pos, example";
 const ENRICHED_COLUMNS = `${BASE_COLUMNS}, definition_en, forms`;
+const TRANSLATED_COLUMNS = `${ENRICHED_COLUMNS}, translation_id`;
 const STATUS_LABEL: Record<WordStatus, { text: string; cls: string }> = {
   belum: { text: "Belum", cls: "bg-muted text-muted-foreground" },
   sedang: { text: "Sedang dipelajari", cls: "bg-muted text-foreground " },
@@ -63,7 +65,8 @@ export default async function CoreWordsPage({ searchParams }: { searchParams: Pr
     if (level !== "all") q = q.eq("cefr_estimate", level);
     return q;
   };
-  let res = await fetchWords(ENRICHED_COLUMNS);
+  let res = await fetchWords(TRANSLATED_COLUMNS);
+  if (res.error && (res.error.code === "42703" || res.error.code === "PGRST204")) res = await fetchWords(ENRICHED_COLUMNS);
   // Migrasi 0015 belum dijalankan: ambil ulang tanpa kolom baru (tampilan lama)
   if (res.error && (res.error.code === "42703" || res.error.code === "PGRST204")) res = await fetchWords(BASE_COLUMNS);
   const { count, error } = res;
@@ -146,7 +149,8 @@ export default async function CoreWordsPage({ searchParams }: { searchParams: Pr
                     <p className="font-bold text-foreground">
                       {w.word} {w.pos && <span className="text-xs font-normal text-muted-foreground">({w.pos})</span>}
                     </p>
-                    {w.definition_en && <p className="text-sm text-foreground/80">{w.definition_en}</p>}
+                    {w.translation_id?.trim() && <p lang="id" className="text-sm text-foreground">{w.translation_id}</p>}
+                    {w.definition_en && <p lang="en" className="text-sm text-foreground/80">{w.definition_en}</p>}
                     {w.example && <p className="text-sm text-muted-foreground italic">{w.example}</p>}
                   </div>
                   <span className="text-[11px] font-bold px-2 py-1 rounded-full bg-muted shrink-0 hidden sm:inline">{w.cefr_estimate}</span>

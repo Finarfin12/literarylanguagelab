@@ -1,0 +1,336 @@
+[
+  {
+    "word": "the",
+    "band": 1,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "used to refer to something already mentioned",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "be",
+    "band": 2,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "To exist; to be alive; used to give information about someone or something",
+    "forms": [
+      "am",
+      "is",
+      "are",
+      "been",
+      "was",
+      "were",
+      "being",
+      "beings"
+    ],
+    "theme": null
+  },
+  {
+    "word": "and",
+    "band": 3,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "used to refer to two or more things",
+    "forms": [
+      "ands"
+    ],
+    "theme": null
+  },
+  {
+    "word": "of",
+    "band": 4,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "belonging to or connected with something",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "to",
+    "band": 5,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "move towards; in the direction of",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "a",
+    "band": 6,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "one (of something)",
+    "forms": [
+      "an"
+    ],
+    "theme": null
+  },
+  {
+    "word": "in",
+    "band": 7,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "being inside something",
+    "forms": [
+      "ins"
+    ],
+    "theme": null
+  },
+  {
+    "word": "have",
+    "band": 8,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to own, possess, or hold something",
+    "forms": [
+      "has",
+      "had",
+      "having",
+      "hafta"
+    ],
+    "theme": null
+  },
+  {
+    "word": "it",
+    "band": 9,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "a thing that has been previously mentioned",
+    "forms": [
+      "its"
+    ],
+    "theme": null
+  },
+  {
+    "word": "you",
+    "band": 10,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "person someone is speaking or writing to",
+    "forms": [
+      "y",
+      "ye",
+      "your",
+      "yours"
+    ],
+    "theme": null
+  },
+  {
+    "word": "he",
+    "band": 11,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "object form of a male person you are talking about",
+    "forms": [
+      "him",
+      "im",
+      "his"
+    ],
+    "theme": null
+  },
+  {
+    "word": "for",
+    "band": 12,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "used to show the purpose, or need of something",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "they",
+    "band": 13,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "used to refer to two or more people, animals, or things",
+    "forms": [
+      "them",
+      "em",
+      "their",
+      "theirs"
+    ],
+    "theme": null
+  },
+  {
+    "word": "not",
+    "band": 14,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "word indicating the negative of verbs, adjectives, etc.",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "that",
+    "band": 15,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "used to show which person or thing we are talking about",
+    "forms": [
+      "those"
+    ],
+    "theme": null
+  },
+  {
+    "word": "we",
+    "band": 16,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "used to refer to the speaker and other people together",
+    "forms": [
+      "us",
+      "our",
+      "ours"
+    ],
+    "theme": null
+  },
+  {
+    "word": "on",
+    "band": 17,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "located on the surface of something (e.g., a table or wall)",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "with",
+    "band": 18,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "used to express that people or things are together",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "this",
+    "band": 19,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "person, thing, or idea near you",
+    "forms": [
+      "these"
+    ],
+    "theme": null
+  },
+  {
+    "word": "i",
+    "band": 20,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "the person who is speaking or writing",
+    "forms": [
+      "me",
+      "my",
+      "mine"
+    ],
+    "theme": null
+  },
+  {
+    "word": "do",
+    "band": 21,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to act; to perform actions",
+    "forms": [
+      "does",
+      "did",
+      "doing",
+      "done",
+      "doin"
+    ],
+    "theme": null
+  },
+  {
+    "word": "as",
+    "band": 22,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "a word used to compare two equal things",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "at",
+    "band": 23,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "in the place where something is",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "she",
+    "band": 24,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "female person or animal mentioned before",
+    "forms": [
+      "her",
+      "hers"
+    ],
+    "theme": null
+  },
+  {
+    "word": "but",
+    "band": 25,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "used before you say something different, opposite",
+    "forms": [
+      "buts"
+    ],
+    "theme": null
+  }
+]

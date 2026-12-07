@@ -114,6 +114,7 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 
 ### 13. Ruang belajar, Kursus, dan Modul
 - **Peta Belajar (/belajar):** satu jalur belajar: modul bernomor dari A0 (Kursus Dasar) lalu tahap Modul Belajar, dengan posisi pengguna, persen menuju level berikutnya, dan tombol Lanjutkan. Tidak ada yang dikunci. Ctrl+K punya mode "Cari di materi". Tutorial awal bersama maskot Kala bisa diulang dari Pusat Bantuan.
+- **Kosakata Inti (/vocabulary/core):** Batch A1 pertama menyiapkan 25 kata rank1-25: satu sense/POS/arti ID/contoh orisinal, dua reviewer 25/25. Per level menunjukkan ID bila ada, EN pendukung dan contoh. Tambah10 menyimpan ID atau fallback EN+contoh tanpa menimpa kata/SRS pengguna; galat ownership menghentikan simpan, hitungan insert aktual. Kosakata tersimpan lama tidak dimigrasi. Band bukan CEFR tervalidasi; jangan menjanjikan seluruh makna/forms atau semua format Lab sudah didukung. Patch data diterapkan koordinator setelah review, bukan otomatis oleh deploy.
 - **Kata (/kata):** hub kosakata: kata tersimpan, review yang jatuh tempo, Kosakata Inti, Idiom, dan Kamus.
 - **Ruang belajar (/ruang):** fitur dikelompokkan menurut tujuan: Ruang I belajar dasar (/ruang/belajar-dasar), Ruang II baca sastra (/ruang/baca-sastra), Ruang III terjemah (/ruang/terjemah), ditambah Koleksi dan Komunitas. Semua fitur tetap ada.
 - **Kursus Dasar (/kursus):** unit bertema A0-A2 dengan langkah berurutan; unit berikutnya disarankan, tidak dikunci. Muncul bertahap: jika belum terlihat di menu, belum dibuka untuk akun pengguna.

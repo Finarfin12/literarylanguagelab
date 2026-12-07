@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.12] - Kosakata A1 batch01
+
+- Menyiapkan25 entri rank1-25: satu sense/POS/arti ID/contoh orisinal, dengan review Terriya dan Astraiya 25/25; koreksi EN he tercatat.
+- Per level memakai ID dan EN pendukung; Tambah10 menyalin ID/contoh, fail closed pada ownership error, conflict-do-nothing dan added aktual menjaga kata/SRS pengguna.
+- Artefak sumber/review serta patch dan reverse SQL guarded25 target dalam transaksi; koordinator memasang, bukan otomatis saat deploy. Rank/level/forms/theme tetap.
+- README EN/ID, FAQ, APP_DOCS, versi/lock diselaraskan. Tidak memperbaiki pool Lab/homograf/importer generik atau memvalidasi CEFR.
+
+
 ## [0.5.11] - Mitigasi saran Placement
 
 - Submit/replay menyimpan hasil saran tanpa mutasi profil, skill, evidence atau riwayat; hasil lama tidak diterapkan ulang.
