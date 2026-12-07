@@ -11,8 +11,9 @@ objectives:
 - Menguji apakah sebuah kalimat layak disebut ide pokok
 - Menyatakan ide pokok sebuah paragraf dengan kata sendiri
 sources:
-- Topic sentence (Wikipedia) | https://en.wikipedia.org/wiki/Topic_sentence | ok
-- On Paragraphs (Purdue OWL) | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
+- Bozarth (2019), 2.2: Reading & Writing Basics (Humanities LibreTexts) | https://human.libretexts.org/Courses/Community_College_of_Allegheny_County/Book%3A_Reading_and_Writing_for_Learning_(Bozarth)/2%3A_Comprehending_and_Communicating_Clearly/2.2%3A_READING__WRITING_BASICS__TWO_SIDES_OF_THE_SAME_COIN | ok
+- Excelsior OWL, Topic Sentences | https://owl.excelsior.edu/writing-process/paragraphing/paragraphing-topic-sentences/ | ok
 ---
 
 ## Satu paragraf, satu gagasan utama

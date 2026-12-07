@@ -4,7 +4,11 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.20, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.21, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Sumber modul, gelombang 1 (0.5.21)
+
+Tiga modul (Terjemahan Domain Khusus, Membaca Cepat & Ide Pokok, Menerjemahkan Teks Informatif) mengganti 57 referensi Wikipedia dengan sumber lembaga dan akademik hasil audit. Pelajaran terjemahan kesehatan kini melarang nol di belakang pada dosis bilangan bulat dan mewajibkan nol di depan untuk dosis di bawah satu. Pelajaran membaca melunakkan batas waktu dan menambahkan atribusi ringkasan. Ini perubahan berkas konten di repo: pelajaran terbit dibaca dari database, jadi pembaca baru melihatnya setelah konten database disinkronkan.
 
 ## Cakupan warna Bedah Sintaks (0.5.20)
 

@@ -11,10 +11,11 @@ objectives:
 - Menjelaskan kapan penerjemah harus melibatkan ahli bidang atau menolak pekerjaan
 - Menerapkan prinsip kerahasiaan, ketelitian, dan dokumentasi
 sources:
-- Technical translation (Wikipedia) | https://en.wikipedia.org/wiki/Technical_translation | ok
-- Terminology (Wikipedia) | https://en.wikipedia.org/wiki/Terminology | ok
-- Legal translation (Wikipedia) | https://en.wikipedia.org/wiki/Legal_translation | ok
-- Medical translation (Wikipedia) | https://en.wikipedia.org/wiki/Medical_translation | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Digital.gov, Plain language guide series | https://digital.gov/guides/plain-language/writing | ok
+- Cornell Law School LII (Wex), Common law | https://www.law.cornell.edu/wex/common_law | ok
+- Cornell Law School LII (Wex), Consideration | https://www.law.cornell.edu/wex/consideration | ok
+- eCFR, 45 CFR 46.116 General requirements for informed consent | https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46/subpart-A/section-46.116 | ok
 ---
 
 ## Ketika kesalahan punya harga

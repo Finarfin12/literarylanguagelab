@@ -11,9 +11,10 @@ objectives:
 - Menerjemahkan pertanyaan retoris, kontras, dan majas yang umum
 - Memisahkan pendapat penulis dari pendapat penerjemah
 sources:
-- Op-ed (Wikipedia) | https://en.wikipedia.org/wiki/Op-ed | ok
-- Hedge (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Hedge_(linguistics) | ok
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
+- University of Manchester, Academic Phrasebank: Being cautious | https://www.phrasebank.manchester.ac.uk/using-cautious-language/ | ok
+- Excelsior OWL, Argumentative Purposes | https://owl.excelsior.edu/argument-and-critical-thinking/argumentative-purposes/ | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
 ---
 
 ## Opini adalah informasi yang punya pendirian

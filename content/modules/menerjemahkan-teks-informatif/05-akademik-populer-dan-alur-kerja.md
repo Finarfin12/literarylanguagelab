@@ -11,9 +11,10 @@ objectives:
 - Menjalankan alur terjemah, sunting, periksa, dan baca ulang pada naskah panjang
 - Menyusun catatan akhir yang berisi istilah, keputusan, dan pertanyaan terbuka
 sources:
-- Popular science (Wikipedia) | https://en.wikipedia.org/wiki/Popular_science | ok
-- Nominalization (Wikipedia) | https://en.wikipedia.org/wiki/Nominalization | ok
-- Translation memory (Wikipedia) | https://en.wikipedia.org/wiki/Translation_memory | ok
+- Purdue OWL, Concision | https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/index.html | ok
+- Digital.gov, Plain language guide series | https://digital.gov/guides/plain-language/writing | ok
+- University of Manchester, Academic Phrasebank: Being cautious | https://www.phrasebank.manchester.ac.uk/using-cautious-language/ | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
 ---
 
 ## Di antara jurnal dan koran

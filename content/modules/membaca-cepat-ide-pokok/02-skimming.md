@@ -3,7 +3,7 @@ slug: membaca-cepat-2-skimming
 subject: membaca-cepat-ide-pokok
 order: 2
 level: B1
-title: Skimming: menangkap gambaran umum dalam satu menit
+title: Skimming: menangkap gambaran umum secara cepat
 tools: /library, /latihan-membaca
 objectives:
 - Menjelaskan apa itu skimming dan kapan memakainya
@@ -11,8 +11,9 @@ objectives:
 - Menyimpulkan topik dan arah sebuah teks dari bagian-bagian kuncinya
 - Mengenali teks yang cocok dan kurang cocok untuk di-skim
 sources:
-- Speed reading (Wikipedia) | https://en.wikipedia.org/wiki/Speed_reading | ok
-- Reading skills (British Council LearnEnglish) | https://learnenglish.britishcouncil.org/skills/reading | perlu-cek
+- University of Portsmouth Library, Reading efficiently | https://library.port.ac.uk/academic-support/reading-and-research-skills/reading-efficiently | ok
+- UTC Center for Academic Support and Advisement, Skimming and Scanning | https://www.utc.edu/enrollment-management-and-student-affairs/center-for-academic-support-and-advisement/tips-for-academic-success/skimming | ok
+- APS, Rayner dkk. (2016), So Much to Read, So Little Time | https://www.psychologicalscience.org/publications/journals/pspi/speed_reading.html | ok
 ---
 
 ## Apa itu skimming?
@@ -35,7 +36,7 @@ Kapan skimming dipakai: ketika kamu memutuskan apakah sebuah artikel layak dibac
 4. **Perhatikan penanda visual.** Kata bercetak tebal atau miring, daftar, angka, tabel, gambar beserta keterangannya.
 5. **Baca paragraf penutup.** Biasanya berisi kesimpulan atau ringkasan.
 
-Untuk artikel pendek, seluruh langkah ini cukup satu atau dua menit, bukan sepuluh. Setelah itu, **tutup dengan satu kalimat**: *"Teks ini tentang ..., dan penulis berpendapat bahwa ..."*. Bila kamu tidak bisa menyelesaikan kalimat itu, skimming-mu belum selesai.
+Sebagai patokan latihan, artikel pendek bisa di-skim sekitar satu sampai dua menit; waktunya menyesuaikan panjang dan kerumitan teks. Setelah itu, **tutup dengan satu kalimat**: *"Teks ini tentang ..., dan penulis berpendapat bahwa ..."*. Bila kamu tidak bisa menyelesaikan kalimat itu, skimming-mu belum selesai.
 
 ## Contoh: men-skim sebuah artikel
 
@@ -109,4 +110,4 @@ Pada teks **sastra** seperti cerpen atau puisi, skimming kurang efektif. Maknany
 
 ## Tugas
 
-Pilih dua artikel berbahasa Inggris dari Library (atau dari sumber lain yang kamu percayai), masing-masing sekitar 400 kata. Beri dirimu maksimal satu setengah menit untuk men-skim tiap artikel dengan lima langkah. Setelah itu, tanpa melihat teks lagi, tulis satu kalimat kesimpulan untuk masing-masing: "Teks ini tentang ..., dan penulis berpendapat bahwa ...". Baca kedua artikel dengan teliti, lalu periksa: seberapa dekat kesimpulanmu dengan isi sebenarnya? Bagian mana dari lima langkah yang paling membantumu?
+Pilih dua artikel berbahasa Inggris dari Library (atau dari sumber lain yang kamu percayai), masing-masing sekitar 400 kata. Skim tiap artikel dengan lima langkah dalam waktu singkat, misalnya sekitar satu sampai dua menit (sesuaikan dengan kerumitan teks). Setelah itu, tanpa melihat teks lagi, tulis satu kalimat kesimpulan untuk masing-masing: "Teks ini tentang ..., dan penulis berpendapat bahwa ...". Baca kedua artikel dengan teliti, lalu periksa: seberapa dekat kesimpulanmu dengan isi sebenarnya? Bagian mana dari lima langkah yang paling membantumu?

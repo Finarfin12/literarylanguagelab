@@ -11,10 +11,9 @@ objectives:
 - Menerapkan daftar periksa mutu khusus domain, termasuk pemeriksaan angka, istilah, dan rujukan silang
 - Menentukan kapan perlu terjemahan balik, verifikasi ahli, atau pengesahan resmi
 sources:
-- Technical translation (Wikipedia) | https://en.wikipedia.org/wiki/Technical_translation | ok
-- Translation memory (Wikipedia) | https://en.wikipedia.org/wiki/Translation_memory | ok
-- Back-translation (Wikipedia) | https://en.wikipedia.org/wiki/Back-translation | ok
-- Quality assurance (Wikipedia) | https://en.wikipedia.org/wiki/Quality_assurance | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- PMC9796320, Is traditional back translation enough? Comparison of translation methodology (2022) | https://pmc.ncbi.nlm.nih.gov/articles/PMC9796320/ | ok
+- eCFR, 45 CFR 46.116 General requirements for informed consent | https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46/subpart-A/section-46.116 | ok
 ---
 
 ## Dari prinsip ke prosedur

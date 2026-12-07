@@ -11,11 +11,10 @@ objectives:
 - Mengenali dan menerjemahkan frasa baku kontrak dan frasa Latin yang umum
 - Menjaga struktur dokumen hukum: judul, para pihak, definisi, pasal, ayat, dan angka
 sources:
-- Legal translation (Wikipedia) | https://en.wikipedia.org/wiki/Legal_translation | ok
-- Legal English (Wikipedia) | https://en.wikipedia.org/wiki/Legal_English | ok
-- Legalese (Wikipedia) | https://en.wikipedia.org/wiki/Legalese | ok
-- Contract (Wikipedia) | https://en.wikipedia.org/wiki/Contract | ok
-- Statute (Wikipedia) | https://en.wikipedia.org/wiki/Statute | ok
+- Cornell Law School LII (Wex), Common law | https://www.law.cornell.edu/wex/common_law | ok
+- Cornell Law School LII (Wex), Consideration | https://www.law.cornell.edu/wex/consideration | ok
+- Cornell Law School LII (Wex), Tort | https://www.law.cornell.edu/wex/tort | ok
+- Digital.gov, Plain language guide series | https://digital.gov/guides/plain-language/writing | ok
 ---
 
 ## Hukum terikat sistem

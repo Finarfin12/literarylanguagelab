@@ -11,11 +11,12 @@ objectives:
 - Menyesuaikan bahasa untuk pembaca profesional dan pembaca awam tanpa mengubah isi
 - Menjaga kehati-hatian klaim, kerahasiaan pasien, dan batas peran penerjemah
 sources:
-- Medical translation (Wikipedia) | https://en.wikipedia.org/wiki/Medical_translation | ok
-- Medical terminology (Wikipedia) | https://en.wikipedia.org/wiki/Medical_terminology | ok
-- International Nonproprietary Name (Wikipedia) | https://en.wikipedia.org/wiki/International_Nonproprietary_Name | ok
-- Informed consent (Wikipedia) | https://en.wikipedia.org/wiki/Informed_consent | ok
-- Plain language (Wikipedia) | https://en.wikipedia.org/wiki/Plain_language | ok
+- WHO, International Nonproprietary Names (INN) | https://www.who.int/teams/health-product-and-policy-standards/inn | ok
+- MedlinePlus (NLM/NIH), Appendix A: Word Parts and What They Mean | https://medlineplus.gov/appendixa.html | ok
+- eCFR, 45 CFR 46.116 General requirements for informed consent | https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46/subpart-A/section-46.116 | ok
+- NCPDP (PMC7970405), Recommendations for standardizing dosing in metric units (mL) | https://pmc.ncbi.nlm.nih.gov/articles/PMC7970405/ | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
+- Digital.gov, Plain language guide series | https://digital.gov/guides/plain-language/writing | ok
 ---
 
 ## Batas pelajaran ini
@@ -75,7 +76,7 @@ Di bidang ini kesalahan angka bisa membahayakan.
 
 - **Jangan mengubah angka atau satuan.** Konversi hanya bila diminta, disertai catatan, dan diverifikasi.
 - **Perhatikan simbol desimal.** *0.5 mg* menjadi *0,5 mg* dalam Indonesia. Titik dan koma sangat rawan tertukar; periksa ulang.
-- **Pertahankan nol di belakang dan di depan.** *5.0 mg* mempertahankan presisi; *.5 mg* ditulis *0,5 mg* dengan nol di depan agar tidak terbaca *5 mg*.
+- **Jangan menulis nol di belakang pada dosis bilangan bulat; nol di depan wajib.** Tulis *5 mg*, bukan *5.0 mg* atau *5,0 mg*, karena tanda desimal yang terlewat membuatnya terbaca *50 mg* (sepuluh kali lipat). Untuk dosis di bawah satu, tulis *0,5 mg*, bukan *,5 mg*, agar tidak terbaca *5 mg*. Bila teks sumber memuat nol di belakang pada dosis, tandai dan konfirmasikan kepada pemberi kerja atau ahli.
 - **Bedakan satuan mirip.** *mg*, *mcg* atau *µg* (mikrogram), dan *g* berbeda ribuan kali lipat. Salin persis.
 - **Pertahankan frekuensi dan rute.** *Once daily*, *twice daily*, *every 8 hours*, *by mouth*, *intravenous* memiliki padanan baku; periksa dengan sumber resmi.
 

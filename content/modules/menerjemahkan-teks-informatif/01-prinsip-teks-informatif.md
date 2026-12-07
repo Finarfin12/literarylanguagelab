@@ -11,8 +11,10 @@ objectives:
 - Menangani angka, satuan, nama, dan singkatan dengan konsisten
 - Membedakan penambahan yang sah (penjelasan) dari penambahan yang menyesatkan
 sources:
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
-- Terminology (Wikipedia) | https://en.wikipedia.org/wiki/Terminology | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Digital.gov, Plain language guide series | https://digital.gov/guides/plain-language/writing | ok
+- Purdue OWL, Concision | https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/index.html | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 ## Apa itu teks informatif
