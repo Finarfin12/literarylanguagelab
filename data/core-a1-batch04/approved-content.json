@@ -1,0 +1,726 @@
+{
+  "batch": "core-a1-04",
+  "version": 3,
+  "baselineSha": "9c9c656cfa8142a7d4e943b1ac2aaf8325b5e9ec",
+  "author": "Sonnettia",
+  "status": "approved-editorial-only",
+  "scope": "25 existing ranks76-100; translation_id/example/pos; English exceptions right/even/most/back only; preserve other21 EN, ranks/levels/forms/themes and batches01-03.",
+  "source": {
+    "title": "NGSL 1.2",
+    "authors": "Browne, Culligan and Phillips",
+    "url": "https://www.newgeneralservicelist.com/new-general-service-list",
+    "license": "CC BY-SA 4.0",
+    "adaptation": "Original Indonesian learning explanations, sense notes, POS choices and English examples by Sonnettia; not copied dictionary examples. Application A1 band is not validated CEFR."
+  },
+  "entries": [
+    {
+      "word": "want",
+      "band": 76,
+      "cefr_estimate": "A1",
+      "sense": "menginginkan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "menginginkan; merasa ingin memiliki atau mendapatkan sesuatu",
+        "example": "I want a glass of water.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to desire or wish for something; hope for a thing",
+        "forms": [
+          "wants",
+          "wanted",
+          "wanting",
+          "wanna"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "give",
+      "band": 77,
+      "cefr_estimate": "A1",
+      "sense": "memberikan benda kepada seseorang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "memberi; menyerahkan sesuatu kepada seseorang",
+        "example": "I give my sister a red pencil.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to hand over or present something to someone",
+        "forms": [
+          "gives",
+          "gave",
+          "giving",
+          "given"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "first",
+      "band": 78,
+      "cefr_estimate": "A1",
+      "sense": "urutan pertama",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "pertama; berada sebelum yang lain dalam suatu urutan",
+        "example": "This is my first English lesson.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "coming before all others in time or place",
+        "forms": [
+          "firsts"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "new",
+      "band": 79,
+      "cefr_estimate": "A1",
+      "sense": "baru dibuat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "baru; belum lama dibuat atau dibangun",
+        "example": "We live in a new house.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "not old, recently born, built, or made",
+        "forms": [
+          "newer",
+          "newest"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "way",
+      "band": 80,
+      "cefr_estimate": "A1",
+      "sense": "cara melakukan sesuatu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "cara; bagaimana sesuatu dilakukan",
+        "example": "Show me a way to open this box.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "how something is done",
+        "forms": [
+          "ways"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "find",
+      "band": 81,
+      "cefr_estimate": "A1",
+      "sense": "menemukan setelah mencari",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "menemukan sesuatu setelah mencarinya",
+        "example": "I look for my keys and find them under the chair.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to discover something by looking for it",
+        "forms": [
+          "finds",
+          "found",
+          "finding",
+          "findings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "over",
+      "band": 82,
+      "cefr_estimate": "A1",
+      "sense": "posisi di atas",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "di atas; pada posisi yang lebih tinggi dari sesuatu",
+        "example": "A lamp hangs over the table.",
+        "pos": "preposition"
+      },
+      "preserve": {
+        "definition_en": "above; across; more than; on the other side",
+        "forms": [
+          "overs"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "any",
+      "band": 83,
+      "cefr_estimate": "A1",
+      "sense": "pilihan satu yang mana pun",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "yang mana pun; satu dari beberapa pilihan tanpa membatasi yang dipilih",
+        "example": "You can choose any book on this shelf.",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "one (thing) of many; some (thing)",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "after",
+      "band": 84,
+      "cefr_estimate": "A1",
+      "sense": "sesudah suatu waktu atau kegiatan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sesudah; lebih lambat daripada waktu atau kegiatan yang disebutkan",
+        "example": "We play outside after lunch.",
+        "pos": "preposition"
+      },
+      "preserve": {
+        "definition_en": "later than another time, or behind something",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "day",
+      "band": 85,
+      "cefr_estimate": "A1",
+      "sense": "periode dua puluh empat jam",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "hari; jangka waktu dua puluh empat jam",
+        "example": "There are twenty-four hours in a day.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "a period of 24 hours",
+        "forms": [
+          "days"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "where",
+      "band": 86,
+      "cefr_estimate": "A1",
+      "sense": "menanyakan tempat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "di mana; dipakai untuk menanyakan tempat",
+        "example": "Where is your bag?",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "word you use to ask the location of something",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "thing",
+      "band": 87,
+      "cefr_estimate": "A1",
+      "sense": "benda yang namanya terlupa",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "benda; sesuatu yang namanya tidak diketahui atau tidak diingat",
+        "example": "What is that thing called? I cannot remember its name.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "something you cannot remember the name of",
+        "forms": [
+          "things"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "most",
+      "band": 88,
+      "cefr_estimate": "A1",
+      "sense": "sebagian besar suatu kelompok",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "nearly all of something"
+      },
+      "proposed": {
+        "translation_id": "sebagian besar; lebih dari separuh kelompok atau jumlah yang dimaksud",
+        "example": "Most children in my class walk to school.",
+        "pos": "determiner",
+        "definition_en": "the greater part of a group or amount"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "should",
+      "band": 89,
+      "cefr_estimate": "A1",
+      "sense": "memberi saran",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sebaiknya; dipakai untuk memberi saran tentang tindakan yang baik dilakukan",
+        "example": "You should rest if you are tired.",
+        "pos": "modal verb"
+      },
+      "preserve": {
+        "definition_en": "used to indicate what is proper or reasonable",
+        "forms": [
+          "shoulda"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "need",
+      "band": 90,
+      "cefr_estimate": "A1",
+      "sense": "memerlukan sesuatu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "membutuhkan; memerlukan sesuatu yang penting",
+        "example": "Plants need water to live.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to be unable to manage without something; require",
+        "forms": [
+          "needs",
+          "needed",
+          "needing"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "much",
+      "band": 91,
+      "cefr_estimate": "A1",
+      "sense": "jumlah banyak pada benda tak terhitung",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "banyak; menunjukkan jumlah besar untuk benda yang tidak dihitung satu per satu",
+        "example": "There is not much milk in the fridge.",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "a lot; large amount; a high degree of",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "right",
+      "band": 92,
+      "cefr_estimate": "A1",
+      "sense": "sisi kanan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "on side where the hand that most people write with"
+      },
+      "proposed": {
+        "translation_id": "kanan; berada pada sisi yang berlawanan dengan kiri",
+        "example": "My right shoe is under the bed.",
+        "pos": "adjective",
+        "definition_en": "on the side opposite to the left side"
+      },
+      "preserve": {
+        "forms": [
+          "rights",
+          "righted",
+          "righting",
+          "righter"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "how",
+      "band": 93,
+      "cefr_estimate": "A1",
+      "sense": "menanyakan cara",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "bagaimana; dipakai untuk menanyakan cara melakukan sesuatu",
+        "example": "How do you open this box?",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "in what way something happens or is done",
+        "forms": [
+          "hows"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "back",
+      "band": 94,
+      "cefr_estimate": "A1",
+      "sense": "kembali ke tempat semula",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "behind; to the rear; previous"
+      },
+      "proposed": {
+        "translation_id": "kembali; menuju tempat atau posisi sebelumnya",
+        "example": "Please put the book back on the shelf.",
+        "pos": "adverb",
+        "definition_en": "returning to an earlier place or position"
+      },
+      "preserve": {
+        "forms": [
+          "backs",
+          "backed",
+          "backing"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "mean",
+      "band": 95,
+      "cefr_estimate": "A1",
+      "sense": "memiliki arti",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "berarti; memiliki suatu arti",
+        "example": "What does this word mean?",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to have a particular meaning or value",
+        "forms": [
+          "means",
+          "meaning",
+          "meant",
+          "meanings",
+          "meaner",
+          "meanest"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "even",
+      "band": 96,
+      "cefr_estimate": "A1",
+      "sense": "menekankan hal yang tidak terduga",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "as well; too"
+      },
+      "proposed": {
+        "translation_id": "bahkan; menekankan sesuatu yang tidak diduga",
+        "example": "Even our little cat can open this door.",
+        "pos": "adverb",
+        "definition_en": "used to emphasize something surprising or unexpected"
+      },
+      "preserve": {
+        "forms": [
+          "evens",
+          "evened"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "may",
+      "band": 97,
+      "cefr_estimate": "A1",
+      "sense": "kemungkinan terjadi",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "mungkin; menunjukkan bahwa sesuatu bisa terjadi",
+        "example": "It may rain this afternoon.",
+        "pos": "modal verb"
+      },
+      "preserve": {
+        "definition_en": "used to talk about what is possible",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "here",
+      "band": 98,
+      "cefr_estimate": "A1",
+      "sense": "tempat pembicara berada",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "di sini; di tempat pembicara berada",
+        "example": "Sit here next to me.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "in, at, or to this position or place",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "many",
+      "band": 99,
+      "cefr_estimate": "A1",
+      "sense": "jumlah banyak yang dapat dihitung",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "banyak; menunjukkan jumlah besar untuk benda yang dapat dihitung",
+        "example": "There are many books on this shelf.",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "used to refer to a large number of things",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    },
+    {
+      "word": "such",
+      "band": 100,
+      "cefr_estimate": "A1",
+      "sense": "jenis seperti yang disebut",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "seperti itu; menunjukkan jenis yang sudah disebutkan",
+        "example": "I like small dogs. Such dogs are easy to carry.",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "so like, or similar",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "26bce4b3a0ef015ae639c84a7935705a3df946e218c7ad809f3559c6becc9a9a"
+      }
+    }
+  ]
+}

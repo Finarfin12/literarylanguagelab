@@ -1,0 +1,332 @@
+[
+  {
+    "word": "want",
+    "band": 76,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to desire or wish for something; hope for a thing",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "wants",
+      "wanted",
+      "wanting",
+      "wanna"
+    ]
+  },
+  {
+    "word": "give",
+    "band": 77,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to hand over or present something to someone",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "gives",
+      "gave",
+      "giving",
+      "given"
+    ]
+  },
+  {
+    "word": "first",
+    "band": 78,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "coming before all others in time or place",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "firsts"
+    ]
+  },
+  {
+    "word": "new",
+    "band": 79,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "not old, recently born, built, or made",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "newer",
+      "newest"
+    ]
+  },
+  {
+    "word": "way",
+    "band": 80,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "how something is done",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "ways"
+    ]
+  },
+  {
+    "word": "find",
+    "band": 81,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to discover something by looking for it",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "finds",
+      "found",
+      "finding",
+      "findings"
+    ]
+  },
+  {
+    "word": "over",
+    "band": 82,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "above; across; more than; on the other side",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "overs"
+    ]
+  },
+  {
+    "word": "any",
+    "band": 83,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "one (thing) of many; some (thing)",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "after",
+    "band": 84,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "later than another time, or behind something",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "day",
+    "band": 85,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "a period of 24 hours",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "days"
+    ]
+  },
+  {
+    "word": "where",
+    "band": 86,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "word you use to ask the location of something",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "thing",
+    "band": 87,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "something you cannot remember the name of",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "things"
+    ]
+  },
+  {
+    "word": "most",
+    "band": 88,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "nearly all of something",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "should",
+    "band": 89,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "used to indicate what is proper or reasonable",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "shoulda"
+    ]
+  },
+  {
+    "word": "need",
+    "band": 90,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to be unable to manage without something; require",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "needs",
+      "needed",
+      "needing"
+    ]
+  },
+  {
+    "word": "much",
+    "band": 91,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "a lot; large amount; a high degree of",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "right",
+    "band": 92,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "on side where the hand that most people write with",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "rights",
+      "righted",
+      "righting",
+      "righter"
+    ]
+  },
+  {
+    "word": "how",
+    "band": 93,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "in what way something happens or is done",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "hows"
+    ]
+  },
+  {
+    "word": "back",
+    "band": 94,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "behind; to the rear; previous",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "backs",
+      "backed",
+      "backing"
+    ]
+  },
+  {
+    "word": "mean",
+    "band": 95,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to have a particular meaning or value",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "means",
+      "meaning",
+      "meant",
+      "meanings",
+      "meaner",
+      "meanest"
+    ]
+  },
+  {
+    "word": "even",
+    "band": 96,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "as well; too",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "evens",
+      "evened"
+    ]
+  },
+  {
+    "word": "may",
+    "band": 97,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "used to talk about what is possible",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "here",
+    "band": 98,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "in, at, or to this position or place",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "many",
+    "band": 99,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "used to refer to a large number of things",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "such",
+    "band": 100,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "so like, or similar",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  }
+]

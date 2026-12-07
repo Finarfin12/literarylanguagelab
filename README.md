@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.14, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.15, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Core vocabulary: fourth A1 batch (0.5.15)
+
+This release prepares 25 existing A1 entries at ranks 76-100 with original Indonesian explanations, parts of speech and English examples. English definitions are revised only for right, even, most and back under the approved editorial decisions. The other 21 English definitions, ranks, estimated levels, forms, themes and earlier batches remain unchanged.
+
+Terriya and Astraiya reviewed all 25 entries against the same content hash. The coordinator separately reviews and applies the guarded forward/reverse patch; deployment does not publish it automatically. Reviewed coverage becomes 100 of 500 A1 entries only after publication. The level view, add-next-ten flow, saved vocabulary and review schedules are unchanged. Application bands are not empirical CEFR validation. Material and evidence are under data/core-a1-batch04 and docs/v6/core-a1-batch04.
 
 ## Core vocabulary: third A1 batch (0.5.14)
 
