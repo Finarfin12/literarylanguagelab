@@ -1,8 +1,8 @@
-export const SYNTAX_CONTRACT_VERSION = "syntax-v3";
+export const SYNTAX_CONTRACT_VERSION = "syntax-v4";
 export const MAX_SYNTAX_INPUT = 6000;
 export const MAX_SYNTAX_OUTPUT = 12000;
 export const SYNTAX_DEADLINE_MS = 20000;
-export const SYNTAX_ROLES = ["Subject", "Verb", "Object", "Modifier", "Connector", "Other"] as const;
+export const SYNTAX_ROLES = ["Subject", "Verb", "Object", "Complement", "Modifier", "Connector", "Other"] as const;
 export type SyntaxRole = typeof SYNTAX_ROLES[number];
 export interface AnalysisToken { text: string; role: SyntaxRole }
 export function validSyntaxInput(text: unknown): text is string {

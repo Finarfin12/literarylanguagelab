@@ -4,7 +4,11 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.21, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.22, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Pelengkap di Bedah Sintaks (0.5.22)
+
+Bedah Sintaks kini memisahkan Pelengkap dari Objek, sehingga ada enam warna: Subjek, Predikat, Objek, Pelengkap, Penjelas, dan Penghubung. Frasa verba majemuk seperti "came to be called" diminta sebagai satu Predikat. Pengujian memakai fixture sintetis, jadi akurasi AI nyata belum diverifikasi.
 
 ## Sumber modul, gelombang 1 (0.5.21)
 
