@@ -11,9 +11,8 @@ objectives:
 - Membedakan penjelasan dari sekadar menyalin atau mengulang bukti
 - Memakai kata transisi untuk menjaga alur antarkalimat dan antarparagraf
 sources:
-- Paragraph (Wikipedia) | https://en.wikipedia.org/wiki/Paragraph | ok
-- Academic writing (Wikipedia) | https://en.wikipedia.org/wiki/Academic_writing | ok
-- Essay (Wikipedia) | https://en.wikipedia.org/wiki/Essay | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
+- Purdue OWL, Establishing Arguments | https://owl.purdue.edu/owl/general_writing/academic_writing/establishing_arguments/index.html | ok
 ---
 
 ## Paragraf isi adalah mesin pembuktian

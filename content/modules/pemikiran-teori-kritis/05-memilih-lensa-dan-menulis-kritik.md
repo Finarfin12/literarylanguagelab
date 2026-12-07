@@ -11,9 +11,8 @@ objectives:
 - Menyusun argumen kritik: tesis, bukti, analisis, dan keberatan
 - Mengaitkan pilihan lensa dengan keputusan penerjemahan dan catatan penerjemah
 sources:
-- Literary theory (Wikipedia) | https://en.wikipedia.org/wiki/Literary_theory | ok
-- Literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Literary_criticism | ok
-- Critical theory (Wikipedia) | https://en.wikipedia.org/wiki/Critical_theory | ok
+- Internet Encyclopedia of Philosophy (IEP), Literary Theory | https://iep.utm.edu/literary/ | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
 ---
 
 ## Teori sebagai alat, bukan tujuan

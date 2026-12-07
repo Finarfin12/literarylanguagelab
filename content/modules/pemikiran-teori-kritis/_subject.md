@@ -12,14 +12,9 @@ outcomes:
 - Menjelaskan teori Marxis, feminis, poskolonial, psikoanalitik, queer, ekokritik, dan sejarah baru dengan pertanyaan khasnya
 - Memilih dan menggabungkan lensa dalam analisis dan dalam keputusan penerjemahan
 sources:
-- Literary theory (Wikipedia) | https://en.wikipedia.org/wiki/Literary_theory | ok
-- Literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Literary_criticism | ok
-- New Criticism (Wikipedia) | https://en.wikipedia.org/wiki/New_Criticism | ok
-- Structuralism (Wikipedia) | https://en.wikipedia.org/wiki/Structuralism | ok
-- Post-structuralism (Wikipedia) | https://en.wikipedia.org/wiki/Post-structuralism | ok
-- Reader-response criticism (Wikipedia) | https://en.wikipedia.org/wiki/Reader-response_criticism | ok
-- Postcolonialism (Wikipedia) | https://en.wikipedia.org/wiki/Postcolonialism | ok
-- Feminist literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Feminist_literary_criticism | ok
+- Internet Encyclopedia of Philosophy (IEP), Literary Theory | https://iep.utm.edu/literary/ | ok
+- Stanford Encyclopedia of Philosophy, Hermeneutics | https://plato.stanford.edu/entries/hermeneutics/ | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
 ---
 
 Mata pelajaran Fase 28. Isi ditulis sendiri; nama tokoh dan tahun disebut seperlunya dari pengetahuan umum tanpa kutipan. Periksa sumber primer sebelum mengutip. Teks contoh hanya dari domain publik.

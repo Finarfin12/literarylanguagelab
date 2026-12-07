@@ -11,12 +11,8 @@ objectives:
 - Membandingkan strategi terjemahan puisi: harfiah-prosa, imitasi bentuk, dan penciptaan ulang
 - Memilih strategi dengan alasan dan mendokumentasikan pengorbanan
 sources:
-- Metre (poetry) (Wikipedia) | https://en.wikipedia.org/wiki/Metre_(poetry) | ok
-- Rhyme (Wikipedia) | https://en.wikipedia.org/wiki/Rhyme | ok
-- Enjambment (Wikipedia) | https://en.wikipedia.org/wiki/Enjambment | ok
-- Sonnet 18 (Wikipedia) | https://en.wikipedia.org/wiki/Sonnet_18 | ok
-- Pantun (Wikipedia) | https://en.wikipedia.org/wiki/Pantun | ok
-- Imagery (Wikipedia) | https://en.wikipedia.org/wiki/Imagery | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- Purdue OWL, Writing About Poetry | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_poetry.html | ok
 ---
 
 ## Puisi: kepadatan dan bentuk

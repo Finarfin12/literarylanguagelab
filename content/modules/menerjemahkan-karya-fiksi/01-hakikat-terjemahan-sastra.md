@@ -11,9 +11,9 @@ objectives:
 - Menjelaskan perlunya keputusan strategi tertulis (pendekatan) sebelum menerjemahkan
 - Menimbang bahwa terjemahan sastra tidak punya satu jawaban benar tetapi punya jawaban yang lebih dan kurang dapat dipertanggungjawabkan
 sources:
-- Literary translation (Wikipedia) | https://en.wikipedia.org/wiki/Literary_translation | ok
-- Untranslatability (Wikipedia) | https://en.wikipedia.org/wiki/Untranslatability | ok
-- Imagery (Wikipedia) | https://en.wikipedia.org/wiki/Imagery | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Terjemahan yang berbeda wataknya

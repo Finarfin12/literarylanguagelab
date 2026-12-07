@@ -12,11 +12,9 @@ outcomes:
 - Membaca puisi dengan memperhatikan larik, bait, rima, dan irama
 - Membaca teks drama dan menyusun catatan baca yang sistematis dari sebuah karya sastra
 sources:
-- Prose (Wikipedia) | https://en.wikipedia.org/wiki/Prose | ok
-- Poetry (Wikipedia) | https://en.wikipedia.org/wiki/Poetry | ok
-- Drama (Wikipedia) | https://en.wikipedia.org/wiki/Drama | ok
-- Narrative mode (Wikipedia) | https://en.wikipedia.org/wiki/Narrative_mode | ok
-- Figure of speech (Wikipedia) | https://en.wikipedia.org/wiki/Figure_of_speech | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- Purdue OWL, Writing About Literature | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_literature/index.html | ok
+- Purdue OWL, Writing About Poetry | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_poetry.html | ok
 ---
 
 Mata pelajaran Fase 26. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

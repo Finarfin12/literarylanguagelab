@@ -10,9 +10,8 @@ objectives:
 - Mengenali ciri ringkasan yang baik: setia, ringkas, netral, dengan kata sendiri
 - Menghindari kesalahan umum: menyalin kalimat, menambah pendapat, atau memotong makna
 sources:
-- Summary (Wikipedia) | https://en.wikipedia.org/wiki/Summary | ok
-- Paraphrase (Wikipedia) | https://en.wikipedia.org/wiki/Paraphrase | ok
-- Plagiarism (Wikipedia) | https://en.wikipedia.org/wiki/Plagiarism | ok
+- Purdue OWL, Quoting, Paraphrasing, and Summarizing | https://owl.purdue.edu/owl/research_and_citation/using_research/quoting_paraphrasing_and_summarizing/index.html | ok
+- Excelsior OWL, Avoiding Plagiarism | https://owl.excelsior.edu/plagiarism/ | ok
 ---
 
 ## Mengapa merangkum

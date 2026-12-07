@@ -12,10 +12,10 @@ outcomes:
 - Menulis surat atau email informal dengan salam, isi, dan penutup yang wajar
 - Menulis surat atau email formal dengan format dan register yang sopan
 sources:
-- Paragraph (Wikipedia) | https://en.wikipedia.org/wiki/Paragraph | ok
-- Topic sentence (Wikipedia) | https://en.wikipedia.org/wiki/Topic_sentence | ok
-- Narrative (Wikipedia) | https://en.wikipedia.org/wiki/Narrative | ok
-- Letter (message) (Wikipedia) | https://en.wikipedia.org/wiki/Letter_(message) | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
+- Excelsior OWL, Topic Sentences | https://owl.excelsior.edu/writing-process/paragraphing/paragraphing-topic-sentences/ | ok
+- Purdue OWL, Basic Business Letters | https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/basic_business_letters/index.html | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 Mata pelajaran Fase 25. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

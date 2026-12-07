@@ -11,9 +11,9 @@ objectives:
 - Memilih kutipan yang kuat dan relevan sebagai bukti
 - Mencatat bukti dengan rujukan halaman atau larik
 sources:
-- Close reading (Wikipedia) | https://en.wikipedia.org/wiki/Close_reading | ok
-- New Criticism (Wikipedia) | https://en.wikipedia.org/wiki/New_Criticism | ok
-- Quotation (Wikipedia) | https://en.wikipedia.org/wiki/Quotation | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- Internet Encyclopedia of Philosophy (IEP), Literary Theory | https://iep.utm.edu/literary/ | ok
+- Purdue OWL, Writing About Literature | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_literature/index.html | ok
 ---
 
 ## Pembacaan dekat

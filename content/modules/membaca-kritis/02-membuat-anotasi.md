@@ -11,8 +11,7 @@ objectives:
 - Menulis catatan margin yang ringkas dan bermakna
 - Mengubah anotasi menjadi ringkasan atau kerangka analisis
 sources:
-- Annotation (Wikipedia) | https://en.wikipedia.org/wiki/Annotation | ok
-- Critical reading (Wikipedia) | https://en.wikipedia.org/wiki/Critical_reading | ok
+- Bozarth (2019), 2.2: Reading & Writing Basics (LibreTexts) | https://human.libretexts.org/Courses/Community_College_of_Allegheny_County/Book%3A_Reading_and_Writing_for_Learning_(Bozarth)/2%3A_Comprehending_and_Communicating_Clearly/2.2%3A_READING__WRITING_BASICS__TWO_SIDES_OF_THE_SAME_COIN | ok
 ---
 
 ## Anotasi adalah percakapan dengan teks

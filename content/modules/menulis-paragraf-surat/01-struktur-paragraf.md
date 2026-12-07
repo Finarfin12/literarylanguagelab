@@ -11,8 +11,8 @@ objectives:
 - Menyusun kalimat pendukung yang relevan dan tidak keluar topik
 - Menandai kalimat yang tidak mendukung gagasan utama
 sources:
-- Paragraph (Wikipedia) | https://en.wikipedia.org/wiki/Paragraph | ok
-- Topic sentence (Wikipedia) | https://en.wikipedia.org/wiki/Topic_sentence | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
+- Excelsior OWL, Topic Sentences | https://owl.excelsior.edu/writing-process/paragraphing/paragraphing-topic-sentences/ | ok
 ---
 
 ## Paragraf adalah satu gagasan

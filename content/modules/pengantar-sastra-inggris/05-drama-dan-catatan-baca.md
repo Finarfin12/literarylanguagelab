@@ -11,9 +11,8 @@ objectives:
 - Membaca dialog dengan memperhatikan subteks dan perubahan hubungan antartokoh
 - Menyusun catatan baca sistematis yang menggabungkan unsur prosa, puisi, dan drama
 sources:
-- Drama (Wikipedia) | https://en.wikipedia.org/wiki/Drama | ok
-- Dramatic structure (Wikipedia) | https://en.wikipedia.org/wiki/Dramatic_structure | ok
-- Stage direction (Wikipedia) | https://en.wikipedia.org/wiki/Stage_direction | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- Purdue OWL, Writing About Literature | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_literature/index.html | ok
 ---
 
 ## Drama ditulis untuk didengar dan ditonton

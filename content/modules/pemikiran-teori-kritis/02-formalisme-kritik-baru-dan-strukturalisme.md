@@ -11,11 +11,8 @@ objectives:
 - Menjelaskan dasar naratologi: cerita dan wacana, pencerita, sudut pandang
 - Menerapkan pertanyaan pendekatan berpusat teks pada satu puisi dan satu cuplikan prosa
 sources:
-- Formalism (literature) (Wikipedia) | https://en.wikipedia.org/wiki/Formalism_(literature) | ok
-- New Criticism (Wikipedia) | https://en.wikipedia.org/wiki/New_Criticism | ok
-- Intentional fallacy (Wikipedia) | https://en.wikipedia.org/wiki/Intentional_fallacy | ok
-- Structuralism (Wikipedia) | https://en.wikipedia.org/wiki/Structuralism | ok
-- Narratology (Wikipedia) | https://en.wikipedia.org/wiki/Narratology | ok
+- Internet Encyclopedia of Philosophy (IEP), Literary Theory | https://iep.utm.edu/literary/ | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
 ---
 
 ## Teks di pusat
