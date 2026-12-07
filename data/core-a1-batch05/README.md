@@ -1,0 +1,9 @@
+# Core A1 batch05
+
+25 existing ranks101-125, one explicit learning sense each. Original Indonesian explanations, chosen POS and English examples by Sonnettia. Approved English exceptions: child/last/too/problem exactly as the coordinator PRD. Preserve other21 English definitions, rank/level/forms/theme and batches01?04. Life is collective living things, place a verb, before an adverb and lot a noun in a lot of; not every sense/form or validated CEFR.
+
+Reviewed v1 SHA256 f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670. Terriya25/25 then Astraiya25/25. Immutable reviewed-draft.json retains historical pending flags; approval.json/approved-content.json bind final decisions to reviewed bytes and reports under docs/v6/core-a1-batch05. Content approval is not implementation/publication approval. User ?Setuju, terapkan? was relayed by Cloud65e36b85-7586-4df9-9f0d-8d2f3e92ffd2; approved coordinator PRD/plan checked. Reports are evidence, not cryptographic reviewer signatures.
+
+NGSL1.2 Browne, Culligan and Phillips: https://www.newgeneralservicelist.com/new-general-service-list ; CC BY-SA4.0 https://creativecommons.org/licenses/by-sa/4.0/ . New learning explanations/senses/POS/examples/four English glosses are original adaptations under the same license. No copied dictionary examples, independent legal/originality-detector audit or empirical CEFR validation claimed.
+
+Offline generator validates exact25 targets, proposed fields, reviewed bytes and both reports/decisions. Forward/reverse SQL uses one transaction, locks/exact count/CAS/reviewhash, including four EN expected values and preserved fields. Reverse refuses later admin edits. Coordinator applies separately and keeps SELECT BEFORE/AFTER. No user vocabulary/SRS writes; never rerun generic importers. Build/deploy does not publish this patch.125/500 applies only after publication. No runtime behavior, future batch or unrelated phase is changed.
