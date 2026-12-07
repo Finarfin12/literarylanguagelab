@@ -11,10 +11,8 @@ objectives:
 - Memilih kata ganti Indonesia yang tepat (kami/kita, kamu/Anda, dia) untuk we, you, he/she/it
 - Menangani subjek yang dilesapkan dan rujukan kata ganti yang ambigu
 sources:
-- Article (grammar) (Wikipedia) | https://en.wikipedia.org/wiki/Article_(grammar) | ok
-- Plural (Wikipedia) | https://en.wikipedia.org/wiki/Plural | ok
-- Indonesian language (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_language | ok
-- Contrastive linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Contrastive_linguistics | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 ## Hal-hal kecil yang menentukan

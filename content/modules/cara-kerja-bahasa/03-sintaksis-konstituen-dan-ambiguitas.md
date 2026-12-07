@@ -10,9 +10,8 @@ objectives:
 - Menggambarkan struktur kalimat sederhana dengan kurung berlabel
 - Mengenali dan menyelesaikan ambiguitas struktural dalam teks yang diterjemahkan
 sources:
-- Syntax (Wikipedia) | https://en.wikipedia.org/wiki/Syntax | ok
-- Linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Linguistics | ok
-- Indonesian language (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_language | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
 ---
 
 ## Kalimat bukan sekadar deretan kata

@@ -11,8 +11,8 @@ objectives:
 - Menguji tebakan dengan menggantikan kata itu di dalam kalimat
 - Mengenali saat petunjuk tidak cukup dan tebakan perlu diperiksa di kamus
 sources:
-- Reading comprehension (Wikipedia) | https://en.wikipedia.org/wiki/Reading_comprehension | ok
-- Inference (Wikipedia) | https://en.wikipedia.org/wiki/Inference | ok
+- Excelsior OWL, Vocabulary Strategies | https://owl.excelsior.edu/orc/what-to-do-while-reading/vocabulary-strategies/ | ok
+- Excelsior OWL, Online Reading Comprehension Lab | https://owl.excelsior.edu/orc/ | ok
 ---
 
 ## Penulis sering memberi petunjuk tanpa kita sadari

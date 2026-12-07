@@ -10,9 +10,8 @@ objectives:
 - Menjelaskan secara garis besar bagaimana anak memperoleh bahasa dan orang dewasa mempelajari bahasa kedua
 - Mengaitkan pengetahuan ini dengan keputusan penerjemah dan pembelajar bahasa
 sources:
-- Sociolinguistics (Wikipedia) | https://en.wikipedia.org/wiki/Sociolinguistics | ok
-- Historical linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Historical_linguistics | ok
-- Language acquisition (Wikipedia) | https://en.wikipedia.org/wiki/Language_acquisition | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Bahasa tidak seragam

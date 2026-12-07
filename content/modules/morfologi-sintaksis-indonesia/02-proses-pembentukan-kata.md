@@ -11,10 +11,8 @@ objectives:
 - Menganalisis kata majemuk dan membedakannya dari frasa biasa
 - Membedakan singkatan dari akronim dan menerapkan pada terjemahan
 sources:
-- Afiks (Wikipedia) | https://id.wikipedia.org/wiki/Afiks | ok
-- Reduplikasi (Wikipedia) | https://id.wikipedia.org/wiki/Reduplikasi | ok
-- Morfologi (linguistik) (Wikipedia) | https://id.wikipedia.org/wiki/Morfologi_(linguistik) | ok
-- Reduplication (Wikipedia) | https://en.wikipedia.org/wiki/Reduplication | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Empat cara membentuk kata

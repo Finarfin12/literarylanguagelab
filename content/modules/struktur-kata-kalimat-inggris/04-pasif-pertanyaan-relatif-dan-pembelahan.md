@@ -11,10 +11,8 @@ objectives:
 - Mengenali struktur there-insertion, ekstraposisi, dan pembelahan semu serta fungsi tiap struktur
 - Memilih padanan Indonesia yang menjaga fokus informasi
 sources:
-- Cleft sentence (Wikipedia) | https://en.wikipedia.org/wiki/Cleft_sentence | ok
-- Information structure (Wikipedia) | https://en.wikipedia.org/wiki/Information_structure | ok
-- English grammar (Wikipedia) | https://en.wikipedia.org/wiki/English_grammar | ok
-- Syntax (Wikipedia) | https://en.wikipedia.org/wiki/Syntax | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Pola dasar yang ditata ulang

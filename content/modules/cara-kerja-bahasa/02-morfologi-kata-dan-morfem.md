@@ -10,9 +10,8 @@ objectives:
 - Mengenali proses pembentukan kata: afiksasi, reduplikasi, pemajemukan, konversi
 - Memakai analisis morfem untuk menebak makna dan memilih padanan terjemahan
 sources:
-- Morphology (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Morphology_(linguistics) | ok
-- Linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Linguistics | ok
-- Indonesian language (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_language | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
 ---
 
 ## Kata terdiri dari bagian yang bermakna

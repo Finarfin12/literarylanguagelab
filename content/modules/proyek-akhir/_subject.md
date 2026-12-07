@@ -12,12 +12,9 @@ outcomes:
 - Menyusun portofolio yang memperlihatkan kompetensi dengan bukti dan menghormati izin serta kerahasiaan
 - Menyajikan dan merefleksikan proyek serta merencanakan pengembangan diri berkelanjutan
 sources:
-- Capstone course (Wikipedia) | https://en.wikipedia.org/wiki/Capstone_course | ok
-- Reflective practice (Wikipedia) | https://en.wikipedia.org/wiki/Reflective_practice | ok
-- Rubric (academic) (Wikipedia) | https://en.wikipedia.org/wiki/Rubric_(academic) | ok
-- Project management (Wikipedia) | https://en.wikipedia.org/wiki/Project_management | ok
-- Professional ethics (Wikipedia) | https://en.wikipedia.org/wiki/Professional_ethics | ok
-- Lifelong learning (Wikipedia) | https://en.wikipedia.org/wiki/Lifelong_learning | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- ICMJE, Preparing a Manuscript for Submission to a Medical Journal | https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
 ---
 
 Mata pelajaran Fase 28 (penutup, berbasis proyek). Isi ditulis sendiri. Seluruh teks sumber untuk proyek harus domain publik, tulisan sendiri, atau berizin. Mata pelajaran ini bukan program resmi lembaga mana pun dan tidak menghasilkan sertifikat.

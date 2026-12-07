@@ -11,9 +11,8 @@ objectives:
 - Mengenali dan memperbaiki kalimat tersambung (run-on) dan sambungan koma (comma splice)
 - Memilih kata hubung yang menyatakan hubungan makna yang tepat
 sources:
-- Independent clause (Wikipedia) | https://en.wikipedia.org/wiki/Independent_clause | ok
-- Comma splice (Wikipedia) | https://en.wikipedia.org/wiki/Comma_splice | ok
-- Run-on sentence (Wikipedia) | https://en.wikipedia.org/wiki/Run-on_sentence | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- Purdue OWL, Transitions and Transitional Devices | https://owl.purdue.edu/owl/general_writing/mechanics/transitions_and_transitional_devices/index.html | ok
 ---
 
 ## Dua gagasan yang sama pentingnya

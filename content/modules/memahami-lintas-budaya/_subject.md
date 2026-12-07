@@ -12,10 +12,10 @@ outcomes:
 - Memahami humor, idiom, dan simbol yang terikat budaya serta menafsirkannya dengan hati-hati
 - Menghindari stereotip dan etnosentrisme, serta memilih cara yang tepat untuk menyampaikan konteks budaya
 sources:
-- Intercultural communication (Wikipedia) | https://en.wikipedia.org/wiki/Intercultural_communication | ok
-- High-context and low-context cultures (Wikipedia) | https://en.wikipedia.org/wiki/High-context_and_low-context_cultures | ok
-- Pragmatics (Wikipedia) | https://en.wikipedia.org/wiki/Pragmatics | ok
-- Ethnocentrism (Wikipedia) | https://en.wikipedia.org/wiki/Ethnocentrism | ok
+- Stanford Encyclopedia of Philosophy, Pragmatics | https://plato.stanford.edu/entries/pragmatics/ | ok
+- Stanford Encyclopedia of Philosophy, Speech Acts | https://plato.stanford.edu/entries/speech-acts/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 Mata pelajaran Fase 26. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

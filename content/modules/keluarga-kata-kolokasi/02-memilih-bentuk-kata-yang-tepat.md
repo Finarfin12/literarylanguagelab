@@ -11,8 +11,8 @@ objectives:
 - Mengenali akhiran yang menandai noun, verb, adjective, dan adverb
 - Memperbaiki kalimat yang memakai bentuk kata yang salah
 sources:
-- Word family (Wikipedia) | https://en.wikipedia.org/wiki/Word_family | ok
-- English grammar (Wikipedia) | https://en.wikipedia.org/wiki/English_grammar | ok
+- Excelsior OWL, Vocabulary Strategies | https://owl.excelsior.edu/orc/what-to-do-while-reading/vocabulary-strategies/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
 ---
 
 ## Kalimat meminta kelas kata tertentu

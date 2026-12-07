@@ -11,9 +11,8 @@ objectives:
 - Mengubah sebuah teks dari satu register ke register lain tanpa mengubah isi
 - Memilih register yang tepat untuk pembaca dan tujuan
 sources:
-- Language register (Wikipedia) | https://en.wikipedia.org/wiki/Language_register | ok
-- Sociolinguistics (Wikipedia) | https://en.wikipedia.org/wiki/Sociolinguistics | ok
-- Jargon (Wikipedia) | https://en.wikipedia.org/wiki/Jargon | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Satu orang, banyak cara berbicara

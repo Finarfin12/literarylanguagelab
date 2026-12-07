@@ -11,9 +11,8 @@ objectives:
 - Mengenali ambiguitas struktural dalam kalimat Indonesia dan menyelesaikannya
 - Menerapkan analisis untuk memilih struktur terjemahan Inggris–Indonesia dan sebaliknya
 sources:
-- Klausa (Wikipedia) | https://id.wikipedia.org/wiki/Klausa | ok
-- Sintaksis (Wikipedia) | https://id.wikipedia.org/wiki/Sintaksis | ok
-- Indonesian grammar (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_grammar | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 ## Dari klausa ke kalimat kompleks

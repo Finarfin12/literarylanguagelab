@@ -11,8 +11,7 @@ objectives:
 - Memanfaatkan bentuk kata untuk menebak kelas dan makna kata baru
 - Mengenali kapan petunjuk bentuk menyesatkan dan perlu dicek bersama konteks
 sources:
-- Reading comprehension (Wikipedia) | https://en.wikipedia.org/wiki/Reading_comprehension | ok
-- English grammar (Wikipedia) | https://en.wikipedia.org/wiki/English_grammar | ok
+- Excelsior OWL, Vocabulary Strategies | https://owl.excelsior.edu/orc/what-to-do-while-reading/vocabulary-strategies/ | ok
 ---
 
 ## Kata punya bagian

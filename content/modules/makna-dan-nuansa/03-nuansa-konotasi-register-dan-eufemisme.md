@@ -11,10 +11,8 @@ objectives:
 - Menjaga nuansa saat memilih padanan, termasuk saat tidak ada padanan yang sepadan
 - Menggunakan alat bantu (kamus, korpus, detektor nuansa) dengan kritis
 sources:
-- Connotation (Wikipedia) | https://en.wikipedia.org/wiki/Connotation | ok
-- Euphemism (Wikipedia) | https://en.wikipedia.org/wiki/Euphemism | ok
-- Collocation (Wikipedia) | https://en.wikipedia.org/wiki/Collocation | ok
-- Lexical semantics (Wikipedia) | https://en.wikipedia.org/wiki/Lexical_semantics | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- Stanford Encyclopedia of Philosophy, Word Meaning | https://plato.stanford.edu/entries/word-meaning/ | ok
 ---
 
 ## Nuansa adalah yang membuat satu kata terasa tepat

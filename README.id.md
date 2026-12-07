@@ -4,7 +4,11 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.24, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.25, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Sumber modul, gelombang 4 (0.5.25)
+
+Sebelas modul terakhir (kosakata, budaya, dan struktur bahasa) mengganti 231 referensi Wikipedia dengan sumber hasil audit, sehingga total 577 penggantian di 27 modul selesai. Tidak ada lagi tautan Wikipedia di berkas konten modul. Isi pelajaran dan kuis tidak berubah pada gelombang ini. Pelajaran terbit dibaca dari database, jadi pembaca baru melihat sumber baru setelah database disinkronkan.
 
 ## Sumber modul, gelombang 3 (0.5.24)
 

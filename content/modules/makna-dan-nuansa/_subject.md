@@ -12,12 +12,9 @@ outcomes:
 - Mengenali perubahan makna dan kata semu serta bahayanya bagi terjemahan
 - Memakai peta makna untuk memilih dan membenarkan padanan terjemahan
 sources:
-- Lexical semantics (Wikipedia) | https://en.wikipedia.org/wiki/Lexical_semantics | ok
-- Semantic field (Wikipedia) | https://en.wikipedia.org/wiki/Semantic_field | ok
-- Polysemy (Wikipedia) | https://en.wikipedia.org/wiki/Polysemy | ok
-- Connotation (Wikipedia) | https://en.wikipedia.org/wiki/Connotation | ok
-- Semantic change (Wikipedia) | https://en.wikipedia.org/wiki/Semantic_change | ok
-- Euphemism (Wikipedia) | https://en.wikipedia.org/wiki/Euphemism | ok
+- Stanford Encyclopedia of Philosophy, Word Meaning | https://plato.stanford.edu/entries/word-meaning/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- ERIC EJ1285172, False Friends and Lexical Borrowing | https://eric.ed.gov/?id=EJ1285172 | ok
 ---
 
 Mata pelajaran Fase 28. Isi ditulis sendiri; contoh kalimat ditulis sendiri. Sumber di atas hanya bacaan lanjutan. Mata pelajaran ini melanjutkan bagian semantik pada Pengantar Cara Kerja Bahasa.

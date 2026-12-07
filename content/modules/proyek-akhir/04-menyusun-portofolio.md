@@ -11,10 +11,7 @@ objectives:
 - Menyusun struktur portofolio: pengantar, karya terpilih, komentar singkat, dan informasi kontak
 - Menghormati hak cipta, izin, dan kerahasiaan dalam mempublikasikan portofolio
 sources:
-- Curriculum vitae (Wikipedia) | https://en.wikipedia.org/wiki/Curriculum_vitae | ok
-- Professional ethics (Wikipedia) | https://en.wikipedia.org/wiki/Professional_ethics | ok
-- Reflective practice (Wikipedia) | https://en.wikipedia.org/wiki/Reflective_practice | ok
-- Capstone course (Wikipedia) | https://en.wikipedia.org/wiki/Capstone_course | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Portofolio: bukti kemampuan

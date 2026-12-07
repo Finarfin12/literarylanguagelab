@@ -11,8 +11,8 @@ objectives:
 - Memilih sinonim yang cocok dengan kolokasinya
 - Memperbaiki kalimat dengan kolokasi yang janggal
 sources:
-- Collocation (Wikipedia) | https://en.wikipedia.org/wiki/Collocation | ok
-- Vocabulary (Wikipedia) | https://en.wikipedia.org/wiki/Vocabulary | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- Excelsior OWL, Vocabulary Strategies | https://owl.excelsior.edu/orc/what-to-do-while-reading/vocabulary-strategies/ | ok
 ---
 
 ## Sinonim tidak selalu bisa bertukar

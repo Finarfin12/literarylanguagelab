@@ -11,10 +11,8 @@ objectives:
 - Membedakan pasif di-, pasif persona, pasif ter-, dan struktur aktif dengan subjek tersirat
 - Memilih padanan Indonesia yang wajar untuk aktif, pasif, dan kalimat tanpa subjek dalam bahasa Inggris
 sources:
-- Sintaksis (Wikipedia) | https://id.wikipedia.org/wiki/Sintaksis | ok
-- Kalimat (Wikipedia) | https://id.wikipedia.org/wiki/Kalimat | ok
-- Voice (grammar) (Wikipedia) | https://en.wikipedia.org/wiki/Voice_(grammar) | ok
-- Indonesian grammar (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_grammar | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 ## Fungsi bukan kelas kata

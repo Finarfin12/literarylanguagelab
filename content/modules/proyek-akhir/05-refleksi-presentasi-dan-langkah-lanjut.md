@@ -11,10 +11,8 @@ objectives:
 - Menyusun rencana pengembangan diri dengan target, sumber, dan jadwal
 - Menimbang jalur lanjutan: praktik, penelitian, pendidikan formal, dan komunitas, dengan realistis
 sources:
-- Reflective practice (Wikipedia) | https://en.wikipedia.org/wiki/Reflective_practice | ok
-- Lifelong learning (Wikipedia) | https://en.wikipedia.org/wiki/Lifelong_learning | ok
-- Professional ethics (Wikipedia) | https://en.wikipedia.org/wiki/Professional_ethics | ok
-- Self-assessment (Wikipedia) | https://en.wikipedia.org/wiki/Self-assessment | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
 ---
 
 ## Belajar dari apa yang sudah kamu kerjakan

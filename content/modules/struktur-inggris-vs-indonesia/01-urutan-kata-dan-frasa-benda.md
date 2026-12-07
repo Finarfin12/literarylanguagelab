@@ -11,10 +11,8 @@ objectives:
 - Membalik urutan modifikator dengan benar dalam terjemahan Inggris–Indonesia
 - Menerjemahkan majemuk benda dan frasa kepunyaan dengan urutan yang tepat
 sources:
-- Contrastive linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Contrastive_linguistics | ok
-- Word order (Wikipedia) | https://en.wikipedia.org/wiki/Word_order | ok
-- Noun phrase (Wikipedia) | https://en.wikipedia.org/wiki/Noun_phrase | ok
-- Subject–verb–object (Wikipedia) | https://en.wikipedia.org/wiki/Subject-verb-object | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Mengapa membandingkan struktur?

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.25] - Sumber modul, gelombang 4
+
+- 231 referensi Wikipedia di sebelas modul terakhir diganti sumber hasil audit (total 577 di 27 modul); isi dan kuis tetap. Basis data belum disinkronkan.
+
 ## [0.5.24] - Sumber modul, gelombang 3
 
 - 173 referensi Wikipedia di delapan modul sastra dan menulis diganti sumber hasil audit; isi dan kuis tetap. Basis data belum disinkronkan.

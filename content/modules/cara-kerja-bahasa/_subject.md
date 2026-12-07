@@ -12,12 +12,10 @@ outcomes:
 - Membedakan makna leksikal, relasi makna, dan makna yang bergantung pada konteks
 - Menjelaskan variasi, perubahan, dan pemerolehan bahasa serta relevansinya bagi penerjemah
 sources:
-- Linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Linguistics | ok
-- Morphology (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Morphology_(linguistics) | ok
-- Syntax (Wikipedia) | https://en.wikipedia.org/wiki/Syntax | ok
-- Semantics (Wikipedia) | https://en.wikipedia.org/wiki/Semantics | ok
-- Pragmatics (Wikipedia) | https://en.wikipedia.org/wiki/Pragmatics | ok
-- Sociolinguistics (Wikipedia) | https://en.wikipedia.org/wiki/Sociolinguistics | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Stanford Encyclopedia of Philosophy, Word Meaning | https://plato.stanford.edu/entries/word-meaning/ | ok
+- Stanford Encyclopedia of Philosophy, Pragmatics | https://plato.stanford.edu/entries/pragmatics/ | ok
 ---
 
 Mata pelajaran Fase 27. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

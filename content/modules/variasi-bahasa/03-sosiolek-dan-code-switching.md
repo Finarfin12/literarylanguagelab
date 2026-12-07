@@ -11,10 +11,8 @@ objectives:
 - Menjelaskan code-switching dan alasan penutur berpindah ragam atau bahasa
 - Membaca ciri sosial penutur dalam teks tanpa jatuh pada stereotip
 sources:
-- Sociolect (Wikipedia) | https://en.wikipedia.org/wiki/Sociolect | ok
-- Code-switching (Wikipedia) | https://en.wikipedia.org/wiki/Code-switching | ok
-- Jargon (Wikipedia) | https://en.wikipedia.org/wiki/Jargon | ok
-- Idiolect (Wikipedia) | https://en.wikipedia.org/wiki/Idiolect | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
 ---
 
 ## Bahasa dibentuk oleh siapa kita

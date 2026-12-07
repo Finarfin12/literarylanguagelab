@@ -11,9 +11,8 @@ objectives:
 - Menyebut sumber variasi: daerah, kelompok sosial, situasi, dan waktu
 - Menerapkan sikap deskriptif terhadap variasi dalam membaca dan menerjemahkan
 sources:
-- Dialect (Wikipedia) | https://en.wikipedia.org/wiki/Dialect | ok
-- Standard language (Wikipedia) | https://en.wikipedia.org/wiki/Standard_language | ok
-- Sociolinguistics (Wikipedia) | https://en.wikipedia.org/wiki/Sociolinguistics | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Tidak ada satu "bahasa Inggris"

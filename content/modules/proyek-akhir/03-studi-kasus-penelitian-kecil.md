@@ -11,9 +11,8 @@ objectives:
 - Menyusun paket akhir proyek: proposal, buku kode, data, analisis, laporan, dan catatan etika
 - Menghubungkan temuan dengan praktik penerjemahan
 sources:
-- Capstone course (Wikipedia) | https://en.wikipedia.org/wiki/Capstone_course | ok
-- Project management (Wikipedia) | https://en.wikipedia.org/wiki/Project_management | ok
-- Professional ethics (Wikipedia) | https://en.wikipedia.org/wiki/Professional_ethics | ok
+- ICMJE, Preparing a Manuscript for Submission to a Medical Journal | https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Jalur penelitian

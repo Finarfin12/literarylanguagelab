@@ -11,8 +11,8 @@ objectives:
 - Menyebut kelas kata tiap anggota keluarga
 - Menggunakan anggota keluarga yang berbeda dalam kalimat yang tepat
 sources:
-- Word family (Wikipedia) | https://en.wikipedia.org/wiki/Word_family | ok
-- Vocabulary (Wikipedia) | https://en.wikipedia.org/wiki/Vocabulary | ok
+- Excelsior OWL, Vocabulary Strategies | https://owl.excelsior.edu/orc/what-to-do-while-reading/vocabulary-strategies/ | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 ## Belajar kata sebagai keluarga

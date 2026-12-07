@@ -11,10 +11,8 @@ objectives:
 - Menggunakan bahasa yang hormat saat membicarakan kelompok dan budaya
 - Memilih cara yang tepat untuk menyampaikan konteks budaya kepada pembaca (catatan, penjelasan, parafrase)
 sources:
-- Ethnocentrism (Wikipedia) | https://en.wikipedia.org/wiki/Ethnocentrism | ok
-- Stereotype (Wikipedia) | https://en.wikipedia.org/wiki/Stereotype | ok
-- Cultural relativism (Wikipedia) | https://en.wikipedia.org/wiki/Cultural_relativism | ok
-- Intercultural communication (Wikipedia) | https://en.wikipedia.org/wiki/Intercultural_communication | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Memahami perbedaan tanpa meratakan orang

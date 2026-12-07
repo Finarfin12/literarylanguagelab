@@ -11,9 +11,8 @@ objectives:
 - Menjelaskan istilah tanpa padanan langsung (culture-specific items) dan memilih cara menjelaskannya
 - Menyusun catatan konteks budaya untuk pembaca yang tidak mengenalnya
 sources:
-- Allusion (Wikipedia) | https://en.wikipedia.org/wiki/Allusion | ok
-- Intercultural communication (Wikipedia) | https://en.wikipedia.org/wiki/Intercultural_communication | ok
-- Culture (Wikipedia) | https://en.wikipedia.org/wiki/Culture | ok
+- Stanford Encyclopedia of Philosophy, Pragmatics | https://plato.stanford.edu/entries/pragmatics/ | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Teks yang mengandaikan pengetahuan

@@ -11,9 +11,8 @@ objectives:
 - Menerjemahkan present perfect dan past perfect tanpa kehilangan nuansa
 - Menghindari terjemahan berlebihan yang menambah penanda waktu yang tidak perlu
 sources:
-- Grammatical tense (Wikipedia) | https://en.wikipedia.org/wiki/Grammatical_tense | ok
-- Grammatical aspect (Wikipedia) | https://en.wikipedia.org/wiki/Grammatical_aspect | ok
-- Indonesian language (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_language | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
 ---
 
 ## Dua cara menandai waktu

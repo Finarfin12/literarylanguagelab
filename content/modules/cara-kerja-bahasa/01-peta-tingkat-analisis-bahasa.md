@@ -10,9 +10,8 @@ objectives:
 - Membedakan pendekatan deskriptif dari preskriptif
 - Mengaitkan tiap tingkat dengan masalah nyata dalam membaca dan menerjemahkan
 sources:
-- Linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Linguistics | ok
-- Historical linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Historical_linguistics | ok
-- Sociolinguistics (Wikipedia) | https://en.wikipedia.org/wiki/Sociolinguistics | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Bahasa sebagai objek yang bisa dipelajari

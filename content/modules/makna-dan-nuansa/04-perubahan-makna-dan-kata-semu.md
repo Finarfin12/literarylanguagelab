@@ -11,9 +11,8 @@ objectives:
 - Menjelaskan kata budaya dan ketakterjemahan, serta strategi menanganinya
 - Memeriksa makna kata dalam teks lama dan teks modern dengan waspada pada zaman
 sources:
-- Semantic change (Wikipedia) | https://en.wikipedia.org/wiki/Semantic_change | ok
-- Lexical semantics (Wikipedia) | https://en.wikipedia.org/wiki/Lexical_semantics | ok
-- Connotation (Wikipedia) | https://en.wikipedia.org/wiki/Connotation | ok
+- ERIC EJ1285172, False Friends and Lexical Borrowing | https://eric.ed.gov/?id=EJ1285172 | ok
+- Stanford Encyclopedia of Philosophy, Word Meaning | https://plato.stanford.edu/entries/word-meaning/ | ok
 ---
 
 ## Makna tidak diam

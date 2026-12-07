@@ -11,9 +11,8 @@ objectives:
 - Menempatkan koma dengan benar bergantung posisi klausa terikat
 - Menghindari kesalahan umum: fragmen dan kata hubung ganda
 sources:
-- Dependent clause (Wikipedia) | https://en.wikipedia.org/wiki/Dependent_clause | ok
-- Subordination (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Subordination_(linguistics) | ok
-- Sentence clause structure (Wikipedia) | https://en.wikipedia.org/wiki/Sentence_clause_structure | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- Purdue OWL, Transitions and Transitional Devices | https://owl.purdue.edu/owl/general_writing/mechanics/transitions_and_transitional_devices/index.html | ok
 ---
 
 ## Tidak semua gagasan sama penting

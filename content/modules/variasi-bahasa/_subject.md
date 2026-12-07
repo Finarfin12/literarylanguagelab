@@ -12,11 +12,9 @@ outcomes:
 - Menentukan register sebuah teks dari ranah, hubungan, dan sarananya, dan mengubah register dengan tepat
 - Menafsirkan slang dan bahasa informal dengan hati-hati serta menyampaikannya dalam bahasa lain
 sources:
-- Dialect (Wikipedia) | https://en.wikipedia.org/wiki/Dialect | ok
-- Sociolect (Wikipedia) | https://en.wikipedia.org/wiki/Sociolect | ok
-- Language register (Wikipedia) | https://en.wikipedia.org/wiki/Language_register | ok
-- Slang (Wikipedia) | https://en.wikipedia.org/wiki/Slang | ok
-- World Englishes (Wikipedia) | https://en.wikipedia.org/wiki/World_Englishes | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
 ---
 
 Mata pelajaran Fase 26. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

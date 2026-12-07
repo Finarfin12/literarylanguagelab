@@ -11,9 +11,8 @@ objectives:
 - Menguraikan frasa verba dengan aspek, modalitas, dan negasi
 - Menguraikan frasa adjektival dan preposisional serta memakai uji untuk menentukan batas frasa
 sources:
-- Frasa (Wikipedia) | https://id.wikipedia.org/wiki/Frasa | ok
-- Sintaksis (Wikipedia) | https://id.wikipedia.org/wiki/Sintaksis | ok
-- Indonesian grammar (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_grammar | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
 ---
 
 ## Frasa: kata yang bekerja bersama
