@@ -11,8 +11,7 @@ objectives:
 - Mengenali citraan (imagery) dan indera yang dibangkitkannya
 - Menjelaskan simbol dan efeknya tanpa menebak sembarangan
 sources:
-- Figure of speech (Wikipedia) | https://en.wikipedia.org/wiki/Figure_of_speech | ok
-- Poetry (Wikipedia) | https://en.wikipedia.org/wiki/Poetry | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
 ---
 
 ## Ketika kata berarti lebih dari arti harfiahnya

@@ -11,13 +11,7 @@ objectives:
 - Menghubungkan teori konteks sosial dengan masalah kekuasaan dalam terjemahan
 - Menerapkan teori ini dengan hati-hati dan menghindari pembacaan yang memaksakan
 sources:
-- Marxist literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Marxist_literary_criticism | ok
-- Feminist literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Feminist_literary_criticism | ok
-- Postcolonialism (Wikipedia) | https://en.wikipedia.org/wiki/Postcolonialism | ok
-- Psychoanalytic literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Psychoanalytic_literary_criticism | ok
-- New historicism (Wikipedia) | https://en.wikipedia.org/wiki/New_historicism | ok
-- Ecocriticism (Wikipedia) | https://en.wikipedia.org/wiki/Ecocriticism | ok
-- Queer theory (Wikipedia) | https://en.wikipedia.org/wiki/Queer_theory | ok
+- Internet Encyclopedia of Philosophy (IEP), Literary Theory | https://iep.utm.edu/literary/ | ok
 ---
 
 ## Sastra dalam masyarakat

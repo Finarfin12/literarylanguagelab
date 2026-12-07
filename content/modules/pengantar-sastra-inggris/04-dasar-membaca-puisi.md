@@ -11,10 +11,8 @@ objectives:
 - Menjelaskan fungsi enjambemen dan jeda dalam membentuk makna
 - Membaca puisi dengan langkah yang jelas dan menjelaskan maknanya dengan bukti
 sources:
-- Poetry (Wikipedia) | https://en.wikipedia.org/wiki/Poetry | ok
-- Stanza (Wikipedia) | https://en.wikipedia.org/wiki/Stanza | ok
-- Rhyme (Wikipedia) | https://en.wikipedia.org/wiki/Rhyme | ok
-- Metre (poetry) (Wikipedia) | https://en.wikipedia.org/wiki/Metre_(poetry) | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- Purdue OWL, Writing About Poetry | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_poetry.html | ok
 ---
 
 ## Puisi dibaca dengan telinga sekaligus mata

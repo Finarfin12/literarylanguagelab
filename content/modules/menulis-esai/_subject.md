@@ -12,10 +12,11 @@ outcomes:
 - Menyusun pendahuluan dan penutup yang efektif serta menjaga kohesi dengan transisi
 - Merevisi esai secara bertahap dan merujuk sumber tanpa plagiarisme
 sources:
-- Essay (Wikipedia) | https://en.wikipedia.org/wiki/Essay | ok
-- Thesis statement (Wikipedia) | https://en.wikipedia.org/wiki/Thesis_statement | ok
-- Academic writing (Wikipedia) | https://en.wikipedia.org/wiki/Academic_writing | ok
-- Plagiarism (Wikipedia) | https://en.wikipedia.org/wiki/Plagiarism | ok
+- Excelsior OWL, Avoiding Plagiarism | https://owl.excelsior.edu/plagiarism/ | ok
+- Purdue OWL, Establishing Arguments | https://owl.purdue.edu/owl/general_writing/academic_writing/establishing_arguments/index.html | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
+- Purdue OWL, Transitions and Transitional Devices | https://owl.purdue.edu/owl/general_writing/mechanics/transitions_and_transitional_devices/index.html | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
 ---
 
 Mata pelajaran Fase 26. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

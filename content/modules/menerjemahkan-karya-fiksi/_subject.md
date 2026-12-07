@@ -12,13 +12,11 @@ outcomes:
 - Menangani permainan kata, humor, nama bermakna, dan ketakterjemahan dengan kompensasi
 - Menjalankan proyek terjemahan fiksi pendek dengan lembar gaya, revisi, dan catatan penerjemah
 sources:
-- Literary translation (Wikipedia) | https://en.wikipedia.org/wiki/Literary_translation | ok
-- Free indirect speech (Wikipedia) | https://en.wikipedia.org/wiki/Free_indirect_speech | ok
-- Metre (poetry) (Wikipedia) | https://en.wikipedia.org/wiki/Metre_(poetry) | ok
-- Rhyme (Wikipedia) | https://en.wikipedia.org/wiki/Rhyme | ok
-- Pun (Wikipedia) | https://en.wikipedia.org/wiki/Pun | ok
-- Untranslatability (Wikipedia) | https://en.wikipedia.org/wiki/Untranslatability | ok
-- Pantun (Wikipedia) | https://en.wikipedia.org/wiki/Pantun | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- Purdue OWL, Writing About Poetry | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_poetry.html | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 Mata pelajaran Fase 28 (bersifat proyek). Isi ditulis sendiri; contoh prosa ditulis sendiri, contoh puisi hanya dari domain publik (Shakespeare, Blake). Terjemahan contoh adalah usulan latihan, bukan satu-satunya jawaban benar.

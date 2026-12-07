@@ -10,9 +10,9 @@ objectives:
 - Memakai kalimat pembuka yang menyebut sumber dan gagasan utama
 - Menyusutkan ringkasan sampai panjang yang diminta tanpa mengubah makna
 sources:
-- Summary (Wikipedia) | https://en.wikipedia.org/wiki/Summary | ok
-- Paraphrase (Wikipedia) | https://en.wikipedia.org/wiki/Paraphrase | ok
-- Plagiarism (Wikipedia) | https://en.wikipedia.org/wiki/Plagiarism | ok
+- Purdue OWL, Quoting, Paraphrasing, and Summarizing | https://owl.purdue.edu/owl/research_and_citation/using_research/quoting_paraphrasing_and_summarizing/index.html | ok
+- Purdue OWL, Concision | https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/index.html | ok
+- Excelsior OWL, Avoiding Plagiarism | https://owl.excelsior.edu/plagiarism/ | ok
 ---
 
 ## Dari kerangka ke kalimat

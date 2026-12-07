@@ -11,11 +11,7 @@ objectives:
 - Menerapkan satu lensa pada sebuah teks dengan bukti, tanpa memaksakan
 - Menghindari kesalahan umum dalam memakai lensa, seperti mencocokkan teks dengan teori secara mekanis
 sources:
-- Literary theory (Wikipedia) | https://en.wikipedia.org/wiki/Literary_theory | ok
-- Literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Literary_criticism | ok
-- Feminist literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Feminist_literary_criticism | ok
-- Marxist literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Marxist_literary_criticism | ok
-- Reader-response criticism (Wikipedia) | https://en.wikipedia.org/wiki/Reader-response_criticism | ok
+- Internet Encyclopedia of Philosophy (IEP), Literary Theory | https://iep.utm.edu/literary/ | ok
 ---
 
 ## Satu teks, banyak cara membaca

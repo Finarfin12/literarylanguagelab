@@ -11,11 +11,9 @@ objectives:
 - Menjelaskan gagasan kematian pengarang dan akibatnya pada cara membaca
 - Menghubungkan gagasan ini dengan keputusan penerjemah yang selalu menafsir
 sources:
-- Reader-response criticism (Wikipedia) | https://en.wikipedia.org/wiki/Reader-response_criticism | ok
-- Post-structuralism (Wikipedia) | https://en.wikipedia.org/wiki/Post-structuralism | ok
-- Deconstruction (Wikipedia) | https://en.wikipedia.org/wiki/Deconstruction | ok
-- Death of the Author (Wikipedia) | https://en.wikipedia.org/wiki/Death_of_the_Author | ok
-- Hermeneutics (Wikipedia) | https://en.wikipedia.org/wiki/Hermeneutics | ok
+- Internet Encyclopedia of Philosophy (IEP), Literary Theory | https://iep.utm.edu/literary/ | ok
+- Stanford Encyclopedia of Philosophy, Hermeneutics | https://plato.stanford.edu/entries/hermeneutics/ | ok
+- Internet Encyclopedia of Philosophy (IEP), Derrida, Jacques | https://iep.utm.edu/jacques-derrida/ | ok
 ---
 
 ## Pergeseran ke pembaca

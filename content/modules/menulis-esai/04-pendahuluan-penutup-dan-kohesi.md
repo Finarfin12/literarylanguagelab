@@ -11,9 +11,8 @@ objectives:
 - Menjaga kohesi (kata penghubung) dan koherensi (alur gagasan) antarparagraf
 - Mengenali pembuka dan penutup yang klise dan menggantinya dengan yang lebih kuat
 sources:
-- Essay (Wikipedia) | https://en.wikipedia.org/wiki/Essay | ok
-- Thesis statement (Wikipedia) | https://en.wikipedia.org/wiki/Thesis_statement | ok
-- Academic writing (Wikipedia) | https://en.wikipedia.org/wiki/Academic_writing | ok
+- Purdue OWL, Transitions and Transitional Devices | https://owl.purdue.edu/owl/general_writing/mechanics/transitions_and_transitional_devices/index.html | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
 ---
 
 ## Kesan pertama dan kesan terakhir

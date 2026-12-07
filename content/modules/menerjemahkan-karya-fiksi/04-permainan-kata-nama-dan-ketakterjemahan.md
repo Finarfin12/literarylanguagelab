@@ -11,10 +11,9 @@ objectives:
 - Menangani nama tokoh dan tempat, termasuk nama bermakna dan nama yang membawa asosiasi budaya
 - Menimbang batas ketakterjemahan dan memutuskan kapan menyertakan catatan penerjemah
 sources:
-- Pun (Wikipedia) | https://en.wikipedia.org/wiki/Pun | ok
-- Wordplay (Wikipedia) | https://en.wikipedia.org/wiki/Wordplay | ok
-- Untranslatability (Wikipedia) | https://en.wikipedia.org/wiki/Untranslatability | ok
-- Literary translation (Wikipedia) | https://en.wikipedia.org/wiki/Literary_translation | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Ketika bahasa bermain dengan dirinya sendiri

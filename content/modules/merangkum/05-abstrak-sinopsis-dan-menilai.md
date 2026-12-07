@@ -10,9 +10,8 @@ objectives:
 - Menilai ringkasan sendiri dan orang lain dengan daftar periksa
 - Menyesuaikan satu ringkasan untuk pembaca dan tujuan yang berbeda
 sources:
-- Abstract (summary) (Wikipedia) | https://en.wikipedia.org/wiki/Abstract_(summary) | ok
-- Summary (Wikipedia) | https://en.wikipedia.org/wiki/Summary | ok
-- Precis (Wikipedia) | https://en.wikipedia.org/wiki/Precis | ok
+- ICMJE, Preparing a Manuscript for Submission to a Medical Journal | https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html | ok
+- Purdue OWL, Quoting, Paraphrasing, and Summarizing | https://owl.purdue.edu/owl/research_and_citation/using_research/quoting_paraphrasing_and_summarizing/index.html | ok
 ---
 
 ## Satu keterampilan, beberapa bentuk

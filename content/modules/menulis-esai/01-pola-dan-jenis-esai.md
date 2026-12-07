@@ -11,9 +11,8 @@ objectives:
 - Membaca perintah esai (essay prompt) dan menentukan jenis tugas yang diminta
 - Menyusun gambaran besar esai sebelum menulis
 sources:
-- Essay (Wikipedia) | https://en.wikipedia.org/wiki/Essay | ok
-- Academic writing (Wikipedia) | https://en.wikipedia.org/wiki/Academic_writing | ok
-- Five-paragraph essay (Wikipedia) | https://en.wikipedia.org/wiki/Five-paragraph_essay | ok
+- Purdue OWL, Establishing Arguments | https://owl.purdue.edu/owl/general_writing/academic_writing/establishing_arguments/index.html | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
 ---
 
 ## Esai adalah tulisan dengan satu arah

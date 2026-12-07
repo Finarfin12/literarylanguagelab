@@ -11,9 +11,8 @@ objectives:
 - Menyusun kerangka esai sastra yang bertumpu pada bukti teks
 - Menguji dan memperbaiki tesis dengan pertanyaan "bagaimana" dan "mengapa"
 sources:
-- Literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Literary_criticism | ok
-- Thesis statement (Wikipedia) | https://en.wikipedia.org/wiki/Thesis_statement | ok
-- Close reading (Wikipedia) | https://en.wikipedia.org/wiki/Close_reading | ok
+- Purdue OWL, Writing About Literature | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_literature/index.html | ok
+- Purdue OWL, Establishing Arguments | https://owl.purdue.edu/owl/general_writing/academic_writing/establishing_arguments/index.html | ok
 ---
 
 ## Tesis dalam esai sastra

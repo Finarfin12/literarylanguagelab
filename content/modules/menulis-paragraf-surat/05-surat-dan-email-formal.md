@@ -11,8 +11,8 @@ objectives:
 - Memakai register formal: tanpa kontraksi, sopan, dan langsung ke tujuan
 - Menulis permintaan, keluhan, atau lamaran singkat dengan frasa tetap yang tepat
 sources:
-- Letter (message) (Wikipedia) | https://en.wikipedia.org/wiki/Letter_(message) | ok
-- Business letter (Wikipedia) | https://en.wikipedia.org/wiki/Business_letter | ok
+- Purdue OWL, Basic Business Letters | https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/basic_business_letters/index.html | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 ## Kapan memakai gaya formal

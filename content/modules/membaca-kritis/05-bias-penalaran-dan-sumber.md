@@ -11,10 +11,8 @@ objectives:
 - Menilai kredibilitas sumber dengan daftar periksa sederhana
 - Menyusun penilaian akhir atas sebuah teks dengan bukti
 sources:
-- Logical fallacy (Wikipedia) | https://en.wikipedia.org/wiki/Logical_fallacy | ok
-- Cognitive bias (Wikipedia) | https://en.wikipedia.org/wiki/Cognitive_bias | ok
-- Media bias (Wikipedia) | https://en.wikipedia.org/wiki/Media_bias | ok
-- Source criticism (Wikipedia) | https://en.wikipedia.org/wiki/Source_criticism | ok
+- Excelsior OWL, Logical Fallacies | https://owl.excelsior.edu/argument-and-critical-thinking/logical-fallacies/ | ok
+- Excelsior OWL, Argumentative Purposes | https://owl.excelsior.edu/argument-and-critical-thinking/argumentative-purposes/ | ok
 ---
 
 ## Tiga hal yang bisa membelokkan sebuah teks

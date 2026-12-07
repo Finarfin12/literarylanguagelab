@@ -11,10 +11,7 @@ objectives:
 - Menilai efek strategi retorika terhadap pembaca
 - Membedakan persuasi yang sah dari manipulasi
 sources:
-- Rhetoric (Wikipedia) | https://en.wikipedia.org/wiki/Rhetoric | ok
-- Ethos (Wikipedia) | https://en.wikipedia.org/wiki/Ethos | ok
-- Pathos (Wikipedia) | https://en.wikipedia.org/wiki/Pathos | ok
-- Rhetorical device (Wikipedia) | https://en.wikipedia.org/wiki/Rhetorical_device | ok
+- Excelsior OWL, Modes of Persuasion | https://owl.excelsior.edu/argument-and-critical-thinking/modes-of-persuasion/ | ok
 ---
 
 ## Bukan hanya apa, tetapi bagaimana

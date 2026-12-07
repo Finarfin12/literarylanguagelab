@@ -11,8 +11,8 @@ objectives:
 - Menyebut unsur sastra yang dapat dianalisis dan hubungannya dengan makna
 - Menilai apakah sebuah kalimat termasuk ringkasan atau analisis
 sources:
-- Literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Literary_criticism | ok
-- Literary theory (Wikipedia) | https://en.wikipedia.org/wiki/Literary_theory | ok
+- Purdue OWL, Writing About Literature | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_literature/index.html | ok
+- Internet Encyclopedia of Philosophy (IEP), Literary Theory | https://iep.utm.edu/literary/ | ok
 ---
 
 ## Kesalahan paling umum: menceritakan ulang

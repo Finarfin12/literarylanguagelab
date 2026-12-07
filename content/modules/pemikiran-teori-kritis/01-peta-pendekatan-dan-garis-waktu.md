@@ -11,9 +11,8 @@ objectives:
 - Menempatkan aliran utama dalam garis waktu dari Yunani kuno sampai abad ke-21
 - Memakai peta pendekatan untuk memilih pertanyaan analisis
 sources:
-- Literary theory (Wikipedia) | https://en.wikipedia.org/wiki/Literary_theory | ok
-- Literary criticism (Wikipedia) | https://en.wikipedia.org/wiki/Literary_criticism | ok
-- Hermeneutics (Wikipedia) | https://en.wikipedia.org/wiki/Hermeneutics | ok
+- Internet Encyclopedia of Philosophy (IEP), Literary Theory | https://iep.utm.edu/literary/ | ok
+- Stanford Encyclopedia of Philosophy, Hermeneutics | https://plato.stanford.edu/entries/hermeneutics/ | ok
 ---
 
 ## Mengapa ada teori sastra

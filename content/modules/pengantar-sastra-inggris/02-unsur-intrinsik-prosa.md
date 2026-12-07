@@ -12,10 +12,8 @@ objectives:
 - Membedakan sudut pandang orang pertama dan ketiga serta menjelaskan efeknya
 - Merumuskan tema sebagai gagasan, bukan sekadar topik
 sources:
-- Plot (narrative) (Wikipedia) | https://en.wikipedia.org/wiki/Plot_(narrative) | ok
-- Character (arts) (Wikipedia) | https://en.wikipedia.org/wiki/Character_(arts) | ok
-- Narrative mode (Wikipedia) | https://en.wikipedia.org/wiki/Narrative_mode | ok
-- Theme (narrative) (Wikipedia) | https://en.wikipedia.org/wiki/Theme_(narrative) | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- Purdue OWL, Writing About Literature | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_literature/index.html | ok
 ---
 
 ## Unsur-unsur yang membangun cerita dari dalam

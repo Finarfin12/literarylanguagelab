@@ -11,9 +11,7 @@ objectives:
 - Mengumpulkan gagasan dengan teknik curah gagasan dan memilih yang relevan
 - Menyusun kerangka esai (outline) yang menghubungkan tesis, poin, dan bukti
 sources:
-- Thesis statement (Wikipedia) | https://en.wikipedia.org/wiki/Thesis_statement | ok
-- Writing process (Wikipedia) | https://en.wikipedia.org/wiki/Writing_process | ok
-- Academic writing (Wikipedia) | https://en.wikipedia.org/wiki/Academic_writing | ok
+- Purdue OWL, Establishing Arguments | https://owl.purdue.edu/owl/general_writing/academic_writing/establishing_arguments/index.html | ok
 ---
 
 ## Dari topik ke tesis

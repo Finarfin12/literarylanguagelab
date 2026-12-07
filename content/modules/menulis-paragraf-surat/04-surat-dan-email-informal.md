@@ -11,8 +11,8 @@ objectives:
 - Menulis alasan menulis, kabar, dan pertanyaan balik dengan alur yang jelas
 - Menghindari kesalahan umum seperti singkatan berlebihan dan salam yang tidak cocok
 sources:
-- Letter (message) (Wikipedia) | https://en.wikipedia.org/wiki/Letter_(message) | ok
-- Paragraph (Wikipedia) | https://en.wikipedia.org/wiki/Paragraph | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
 ---
 
 ## Menulis kepada teman

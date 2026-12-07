@@ -11,9 +11,7 @@ objectives:
 - Menulis analisis yang menjelaskan efek kata-kata tertentu, bukan mengulang kutipan
 - Mengenali dan menghindari "kutipan menggantung" dan "kutipan sandwich" yang kosong
 sources:
-- Quotation (Wikipedia) | https://en.wikipedia.org/wiki/Quotation | ok
-- Close reading (Wikipedia) | https://en.wikipedia.org/wiki/Close_reading | ok
-- Citation (Wikipedia) | https://en.wikipedia.org/wiki/Citation | ok
+- Purdue OWL, Writing About Literature | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_literature/index.html | ok
 ---
 
 ## Kutipan adalah bukti, bukan hiasan

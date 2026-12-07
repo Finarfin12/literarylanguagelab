@@ -11,8 +11,7 @@ objectives:
 - Memakai kala lampau secara konsisten
 - Menggabungkan narasi dengan detail yang menghidupkan cerita
 sources:
-- Narrative (Wikipedia) | https://en.wikipedia.org/wiki/Narrative | ok
-- Paragraph (Wikipedia) | https://en.wikipedia.org/wiki/Paragraph | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
 ---
 
 ## Narasi adalah cerita yang berurutan

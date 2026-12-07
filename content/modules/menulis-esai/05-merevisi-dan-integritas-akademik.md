@@ -11,10 +11,8 @@ objectives:
 - Membedakan kutipan langsung, parafrase, dan ringkasan, serta menyebut sumber dengan benar
 - Mengenali bentuk plagiarisme dan menghindarinya
 sources:
-- Proofreading (Wikipedia) | https://en.wikipedia.org/wiki/Proofreading | ok
-- Plagiarism (Wikipedia) | https://en.wikipedia.org/wiki/Plagiarism | ok
-- Citation (Wikipedia) | https://en.wikipedia.org/wiki/Citation | ok
-- Academic integrity (Wikipedia) | https://en.wikipedia.org/wiki/Academic_integrity | ok
+- Excelsior OWL, Avoiding Plagiarism | https://owl.excelsior.edu/plagiarism/ | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
 ---
 
 ## Draf pertama bukan esai jadi

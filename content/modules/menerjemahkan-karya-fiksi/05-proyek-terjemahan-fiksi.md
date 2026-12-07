@@ -11,9 +11,9 @@ objectives:
 - Menulis catatan penerjemah dan laporan keputusan yang ringkas
 - Menilai hasil sendiri dengan rubrik dan menarik pelajaran untuk proyek berikutnya
 sources:
-- Literary translation (Wikipedia) | https://en.wikipedia.org/wiki/Literary_translation | ok
-- Style guide (Wikipedia) | https://en.wikipedia.org/wiki/Style_guide | ok
-- Free indirect speech (Wikipedia) | https://en.wikipedia.org/wiki/Free_indirect_speech | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
 ---
 
 ## Dari latihan ke proyek

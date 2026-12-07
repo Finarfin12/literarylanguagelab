@@ -11,8 +11,7 @@ objectives:
 - Menyusun deskripsi dengan urutan ruang yang jelas
 - Memilih kata sifat dan kata kerja yang konkret, bukan yang umum
 sources:
-- Paragraph (Wikipedia) | https://en.wikipedia.org/wiki/Paragraph | ok
-- Narrative (Wikipedia) | https://en.wikipedia.org/wiki/Narrative | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
 ---
 
 ## Tujuan deskripsi

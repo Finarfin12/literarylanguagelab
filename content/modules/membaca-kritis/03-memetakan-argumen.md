@@ -11,9 +11,8 @@ objectives:
 - Menilai kekuatan bukti: relevan, cukup, dan dapat dipercaya
 - Mengenali sanggahan dan tanggapan balik dalam teks argumentatif
 sources:
-- Argument (Wikipedia) | https://en.wikipedia.org/wiki/Argument | ok
-- Evidence (Wikipedia) | https://en.wikipedia.org/wiki/Evidence | ok
-- Critical thinking (Wikipedia) | https://en.wikipedia.org/wiki/Critical_thinking | ok
+- Purdue OWL, Establishing Arguments | https://owl.purdue.edu/owl/general_writing/academic_writing/establishing_arguments/index.html | ok
+- Excelsior OWL, Argumentative Purposes | https://owl.excelsior.edu/argument-and-critical-thinking/argumentative-purposes/ | ok
 ---
 
 ## Argumen bukan pertengkaran

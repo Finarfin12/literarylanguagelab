@@ -11,10 +11,9 @@ objectives:
 - Menerjemahkan dialog dengan menjaga register, ciri tokoh, dan tanda baca dialog Indonesia
 - Menjaga irama kalimat dan hubungan antara panjang kalimat dan suasana
 sources:
-- Free indirect speech (Wikipedia) | https://en.wikipedia.org/wiki/Free_indirect_speech | ok
-- Narrative voice (Wikipedia) | https://en.wikipedia.org/wiki/Narrative_voice | ok
-- Dialogue (Wikipedia) | https://en.wikipedia.org/wiki/Dialogue | ok
-- Idiolect (Wikipedia) | https://en.wikipedia.org/wiki/Idiolect | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Suara adalah segalanya dalam prosa

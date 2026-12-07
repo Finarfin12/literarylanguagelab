@@ -11,10 +11,8 @@ objectives:
 - Menjelaskan bahwa genre menentukan cara membaca, bukan nilai karya
 - Mengenali genre sebuah kutipan pendek dari ciri bentuknya
 sources:
-- Prose (Wikipedia) | https://en.wikipedia.org/wiki/Prose | ok
-- Poetry (Wikipedia) | https://en.wikipedia.org/wiki/Poetry | ok
-- Drama (Wikipedia) | https://en.wikipedia.org/wiki/Drama | ok
-- Literary genre (Wikipedia) | https://en.wikipedia.org/wiki/Literary_genre | ok
+- Oregon State University, The Oregon State Guide to English Literary Terms | https://liberalarts.oregonstate.edu/wlf/oregon-state-guide-english-literary-terms | ok
+- Purdue OWL, Writing About Literature | https://owl.purdue.edu/owl/subject_specific_writing/writing_in_literature/writing_about_literature/index.html | ok
 ---
 
 ## Mengapa mulai dari genre?
