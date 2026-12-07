@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.16, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.17, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Core vocabulary: sixth A1 batch (0.5.17)
+
+This release prepares 25 existing A1 entries at ranks126-150 with original Indonesian explanations, parts of speech and English examples. English definitions change only for number, high and talk; other 22 English definitions, ranks, estimated levels, forms, themes and earlier batches remain unchanged. Own is an adjective, start a noun, interest a verb, school a building and late means near the end of a period. Existing putted data is not taught as the past tense of put.
+
+Terriya and Astraiya each reviewed 25/25 against the same content hash. The coordinator separately reviews/applies guarded forward/reverse SQL; deployment does not publish data. Coverage becomes150 of 500 A1 entries only after publication, not empirical CEFR validation. Runtime/UI/Lab/importer behavior and saved vocabulary/review schedules remain unchanged. Material/evidence: data/core-a1-batch06 and docs/v6/core-a1-batch06.
 
 ## Core vocabulary: fifth A1 batch (0.5.16)
 
