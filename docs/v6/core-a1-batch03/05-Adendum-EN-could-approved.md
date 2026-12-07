@@ -1,0 +1,5 @@
+﻿# Adendum keputusan — EN could
+Status: DISETUJUI pengguna dengan jawaban “Setuju, perbaiki” pada kartu persetujuan koreksi EN could. Persetujuan telah diteruskan ke Sonnettia; penerapan produksi tetap menunggu QA/PR dan review koordinator.
+Review ulang Terriya v2:24 pass,1 revise; some/then lulus. could memiliki sense/POS/ID/contoh kemampuan umum di masa lampau yang sudah sesuai, tetapi EN baseline “used as the past form of can, to show possibility” dinilai membingungkan dengan possibility.
+Usulan minimal: definition_en could menjadi “used to express an ability in the past”. Tidak mengubah sense/POS/ID/contoh, rank/level/forms/theme atau entri lain. Pengecualian EN batch03 menjadi up/some/could; EN22 target lain tetap.
+Adendum yang telah disetujui ini mengesampingkan aturan EN hanya up/some pada dokumen01–04. Forward/reverse dan generator wajib CAS expected EN could; review/hash final kedua reviewer harus mencakup koreksi ini. Uji EN22 target lain/batch01–02 tidak berubah, salah baseline could membatalkan seluruh patch, reverse tidak menimpa edit admin. Tidak menerbitkan sebelum dua review25/25 dan seluruh pengujian lulus. Tidak memperluas fase.

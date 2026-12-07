@@ -1,0 +1,721 @@
+{
+  "batch": "core-a1-03",
+  "version": 3,
+  "baselineSha": "80527f9282ec976c01a2daadff1d4616529111d9",
+  "author": "Sonnettia",
+  "status": "approved-editorial-only",
+  "scope": "25 existing rank51-75; translation_id/example/pos; definition_en only up/some/could. Preserve other EN, rank, level, forms, theme and prior batches.",
+  "source": {
+    "title": "NGSL 1.2",
+    "authors": "Browne, Culligan and Phillips",
+    "url": "https://www.newgeneralservicelist.com/new-general-service-list",
+    "license": "CC BY-SA 4.0",
+    "adaptation": "Original Indonesian learning explanations, sense notes, POS choices and English examples by Sonnettia; not copied dictionary examples. Application A1 band is not validated CEFR."
+  },
+  "entries": [
+    {
+      "word": "what",
+      "band": 51,
+      "cefr_estimate": "A1",
+      "sense": "menanyakan benda atau informasi",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "apa; dipakai untuk menanyakan benda atau informasi",
+        "example": "What is in your bag?",
+        "pos": "pronoun"
+      },
+      "preserve": {
+        "definition_en": "asking for information about someone or something",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "up",
+      "band": 52,
+      "cefr_estimate": "A1",
+      "sense": "arah ke posisi lebih tinggi",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "move higher; raise"
+      },
+      "proposed": {
+        "translation_id": "ke atas; menuju posisi yang lebih tinggi",
+        "example": "The bird flies up.",
+        "pos": "adverb",
+        "definition_en": "toward a higher position"
+      },
+      "preserve": {
+        "forms": [
+          "ups",
+          "upped",
+          "upping"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "some",
+      "band": 53,
+      "cefr_estimate": "A1",
+      "sense": "jumlah tidak tertentu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "used to refer to a person or thing that is not known"
+      },
+      "proposed": {
+        "translation_id": "sejumlah; menyatakan jumlah yang tidak disebutkan secara pasti",
+        "example": "We need some water.",
+        "pos": "determiner",
+        "definition_en": "an amount or number that is not stated exactly"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "other",
+      "band": 54,
+      "cefr_estimate": "A1",
+      "sense": "yang lain",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "lain; berbeda dari yang sudah disebutkan",
+        "example": "My other shoe is under the bed.",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "something else; not the first one",
+        "forms": [
+          "others"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "out",
+      "band": 55,
+      "cefr_estimate": "A1",
+      "sense": "gerak menuju luar",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "ke luar; menjauh dari bagian dalam",
+        "example": "Open the door and let the cat out.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "away from the inside or center",
+        "forms": [
+          "outs",
+          "outed",
+          "outing",
+          "outings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "good",
+      "band": 56,
+      "cefr_estimate": "A1",
+      "sense": "kualitas baik",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "baik; bermutu tinggi",
+        "example": "This is a good book.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "excellent; high quality",
+        "forms": [
+          "better",
+          "best"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "people",
+      "band": 57,
+      "cefr_estimate": "A1",
+      "sense": "orang-orang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "orang-orang; bentuk jamak dari person",
+        "example": "Many people live in this city.",
+        "pos": "plural noun"
+      },
+      "preserve": {
+        "definition_en": "human beings in general; plural of person",
+        "forms": [
+          "peoples",
+          "peopled",
+          "peopling"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "year",
+      "band": 58,
+      "cefr_estimate": "A1",
+      "sense": "periode dua belas bulan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "tahun; jangka waktu dua belas bulan",
+        "example": "There are twelve months in a year.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "unit of time equal to 12 months",
+        "forms": [
+          "years"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "take",
+      "band": 59,
+      "cefr_estimate": "A1",
+      "sense": "membawa benda pergi",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "mengambil lalu membawa sesuatu pergi",
+        "example": "Please take this bag home.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to pick up something and go away with it",
+        "forms": [
+          "takes",
+          "took",
+          "taking",
+          "taken"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "no",
+      "band": 60,
+      "cefr_estimate": "A1",
+      "sense": "ketiadaan sebelum noun",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "tidak ada; dipakai sebelum kata benda untuk menunjukkan ketiadaan",
+        "example": "There is no milk in the fridge.",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "being none; not having or being",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "well",
+      "band": 61,
+      "cefr_estimate": "A1",
+      "sense": "cara melakukan dengan baik",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "dengan baik",
+        "example": "My sister sings well.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "in a good way",
+        "forms": [
+          "wells",
+          "welled",
+          "welling"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "because",
+      "band": 62,
+      "cefr_estimate": "A1",
+      "sense": "menghubungkan alasan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "karena; menghubungkan pernyataan dengan alasannya",
+        "example": "I drink water because I am thirsty.",
+        "pos": "conjunction"
+      },
+      "preserve": {
+        "definition_en": "for a reason",
+        "forms": [
+          "cos"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "very",
+      "band": 63,
+      "cefr_estimate": "A1",
+      "sense": "penguat sifat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sangat; menguatkan sifat atau keadaan",
+        "example": "The water is very cold.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "much; great in amount",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "just",
+      "band": 64,
+      "cefr_estimate": "A1",
+      "sense": "pembatas hanya",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "hanya; tidak lebih dari yang disebutkan",
+        "example": "I want just one apple.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "only; a short time ago",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "come",
+      "band": 65,
+      "cefr_estimate": "A1",
+      "sense": "gerak menuju pembicara",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "datang; bergerak menuju pembicara atau tempat yang dimaksud",
+        "example": "Come here and sit with me.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to move toward someone; go with someone",
+        "forms": [
+          "comes",
+          "came",
+          "coming",
+          "cometh"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "could",
+      "band": 66,
+      "cefr_estimate": "A1",
+      "sense": "kemampuan pada masa lampau",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "used as the past form of can, to show possibility"
+      },
+      "proposed": {
+        "translation_id": "bisa pada masa lampau; menyatakan kemampuan yang dimiliki dahulu",
+        "example": "When I was six, I could swim.",
+        "pos": "modal verb",
+        "definition_en": "used to express an ability in the past"
+      },
+      "preserve": {
+        "forms": [
+          "coulda"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "work",
+      "band": 67,
+      "cefr_estimate": "A1",
+      "sense": "pekerjaan untuk memperoleh uang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "pekerjaan; kegiatan yang dilakukan untuk memperoleh uang",
+        "example": "My father goes to work by bus.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "activity you do in order to make money",
+        "forms": [
+          "works",
+          "worked",
+          "working",
+          "workings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "use",
+      "band": 68,
+      "cefr_estimate": "A1",
+      "sense": "memakai untuk tujuan tertentu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "menggunakan; memakai sesuatu untuk suatu tujuan",
+        "example": "I use a pen to write my name.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to do something with, for a task or purpose",
+        "forms": [
+          "uses",
+          "used",
+          "using"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "than",
+      "band": 69,
+      "cefr_estimate": "A1",
+      "sense": "perbandingan diikuti noun phrase",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "daripada; dipakai sebelum hal yang menjadi pembanding",
+        "example": "This bag is bigger than my bag.",
+        "pos": "preposition"
+      },
+      "preserve": {
+        "definition_en": "used when comparing two things",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "now",
+      "band": 70,
+      "cefr_estimate": "A1",
+      "sense": "waktu sekarang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sekarang; pada saat ini",
+        "example": "We are at home now.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "at the present time or moment",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "then",
+      "band": 71,
+      "cefr_estimate": "A1",
+      "sense": "waktu tertentu pada masa lalu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "saat itu; pada waktu yang disebutkan sebelumnya",
+        "example": "I was six in 2020. I lived in a small house then.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "at that time not now",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "also",
+      "band": 72,
+      "cefr_estimate": "A1",
+      "sense": "tambahan juga",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "juga; menambahkan informasi lain",
+        "example": "She has a bike and also a car.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "in addition; too; in a similar way",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "into",
+      "band": 73,
+      "cefr_estimate": "A1",
+      "sense": "perpindahan ke dalam",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "ke dalam; menunjukkan gerak menuju bagian dalam sesuatu",
+        "example": "The cat runs into the room.",
+        "pos": "preposition"
+      },
+      "preserve": {
+        "definition_en": "going inside something",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "only",
+      "band": 74,
+      "cefr_estimate": "A1",
+      "sense": "kuantitas terbatas",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "hanya; membatasi jumlah yang disebutkan",
+        "example": "I have only two pencils.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "just one; just that amount or thing; not more than",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    },
+    {
+      "word": "look",
+      "band": 75,
+      "cefr_estimate": "A1",
+      "sense": "mengarahkan pandangan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "melihat dengan mengarahkan pandangan ke sesuatu",
+        "example": "Look at the red bird.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to turn your eyes in a particular direction",
+        "forms": [
+          "looks",
+          "looked",
+          "looking"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "a34db44238307e2952a4c25f4cdbce906a8ee7ffd6ed99e36bf26e308e31f1ff"
+      }
+    }
+  ]
+}
