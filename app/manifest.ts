@@ -12,7 +12,19 @@ export default function manifest(): MetadataRoute.Manifest {
     orientation: 'any',
     icons: [
       {
-        src: '/icon.png',
+        src: '/brand/literary-book-quill-v1-192.png',
+        sizes: '192x192',
+        type: 'image/png',
+        purpose: 'any'
+      },
+      {
+        src: '/brand/literary-book-quill-v1-512.png',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'any'
+      },
+      {
+        src: '/brand/literary-book-quill-v1-maskable-512.png',
         sizes: '512x512',
         type: 'image/png',
         purpose: 'maskable'

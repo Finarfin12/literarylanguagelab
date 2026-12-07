@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandIcon from "@/components/BrandIcon";
 import { BookOpen, Sparkles, BrainCircuit, Globe2, BookMarked, ArrowRight, Repeat2, MessageCircle, PenLine, Languages } from "lucide-react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
@@ -17,7 +18,7 @@ export default async function Home() {
       {/* Navigation (Optional minimalist header) */}
       <nav className="relative z-10 max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <BookOpen className="w-8 h-8 text-foreground" />
+          <BrandIcon size={32} />
           <span className="font-serif font-medium text-xl tracking-tight text-foreground">Literary Lab</span>
         </div>
         <div className="flex items-center gap-4">
@@ -183,7 +184,7 @@ export default async function Home() {
       <footer className="border-t border-border bg-card/50">
         <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-2 opacity-50">
-            <BookOpen className="w-6 h-6" />
+            <BrandIcon size={24} />
             <span className="font-serif font-medium">Literary Lab</span>
           </div>
           <p className="text-sm text-muted-foreground">

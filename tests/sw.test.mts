@@ -26,6 +26,10 @@ function makeEnv(opts: { online: boolean; offlineHtml?: string }) {
         },
         put: async (req: any) => void s.set(new URL(req.url).pathname, "cached"),
         keys: async () => [...s.keys()],
+        match: async (req: any) => {
+          const p = new URL(typeof req === "string" ? req : req.url, "http://x").pathname;
+          return s.has(p) ? { fromCache: p } : undefined;
+        },
       };
     },
     keys: async () => [...stores.keys()],
@@ -82,18 +86,38 @@ await test("install: pra-cache /offline, ikon, manifest, dan aset /_next/static 
   }
 });
 
+await test("upgrade logo: aset baru offline tersedia, cache buku/progres tidak dihapus", async () => {
+  const env = makeEnv({ online: true });
+  env.stores.set("lll-v1", new Map([["/icon.png", "old-logo"], ["/offline", "offline-page"]]));
+  env.stores.set("books-offline", new Map([["/book/fixture", "book"]]));
+  await env.fire("install");
+  await env.fire("activate");
+  assert.equal(env.stores.get("lll-v1")?.get("/icon.png"), "cached");
+  assert.equal(env.stores.get("books-offline")?.get("/book/fixture"), "book");
+  const off = makeEnv({ online: false });
+  for (const [key, value] of env.stores) off.stores.set(key, value);
+  for (const asset of ["/icon.png", "/icon.svg?brand=book-quill-v1", "/brand/literary-book-quill-v1-192.png", "/brand/literary-book-quill-v1-maskable-512.png"]) {
+    assert.ok((await off.fire("fetch", { request: req(asset) })).fromCache);
+  }
+  assert.equal(off.fetched.length, 0);
+});
+
 await test("install tidak gagal saat offline", async () => {
   const env = makeEnv({ online: false });
   await env.fire("install");
 });
 
-await test("activate: cache versi lama dihapus, lll-v1 dipertahankan", async () => {
+await test("activate logo: cache offline, buku dan progres lama dipertahankan", async () => {
   const env = makeEnv({ online: true });
   await (await import("node:util")).promisify(setTimeout)(0);
   await env.stores.set("lll-v0", new Map());
   await env.stores.set("lll-v1", new Map());
   await env.fire("activate");
-  assert.deepEqual([...env.stores.keys()], ["lll-v1"]);
+  env.stores.set("books-offline", new Map([["/book/fixture", "text"]]));
+  env.stores.set("reading-progress", new Map([["/progress/fixture", "42"]]));
+  await env.fire("activate");
+  assert.deepEqual([...env.stores.keys()], ["lll-v0", "lll-v1", "books-offline", "reading-progress"]);
+  assert.equal(env.stores.get("reading-progress")?.get("/progress/fixture"), "42");
 });
 
 await test("navigasi online → jaringan (tidak dari cache)", async () => {

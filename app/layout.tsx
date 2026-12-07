@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   title: "Literary Language Lab",
   description: "Belajar bahasa Inggris melalui literatur sastra.",
   manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [{ url: "/icon.svg?brand=book-quill-v1", type: "image/svg+xml", sizes: "any" }],
+    apple: [{ url: "/brand/literary-book-quill-v1-apple-180.png", sizes: "180x180", type: "image/png" }],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

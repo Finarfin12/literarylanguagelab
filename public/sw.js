@@ -1,10 +1,13 @@
 // Service worker Literary Language Lab (PWA). Ditulis manual karena build Turbopack tidak membuat sw.js (temuan K9).
 // Aturan: hanya /offline, ikon, dan aset statis /_next/static/* yang disimpan. Halaman yang butuh login, /api/*, dan
 // respons Supabase TIDAK pernah disimpan. Saat offline, navigasi diarahkan ke /offline (bukan halaman dari cache).
-// Naikkan CACHE saat isi PRECACHE berubah; cache lama dihapus saat activate.
+// Pembaruan merek hanya menyegarkan aset ikon; cache offline dan cache lain dipertahankan.
 
 const CACHE = "lll-v1";
-const PRECACHE = ["/offline", "/icon.png", "/icon.svg", "/manifest.webmanifest"];
+const BRAND_ASSETS = ["/icon.png", "/icon.svg?brand=book-quill-v1", "/favicon.ico",
+  "/brand/literary-book-quill-v1-192.png", "/brand/literary-book-quill-v1-512.png",
+  "/brand/literary-book-quill-v1-maskable-512.png", "/brand/literary-book-quill-v1-apple-180.png"];
+const PRECACHE = ["/offline", ...BRAND_ASSETS, "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -28,8 +31,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
-      const keys = await caches.keys();
-      await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+      // Do not delete whole caches to refresh the logo: book/offline data may live there.
       await self.clients.claim();
     })()
   );
@@ -41,6 +43,17 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Supabase, API pihak ketiga, dll.
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/auth/")) return;
+
+  if (BRAND_ASSETS.some((asset) => new URL(asset, self.location.origin).href === url.href)) {
+    event.respondWith(caches.open(CACHE).then(async (cache) => {
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.ok) await cache.put(req, res.clone());
+      return res;
+    }));
+    return;
+  }
 
   // Navigasi: selalu jaringan; hanya jika gagal tampilkan /offline
   if (req.mode === "navigate") {

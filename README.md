@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.25, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.27, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Open book and quill brand icon (0.5.27)
+
+The selected green-and-gold SVG is the source for the favicon, app icon, install icons and brand marks on the home page, login and sidebar. Navigation and feature icons keep their existing meanings. Compatibility images include PNG 192/512, Apple 180 and an ICO with 16/32/48 entries. The maskable icon uses an opaque green canvas with the artwork inside the central safe circle. Rebuild derivatives with `node scripts/export-brand-icons.mjs`.
+
+The manual service worker refreshes the versioned brand assets without deleting book, progress or offline caches. The generated-worker plugin is disabled so webpack cannot overwrite that policy or register a competing worker. Each icon URL has one owner. Installed launcher icons can take longer to refresh depending on the operating system; device launchers have not been verified.
 
 ## Module sources, wave 4 (0.5.25)
 

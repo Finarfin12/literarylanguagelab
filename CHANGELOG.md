@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.27] - Ikon buku terbuka dan pena
+
+- SVG konsep A hijau?emas diterapkan ke merek, favicon, metadata, manifest/PWA; turunan PNG/ICO dan safe-area maskable.
+- Pemilik URL icon.png tunggal; pembaruan cache merek mempertahankan cache offline/buku/progres. Worker manual tetap pemilik tunggal, generator webpack dinonaktifkan.
+
 ## [0.5.25] - Sumber modul, gelombang 4
 
 - 231 referensi Wikipedia di sebelas modul terakhir diganti sumber hasil audit (total 577 di 27 modul); isi dan kuis tetap. Basis data belum disinkronkan.
