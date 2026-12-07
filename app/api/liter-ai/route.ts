@@ -110,7 +110,7 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - **Dialogue Simulator (/english-lab/dialogue-simulator):** Berlatih ngobrol langsung dengan AI di berbagai skenario kehidupan nyata.
 - **Listening Test (/english-lab/listening-test):** Uji pendengaran (kuis & dikte) dengan audio AI atau upload manual.
 - **Slang Decoder (/english-lab/slang-decoder):** Terjemahkan bahasa gaul internet / Gen Z ke bahasa Indonesia kasual.
-- **Placement Test (/english-lab/placement-test):** Tes adaptif singkat untuk mengetahui level CEFR pengguna.
+- **Placement Test (/english-lab/placement-test):** Estimasi level awal dari 10 soal adaptif, bukan sertifikasi CEFR; instrumen belum dikalibrasi. Soal/kunci dan penilaian di sesi server, bisa dilanjutkan selama satu jam, maksimal tiga sesi baru per hari; submit idempoten. Pilih level manual tetap tersedia dan bukan hasil tes.
 
 ### 13. Ruang belajar, Kursus, dan Modul
 - **Peta Belajar (/belajar):** satu jalur belajar: modul bernomor dari A0 (Kursus Dasar) lalu tahap Modul Belajar, dengan posisi pengguna, persen menuju level berikutnya, dan tombol Lanjutkan. Tidak ada yang dikunci. Ctrl+K punya mode "Cari di materi". Tutorial awal bersama maskot Kala bisa diulang dari Pusat Bantuan.

@@ -1,7 +1,7 @@
 "use client";
 
 import Markdown from "@/components/ui/Markdown";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { BookOpen, PenLine, BookMarked, Headphones, ChevronRight, Trophy, Loader2, RotateCcw, Volume2, CheckCircle2, XCircle, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 
@@ -12,12 +12,6 @@ interface Question {
   audio_text?: string;
   question: string;
   options: string[];
-}
-
-interface SectionScore {
-  correct: number;
-  total: number;
-  lastLevel: string;
 }
 
 const SECTIONS: { id: Section; label: string; icon: typeof BookOpen; color: string; questions: number }[] = [
@@ -49,18 +43,14 @@ export default function PlacementTestPage() {
   const [phase, setPhase] = useState<'intro' | 'testing' | 'result'>('intro');
   const [currentSectionIdx, setCurrentSectionIdx] = useState(0);
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
-  const [currentEstimate, setCurrentEstimate] = useState('B1');
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [error, setError] = useState('');
+  const [manualResult, setManualResult] = useState(false);
   const [question, setQuestion] = useState<Question | null>(null);
   const [serverData, setServerData] = useState<{ correct: string; explanation_id: string } | null>(null);
   const [loading, setLoading] = useState(false);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showFeedback, setShowFeedback] = useState(false);
-  const [scores, setScores] = useState<Record<Section, SectionScore>>({
-    reading: { correct: 0, total: 0, lastLevel: 'B1' },
-    grammar: { correct: 0, total: 0, lastLevel: 'B1' },
-    vocabulary: { correct: 0, total: 0, lastLevel: 'B1' },
-    listening: { correct: 0, total: 0, lastLevel: 'B1' },
-  });
   const [finalResult, setFinalResult] = useState<{
     finalLevel: string;
     scores: { reading: number; grammar: number; vocabulary: number; listening: number; total: number };
@@ -72,35 +62,32 @@ export default function PlacementTestPage() {
   const totalQuestions = SECTIONS.reduce((sum, s) => sum + s.questions, 0);
   const answeredQuestions = SECTIONS.slice(0, currentSectionIdx).reduce((sum, s) => sum + s.questions, 0) + currentQuestionIdx;
 
-  const fetchQuestion = async () => {
-    setLoading(true);
-    setSelectedAnswer(null);
-    setShowFeedback(false);
-    setServerData(null);
-    try {
-      const res = await fetch('/api/placement-test', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'generate', section: SECTIONS[currentSectionIdx].id, currentEstimate }),
-      });
-      const data = await res.json();
-      if (data.question) {
-        setQuestion(data.question);
-        setServerData(data._server);
-      }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
+  type Snapshot = { sessionId: string; index: number; question: Question | null; feedback: {selected: string; correct: string; explanation_id: string} | null; result: typeof finalResult; complete: boolean };
+  const applySnapshot = (data: Snapshot) => {
+    setSessionId(data.sessionId);
+    try { localStorage.setItem('lll.placement-session.v1',data.sessionId); } catch { /* Device storage is optional. */ }
+    if(data.result) { setFinalResult(data.result); setManualResult(false); setPhase('result'); try { localStorage.removeItem('lll.placement-session.v1'); } catch {} return; }
+    let offset=data.index, section=0;
+    while(section<SECTIONS.length-1&&offset>=SECTIONS[section].questions){offset-=SECTIONS[section].questions;section++;}
+    setCurrentSectionIdx(section);setCurrentQuestionIdx(offset);setQuestion(data.question);
+    setServerData(data.feedback);setSelectedAnswer(data.feedback?.selected??null);setShowFeedback(!!data.feedback);setPhase('testing');
   };
-
+  const requestSession = async (action: string, extra: Record<string, unknown> = {}) => {
+    setLoading(true);setError('');
+    try {
+      const res=await fetch('/api/placement-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...(action==='start'?{}:{sessionId}),...extra})});
+      const data=await res.json();if(!res.ok){if(res.status===410){setPhase('intro');setSessionId(null);setQuestion(null);try{localStorage.removeItem('lll.placement-session.v1');}catch{}}throw new Error(data.error||'Tes belum dapat diproses.');}applySnapshot(data);
+    }catch(e){setError(e instanceof Error?e.message:'Tes belum dapat diproses.');}finally{setLoading(false);}
+  };
+  const fetchQuestion = () => requestSession(sessionId?'next':'start');
   useEffect(() => {
-    if (phase === 'testing' && SECTIONS[currentSectionIdx]) {
-      fetchQuestion();
-    }
+    let cancelled=false;let id: string|null=null;try{id=localStorage.getItem('lll.placement-session.v1');}catch{}
+    if(!id)return;
+    fetch('/api/placement-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'resume',sessionId:id})}).then(async res=>{const data=await res.json();if(cancelled)return;if(res.ok)applySnapshot(data);else {setError(data.error||'Sesi tidak tersedia.');try{localStorage.removeItem('lll.placement-session.v1');}catch{}}}).catch(()=>{if(!cancelled)setError('Sesi belum dapat dimuat. Mulai untuk melanjutkan.');}).finally(()=>{if(!cancelled)setLoading(false);});
+    return ()=>{cancelled=true;};
+    // Resume once; all subsequent state is supplied by the authenticated server.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, currentSectionIdx, currentQuestionIdx]);
+  }, []);
 
   const speakText = (text: string) => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
@@ -114,87 +101,33 @@ export default function PlacementTestPage() {
   };
 
   const handleAnswer = (optionLetter: string) => {
-    if (showFeedback || !serverData) return;
-    setSelectedAnswer(optionLetter);
-    setShowFeedback(true);
-
-    const isCorrect = optionLetter === serverData.correct;
-    const section = currentSection.id;
-
-    setScores(prev => ({
-      ...prev,
-      [section]: {
-        correct: prev[section].correct + (isCorrect ? 1 : 0),
-        total: prev[section].total + 1,
-        lastLevel: currentEstimate,
-      }
-    }));
-
-    // Adaptive: adjust estimate
-    const idx = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].indexOf(currentEstimate);
-    if (isCorrect && idx < 5) setCurrentEstimate(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'][idx + 1]);
-    else if (!isCorrect && idx > 0) setCurrentEstimate(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'][idx - 1]);
+    if(showFeedback||loading)return;
+    return requestSession('answer',{index:answeredQuestions,option:optionLetter});
   };
-
-  const handleNext = async () => {
-    const section = SECTIONS[currentSectionIdx];
-    if (currentQuestionIdx + 1 < section.questions) {
-      setCurrentQuestionIdx(prev => prev + 1);
-    } else if (currentSectionIdx + 1 < SECTIONS.length) {
-      setCurrentSectionIdx(prev => prev + 1);
-      setCurrentQuestionIdx(0);
-    } else {
-      // All done — finalize
-      setLoading(true);
-      try {
-        const res = await fetch('/api/placement-test', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'finalize', scores }),
-        });
-        const data = await res.json();
-        setFinalResult(data);
-        setPhase('result');
-      } catch (e) {
-        console.error(e);
-      } finally {
-        setLoading(false);
-      }
-    }
-  };
-
+  const handleNext = () => requestSession(answeredQuestions===totalQuestions-1?'submit':'next');
   const handleSetManual = async () => {
-    setLoading(true);
+    setLoading(true);setError('');
     try {
-      await fetch('/api/placement-test', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'set_level', level: manualLevel }),
-      });
-      setFinalResult({
-        finalLevel: manualLevel,
-        scores: { reading: 0, grammar: 0, vocabulary: 0, listening: 0, total: 0 },
-      });
-      setPhase('result');
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
+      const res=await fetch('/api/placement-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'set_level',level:manualLevel})});
+      const data=await res.json();if(!res.ok)throw new Error(data.error||'Level belum tersimpan.');
+      setFinalResult({finalLevel:data.level,scores:{reading:0,grammar:0,vocabulary:0,listening:0,total:0}});setManualResult(true);setPhase('result');
+      try{localStorage.removeItem('lll.placement-session.v1');}catch{}
+    }catch(e){setError(e instanceof Error?e.message:'Level belum tersimpan.');}finally{setLoading(false);}
   };
+  const errorNotice=error?<p role="alert" className="my-3 text-sm text-danger">{error}</p>:null;
 
   // ========== INTRO SCREEN ==========
   if (phase === 'intro') {
     return (
       <div className="min-h-full p-4 md:p-8 flex items-center justify-center">
-        <div className="max-w-lg w-full">
+        <div className="max-w-lg w-full">{errorNotice}
           <div className="bg-card border border-border rounded-card p-6 md:p-10 text-center">
             <div className="inline-flex p-5 bg-muted rounded-full mb-6">
               <Sparkles className="w-10 h-10 text-brand-ink" />
             </div>
             <h1 className="text-[28px] md:text-4xl leading-[1.15] font-serif font-medium text-foreground mb-3">Placement Test</h1>
             <p className="text-muted-foreground mb-8 text-sm md:text-base leading-relaxed">
-              Temukan level bahasa Inggris Anda dalam <strong>5-8 menit</strong>. Tes ini bersifat adaptif — soal akan menyesuaikan dengan kemampuan Anda secara otomatis.
+              Perkirakan level awal bahasa Inggris melalui 10 soal adaptif. Hasil adalah estimasi dari instrumen yang belum dikalibrasi, bukan sertifikasi CEFR.
             </p>
 
             <div className="grid grid-cols-2 gap-3 mb-8">
@@ -210,10 +143,11 @@ export default function PlacementTestPage() {
             </div>
 
             <button
-              onClick={() => setPhase('testing')}
+              onClick={() => void requestSession('start')}
+              disabled={loading}
               className="w-full py-3.5 bg-brand-solid text-on-brand font-bold rounded-card transition-all mb-3 flex items-center justify-center gap-2"
             >
-              Mulai Test <ArrowRight className="w-4 h-4" />
+              {loading ? "Memuat sesi..." : "Mulai atau lanjutkan tes"} <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="border-t border-border pt-4 mt-4">
@@ -249,7 +183,7 @@ export default function PlacementTestPage() {
 
     return (
       <div className="min-h-full p-4 md:p-8">
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-2xl mx-auto">{errorNotice}
           {/* Progress Header */}
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
@@ -340,7 +274,7 @@ export default function PlacementTestPage() {
                       <button
                         key={i}
                         onClick={() => handleAnswer(letter)}
-                        disabled={showFeedback}
+                        disabled={showFeedback || loading}
                         className={`w-full text-left p-4 rounded-card border transition-all flex items-center gap-3 ${optClass}`}
                       >
                         <span className={`w-8 h-8 rounded-control flex items-center justify-center text-sm font-bold shrink-0 ${
@@ -406,9 +340,8 @@ export default function PlacementTestPage() {
   // ========== RESULT SCREEN ==========
   if (phase === 'result' && finalResult) {
     const level = finalResult.finalLevel;
-    const desc = CEFR_DESCRIPTIONS[level] || CEFR_DESCRIPTIONS.A1;
     const gradient = LEVEL_COLORS[level] || LEVEL_COLORS.A1;
-    const hasScores = finalResult.scores.total > 0;
+    const hasScores = !manualResult;
 
     return (
       <div className="min-h-full p-4 md:p-8 flex items-center justify-center">
@@ -418,8 +351,8 @@ export default function PlacementTestPage() {
               <div className={`inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br ${gradient}  mb-4`}>
                 <span className="text-3xl font-serif font-medium text-white">{level}</span>
               </div>
-              <h1 className="text-[28px] md:text-4xl leading-[1.15] font-serif font-medium text-foreground">{desc.title}</h1>
-              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{desc.desc}</p>
+              <h1 className="text-[28px] md:text-4xl leading-[1.15] font-serif font-medium text-foreground">{manualResult ? "Pilihan level manual" : "Estimasi level awal"}</h1>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{manualResult ? "Level ini dipilih sendiri, bukan hasil tes." : "Hasil ini adalah estimasi; instrumen dan aturan level belum dikalibrasi. Gunakan untuk memilih titik awal belajar, bukan bukti sertifikasi CEFR."}</p>
             </div>
 
             {hasScores && (
@@ -449,7 +382,7 @@ export default function PlacementTestPage() {
             </Link>
 
             <button
-              onClick={() => { setPhase('intro'); setScores({ reading: { correct: 0, total: 0, lastLevel: 'B1' }, grammar: { correct: 0, total: 0, lastLevel: 'B1' }, vocabulary: { correct: 0, total: 0, lastLevel: 'B1' }, listening: { correct: 0, total: 0, lastLevel: 'B1' } }); setCurrentSectionIdx(0); setCurrentQuestionIdx(0); setCurrentEstimate('B1'); }}
+              onClick={() => { setPhase('intro'); setSessionId(null); setQuestion(null); setFinalResult(null); setError(''); setCurrentSectionIdx(0); setCurrentQuestionIdx(0); }}
               className="w-full py-3 bg-muted border border-border text-foreground font-bold rounded-card hover:bg-muted/80 transition-colors text-sm"
             >
               <RotateCcw className="w-4 h-4 inline mr-2" />
