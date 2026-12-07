@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.18, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.19, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Syntax analysis reliability (0.5.19)
+
+Syntax analysis keeps the original reading text visible during loading, errors and partial results. A separate status distinguishes technical completion, failed parts and alignment limits; neutral words do not need a grammatical color. Manual retry repeats only failed or limited parts, with three requests at most in parallel, a twenty-second client deadline and cancellation on close or source changes. Sentence slices preserve source offsets and context; sentences longer than 6,000 characters stay visible without an AI request. The endpoint validates one JSON object containing text/role tokens and reports safe errors. The configured model, token budget and production settings are unchanged; no automatic repair or fallback was added.
+
+Synthetic golden examples were independently reviewed for main-clause analysis, including passive, subordinate, coordinated and intransitive constructions. Fixture tests do not prove that the live provider now produces valid or grammatically correct results. No paid AI calls were made during QA.
 
 ## Word Lookup navigation (0.5.18)
 

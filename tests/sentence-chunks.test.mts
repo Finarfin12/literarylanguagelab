@@ -42,18 +42,18 @@ test("kutipan & kurung penutup ikut kalimatnya", () => {
   assert.ok(m.splitSentences(t)[0].endsWith('home." '));
 });
 
-test("kalimat sangat panjang dipotong per batas kata", () => {
+test("kalimat sangat panjang tetap utuh tanpa kuota kata", () => {
   const long = Array.from({ length: 120 }, (_, i) => `w${i}`).join(" ") + ".";
   const chunks: string[] = m.chunkText(long);
-  assert.ok(chunks.length >= 3);
-  for (const c of chunks) assert.ok(c.trim().split(/\s+/).length <= m.MAX_WORDS_PER_CHUNK);
+  assert.equal(chunks.length, 1);
+  assert.equal(chunks[0], long);
   assert.equal(chunks.join(""), long);
 });
 
-test("potongan tidak melebihi batas kata walau hanya 2 kalimat", () => {
+test("kalimat pendek digabung maksimal dua kalimat", () => {
   const s = (n: number) => Array.from({ length: n }, (_, i) => `x${i}`).join(" ") + ". ";
   const chunks: string[] = m.chunkText(s(30) + s(30) + s(5));
-  assert.equal(chunks.length, 2); // 30 | 30+5 (30+30 > 45 kata)
+  assert.equal(chunks.length, 2); // two complete sentences, then the third
   assert.equal(chunks.join(""), s(30) + s(30) + s(5));
 });
 

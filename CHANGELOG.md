@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.19] - Keandalan Bedah Sintaks
+
+- Status terpisah dari teks asli: loading, lengkap teknis, parsial, gagal dan limited; retry manual hanya bagian gagal/terbatas.
+- Segmentasi exact per kalimat ber-offset tanpa batas45kata; input6000/output12000, object JSON text/role tervalidasi dan klasifikasi error aman.
+- Abort/generation/source cache, deadline client20detik, concurrency3; StrictMode tidak menggandakan request.
+- Metadata finish reason kompatibel; fitur sintaks memakai singleAttempt dan redaksi usage, tanpa mengganti model atau retry fitur lain.
+- Golden sintetis direview dan diuji tanpa AI berbayar; keberhasilan provider produksi belum diverifikasi.
+
 ## [0.5.18] - Navigasi Word Lookup
 
 - Word Lookup A–Z di bawah Terjemahkan pada Alat dan tersedia di sidebar ringkas.
