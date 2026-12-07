@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.12, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.13, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Core vocabulary: second A1 batch (0.5.13)
+
+This release prepares the next 25 existing A1 entries at frequency ranks 26-50, with one explicit learning sense, part of speech, an original Indonesian explanation and a natural English example. English definitions, ranks, estimated levels, forms, themes and batch01 stay unchanged. Once the coordinator publishes batch02, the reviewed coverage will be 50 of 500 A1 entries; this is not a claim that all A1 vocabulary is complete or CEFR-validated.
+
+The existing level view and safe add-next-ten flow are reused without behaviour changes. Reviewed material, both editorial approvals and guarded forward/reverse SQL are recorded under data/core-a1-batch02, docs/v6/core-a1-batch02 and supabase/content-patches. Build/deploy does not apply the data patch automatically. The coordinator reviews and applies it; existing saved vocabulary and review schedules are not migrated. Notes about awkward existing English definitions are recorded separately without changing them in this batch.
 
 ## Core vocabulary: first A1 batch (0.5.12)
 

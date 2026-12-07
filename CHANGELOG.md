@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.13] - Kosakata A1 batch02
+
+- Menyiapkan25 target rank26-50, arti ID/contoh/POS dengan satu sense; definition_en/rank/level/forms/theme/batch01 tidak diubah.
+- Dua review editorial terikat hash, patch/reverse CAS25 target satu transaksi serta SELECT before/after; publikasi oleh koordinator, bukan deploy otomatis.
+- Setelah publikasi cakupan ditinjau50/500 A1, bukan seluruh A1. Perilaku UI/Tambah10/Lab/importer/tema tidak berubah; vocabulary dan SRS pengguna tidak disentuh.
+- README EN/ID, FAQ/APP_DOCS dan versi/lock diselaraskan. Catatan definisi EN existing ditunda untuk keputusan terpisah.
+
+
 ## [0.5.12] - Kosakata A1 batch01
 
 - Menyiapkan25 entri rank1-25: satu sense/POS/arti ID/contoh orisinal, dengan review Terriya dan Astraiya 25/25; koreksi EN he tercatat.
