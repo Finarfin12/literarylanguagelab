@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.13, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.14, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Core vocabulary: third A1 batch (0.5.14)
+
+This release prepares 25 existing A1 entries at frequency ranks 51-75 with original Indonesian learning explanations, examples and chosen parts of speech. English definitions are revised only for up, some and could to match the approved learning senses. The other 22 English definitions, ranks, estimated levels, forms, themes and earlier batches remain unchanged.
+
+Terriya and Astraiya each reviewed all 25 entries against the same content hash. The guarded forward/reverse patch is applied separately by the coordinator after review; deployment does not publish it. Reviewed coverage becomes 75 of 500 A1 entries only after publication. The existing level view and safe add-next-ten flow are unchanged; saved vocabulary and review schedules are not migrated. Application bands are not validated CEFR evidence. Material and review evidence are under data/core-a1-batch03 and docs/v6/core-a1-batch03.
 
 ## Core vocabulary: second A1 batch (0.5.13)
 

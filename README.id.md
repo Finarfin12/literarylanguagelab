@@ -4,7 +4,13 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.13, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.14, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Kosakata Inti: batch A1 ketiga (0.5.14)
+
+Batch ini menyiapkan25 entri rank51-75: arti Indonesia, contoh orisinal dan POS untuk satu sense pembelajaran. Definisi EN hanya up, some dan could diselaraskan dengan keputusan editorial; EN22 lainnya, rank, perkiraan level, forms, tema dan batch sebelumnya tetap.
+
+Terriya dan Astraiya masing-masing meninjau25/25 pada hash sama. Koordinator menerapkan patch forward/reverse guarded setelah review; deploy tidak otomatis menerbitkan data. Cakupan menjadi75 dari500 A1 hanya setelah publikasi, bukan seluruh A1 atau bukti CEFR tervalidasi. Per level/Tambah10 tetap, vocabulary dan jadwal Review pengguna tidak dimigrasi. Materi dan bukti tersimpan di data/core-a1-batch03 serta docs/v6/core-a1-batch03.
 
 ## Kosakata Inti: batch A1 kedua (0.5.13)
 

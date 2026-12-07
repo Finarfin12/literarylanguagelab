@@ -1,0 +1,328 @@
+﻿[
+  {
+    "word": "what",
+    "band": 51,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "asking for information about someone or something",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "up",
+    "band": 52,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "move higher; raise",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "ups",
+      "upped",
+      "upping"
+    ]
+  },
+  {
+    "word": "some",
+    "band": 53,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "used to refer to a person or thing that is not known",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "other",
+    "band": 54,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "something else; not the first one",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "others"
+    ]
+  },
+  {
+    "word": "out",
+    "band": 55,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "away from the inside or center",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "outs",
+      "outed",
+      "outing",
+      "outings"
+    ]
+  },
+  {
+    "word": "good",
+    "band": 56,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "excellent; high quality",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "better",
+      "best"
+    ]
+  },
+  {
+    "word": "people",
+    "band": 57,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "human beings in general; plural of person",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "peoples",
+      "peopled",
+      "peopling"
+    ]
+  },
+  {
+    "word": "year",
+    "band": 58,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "unit of time equal to 12 months",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "years"
+    ]
+  },
+  {
+    "word": "take",
+    "band": 59,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to pick up something and go away with it",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "takes",
+      "took",
+      "taking",
+      "taken"
+    ]
+  },
+  {
+    "word": "no",
+    "band": 60,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "being none; not having or being",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "well",
+    "band": 61,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "in a good way",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "wells",
+      "welled",
+      "welling"
+    ]
+  },
+  {
+    "word": "because",
+    "band": 62,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "for a reason",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "cos"
+    ]
+  },
+  {
+    "word": "very",
+    "band": 63,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "much; great in amount",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "just",
+    "band": 64,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "only; a short time ago",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "come",
+    "band": 65,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to move toward someone; go with someone",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "comes",
+      "came",
+      "coming",
+      "cometh"
+    ]
+  },
+  {
+    "word": "could",
+    "band": 66,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "used as the past form of can, to show possibility",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "coulda"
+    ]
+  },
+  {
+    "word": "work",
+    "band": 67,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "activity you do in order to make money",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "works",
+      "worked",
+      "working",
+      "workings"
+    ]
+  },
+  {
+    "word": "use",
+    "band": 68,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to do something with, for a task or purpose",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "uses",
+      "used",
+      "using"
+    ]
+  },
+  {
+    "word": "than",
+    "band": 69,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "used when comparing two things",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "now",
+    "band": 70,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "at the present time or moment",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "then",
+    "band": 71,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "at that time not now",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "also",
+    "band": 72,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "in addition; too; in a similar way",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "into",
+    "band": 73,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "going inside something",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "only",
+    "band": 74,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "just one; just that amount or thing; not more than",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "look",
+    "band": 75,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to turn your eyes in a particular direction",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "looks",
+      "looked",
+      "looking"
+    ]
+  }
+]
