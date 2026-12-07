@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.15] - Kosakata A1 batch04
+
+- Menyiapkan25 entri rank76-100 ID/contoh/POS orisinal; dua review25/25 pada hash sama. EN hanya right/even/most/back diselaraskan dengan persetujuan editorial, EN21 lain dan batch01?03 tetap.
+- SQL forward/reverse exact25/CAS/locks/count/review/hash termasuk empat EN; menolak drift/replay dan reverse setelah edit admin. Tidak mengubah vocabulary/SRS atau perilaku UI/Lab/importer.
+- Cakupan100/500 A1 hanya setelah publikasi oleh koordinator, bukan validasi CEFR empiris.
+
 ## [0.5.14] - Kosakata A1 batch03
 
 - Menyiapkan25 kata rank51-75: ID/contoh/POS orisinal, dua review25/25 hash sama. EN hanya up/some/could diselaraskan sesuai keputusan user; EN22 lain dan batch01?02 tetap.
