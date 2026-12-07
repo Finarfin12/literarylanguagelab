@@ -4,7 +4,11 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.17, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.18, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Navigasi Word Lookup (0.5.18)
+
+Word Lookup A–Z kini tepat di bawah Terjemahkan pada Alat desktop, termasuk pintasan berlabel di sidebar ringkas. Kamus menyalakan tautannya sendiri; di HP Menu menyala dengan lima tujuan yang sama. Isi kamus, filter alfabet, pencarian, pintasan hub dan data tersimpan tetap.
 
 ## Kosakata Inti: batch A1 keenam (0.5.17)
 

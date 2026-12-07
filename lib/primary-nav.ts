@@ -49,7 +49,6 @@ export const PRIMARY_NAV: PrimaryNavItem[] = [
       "/idioms",
       "/glossary",
       "/library",
-      "/tools/a-z-dictionary",
       "/tools/lexicon-search",
       "/english-lab/grammar",
       "/english-lab/grammar-clinic",
