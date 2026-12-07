@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.20] - Cakupan warna Bedah Sintaks
+
+- Peran baru Penjelas (hijau) dan Penghubung (ungu); prompt mencakup anak kalimat; versi cache syntax-v3.
+- Legenda lima warna di kotak status (rata kiri, ringkas); bilah legenda lama dihapus.
+
 ## [0.5.19] - Keandalan Bedah Sintaks
 
 - Status terpisah dari teks asli: loading, lengkap teknis, parsial, gagal dan limited; retry manual hanya bagian gagal/terbatas.

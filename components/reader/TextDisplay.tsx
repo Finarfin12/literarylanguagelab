@@ -1019,16 +1019,6 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
           )}
         </div>
 
-        {/* Legend Bedah Sintaksis */}
-        {activeSyntaxIndex !== null && (
-          <div className="bg-muted border-b border-border px-6 py-2 flex flex-wrap items-center justify-center gap-6 text-sm z-20 relative animate-in fade-in slide-in-from-top-2">
-            <span className="font-bold flex items-center gap-2"><Search className="w-4 h-4 text-brand-ink" /> Legenda Sintaksis:</span>
-            <div className="flex items-center gap-2"><span className="w-3 h-3 bg-muted border border-border rounded-sm"></span> Subjek</div>
-            <div className="flex items-center gap-2"><span className="w-3 h-3 bg-danger-tint border border-danger/30 rounded-sm"></span> Verba / Predikat</div>
-            <div className="flex items-center gap-2"><span className="w-3 h-3 bg-warning-tint border border-warning-ink/30 rounded-sm"></span> Objek</div>
-          </div>
-        )}
-
         <div className={`${widthClass} mx-auto px-4 md:px-8 py-8 md:py-12`}>
           {pageIndex === 0 && (
           <header className="mb-8 md:mb-12 text-center">

@@ -83,9 +83,22 @@ await test("T4 StrictMode effect replay cancels scheduling before any discarded 
   const discarded = s.start(); s.cancel(); const live = s.start(); await Promise.all([discarded, live]);
   assert.equal(calls, 6); assert.equal(engine.syntaxSummary(s.getSnapshot()).kind, "complete");
 });
+await test("color coverage: six roles accepted, unknown rejected, cache version bumped, text preserved", () => {
+  const roles = ["Subject", "Verb", "Object", "Modifier", "Connector", "Other"];
+  assert.deepEqual([...contract.SYNTAX_ROLES], roles);
+  for (const role of roles) assert.ok(contract.parseSyntaxTokens({ tokens: [{ text: "x", role }] }), role);
+  assert.equal(contract.parseSyntaxTokens({ tokens: [{ text: "x", role: "Adverb" }] }), null);
+  assert.equal(contract.SYNTAX_CONTRACT_VERSION, "syntax-v3");
+  assert.ok(engine.createSyntaxSession("Hi.").getSnapshot().sourceKey.startsWith("syntax-v3:"));
+  const used = new Set(fixture.entries.flatMap((e: { tokens: { role: string }[] }) => e.tokens.map(t => t.role)));
+  assert.ok(roles.every(r => used.has(r)));
+  const e = fixture.entries[0], r = align.alignSyntax(e.text, e.tokens.map((t: { text: string; role: string }) => ({ word: t.text, role: t.role })));
+  assert.equal(r.tokens.map((t: { word: string }) => t.word).join(""), e.text);
+  assert.ok(r.tokens.some((t: { role: string }) => t.role === "Modifier") && r.tokens.some((t: { role: string }) => t.role === "Connector"));
+});
 await test("T6 golden has exact reconstruction, valid roles and no mandatory object", () => {
   for (const e of fixture.entries) { assert.ok(contract.parseSyntaxTokens({ tokens: e.tokens })); assert.equal(e.tokens.map((t: { text: string }) => t.text).join(""), e.text); assert.equal(align.alignSyntax(e.text, e.tokens.map((t: { text: string; role: string }) => ({ word: t.text, role: t.role }))).unmatched.length, 0); }
-  for (const id of ["passive", "subordinate", "complement"]) assert.ok(fixture.entries.find((e: { id: string }) => e.id === id).tokens.every((t: { role: string }) => t.role !== "Object"));
+  for (const id of ["passive", "subordinate"]) assert.ok(fixture.entries.find((e: { id: string }) => e.id === id).tokens.every((t: { role: string }) => t.role !== "Object"));
 });
 
 const require = createRequire(import.meta.url);

@@ -4,7 +4,11 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.19, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.20, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Syntax colour coverage (0.5.20)
+
+Syntax analysis now marks five roles in colour: subject, verb, object or complement, modifier and connector. Punctuation and unclassified material stay neutral. A compact legend sits inside the status box, which is left-aligned and replaces the older legend bar. The AI model and reliability behaviour are unchanged. Tests used synthetic fixtures only, so the accuracy of the live provider has not been verified.
 
 ## Syntax analysis reliability (0.5.19)
 

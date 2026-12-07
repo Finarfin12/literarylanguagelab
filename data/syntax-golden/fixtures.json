@@ -1,14 +1,34 @@
 {
   "kind": "synthetic golden proposals, NOT real model output",
   "source": "https://www.gutenberg.org/cache/epub/1400/pg1400.txt",
-  "analysisLevel": "main clause; subordinate phrases may remain neutral",
+  "analysisLevel": "main clause roles plus modifiers and connectors; some subordinate material may remain neutral",
   "entries": [
     {
       "id": "great-expectations-1",
       "text": "My father’s family name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip. So, I called myself Pip, and came to be called Pip.",
       "tokens": [
         {
-          "text": "My father’s family name being Pirrip, and my Christian name Philip, ",
+          "text": "My father’s family name being Pirrip",
+          "role": "Modifier"
+        },
+        {
+          "text": ", ",
+          "role": "Other"
+        },
+        {
+          "text": "and",
+          "role": "Connector"
+        },
+        {
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "my Christian name Philip",
+          "role": "Modifier"
+        },
+        {
+          "text": ", ",
           "role": "Other"
         },
         {
@@ -24,7 +44,15 @@
           "role": "Verb"
         },
         {
-          "text": " of both names ",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "of both names",
+          "role": "Modifier"
+        },
+        {
+          "text": " ",
           "role": "Other"
         },
         {
@@ -32,7 +60,15 @@
           "role": "Object"
         },
         {
-          "text": ". So, ",
+          "text": ". ",
+          "role": "Other"
+        },
+        {
+          "text": "So",
+          "role": "Connector"
+        },
+        {
+          "text": ", ",
           "role": "Other"
         },
         {
@@ -56,7 +92,15 @@
           "role": "Object"
         },
         {
-          "text": " Pip, and ",
+          "text": " Pip, ",
+          "role": "Other"
+        },
+        {
+          "text": "and",
+          "role": "Connector"
+        },
+        {
+          "text": " ",
           "role": "Other"
         },
         {
@@ -68,7 +112,7 @@
           "role": "Other"
         }
       ],
-      "note": "Synthetic pedagogical main-clause analysis; initial absolute construction and predicative Pip remain neutral. Not production model output."
+      "note": "Synthetic: opening absolute construction and prepositional phrase are Modifier; So/and are Connector; predicative Pip after the second verbs remains neutral. Not production model output."
     },
     {
       "id": "great-expectations-2",
@@ -95,7 +139,31 @@
           "role": "Object"
         },
         {
-          "text": " as my father’s family name, on the authority of his tombstone and my sister,—Mrs. Joe Gargery, who married the blacksmith. As I never saw my father or my mother, and never saw any likeness of either of them (for their days were long before the days of photographs), ",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "as my father’s family name",
+          "role": "Modifier"
+        },
+        {
+          "text": ", ",
+          "role": "Other"
+        },
+        {
+          "text": "on the authority of his tombstone and my sister",
+          "role": "Modifier"
+        },
+        {
+          "text": ",—Mrs. Joe Gargery, who married the blacksmith. ",
+          "role": "Other"
+        },
+        {
+          "text": "As",
+          "role": "Connector"
+        },
+        {
+          "text": " I never saw my father or my mother, and never saw any likeness of either of them (for their days were long before the days of photographs), ",
           "role": "Other"
         },
         {
@@ -111,7 +179,15 @@
           "role": "Verb"
         },
         {
-          "text": " from their tombstones. ",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "from their tombstones",
+          "role": "Modifier"
+        },
+        {
+          "text": ". ",
           "role": "Other"
         },
         {
@@ -143,7 +219,15 @@
           "role": "Object"
         },
         {
-          "text": " From the character and turn of the inscription, “Also Georgiana Wife of the Above,” ",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "From the character and turn of the inscription, “Also Georgiana Wife of the Above,”",
+          "role": "Modifier"
+        },
+        {
+          "text": " ",
           "role": "Other"
         },
         {
@@ -167,7 +251,15 @@
           "role": "Object"
         },
         {
-          "text": " To five little stone lozenges, each about a foot and a half long, which were arranged in a neat row beside their grave, and were sacred to the memory of five little brothers of mine,—who gave up trying to get a living, exceedingly early in that universal struggle,—",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "To five little stone lozenges",
+          "role": "Modifier"
+        },
+        {
+          "text": ", each about a foot and a half long, which were arranged in a neat row beside their grave, and were sacred to the memory of five little brothers of mine,—who gave up trying to get a living, exceedingly early in that universal struggle,—",
           "role": "Other"
         },
         {
@@ -187,7 +279,7 @@
           "role": "Other"
         }
       ],
-      "note": "Synthetic main-clause level: passive has no object; me and an odd idea are separate recipient/theme spans; content clauses remain within object phrase; copular indebted complement is Other. Subordinate clauses are not individually labeled."
+      "note": "Synthetic: main-clause roles plus prepositional adverbials as Modifier and As as Connector; long subordinate clauses are only partly labelled. Not production model output."
     },
     {
       "id": "passive",
@@ -206,11 +298,19 @@
           "role": "Verb"
         },
         {
-          "text": " from the letters.",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "from the letters",
+          "role": "Modifier"
+        },
+        {
+          "text": ".",
           "role": "Other"
         }
       ],
-      "note": "Passive: no direct object."
+      "note": "Passive: no direct object; the from-phrase is a Modifier."
     },
     {
       "id": "coordination",
@@ -237,7 +337,15 @@
           "role": "Object"
         },
         {
-          "text": " and ",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "and",
+          "role": "Connector"
+        },
+        {
+          "text": " ",
           "role": "Other"
         },
         {
@@ -256,7 +364,11 @@
       "text": "When the rain stopped, we left.",
       "tokens": [
         {
-          "text": "When the rain stopped, ",
+          "text": "When",
+          "role": "Connector"
+        },
+        {
+          "text": " the rain stopped, ",
           "role": "Other"
         },
         {
@@ -276,7 +388,7 @@
           "role": "Other"
         }
       ],
-      "note": "Main-clause analysis; subordinate adverbial left neutral."
+      "note": "When is a Connector; the rest of the subordinate clause stays neutral."
     },
     {
       "id": "complement",
@@ -295,11 +407,19 @@
           "role": "Verb"
         },
         {
-          "text": " quiet.",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "quiet",
+          "role": "Object"
+        },
+        {
+          "text": ".",
           "role": "Other"
         }
       ],
-      "note": "quiet is a subject complement, not an object."
+      "note": "quiet is a subject complement, grouped with Object (Objek/Pelengkap)."
     }
   ]
 }
