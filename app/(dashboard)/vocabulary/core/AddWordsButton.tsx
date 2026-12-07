@@ -18,7 +18,7 @@ export default function AddWordsButton({ level }: { level: string }) {
     startTransition(async () => {
       const res = await addNextCoreWords(level);
       if (!res.ok) setMessage(res.error);
-      else if (res.added === 0) setMessage("Semua kata di level ini sudah ada di Bank Kosakata kamu.");
+      else if (res.added === 0) setMessage("Tidak ada kata baru yang ditambahkan. Coba lagi untuk memuat daftar terbaru.");
       else setMessage(`${res.added} kata ditambahkan ke Review.`);
       router.refresh();
     });

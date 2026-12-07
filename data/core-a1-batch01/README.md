@@ -1,0 +1,15 @@
+﻿# First A1 core vocabulary batch
+
+This directory records original learning material by Sonnettia for 25 existing NGSL entries at application ranks 1-25. The rank-to-level mapping is an application estimate, not validated CEFR evidence. Each entry selects one learning sense; a form family does not imply that all forms share its meaning or part of speech. In the comparison example for as, the adverb label describes the first as.
+
+The immutable reviewed-draft-v2.json retains the exact bytes reviewed by Terriya and Astraiya (SHA256 aca4d6cc236cbc64c3db01f4aa04529c3bc0bfcce253bcaabc551cb2c09f66aa). Its pending fields describe its historical draft state. approval.json links both final decisions and reports to those bytes; approved-content.json provides the corresponding per-entry approval records. Both reviewers passed25/25, but did not approve implementation or publication. Changing material invalidates these approvals.
+
+Existing ranks, definitions and forms derive from New General Service List1.2 by Browne, Culligan and Phillips: https://www.newgeneralservicelist.com/new-general-service-list . License: CC BY-SA4.0, https://creativecommons.org/licenses/by-sa/4.0/ . The Indonesian learning explanations, sense notes, chosen POS and English examples are original adaptations for this batch and distributed under the same license. The English subject-pronoun description for he is the only permitted English definition correction. No dictionary examples were copied; independent originality detection and legal review were not performed.
+
+baseline-readonly.json records the25 core entries read from Supabase4 on2026-12-07; it contains no user data. Rank, level, forms and theme are not changed. Saved vocabulary and review schedules are never part of this data patch.
+
+The coordinator reviews and runs supabase/content-patches/core-a1-batch01-forward.sql, retaining its BEFORE/AFTER SELECT results. It locks all targets and checks25 distinct approved words, baseline values, review metadata and the affected count inside one transaction. Any mismatch aborts the batch. The reverse script requires the exact published values and refuses to overwrite a later administrator edit. Neither file runs automatically during build/deployment. The application remains usable with English fallback before the data is applied.
+
+The offline generator is scripts/generate-core-a1-batch01-patch.mjs. It refuses changed bytes, incomplete approvals or review evidence mismatches. SQL does not cryptographically authenticate reviewer identities; the committed review reports and coordinator review remain the editorial evidence.
+
+Do not rerun import-ngsl, enrich-ngsl or enrich-a0 to publish/rollback this batch. Their generic updates can replace existing enrichment; redesigning those importers is separate work. Lab pool limits, the general Lab save endpoint, homograph handling and irregular-form exercises also remain outside this batch. A natural example containing has is deliberately retained even though the current cloze helper cannot match it to have.

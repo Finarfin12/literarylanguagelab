@@ -11,7 +11,7 @@ const BATCH = 10;
 const SCAN_PAGE = 200;
 const SCAN_MAX_PAGES = 15;
 
-type Candidate = CoreWordRow & { example: string | null; definition_en?: string | null };
+type Candidate = CoreWordRow & { example: string | null; translation_id?: string | null; definition_en?: string | null };
 
 /**
  * Tambahkan 10 kosakata inti berikutnya (urut frekuensi) yang belum ada di Vocabulary Bank pengguna.
@@ -26,7 +26,7 @@ export async function addNextCoreWords(level: string): Promise<AddCoreWordsResul
 
   const picked: { word: string; example: string | null; definition: string }[] = [];
   // Kolom definition_en/forms dari migrasi 0015; jika belum ada, jatuh ke kolom lama (tanpa definisi dan bentuk kata)
-  let columns = "word, example, definition_en, forms";
+  let columns = "word, example, translation_id, definition_en, forms";
 
   for (let page = 0; page < SCAN_MAX_PAGES && picked.length < BATCH; page++) {
     const fetchPage = (cols: string) => {
@@ -41,6 +41,10 @@ export async function addNextCoreWords(level: string): Promise<AddCoreWordsResul
 
     let res = await fetchPage(columns);
     if (res.error && (res.error.code === "42703" || res.error.code === "PGRST204")) {
+      columns = "word, example, definition_en, forms";
+      res = await fetchPage(columns);
+    }
+    if (res.error && (res.error.code === "42703" || res.error.code === "PGRST204")) {
       columns = "word, example";
       res = await fetchPage(columns);
     }
@@ -54,12 +58,13 @@ export async function addNextCoreWords(level: string): Promise<AddCoreWordsResul
 
     // Kata yang sudah dimiliki dalam bentuk apa pun ("searched" untuk "search") dilewati dan tidak ditimpa
     const lookup = Array.from(new Set(candidates.flatMap((c) => wordCandidates(c))));
-    const { data: owned } = await supabase.from("vocabulary").select("word").eq("user_id", user.id).in("word", lookup);
+    const { data: owned, error: ownedError } = await supabase.from("vocabulary").select("word").eq("user_id", user.id).in("word", lookup);
+    if (ownedError) return { ok: false, error: "Gagal memeriksa Vocabulary Bank. Coba lagi." };
     const ownedSet = new Set((owned || []).map((o) => String(o.word).toLowerCase()));
 
     for (const c of candidates) {
       if (picked.length >= BATCH) break;
-      if (!isOwned(c, ownedSet)) picked.push({ word: c.word, example: c.example ?? null, definition: c.definition_en ?? "" });
+      if (!isOwned(c, ownedSet)) picked.push({ word: c.word, example: c.example ?? null, definition: c.translation_id?.trim() || c.definition_en?.trim() || "" });
     }
     if (candidates.length < SCAN_PAGE) break;
   }
@@ -67,7 +72,8 @@ export async function addNextCoreWords(level: string): Promise<AddCoreWordsResul
   if (picked.length === 0) return { ok: true, added: 0 };
 
   const now = new Date().toISOString();
-  const { error } = await supabase.from("vocabulary").upsert(
+  // Supabase ignoreDuplicates selects INSERT ... ON CONFLICT DO NOTHING, never an UPDATE.
+  const { data: inserted, error } = await supabase.from("vocabulary").upsert(
     picked.map((p) => ({
       user_id: user.id,
       word: p.word,
@@ -82,12 +88,12 @@ export async function addNextCoreWords(level: string): Promise<AddCoreWordsResul
       is_collocation: false,
     })),
     { onConflict: "user_id,word", ignoreDuplicates: true }
-  );
-  if (error) return { ok: false, error: "Gagal menyimpan ke Vocabulary Bank." };
+  ).select("word");
+  if (error || !Array.isArray(inserted)) return { ok: false, error: "Gagal menyimpan ke Vocabulary Bank." };
 
   revalidatePath("/vocabulary/core");
   revalidatePath("/vocabulary");
-  return { ok: true, added: picked.length };
+  return { ok: true, added: inserted.length };
 }
 
 const THEME_BATCH = 40;

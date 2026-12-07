@@ -4,7 +4,15 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.11, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.12, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Kosakata Inti: batch A1 pertama (0.5.12)
+
+Rilis ini menyiapkan 25 entri A1 yang sudah ada, rank1-25, dengan satu sense pembelajaran, POS, arti Indonesia dan contoh Inggris orisinal yang alami. Dua reviewer menyetujui 25/25 entri. Hanya definisi EN he yang salah fungsi diperbaiki; rank, perkiraan level, forms dan tema tetap. Ini pilihan makna terbatas, bukan klasifikasi CEFR tervalidasi atau kamus seluruh bentuk kata.
+
+Per level menampilkan arti ID yang tersedia, definisi EN pendukung dan contoh. Tambah10 menyalin ID, fallback EN bila belum ada. Galat pembacaan ownership menghentikan simpan. Insert dengan conflict-do-nothing menjaga kata serta SRS pengguna, termasuk race duplicate; added menghitung insert nyata.
+
+Materi, atribusi, dua review dan SQL guarded/reverse ada di data/core-a1-batch01 dan supabase/content-patches. Koordinator memasang patch setelah review; deploy aplikasi tidak otomatis menerbitkan data. Kosakata pengguna lama tidak diubah. Jangan rerun importer generik untuk batch ini karena bisa menimpa pengayaan. Batas pool Lab, homograf, endpoint simpan Lab dan dukungan infleksi tetap pekerjaan terpisah.
 
 ## Saran Placement (0.5.11)
 
