@@ -1,0 +1,339 @@
+[
+  {
+    "word": "from",
+    "band": 26,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "starting at a particular place, time, or level",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "by",
+    "band": 27,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "near; with",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "will",
+    "band": 28,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "used with verbs to express the future",
+    "forms": [
+      "wills",
+      "willed",
+      "willing"
+    ],
+    "theme": null
+  },
+  {
+    "word": "or",
+    "band": 29,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "used to link alternatives, to introduce another choice",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "say",
+    "band": 30,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to use words to tell a message",
+    "forms": [
+      "says",
+      "said",
+      "saying",
+      "sayings"
+    ],
+    "theme": null
+  },
+  {
+    "word": "go",
+    "band": 31,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to move or travel to another place",
+    "forms": [
+      "goes",
+      "went",
+      "going",
+      "gone",
+      "goin",
+      "gonna"
+    ],
+    "theme": null
+  },
+  {
+    "word": "so",
+    "band": 32,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "for that reason",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "all",
+    "band": 33,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "completely; totally",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "if",
+    "band": 34,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "introducing a condition for something to happen",
+    "forms": [
+      "ifs"
+    ],
+    "theme": null
+  },
+  {
+    "word": "one",
+    "band": 35,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "number 1",
+    "forms": [
+      "ones"
+    ],
+    "theme": null
+  },
+  {
+    "word": "would",
+    "band": 36,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "modal verb used to indicate possibility, request, etc.",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "about",
+    "band": 37,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "of (a subject); concerning",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "can",
+    "band": 38,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to be able to; have the skill to; have the time to",
+    "forms": [
+      "cans",
+      "canned",
+      "canning",
+      "cannot"
+    ],
+    "theme": null
+  },
+  {
+    "word": "which",
+    "band": 39,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "question word to ask about a person's choice",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "there",
+    "band": 40,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "in that place or position, at that location",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "know",
+    "band": 41,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to have knowledge of things in your mind",
+    "forms": [
+      "knows",
+      "knew",
+      "knowing",
+      "known"
+    ],
+    "theme": null
+  },
+  {
+    "word": "more",
+    "band": 42,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "greater in amount, number, or size",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "get",
+    "band": 43,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to obtain, receive, or be given something",
+    "forms": [
+      "gets",
+      "got",
+      "getting",
+      "gotten",
+      "gettin",
+      "gotta"
+    ],
+    "theme": null
+  },
+  {
+    "word": "who",
+    "band": 44,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "what or which person or people, to ask about, talking about",
+    "forms": [
+      "whom",
+      "whose"
+    ],
+    "theme": null
+  },
+  {
+    "word": "like",
+    "band": 45,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to find something pleasing; to prefer something",
+    "forms": [
+      "likes",
+      "liked",
+      "liking"
+    ],
+    "theme": null
+  },
+  {
+    "word": "when",
+    "band": 46,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "word you use to ask about the time or day",
+    "forms": [],
+    "theme": null
+  },
+  {
+    "word": "think",
+    "band": 47,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to have an idea, opinion, or belief about something",
+    "forms": [
+      "thinks",
+      "thought",
+      "thinking",
+      "thoughts"
+    ],
+    "theme": null
+  },
+  {
+    "word": "make",
+    "band": 48,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to create something by putting things together",
+    "forms": [
+      "makes",
+      "made",
+      "making"
+    ],
+    "theme": null
+  },
+  {
+    "word": "time",
+    "band": 49,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "something measured in minutes, hours, days, etc.",
+    "forms": [
+      "times",
+      "timed",
+      "timing"
+    ],
+    "theme": null
+  },
+  {
+    "word": "see",
+    "band": 50,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "translation_id": null,
+    "example": null,
+    "definition_en": "to use your eyes to look at something",
+    "forms": [
+      "sees",
+      "saw",
+      "seeing",
+      "seen"
+    ],
+    "theme": null
+  }
+]

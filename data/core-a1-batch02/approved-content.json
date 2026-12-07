@@ -1,0 +1,1005 @@
+{
+  "batch": "core-a1-02",
+  "version": 2,
+  "baselineSha": "a992d20cba05a97b5e57b6b55c3992c3edd69232",
+  "author": "Sonnettia",
+  "status": "editorially-approved-not-published",
+  "scope": "25 existing rank26-50; translation_id/example/pos only; definition_en/rank/level/forms/theme and batch01 unchanged",
+  "source": {
+    "title": "NGSL 1.2",
+    "authors": "Browne, Culligan and Phillips",
+    "url": "https://www.newgeneralservicelist.com/new-general-service-list",
+    "license": "CC BY-SA 4.0",
+    "adaptation": "Original Indonesian learning explanations, sense notes, POS choices and English examples by Sonnettia; not copied dictionary examples. Application A1 band is not validated CEFR."
+  },
+  "entries": [
+    {
+      "word": "from",
+      "band": 26,
+      "cefr_estimate": "A1",
+      "sense": "asal tempat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "dari; menunjukkan tempat asal",
+        "example": "This train comes from the city.",
+        "pos": "preposition"
+      },
+      "preserve": {
+        "definition_en": "starting at a particular place, time, or level",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "by",
+      "band": 27,
+      "cefr_estimate": "A1",
+      "sense": "posisi dekat seseorang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "di dekat; di samping",
+        "example": "Sit by me.",
+        "pos": "preposition"
+      },
+      "preserve": {
+        "definition_en": "near; with",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "will",
+      "band": 28,
+      "cefr_estimate": "A1",
+      "sense": "menyatakan tindakan pada waktu mendatang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "akan; dipakai sebelum kata kerja untuk menyatakan tindakan mendatang",
+        "example": "I will call you tomorrow.",
+        "pos": "modal verb"
+      },
+      "preserve": {
+        "definition_en": "used with verbs to express the future",
+        "forms": [
+          "wills",
+          "willed",
+          "willing"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "or",
+      "band": 29,
+      "cefr_estimate": "A1",
+      "sense": "pilihan antara dua minuman",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "atau; menghubungkan pilihan",
+        "example": "Do you want tea or water?",
+        "pos": "conjunction"
+      },
+      "preserve": {
+        "definition_en": "used to link alternatives, to introduce another choice",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "say",
+      "band": 30,
+      "cefr_estimate": "A1",
+      "sense": "mengucapkan sapaan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "mengatakan; mengucapkan",
+        "example": "She says hello to me.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to use words to tell a message",
+        "forms": [
+          "says",
+          "said",
+          "saying",
+          "sayings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "go",
+      "band": 31,
+      "cefr_estimate": "A1",
+      "sense": "bergerak menuju tempat lain",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "pergi; bergerak ke tempat lain",
+        "example": "We go to school by bus.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to move or travel to another place",
+        "forms": [
+          "goes",
+          "went",
+          "going",
+          "gone",
+          "goin",
+          "gonna"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "so",
+      "band": 32,
+      "cefr_estimate": "A1",
+      "sense": "menghubungkan sebab dan akibat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "jadi; menghubungkan suatu keadaan dengan akibatnya",
+        "example": "It is cold, so I wear a coat.",
+        "pos": "conjunction"
+      },
+      "preserve": {
+        "definition_en": "for that reason",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "all",
+      "band": 33,
+      "cefr_estimate": "A1",
+      "sense": "menyatakan keadaan yang menyeluruh",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sepenuhnya; seluruhnya",
+        "example": "The floor is all wet.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "completely; totally",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "if",
+      "band": 34,
+      "cefr_estimate": "A1",
+      "sense": "syarat untuk terjadinya suatu tindakan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "jika; memperkenalkan suatu syarat",
+        "example": "If you are tired, sit here.",
+        "pos": "conjunction"
+      },
+      "preserve": {
+        "definition_en": "introducing a condition for something to happen",
+        "forms": [
+          "ifs"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "one",
+      "band": 35,
+      "cefr_estimate": "A1",
+      "sense": "bilangan satu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "satu; bilangan 1",
+        "example": "I have one sister.",
+        "pos": "number"
+      },
+      "preserve": {
+        "definition_en": "number 1",
+        "forms": [
+          "ones"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "would",
+      "band": 36,
+      "cefr_estimate": "A1",
+      "sense": "permintaan yang sopan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "dipakai dalam pertanyaan untuk meminta sesuatu dengan sopan, misalnya Would you ...?",
+        "example": "Would you open the window, please?",
+        "pos": "modal verb"
+      },
+      "preserve": {
+        "definition_en": "modal verb used to indicate possibility, request, etc.",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "about",
+      "band": 37,
+      "cefr_estimate": "A1",
+      "sense": "topik pembicaraan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "tentang; menunjukkan topik",
+        "example": "We talk about our families.",
+        "pos": "preposition"
+      },
+      "preserve": {
+        "definition_en": "of (a subject); concerning",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "can",
+      "band": 38,
+      "cefr_estimate": "A1",
+      "sense": "kemampuan melakukan sesuatu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "bisa; mampu melakukan sesuatu",
+        "example": "My sister can swim.",
+        "pos": "modal verb"
+      },
+      "preserve": {
+        "definition_en": "to be able to; have the skill to; have the time to",
+        "forms": [
+          "cans",
+          "canned",
+          "canning",
+          "cannot"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "which",
+      "band": 39,
+      "cefr_estimate": "A1",
+      "sense": "menanyakan pilihan benda",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "yang mana; menanyakan pilihan dari beberapa kemungkinan",
+        "example": "Which bag is yours?",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "question word to ask about a person's choice",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "there",
+      "band": 40,
+      "cefr_estimate": "A1",
+      "sense": "menunjukkan lokasi yang tidak dekat pembicara",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "di sana; menunjukkan suatu tempat",
+        "example": "Your bag is over there.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "in that place or position, at that location",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "know",
+      "band": 41,
+      "cefr_estimate": "A1",
+      "sense": "memiliki pengetahuan tentang informasi",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "tahu; mengetahui suatu informasi",
+        "example": "I know your name.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to have knowledge of things in your mind",
+        "forms": [
+          "knows",
+          "knew",
+          "knowing",
+          "known"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "more",
+      "band": 42,
+      "cefr_estimate": "A1",
+      "sense": "jumlah tambahan dari benda yang dapat dihitung",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "lebih banyak; menunjukkan jumlah tambahan",
+        "example": "We need more chairs.",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "greater in amount, number, or size",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "get",
+      "band": 43,
+      "cefr_estimate": "A1",
+      "sense": "menerima sesuatu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "mendapatkan; menerima sesuatu",
+        "example": "I get a letter from my friend.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to obtain, receive, or be given something",
+        "forms": [
+          "gets",
+          "got",
+          "getting",
+          "gotten",
+          "gettin",
+          "gotta"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "who",
+      "band": 44,
+      "cefr_estimate": "A1",
+      "sense": "menanyakan identitas seseorang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "siapa; menanyakan identitas orang",
+        "example": "Who is that man?",
+        "pos": "pronoun"
+      },
+      "preserve": {
+        "definition_en": "what or which person or people, to ask about, talking about",
+        "forms": [
+          "whom",
+          "whose"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "like",
+      "band": 45,
+      "cefr_estimate": "A1",
+      "sense": "merasa senang terhadap sesuatu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "suka; menyukai sesuatu",
+        "example": "I like this song.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to find something pleasing; to prefer something",
+        "forms": [
+          "likes",
+          "liked",
+          "liking"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "when",
+      "band": 46,
+      "cefr_estimate": "A1",
+      "sense": "menanyakan waktu suatu kegiatan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "kapan; menanyakan waktu",
+        "example": "When do you eat lunch?",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "word you use to ask about the time or day",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "think",
+      "band": 47,
+      "cefr_estimate": "A1",
+      "sense": "menyatakan pendapat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "berpikir; mempunyai pendapat",
+        "example": "I think this book is good.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to have an idea, opinion, or belief about something",
+        "forms": [
+          "thinks",
+          "thought",
+          "thinking",
+          "thoughts"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "make",
+      "band": 48,
+      "cefr_estimate": "A1",
+      "sense": "membuat benda dari bahan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "membuat; menghasilkan sesuatu dari bahan atau bagian",
+        "example": "We make a card for our teacher.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to create something by putting things together",
+        "forms": [
+          "makes",
+          "made",
+          "making"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "time",
+      "band": 49,
+      "cefr_estimate": "A1",
+      "sense": "waktu sebagai hal yang diukur dengan menit atau jam",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "waktu; hal yang diukur dengan menit, jam, dan seterusnya",
+        "example": "We have time for a short walk.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "something measured in minutes, hours, days, etc.",
+        "forms": [
+          "times",
+          "timed",
+          "timing"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    },
+    {
+      "word": "see",
+      "band": 50,
+      "cefr_estimate": "A1",
+      "sense": "melihat dengan mata",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "melihat; menggunakan mata untuk mengetahui apa yang ada",
+        "example": "I see a bird in the tree.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to use your eyes to look at something",
+        "forms": [
+          "sees",
+          "saw",
+          "seeing",
+          "seen"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": {
+          "reviewer": "Terriya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-terriya-v2.md",
+          "decision": "pass"
+        },
+        "independent": {
+          "reviewer": "Astraiya",
+          "date": "2026-12-07",
+          "contentSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1",
+          "evidence": "../../docs/v6/core-a1-batch02/review-astraiya-v2.md",
+          "decision": "pass"
+        }
+      }
+    }
+  ],
+  "reviewedDraftSha256": "24e74b978563f4e513d71a50f4ffe6cc5cca58db1d67307b6782cfe51b3e84d1"
+}
