@@ -4,7 +4,11 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.17, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.18, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Word Lookup navigation (0.5.18)
+
+Word Lookup A–Z now appears directly below Translate in the desktop Tools section, including a labelled shortcut in the collapsed rail. The dictionary highlights its own link; on mobile it highlights Menu while keeping the same five destinations. Dictionary content, alphabet filters, search, hub shortcuts and saved data remain unchanged.
 
 ## Core vocabulary: sixth A1 batch (0.5.17)
 

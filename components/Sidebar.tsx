@@ -9,7 +9,7 @@ import { useTheme } from "next-themes";
 import { createClient } from "@/utils/supabase/client";
 import {
   ChevronDown, ChevronRight, LogOut,
-  Sun, Moon, Wrench, Settings, BookOpen, BookMarked, Languages, Map, Users,
+  Sun, Moon, Library, Wrench, Settings, BookOpen, BookMarked, Languages, Map, Users,
   Menu, PanelLeftClose, LayoutDashboard, GraduationCap, ShieldAlert, BrainCircuit, MessageSquareText, Search,
   type LucideIcon,
 } from "lucide-react";
@@ -133,9 +133,13 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
           >
             <Menu className="w-5 h-5 text-foreground group-hover:text-brand-ink transition-colors" />
           </IconButton>
+          <IconLink href="/tools/a-z-dictionary" tip="Word Lookup A–Z" aria-current={pathname === "/tools/a-z-dictionary" ? "page" : undefined}
+            className={`w-12 h-12 flex items-center justify-center rounded-control transition-colors ${pathname === "/tools/a-z-dictionary" ? "bg-brand-tint text-brand-ink" : "text-muted-foreground hover:bg-card hover:text-foreground"}`}>
+            <Library className="w-5 h-5" aria-hidden="true" />
+          </IconLink>
           {rooms.map((room) => {
             const Icon = ROOM_NAV_ICONS[room.slug] ?? BookOpen;
-            const active = pathname === `/ruang/${room.slug}` || roomHoldsPath(room, pathname);
+            const active = pathname !== "/tools/a-z-dictionary" && (pathname === `/ruang/${room.slug}` || roomHoldsPath(room, pathname));
             return (
               <IconLink
                 key={room.slug}
@@ -231,6 +235,17 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
           </Link>
 
           <Link
+            href="/tools/a-z-dictionary"
+            aria-current={pathname === "/tools/a-z-dictionary" ? "page" : undefined}
+            className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control border-2 transition-colors ${
+              pathname === "/tools/a-z-dictionary" ? "border-foreground bg-brand-tint text-brand-ink" : "border-transparent text-foreground hover:bg-card"
+            }`}
+          >
+            <Library className="w-5 h-5" aria-hidden="true" />
+            <span className="font-semibold">Word Lookup A–Z</span>
+          </Link>
+
+          <Link
             href="/tools"
             aria-current={pathname === "/tools" ? "page" : undefined}
             className={`w-full flex items-center gap-3 px-4 min-h-[48px] rounded-control border-2 transition-colors ${
@@ -296,7 +311,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
                       <div key={section.title} className="mb-1">
                         <p className="px-3 pt-2 pb-0.5 text-xs font-semibold text-muted-foreground">{section.title}</p>
                         <div className="space-y-0.5">
-                          {section.items.map((item) => {
+                          {section.items.filter((item) => item.path !== "/tools/a-z-dictionary").map((item) => {
                             const isActive = pathname === item.path;
                             return (
                               <Link

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.18] - Navigasi Word Lookup
+
+- Word Lookup A–Z di bawah Terjemahkan pada Alat dan tersedia di sidebar ringkas.
+- Penanda aktif kamus memakai tautannya sendiri; HP tetap lima tujuan dengan Menu aktif.
+- Isi kamus, pencarian, data dan pintasan lintas hub tetap.
+
 ## [0.5.17] - Kosakata A1 batch06
 
 - 25 entri rank126-150 ID/POS/contoh orisinal,dua review25/25 hash sama. EN hanya number/high/talk;EN22lain/priorbatches/rank/level/forms/theme tetap.

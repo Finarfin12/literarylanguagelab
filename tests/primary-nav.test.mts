@@ -33,7 +33,8 @@ test("U1: path memetakan ke tujuan yang benar", () => {
     ["/vocabulary", "kata"],
     ["/review", "kata"],
     ["/kata", "kata"],
-    ["/tools/a-z-dictionary", "kata"],
+    ["/tools/a-z-dictionary", "menu"],
+    ["/tools/a-z-dictionary?letter=z#words", "menu"],
     // Spek 12: Library teks, Grammar, dan Vocab Lab ada di Kata
     ["/library", "kata"],
     ["/library/add/ocr", "kata"],
