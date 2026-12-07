@@ -1,0 +1,727 @@
+{
+  "batch": "core-a1-06",
+  "version": 1,
+  "baselineSha": "b41839c45226e1ef6f1d1db91447472fdad29c66",
+  "author": "Sonnettia",
+  "status": "draft-review-only",
+  "scope": "25 existing ranks126-150; ID/example/POS and EN number/high/talk only; preserve other22 EN/rank/level/forms/theme/prior batches/runtime.",
+  "source": {
+    "title": "NGSL 1.2",
+    "authors": "Browne, Culligan and Phillips",
+    "url": "https://www.newgeneralservicelist.com/new-general-service-list",
+    "license": "CC BY-SA 4.0",
+    "adaptation": "Original Indonesian learning explanations, sense notes, POS choices and English examples by Sonnettia; not copied dictionary examples. Application A1 band is not validated CEFR."
+  },
+  "entries": [
+    {
+      "word": "leave",
+      "band": 126,
+      "cefr_estimate": "A1",
+      "sense": "pergi meninggalkan tempat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "pergi; meninggalkan suatu tempat",
+        "example": "We leave the house at eight.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to go away from; depart",
+        "forms": [
+          "leaves",
+          "left",
+          "leaved",
+          "leaving",
+          "leavings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "number",
+      "band": 127,
+      "cefr_estimate": "A1",
+      "sense": "bilangan untuk menghitung atau mengukur",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "symbols such as 1, 2, 56, 793"
+      },
+      "proposed": {
+        "translation_id": "bilangan; nilai yang digunakan untuk menghitung atau mengukur",
+        "example": "The number five comes after four.",
+        "pos": "noun",
+        "definition_en": "a value used for counting or measuring"
+      },
+      "preserve": {
+        "forms": [
+          "numbers",
+          "numbered",
+          "numbering",
+          "numberings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "both",
+      "band": 128,
+      "cefr_estimate": "A1",
+      "sense": "kedua anggota kelompok berjumlah dua",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "kedua; mencakup dua orang atau benda yang disebutkan",
+        "example": "Both bags are blue.",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "used to refer to two things at the same time",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "own",
+      "band": 129,
+      "cefr_estimate": "A1",
+      "sense": "milik sendiri dalam possessive+own+noun",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sendiri; menegaskan bahwa sesuatu adalah milik orang yang disebutkan",
+        "example": "I have my own room.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "yours, his, hers, etc.; not belonging to another",
+        "forms": [
+          "owns",
+          "owned",
+          "owning"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "part",
+      "band": 130,
+      "cefr_estimate": "A1",
+      "sense": "bagian dari keseluruhan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "bagian; sebagian dari suatu keseluruhan",
+        "example": "This wheel is part of a bike.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "some, but not all of a specific thing",
+        "forms": [
+          "parts",
+          "parted",
+          "parting"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "point",
+      "band": 131,
+      "cefr_estimate": "A1",
+      "sense": "menunjuk dengan jari",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "menunjuk; menunjukkan sesuatu dengan jari",
+        "example": "She points at the red door with her finger.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to indicate something with your finger to others",
+        "forms": [
+          "points",
+          "pointed",
+          "pointing"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "little",
+      "band": 132,
+      "cefr_estimate": "A1",
+      "sense": "kecil secara fisik",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "kecil; tidak besar ukurannya",
+        "example": "A little box is on the table.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "not great in size, amount, or degree; small",
+        "forms": [
+          "littler",
+          "littlest"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "help",
+      "band": 133,
+      "cefr_estimate": "A1",
+      "sense": "membantu seseorang melakukan sesuatu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "membantu; membuat seseorang lebih mudah melakukan sesuatu",
+        "example": "I help my father carry the bags.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to act to enable a person to do something; assist",
+        "forms": [
+          "helps",
+          "helped",
+          "helping",
+          "helpings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "ask",
+      "band": 134,
+      "cefr_estimate": "A1",
+      "sense": "meminta dengan ask for",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "meminta; mengatakan bahwa kita menginginkan sesuatu",
+        "example": "I ask for a glass of water.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to say to someone that you want something",
+        "forms": [
+          "asks",
+          "asked",
+          "asking"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "meet",
+      "band": 135,
+      "cefr_estimate": "A1",
+      "sense": "bertemu pada suatu tempat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "bertemu; datang ke tempat yang sama dengan seseorang",
+        "example": "We meet at the school gate.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to come together at a certain time or place",
+        "forms": [
+          "meets",
+          "meeting",
+          "met",
+          "meetings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "start",
+      "band": 136,
+      "cefr_estimate": "A1",
+      "sense": "awal suatu kegiatan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "awal; saat suatu kegiatan dimulai",
+        "example": "The start of the lesson is at nine.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "first time or place that a thing exists; beginning",
+        "forms": [
+          "starts",
+          "started",
+          "starting"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "talk",
+      "band": 137,
+      "cefr_estimate": "A1",
+      "sense": "berbicara kepada seseorang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "to say things or ideas to someone with words"
+      },
+      "proposed": {
+        "translation_id": "berbicara; menyampaikan sesuatu kepada seseorang dengan ucapan",
+        "example": "I talk to my sister every day.",
+        "pos": "verb",
+        "definition_en": "communicate with someone by speaking"
+      },
+      "preserve": {
+        "forms": [
+          "talks",
+          "talked",
+          "talking"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "something",
+      "band": 138,
+      "cefr_estimate": "A1",
+      "sense": "benda yang tidak disebut atau diketahui",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sesuatu; benda yang belum diketahui atau tidak disebut namanya",
+        "example": "There is something in my bag.",
+        "pos": "pronoun"
+      },
+      "preserve": {
+        "definition_en": "thing that is not yet known or named",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "put",
+      "band": 139,
+      "cefr_estimate": "A1",
+      "sense": "meletakkan benda pada posisi tertentu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "meletakkan; menaruh sesuatu pada posisi tertentu",
+        "example": "Please put the book on the table.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to move or place a thing in a particular position",
+        "forms": [
+          "puts",
+          "putted",
+          "putting"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "another",
+      "band": 140,
+      "cefr_estimate": "A1",
+      "sense": "satu lagi sebagai tambahan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "satu lagi; tambahan satu orang atau benda",
+        "example": "I would like another apple.",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "one more (thing); additional (thing)",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "become",
+      "band": 141,
+      "cefr_estimate": "A1",
+      "sense": "mulai menjadi keadaan tertentu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "menjadi; mulai berada dalam keadaan tertentu",
+        "example": "The sky becomes dark at night.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to begin to be; grow to be; develop into",
+        "forms": [
+          "becomes",
+          "became",
+          "becoming"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "interest",
+      "band": 142,
+      "cefr_estimate": "A1",
+      "sense": "membuat seseorang ingin tahu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "menarik minat; membuat seseorang ingin tahu lebih banyak",
+        "example": "Animals interest my little brother.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to make someone want to know about something",
+        "forms": [
+          "interests",
+          "interested",
+          "interesting"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "country",
+      "band": 143,
+      "cefr_estimate": "A1",
+      "sense": "negara dengan pemerintahan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "negara; wilayah yang diatur oleh suatu pemerintahan",
+        "example": "Japan is a country in Asia.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "an area of land that is controlled by a government",
+        "forms": [
+          "countries"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "old",
+      "band": 144,
+      "cefr_estimate": "A1",
+      "sense": "benda yang sudah ada lama",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "tua; sudah ada sejak lama dan bukan baru",
+        "example": "This is an old chair.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "having existed for a long time, not young or new",
+        "forms": [
+          "older",
+          "oldest",
+          "olds"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "each",
+      "band": 145,
+      "cefr_estimate": "A1",
+      "sense": "setiap anggota satu per satu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "setiap; masing-masing anggota kelompok dilihat satu per satu",
+        "example": "Each child has a pencil.",
+        "pos": "determiner"
+      },
+      "preserve": {
+        "definition_en": "every one of two or more things",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "school",
+      "band": 146,
+      "cefr_estimate": "A1",
+      "sense": "gedung tempat belajar dalam kelas",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sekolah; gedung tempat murid belajar dalam kelas bersama guru",
+        "example": "The school has ten classrooms.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "building where you learn in classes with a teacher",
+        "forms": [
+          "schools",
+          "schooled",
+          "schooling",
+          "schoolings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "late",
+      "band": 147,
+      "cefr_estimate": "A1",
+      "sense": "mendekati akhir suatu periode",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "menjelang akhir; dekat dengan akhir waktu yang disebutkan",
+        "example": "We walk in the late afternoon.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "happening near the end of a given time",
+        "forms": [
+          "later",
+          "latest"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "high",
+      "band": 148,
+      "cefr_estimate": "A1",
+      "sense": "tinggi secara fisik",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "rising upward a great distance"
+      },
+      "proposed": {
+        "translation_id": "tinggi; menjulang jauh di atas permukaan tanah",
+        "example": "A high wall stands behind the house.",
+        "pos": "adjective",
+        "definition_en": "extending a long way above the ground"
+      },
+      "preserve": {
+        "forms": [
+          "higher",
+          "highest",
+          "highs"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "different",
+      "band": 149,
+      "cefr_estimate": "A1",
+      "sense": "tidak sama",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "berbeda; tidak sama dengan yang lain",
+        "example": "These two bags are different.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "not of the same kind; unlike other things",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    },
+    {
+      "word": "off",
+      "band": 150,
+      "cefr_estimate": "A1",
+      "sense": "terlepas dalam take off",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "terlepas; tidak lagi melekat atau dikenakan",
+        "example": "Please take your shoes off.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "away from; not on",
+        "forms": [
+          "offs",
+          "offed",
+          "offing"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pending",
+        "independent": "pending"
+      }
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+[
+  {
+    "word": "leave",
+    "band": 126,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to go away from; depart",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "leaves",
+      "left",
+      "leaved",
+      "leaving",
+      "leavings"
+    ]
+  },
+  {
+    "word": "number",
+    "band": 127,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "symbols such as 1, 2, 56, 793",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "numbers",
+      "numbered",
+      "numbering",
+      "numberings"
+    ]
+  },
+  {
+    "word": "both",
+    "band": 128,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "used to refer to two things at the same time",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "own",
+    "band": 129,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "yours, his, hers, etc.; not belonging to another",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "owns",
+      "owned",
+      "owning"
+    ]
+  },
+  {
+    "word": "part",
+    "band": 130,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "some, but not all of a specific thing",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "parts",
+      "parted",
+      "parting"
+    ]
+  },
+  {
+    "word": "point",
+    "band": 131,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to indicate something with your finger to others",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "points",
+      "pointed",
+      "pointing"
+    ]
+  },
+  {
+    "word": "little",
+    "band": 132,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "not great in size, amount, or degree; small",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "littler",
+      "littlest"
+    ]
+  },
+  {
+    "word": "help",
+    "band": 133,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to act to enable a person to do something; assist",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "helps",
+      "helped",
+      "helping",
+      "helpings"
+    ]
+  },
+  {
+    "word": "ask",
+    "band": 134,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to say to someone that you want something",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "asks",
+      "asked",
+      "asking"
+    ]
+  },
+  {
+    "word": "meet",
+    "band": 135,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to come together at a certain time or place",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "meets",
+      "meeting",
+      "met",
+      "meetings"
+    ]
+  },
+  {
+    "word": "start",
+    "band": 136,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "first time or place that a thing exists; beginning",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "starts",
+      "started",
+      "starting"
+    ]
+  },
+  {
+    "word": "talk",
+    "band": 137,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to say things or ideas to someone with words",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "talks",
+      "talked",
+      "talking"
+    ]
+  },
+  {
+    "word": "something",
+    "band": 138,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "thing that is not yet known or named",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "put",
+    "band": 139,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to move or place a thing in a particular position",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "puts",
+      "putted",
+      "putting"
+    ]
+  },
+  {
+    "word": "another",
+    "band": 140,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "one more (thing); additional (thing)",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "become",
+    "band": 141,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to begin to be; grow to be; develop into",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "becomes",
+      "became",
+      "becoming"
+    ]
+  },
+  {
+    "word": "interest",
+    "band": 142,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to make someone want to know about something",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "interests",
+      "interested",
+      "interesting"
+    ]
+  },
+  {
+    "word": "country",
+    "band": 143,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "an area of land that is controlled by a government",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "countries"
+    ]
+  },
+  {
+    "word": "old",
+    "band": 144,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "having existed for a long time, not young or new",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "older",
+      "oldest",
+      "olds"
+    ]
+  },
+  {
+    "word": "each",
+    "band": 145,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "every one of two or more things",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "school",
+    "band": 146,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "building where you learn in classes with a teacher",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "schools",
+      "schooled",
+      "schooling",
+      "schoolings"
+    ]
+  },
+  {
+    "word": "late",
+    "band": 147,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "happening near the end of a given time",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "later",
+      "latest"
+    ]
+  },
+  {
+    "word": "high",
+    "band": 148,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "rising upward a great distance",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "higher",
+      "highest",
+      "highs"
+    ]
+  },
+  {
+    "word": "different",
+    "band": 149,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "not of the same kind; unlike other things",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "off",
+    "band": 150,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "away from; not on",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "offs",
+      "offed",
+      "offing"
+    ]
+  }
+]

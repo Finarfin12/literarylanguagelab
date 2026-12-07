@@ -4,7 +4,13 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.16, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.17, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Kosakata Inti: batch A1 keenam (0.5.17)
+
+Batch ini menyiapkan25 entri rank126-150, ID/POS/contoh Inggris orisinal. EN hanya number/high/talk diperbaiki; EN22lain/rank/level/forms/theme/batchsebelumnya tetap. Own adjective,startnoun,interestverb,schoolgedung,lateakhirperiode. Putted tidak diajarkan sebagai past put; forms tidak diubah.
+
+Dua review25/25 hash sama; koordinator memasang SQL guarded terpisah setelah review. Deploy tidak otomatis menerbitkan data.150 dari500 A1 hanya sesudah publikasi, bukan validasi CEFR empiris. Runtime/UI/Lab/importer/vocabulary/jadwalReview tetap. Materi/bukti:data/core-a1-batch06 dan docs/v6/core-a1-batch06.
 
 ## Kosakata Inti: batch A1 kelima (0.5.16)
 
