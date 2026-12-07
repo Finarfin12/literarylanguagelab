@@ -12,6 +12,13 @@ The selected green-and-gold SVG is the source for the favicon, app icon, install
 
 The manual service worker refreshes the versioned brand assets without deleting book, progress or offline caches. The generated-worker plugin is disabled so webpack cannot overwrite that policy or register a competing worker. Each icon URL has one owner. Installed launcher icons can take longer to refresh depending on the operating system; device launchers have not been verified.
 
+## Gutenberg transport preparation (0.5.26)
+
+Phase 1 adds an isolated, tested text transport helper. Each attempt is limited to eight seconds; the twenty-second total includes backoff and synchronous parsing. It allows at most three logical attempts, three redirects per attempt and twelve network requests. Full text has a 16 MiB byte limit and a six-million-character limit. Metadata stops at 8,192 bytes without treating a split UTF-8 character as corrupt input. Cancellation disposes timers and streams.
+
+The API and reader do not use this helper yet, so production behaviour is unchanged. Identity validation, route error mapping, cache integration and the retry control remain later phases. Fallback stays disabled. The effective platform runtime limit has not been verified; deployment is held pending that gate and review.
+
+
 ## Module sources, wave 4 (0.5.25)
 
 The last eleven vocabulary, culture and language structure modules replace 231 Wikipedia references with audited academic and institutional sources, completing 577 replacements across 27 modules. No module content file links to Wikipedia any more. Lesson text and quizzes are unchanged in this wave. Published lessons are served from the database, so readers see the new sources only after the database content is synchronised.

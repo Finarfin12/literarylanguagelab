@@ -12,6 +12,13 @@ SVG hijau?emas terpilih menjadi sumber favicon, ikon aplikasi, ikon instalasi da
 
 Service worker manual menyegarkan aset merek berversi tanpa menghapus cache buku, progres atau offline. Plugin pembuat worker dinonaktifkan agar build webpack tidak menimpa kebijakan tersebut atau mendaftarkan worker pesaing. Tiap URL ikon punya satu pemilik. Launcher OS dapat memperbarui ikon lebih lambat; launcher perangkat asli belum diverifikasi.
 
+## Persiapan transport Gutenberg (0.5.26)
+
+Fase 1 menambahkan helper pengambilan teks terisolasi yang sudah diuji. Batas tiap attempt delapan detik dan total dua puluh detik termasuk backoff dan parsing sinkron. Maksimal tiga attempt logis, tiga redirect per attempt dan dua belas request jaringan. Teks penuh dibatasi 16 MiB dan enam juta karakter; metadata berhenti pada 8.192 byte tanpa menganggap karakter UTF-8 terpotong sebagai data rusak. Pembatalan membersihkan timer dan stream.
+
+API dan reader belum memakai helper ini sehingga perilaku produksi tetap. Validasi identitas, pemetaan galat route, integrasi cache dan tombol coba lagi masuk fase berikutnya. Fallback tetap nonaktif. Batas runtime platform efektif belum terverifikasi; deployment ditahan sampai gerbang tersebut dan review selesai.
+
+
 ## Sumber modul, gelombang 4 (0.5.25)
 
 Sebelas modul terakhir (kosakata, budaya, dan struktur bahasa) mengganti 231 referensi Wikipedia dengan sumber hasil audit, sehingga total 577 penggantian di 27 modul selesai. Tidak ada lagi tautan Wikipedia di berkas konten modul. Isi pelajaran dan kuis tidak berubah pada gelombang ini. Pelajaran terbit dibaca dari database, jadi pembaca baru melihat sumber baru setelah database disinkronkan.

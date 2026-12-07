@@ -5,6 +5,12 @@
 - SVG konsep A hijau?emas diterapkan ke merek, favicon, metadata, manifest/PWA; turunan PNG/ICO dan safe-area maskable.
 - Pemilik URL icon.png tunggal; pembaruan cache merek mempertahankan cache offline/buku/progres. Worker manual tetap pemilik tunggal, generator webpack dinonaktifkan.
 
+## [0.5.26] - Persiapan helper Gutenberg, fase 1
+
+- Helper terisolasi: deadline headers/body, streaming bounded, retry terkontrol, validasi redirect dan cleanup; belum dipasang ke route atau reader.
+- Tes deterministik dan waktu nyata; fallback nonaktif, tanpa perubahan cache/progres/DB. Deployment ditahan sampai batas platform efektif dan review terverifikasi.
+
+
 ## [0.5.25] - Sumber modul, gelombang 4
 
 - 231 referensi Wikipedia di sebelas modul terakhir diganti sumber hasil audit (total 577 di 27 modul); isi dan kuis tetap. Basis data belum disinkronkan.
