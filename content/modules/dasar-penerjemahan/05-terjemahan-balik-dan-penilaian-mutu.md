@@ -11,9 +11,9 @@ objectives:
 - Memakai daftar periksa mutu: akurasi, kelancaran, terminologi, register, dan format
 - Mengenali kesalahan terjemahan yang paling umum dan memperbaikinya
 sources:
-- Back-translation (Wikipedia) | https://en.wikipedia.org/wiki/Back-translation | ok
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
-- Proofreading (Wikipedia) | https://en.wikipedia.org/wiki/Proofreading | ok
+- PMC9796320, Is traditional back translation enough?... (2022) | https://pmc.ncbi.nlm.nih.gov/articles/PMC9796320/ | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Bagaimana tahu terjemahanku baik?

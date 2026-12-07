@@ -11,9 +11,8 @@ objectives:
 - Memakai panduan gaya dan glosarium sebagai rujukan keputusan
 - Menyusun daftar periksa akhir yang dapat dipakai ulang
 sources:
-- Proofreading (Wikipedia) | https://en.wikipedia.org/wiki/Proofreading | ok
-- Style guide (Wikipedia) | https://en.wikipedia.org/wiki/Style_guide | ok
-- Typographical error (Wikipedia) | https://en.wikipedia.org/wiki/Typographical_error | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
 ---
 
 ## Tahap terakhir, tetapi bukan yang paling remeh

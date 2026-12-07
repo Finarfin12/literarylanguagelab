@@ -11,14 +11,8 @@ objectives:
 - Merancang pengambilan sampel dan kategori analisis yang jelas
 - Menyusun protokol pengumpulan data yang dapat diulang
 sources:
-- Research design (Wikipedia) | https://en.wikipedia.org/wiki/Research_design | ok
-- Qualitative research (Wikipedia) | https://en.wikipedia.org/wiki/Qualitative_research | ok
-- Quantitative research (Wikipedia) | https://en.wikipedia.org/wiki/Quantitative_research | ok
-- Mixed methods research (Wikipedia) | https://en.wikipedia.org/wiki/Mixed_methods_research | ok
-- Corpus linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Corpus_linguistics | ok
-- Content analysis (Wikipedia) | https://en.wikipedia.org/wiki/Content_analysis | ok
-- Think-aloud protocol (Wikipedia) | https://en.wikipedia.org/wiki/Think-aloud_protocol | ok
-- Case study (Wikipedia) | https://en.wikipedia.org/wiki/Case_study | ok
+- ICMJE, Preparing a Manuscript for Submission to a Medical Journal | https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html | ok
+- eCFR — 45 CFR 46.116 General requirements for informed consent | https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46/subpart-A/section-46.116 | ok
 ---
 
 ## Desain mengikuti pertanyaan

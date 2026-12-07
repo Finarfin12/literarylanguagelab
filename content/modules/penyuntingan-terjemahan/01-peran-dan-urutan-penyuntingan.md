@@ -11,9 +11,9 @@ objectives:
 - Membedakan menyunting terjemahan sendiri dari menyunting terjemahan orang lain
 - Menetapkan lingkup dan tingkat intervensi sebelum mulai menyunting
 sources:
-- Copy editing (Wikipedia) | https://en.wikipedia.org/wiki/Copy_editing | ok
-- Proofreading (Wikipedia) | https://en.wikipedia.org/wiki/Proofreading | ok
-- Quality assurance (Wikipedia) | https://en.wikipedia.org/wiki/Quality_assurance | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
+- Purdue OWL, Concision | https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/index.html | ok
 ---
 
 ## Terjemahan tidak selesai ketika kalimat terakhir ditulis

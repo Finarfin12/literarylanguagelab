@@ -11,10 +11,9 @@ objectives:
 - Membedakan padanan, calque, dan kata serapan
 - Menerjemahkan frasa dan kolokasi sebagai satuan
 sources:
-- False friend (Wikipedia) | https://en.wikipedia.org/wiki/False_friend | ok
-- Calque (Wikipedia) | https://en.wikipedia.org/wiki/Calque | ok
-- Loanword (Wikipedia) | https://en.wikipedia.org/wiki/Loanword | ok
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
+- ERIC EJ1285172, False Friends and Lexical Borrowing | https://eric.ed.gov/?id=EJ1285172 | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Tidak ada padanan satu lawan satu

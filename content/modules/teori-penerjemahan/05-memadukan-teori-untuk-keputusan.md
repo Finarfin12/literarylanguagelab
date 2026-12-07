@@ -11,9 +11,9 @@ objectives:
 - Menimbang tanggung jawab etis kepada penulis, pembaca, dan pemesan
 - Menilai terjemahan dengan kriteria yang jelas, bukan selera
 sources:
-- Translation studies (Wikipedia) | https://en.wikipedia.org/wiki/Translation_studies | ok
-- Skopos theory (Wikipedia) | https://en.wikipedia.org/wiki/Skopos_theory | ok
-- Domestication and foreignization (Wikipedia) | https://en.wikipedia.org/wiki/Domestication_and_foreignization | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- ERIC ED574181, A Comparative Analysis of Translation Strategies | https://eric.ed.gov/?id=ED574181 | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Satu keputusan, banyak lensa

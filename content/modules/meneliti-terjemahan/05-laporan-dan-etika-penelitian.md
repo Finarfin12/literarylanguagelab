@@ -11,10 +11,9 @@ objectives:
 - Menerapkan etika penelitian: izin, anonimisasi, hak cipta data, dan kejujuran data
 - Merencanakan mini-proyek penelitian terjemahan dari pertanyaan sampai laporan
 sources:
-- Research ethics (Wikipedia) | https://en.wikipedia.org/wiki/Research_ethics | ok
-- Plagiarism (Wikipedia) | https://en.wikipedia.org/wiki/Plagiarism | ok
-- Research design (Wikipedia) | https://en.wikipedia.org/wiki/Research_design | ok
-- Translation studies (Wikipedia) | https://en.wikipedia.org/wiki/Translation_studies | ok
+- ICMJE, Preparing a Manuscript for Submission to a Medical Journal | https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html | ok
+- eCFR — 45 CFR 46.116 General requirements for informed consent | https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-46/subpart-A/section-46.116 | ok
+- ASA, Statement on Statistical Significance and P-Values (2016) | https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf | ok
 ---
 
 ## Penelitian belum selesai sebelum dilaporkan

@@ -11,11 +11,8 @@ objectives:
 - Memilih tabel dan grafik yang jujur untuk data kategori dan skor
 - Menjelaskan batas klaim berdasarkan ukuran sampel, korelasi, dan variasi
 sources:
-- Descriptive statistics (Wikipedia) | https://en.wikipedia.org/wiki/Descriptive_statistics | ok
-- Inter-rater reliability (Wikipedia) | https://en.wikipedia.org/wiki/Inter-rater_reliability | ok
-- Cohen's kappa (Wikipedia) | https://en.wikipedia.org/wiki/Cohen's_kappa | ok
-- Sampling (statistics) (Wikipedia) | https://en.wikipedia.org/wiki/Sampling_(statistics) | ok
-- Thematic analysis (Wikipedia) | https://en.wikipedia.org/wiki/Thematic_analysis | ok
+- McHugh (2012), Interrater reliability: the kappa statistic (PMC3900052) | https://pmc.ncbi.nlm.nih.gov/articles/PMC3900052/ | ok
+- ASA, Statement on Statistical Significance and P-Values (2016) | https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf | ok
 ---
 
 ## Angka sebagai ringkasan, bukan hiasan

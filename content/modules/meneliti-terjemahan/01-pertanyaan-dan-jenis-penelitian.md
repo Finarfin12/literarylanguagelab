@@ -11,9 +11,8 @@ objectives:
 - Membedakan penelitian deskriptif, eksplanatori, dan evaluatif
 - Menilai kelayakan topik: data, waktu, etika, dan kontribusi
 sources:
-- Translation studies (Wikipedia) | https://en.wikipedia.org/wiki/Translation_studies | ok
-- Research design (Wikipedia) | https://en.wikipedia.org/wiki/Research_design | ok
-- Research question (Wikipedia) | https://en.wikipedia.org/wiki/Research_question | ok
+- ICMJE, Preparing a Manuscript for Submission to a Medical Journal | https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
 ---
 
 ## Dari praktik ke penelitian

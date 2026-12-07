@@ -11,9 +11,9 @@ objectives:
 - Menyusun glosarium awal dan rencana kerja dari hasil analisis
 - Menggunakan lembar analisis untuk membenarkan keputusan saat peninjauan
 sources:
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
-- Skopos theory (Wikipedia) | https://en.wikipedia.org/wiki/Skopos_theory | ok
-- Discourse analysis (Wikipedia) | https://en.wikipedia.org/wiki/Discourse_analysis | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- Purdue OWL, Establishing Arguments | https://owl.purdue.edu/owl/general_writing/academic_writing/establishing_arguments/index.html | ok
 ---
 
 ## Dari pengamatan ke rencana

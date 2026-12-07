@@ -11,9 +11,9 @@ objectives:
 - Menjelaskan pergeseran (shift) sebagai perubahan yang hampir tak terhindarkan
 - Membedakan pergeseran yang wajar dari penyimpangan yang merugikan
 sources:
-- Translation studies (Wikipedia) | https://en.wikipedia.org/wiki/Translation_studies | ok
-- Equivalence (translation) (Wikipedia) | https://en.wikipedia.org/wiki/Equivalence_(translation) | ok
-- Dynamic and formal equivalence (Wikipedia) | https://en.wikipedia.org/wiki/Dynamic_and_formal_equivalence | ok
+- ERIC EJ1285172, False Friends and Lexical Borrowing | https://eric.ed.gov/?id=EJ1285172 | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
 ---
 
 ## Dari teori ke teknik

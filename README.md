@@ -4,7 +4,11 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.22, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.23, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Module sources, wave 2 (0.5.23)
+
+Five translation and research modules (source text analysis, translation basics, translation theory, translation revision and translation research) replace 116 Wikipedia references with audited academic and institutional sources. Lesson text and quizzes are unchanged. Published lessons are served from the database, so readers see the new sources only after the database content is synchronised.
 
 ## Syntax complements (0.5.22)
 

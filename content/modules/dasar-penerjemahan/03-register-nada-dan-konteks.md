@@ -11,9 +11,9 @@ objectives:
 - Menerjemahkan nada (ramah, sinis, tegas, humoris) tanpa mengubahnya menjadi netral
 - Memakai istilah bidang yang konsisten dan wajar
 sources:
-- Language register (Wikipedia) | https://en.wikipedia.org/wiki/Language_register | ok
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
-- Dynamic and formal equivalence (Wikipedia) | https://en.wikipedia.org/wiki/Dynamic_and_formal_equivalence | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Makna lebih dari isi

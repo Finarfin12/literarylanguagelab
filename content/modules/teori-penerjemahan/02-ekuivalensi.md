@@ -11,9 +11,8 @@ objectives:
 - Memilih pendekatan yang cocok untuk teks tertentu dengan alasan
 - Mengenali batas ekuivalensi pada kata tanpa padanan
 sources:
-- Dynamic and formal equivalence (Wikipedia) | https://en.wikipedia.org/wiki/Dynamic_and_formal_equivalence | ok
-- Equivalence (translation) (Wikipedia) | https://en.wikipedia.org/wiki/Equivalence_(translation) | ok
-- Eugene Nida (Wikipedia) | https://en.wikipedia.org/wiki/Eugene_Nida | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Apa yang "sama" dalam terjemahan

@@ -11,9 +11,10 @@ objectives:
 - Memetakan struktur argumen: klaim, alasan, bukti, dan bantahan
 - Menjaga atau menyesuaikan kohesi saat berpindah dari Inggris ke Indonesia
 sources:
-- Cohesion (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Cohesion_(linguistics) | ok
-- Coherence (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Coherence_(linguistics) | ok
-- Discourse analysis (Wikipedia) | https://en.wikipedia.org/wiki/Discourse_analysis | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
+- Purdue OWL, Transitions and Transitional Devices | https://owl.purdue.edu/owl/general_writing/mechanics/transitions_and_transitional_devices/index.html | ok
+- Purdue OWL, Establishing Arguments | https://owl.purdue.edu/owl/general_writing/academic_writing/establishing_arguments/index.html | ok
+- Excelsior OWL, Argumentative Purposes | https://owl.excelsior.edu/argument-and-critical-thinking/argumentative-purposes/ | ok
 ---
 
 ## Teks adalah lebih dari kumpulan kalimat

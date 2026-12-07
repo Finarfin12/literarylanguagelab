@@ -11,10 +11,8 @@ objectives:
 - Menjelaskan fungsi memori terjemahan dan mesin terjemahan serta keterbatasannya
 - Menjaga kejujuran dan kerahasiaan saat memakai alat bantu
 sources:
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
-- Machine translation (Wikipedia) | https://en.wikipedia.org/wiki/Machine_translation | ok
-- Translation memory (Wikipedia) | https://en.wikipedia.org/wiki/Translation_memory | ok
-- Computer-assisted translation (Wikipedia) | https://en.wikipedia.org/wiki/Computer-assisted_translation | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
 ---
 
 ## Menerjemahkan adalah proses
