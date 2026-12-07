@@ -11,9 +11,9 @@ objectives:
 - Memperhatikan netralitas, kata bermuatan, dan istilah yang berubah makna menurut zaman
 - Memutuskan kapan mempertahankan istilah lama atau memberi penjelasan
 sources:
-- Historiography (Wikipedia) | https://en.wikipedia.org/wiki/Historiography | ok
-- Terminology (Wikipedia) | https://en.wikipedia.org/wiki/Terminology | ok
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
 ---
 
 ## Teks sejarah: fakta yang ditulis dari sudut pandang
@@ -26,7 +26,7 @@ Tantangan khasnya berbeda dari berita atau sains: banyak nama, tanggal, gelar, d
 
 **Nama orang.** Pertahankan ejaan sumber untuk nama pribadi, kecuali ada bentuk Indonesia yang sudah mapan (*Julius Caesar*, *Aleksander Agung*, *Napoleon Bonaparte*). Gunakan bentuk yang sama di seluruh teks. Jika nama dalam teks bersumber dari alfabet lain, ikuti transliterasi yang lazim di sumber Indonesia tepercaya.
 
-**Gelar dan jabatan.** *King, emperor, sultan, governor-general* diterjemahkan mengikuti padanan mapan: *raja, kaisar, sultan, gubernur jenderal*. Perhatikan bahwa gelar bisa membawa konotasi berbeda; *emperor* untuk penguasa Romawi dan penguasa Cina berbeda konteksnya. Tulis gelar dengan huruf kecil bila bukan bagian nama atau tidak mengikuti nama, dan dengan kapital bila mengikuti nama (*Raja Louis XIV*).
+**Gelar dan jabatan.** *King, emperor, sultan, governor-general* diterjemahkan mengikuti padanan mapan: *raja, kaisar, sultan, gubernur jenderal*. Perhatikan bahwa gelar bisa membawa konotasi berbeda; *emperor* untuk penguasa Romawi dan penguasa Cina berbeda konteksnya. Tulis gelar dengan huruf kecil bila tidak diikuti nama orang, dan dengan kapital bila diikuti nama orang (*Raja Louis XIV*).
 
 **Toponim.** Banyak tempat punya nama yang berubah. *Constantinople* menjadi *Konstantinopel*; kota yang sekarang bernama *Istanbul* disebut demikian dalam konteks modern. *Batavia* untuk Jakarta masa kolonial. Gunakan nama yang dipakai dalam konteks waktu teks, dan jelaskan sekali bila nama sekarang berbeda: *Konstantinopel (kini Istanbul)*.
 

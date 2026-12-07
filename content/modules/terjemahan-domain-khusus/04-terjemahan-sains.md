@@ -11,11 +11,10 @@ objectives:
 - Menjaga kehati-hatian klaim (korelasi, signifikansi, hedging) dan kata teknis yang bermakna khusus
 - Memilih istilah baku dengan sumber otoritatif dan mengelola sitasi serta daftar pustaka
 sources:
-- Scientific writing (Wikipedia) | https://en.wikipedia.org/wiki/Scientific_writing | ok
-- Technical translation (Wikipedia) | https://en.wikipedia.org/wiki/Technical_translation | ok
-- International System of Units (Wikipedia) | https://en.wikipedia.org/wiki/International_System_of_Units | ok
-- Peer review (Wikipedia) | https://en.wikipedia.org/wiki/Peer_review | ok
-- Terminology (Wikipedia) | https://en.wikipedia.org/wiki/Terminology | ok
+- ICMJE, Preparing a Manuscript for Submission to a Medical Journal | https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html | ok
+- BIPM, The International System of Units (SI Brochure, 9th ed.) | https://www.bipm.org/en/publications/si-brochure | ok
+- ASA, Statement on Statistical Significance and P-Values (Wasserstein & Lazar, 2016) | https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 ## Sains menuntut ketepatan dan kejujuran klaim

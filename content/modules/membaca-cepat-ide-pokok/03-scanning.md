@@ -11,7 +11,8 @@ objectives:
 - Menghindari jebakan: kata yang sama tetapi konteks salah, dan pengecualian
 - Menggabungkan skimming, scanning, dan membaca teliti dalam satu tugas membaca
 sources:
-- Reading skills (British Council LearnEnglish) | https://learnenglish.britishcouncil.org/skills/reading | perlu-cek
+- University of Portsmouth Library, Reading efficiently | https://library.port.ac.uk/academic-support/reading-and-research-skills/reading-efficiently | ok
+- UTC Center for Academic Support and Advisement, Skimming and Scanning | https://www.utc.edu/enrollment-management-and-student-affairs/center-for-academic-support-and-advisement/tips-for-academic-success/skimming | ok
 ---
 
 ## Apa itu scanning?

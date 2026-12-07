@@ -11,10 +11,9 @@ objectives:
 - Membangun glosarium dan memanfaatkan memori terjemahan untuk konsistensi
 - Menangani idiom dan metafora konvensional dalam teks informatif
 sources:
-- Terminology (Wikipedia) | https://en.wikipedia.org/wiki/Terminology | ok
-- Collocation (Wikipedia) | https://en.wikipedia.org/wiki/Collocation | ok
-- Translation memory (Wikipedia) | https://en.wikipedia.org/wiki/Translation_memory | ok
-- Idiom (Wikipedia) | https://en.wikipedia.org/wiki/Idiom | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 ## Istilah: bahasa khusus sebuah bidang

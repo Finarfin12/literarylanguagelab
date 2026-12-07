@@ -11,29 +11,31 @@ objectives:
 - Memeriksa mutu ringkasan dengan daftar periksa sederhana
 - Menyusun urutan membaca: skim, scan, baca teliti, lalu rangkum
 sources:
-- Summary (Wikipedia) | https://en.wikipedia.org/wiki/Summary | ok
-- On Paragraphs (Purdue OWL) | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
+- Purdue OWL, Quoting, Paraphrasing, and Summarizing | https://owl.purdue.edu/owl/research_and_citation/using_research/quoting_paraphrasing_and_summarizing/index.html | ok
+- Purdue OWL, On Paragraphs | https://owl.purdue.edu/owl/general_writing/academic_writing/paragraphs_and_paragraphing/index.html | ok
 ---
 
-## Ringkasan adalah bukti bahwa kamu paham
+## Ringkasan dapat menunjukkan pemahamanmu
 
-*Ringkasan* (*summary*) menyatakan gagasan utama sebuah teks dengan jauh lebih sedikit kata, memakai kata-katamu sendiri. Ringkasan yang baik membuktikan bahwa kamu tahu mana yang penting dan mana yang rincian. Ini sebabnya merangkum adalah penutup yang pas untuk semua yang kamu pelajari di mata pelajaran ini: skimming memberi gambaran, scanning menemukan data, ide pokok memberi kerangka, dan ringkasan menyatukannya.
+*Ringkasan* (*summary*) menyatakan gagasan utama sebuah teks dengan jauh lebih sedikit kata, memakai kata-katamu sendiri. Ringkasan yang baik dapat menunjukkan bahwa kamu tahu mana yang penting dan mana yang rincian. Ini sebabnya merangkum adalah penutup yang pas untuk semua yang kamu pelajari di mata pelajaran ini: skimming memberi gambaran, scanning menemukan data, ide pokok memberi kerangka, dan ringkasan menyatukannya.
 
-Ringkasan **bukan** potongan kalimat yang disalin dari teks, dan **bukan** pendapatmu tentang teks. Ia hanya memuat apa yang dikatakan penulis, dipadatkan.
+Ringkasan **bukan** potongan kalimat yang disalin dari teks, dan **bukan** pendapatmu tentang teks. Ia hanya memuat apa yang dikatakan penulis, dipadatkan. Bila tugas meminta analisis atau pendapat, tulis terpisah dan beri label tersendiri.
+
+Meski ditulis dengan kata sendiri, ringkasan karya orang lain tetap **menyebut sumbernya** (misalnya judul dan penulis) sesuai konteks tugas. Kutipan langsung, bila benar-benar perlu, diberi tanda kutip dan rujukan.
 
 ## Lima langkah merangkum
 
 1. **Skim dulu** untuk mengetahui topik dan arah teks.
 2. **Baca teliti**, paragraf demi paragraf.
-3. **Tulis ide pokok tiap paragraf** dalam satu kalimat pendek, dengan kata sendiri (pelajaran 4).
+3. **Tulis ide pokok tiap paragraf** dalam satu kalimat pendek, dengan kata sendiri (pelajaran 4). Ini strategi, bukan aturan wajib: pilih gagasan utama sesuai teks dan tujuanmu.
 4. **Hubungkan ide-ide itu.** Gabungkan yang berdekatan dan buang yang hanya rincian. Perhatikan kata penghubung yang menunjukkan hubungan antargagasan: *however* (pertentangan), *because* (sebab), *for example* (contoh), *in short* (kesimpulan).
-5. **Tulis ringkasannya** dari catatan itu, tanpa melihat teks asli, lalu periksa.
+5. **Tulis ringkasannya** dari catatan itu, sebaiknya tanpa melihat teks asli sebagai latihan, lalu bandingkan lagi dengan sumbernya: maknanya tepat, hubungan antargagasan tidak berubah, dan susunannya tidak terlalu dekat dengan aslinya.
 
 Panjang ringkasan tidak punya aturan tunggal. Sebagai patokan kasar, ringkasan bacaan pendek cukup beberapa kalimat, jauh lebih pendek dari teks aslinya. Yang terpenting adalah semua gagasan utama hadir dan tidak ada rincian yang tidak perlu.
 
 ## Contoh lengkap
 
-Baca teks berikut. Untuk tiap paragraf, coba tentukan ide pokoknya sebelum membaca pembahasan.
+Baca teks ilustrasi berikut. Untuk tiap paragraf, coba tentukan ide pokoknya sebelum membaca pembahasan.
 
 > **Community Gardens in the City**
 >
@@ -61,7 +63,7 @@ Baca teks berikut. Untuk tiap paragraf, coba tentukan ide pokoknya sebelum memba
 
 > Community gardens turn unused city land into places where neighbours grow vegetables together. They provide fresh and cheaper food, bring people together, and help the environment through shade and compost. However, to last they need clear rules and committed volunteers.
 
-**Pembahasan.** Ringkasan ini lebih pendek dari sepertiga teks asli dan memuat semua gagasan utama: apa itu kebun komunitas, tiga manfaatnya, dan syarat bertahannya. Perhatikan bahwa kalimatnya **tidak disalin**: *left unused* menjadi *unused*, *pick tomatoes, beans and herbs* dipadatkan menjadi *fresh food*, dan tidak ada rincian kecil seperti open days untuk anak-anak.
+**Pembahasan.** Ringkasan ini jauh lebih pendek dari teks asli dan memuat semua gagasan utama: apa itu kebun komunitas, tiga manfaatnya, dan syarat bertahannya. Perhatikan bahwa kalimatnya **tidak disalin**: *left unused* menjadi *unused*, *pick tomatoes, beans and herbs* dipadatkan menjadi *fresh food*, dan tidak ada rincian kecil seperti open days untuk anak-anak.
 
 ## Daftar periksa ringkasan
 
@@ -69,6 +71,7 @@ Baca teks berikut. Untuk tiap paragraf, coba tentukan ide pokoknya sebelum memba
 - [ ] Tidak ada rincian kecil atau contoh yang tidak perlu.
 - [ ] Ditulis dengan kata sendiri, tidak menyalin kalimat teks.
 - [ ] Tidak berisi pendapatmu sendiri.
+- [ ] Menyebut sumber teks yang dirangkum.
 - [ ] Bisa dipahami orang yang belum membaca teks aslinya.
 - [ ] Jauh lebih pendek daripada teks aslinya.
 
@@ -95,11 +98,11 @@ Tidak setiap bacaan membutuhkan kelima langkah. Pengumuman satu paragraf cukup d
 ```
 
 ```exercise
-{ "type": "mcq", "prompt": { "question": "Mana kebiasaan yang BUKAN bagian dari ringkasan yang baik?", "options": ["Menulis dengan kata sendiri", "Menyalin kalimat-kalimat dari teks asli", "Menyatakan hanya gagasan utama", "Memeriksa apakah ringkasan bisa dipahami tanpa teks asli"] }, "answer": { "correct": "Menyalin kalimat-kalimat dari teks asli" }, "explanation_id": "Ringkasan memakai kata-katamu sendiri. Menyalin kalimat tidak membuktikan pemahaman dan bisa menjadi plagiarisme." }
+{ "type": "mcq", "prompt": { "question": "Mana kebiasaan yang BUKAN bagian dari ringkasan yang baik?", "options": ["Menulis dengan kata sendiri", "Menyalin kalimat-kalimat dari teks asli", "Menyatakan hanya gagasan utama", "Memeriksa apakah ringkasan bisa dipahami tanpa teks asli"] }, "answer": { "correct": "Menyalin kalimat-kalimat dari teks asli" }, "explanation_id": "Ringkasan memakai kata-katamu sendiri. Menyalin kalimat tidak menunjukkan pemahaman dan bisa menjadi plagiarisme." }
 ```
 
 ```exercise
-{ "type": "cloze", "prompt": { "text": "A good summary uses your own ___ and is much shorter than the original text.", "hint": "kata-kata" }, "answer": { "blanks": [["words"]] }, "explanation_id": "Ringkasan yang baik ditulis dengan kata sendiri (your own words) dan jauh lebih pendek daripada teks asli." }
+{ "type": "cloze", "prompt": { "text": "A good summary uses your own ___ and is much shorter than the original text.", "hint": "kata-kata" }, "answer": { "blanks": [["words"]] }, "explanation_id": "Ringkasan yang baik ditulis dengan kata sendiri (your own words) dan jauh lebih pendek daripada teks asli; sumbernya tetap disebut." }
 ```
 
 ```exercise
@@ -111,9 +114,9 @@ Tidak setiap bacaan membutuhkan kelima langkah. Pengumuman satu paragraf cukup d
 - Ringkasan menyatakan gagasan utama teks dengan jauh lebih sedikit kata, memakai kata-katamu sendiri.
 - Lima langkah: skim, baca teliti, tulis ide pokok tiap paragraf, hubungkan, lalu tulis dan periksa ringkasannya.
 - Gabungkan gagasan yang berdekatan dan buang rincian; perhatikan kata penghubung seperti *however*, *because*, *in short*.
-- Daftar periksa: semua ide pokok hadir, tanpa rincian kecil, kata sendiri, tanpa pendapat pribadi, bisa dipahami tanpa teks asli.
+- Daftar periksa: semua ide pokok hadir, tanpa rincian kecil, kata sendiri, tanpa pendapat pribadi, menyebut sumber, bisa dipahami tanpa teks asli.
 - Strategi gabungan: tentukan tujuan, skim, scan bila perlu, baca teliti bagian penting, lalu rangkum.
 
 ## Tugas
 
-Pilih satu artikel berbahasa Inggris sepanjang 4 sampai 6 paragraf. Skim dulu dan tuliskan kesimpulan satu kalimat. Baca dengan teliti, tulis ide pokok tiap paragraf, lalu susun ringkasan 3 sampai 4 kalimat dari catatan itu, tanpa melihat teks. Periksa ringkasanmu dengan daftar periksa di pelajaran ini dan catat satu hal yang perlu kamu perbaiki.
+Pilih satu artikel berbahasa Inggris sepanjang 4 sampai 6 paragraf. Skim dulu dan tuliskan kesimpulan satu kalimat. Baca dengan teliti, tulis ide pokok tiap paragraf, lalu susun ringkasan 3 sampai 4 kalimat dari catatan itu, tanpa melihat teks. Sebut judul dan penulis atau asal artikelnya, bandingkan kembali dengan teks asli, periksa ringkasanmu dengan daftar periksa di pelajaran ini dan catat satu hal yang perlu kamu perbaiki.

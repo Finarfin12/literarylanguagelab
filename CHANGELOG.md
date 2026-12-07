@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.21] - Sumber modul, gelombang 1
+
+- Koreksi keselamatan dosis: tanpa nol di belakang (5 mg, bukan 5.0 mg), nol di depan wajib (0,5 mg).
+- Redaksi Membaca Cepat & Ide Pokok (batas waktu, suara batin, regresi, atribusi ringkasan) dan kapitalisasi gelar di teks sejarah.
+- 57 referensi Wikipedia di tiga modul diganti sumber hasil audit. Basis data belum disinkronkan.
+
 ## [0.5.20] - Cakupan warna Bedah Sintaks
 
 - Peran baru Penjelas (hijau) dan Penghubung (ungu); prompt mencakup anak kalimat; versi cache syntax-v3.

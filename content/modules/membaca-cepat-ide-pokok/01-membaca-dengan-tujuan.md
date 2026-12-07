@@ -11,9 +11,10 @@ objectives:
 - Mengenali kebiasaan yang memperlambat membaca dan cara mengurangi pengaruhnya
 - Menghitung kecepatan membacamu sendiri dalam kata per menit
 sources:
-- Speed reading (Wikipedia) | https://en.wikipedia.org/wiki/Speed_reading | ok
-- Subvocalization (Wikipedia) | https://en.wikipedia.org/wiki/Subvocalization | ok
-- Reading skills (British Council LearnEnglish) | https://learnenglish.britishcouncil.org/skills/reading | perlu-cek
+- APS, Rayner dkk. (2016), So Much to Read, So Little Time | https://www.psychologicalscience.org/publications/journals/pspi/speed_reading.html | ok
+- Leinenger (2014), Phonological coding during reading (PMC4211933) | https://pmc.ncbi.nlm.nih.gov/articles/PMC4211933/ | ok
+- University of Portsmouth Library, Reading efficiently | https://library.port.ac.uk/academic-support/reading-and-research-skills/reading-efficiently | ok
+- British Council, How to start reading in English | https://learnenglish.britishcouncil.org/level/improve-your-english-level/how-start-reading-english | perlu-cek
 ---
 
 ## Mengapa cara membaca harus berbeda-beda?
@@ -46,13 +47,13 @@ Karena itu, sebelum mulai membaca, tanyakan satu hal: **"Apa yang ingin kudapatk
 
 Banyak pelajar bahasa asing punya kebiasaan yang membuat membaca terasa lambat. Kenali ketiganya.
 
-**1. Membaca kata per kata.** Mata berhenti pada setiap kata dan pikiran menerjemahkannya satu per satu. Akibatnya makna kalimat sulit tersusun, sebab ketika sampai di akhir kalimat kamu sudah lupa awalnya. Latihan: baca *kelompok kata* sekaligus, misalnya *in the middle of the night* sebagai satu unit.
+**1. Membaca kata per kata.** Mata berhenti pada setiap kata dan pikiran menerjemahkannya satu per satu. Bila penerjemahan kata demi kata memutus pemahaman, makna kalimat bisa sulit tersusun. Latihan: pahami frasa dalam konteksnya, misalnya *in the middle of the night* sebagai satu makna, lalu periksa apakah kamu menangkapnya.
 
-**2. Menyuarakan dalam hati (subvokalisasi).** Kamu "mengucapkan" tiap kata di dalam kepala. Ini wajar dan sering membantu pada teks yang sulit, jadi tidak perlu dihilangkan. Namun ketika tujuanmu hanya men-*skim* atau men-*scan*, cobalah mencari kata kunci dengan mata saja, tanpa mengucapkannya.
+**2. Menyuarakan dalam hati (subvokalisasi).** Kamu "mengucapkan" tiap kata di dalam kepala. Ini wajar dan sering membantu pada teks yang sulit, jadi tidak perlu dihilangkan. Saat men-*scan*, cukup cari kata kuncinya dan periksa konteks di sekitarnya; suara batin tidak perlu diatur.
 
-**3. Mengulang (regresi).** Mata kembali ke kata atau kalimat yang sudah dilewati karena ragu. Sesekali kembali itu baik bila memang ada yang terlewat. Yang melelahkan adalah kembali secara otomatis tanpa alasan. Latihan: pada bacaan yang tidak terlalu sulit, tahan keinginan kembali sampai akhir paragraf. Sering kali kalimat berikutnya menjawab keraguanmu.
+**3. Mengulang (regresi).** Mata kembali ke kata atau kalimat yang sudah dilewati karena ragu. Kembali itu wajar dan dapat membantu pemahaman, terutama saat makna belum jelas. Gunakan jari atau penanda bila membantumu menemukan lagi tempat terakhir.
 
-Satu kebiasaan lain sering memicu ketiganya: **berhenti pada setiap kata asing.** Tebak dulu dari kalimat di sekitarnya, tandai kata itu, dan lanjutkan membaca. Buka kamus setelah selesai, hanya untuk kata yang ternyata menentukan.
+Satu kebiasaan lain juga sering memperlambat: **berhenti pada setiap kata asing.** Buat tebakan sementara dari kalimat di sekitarnya, tandai kata itu, dan lanjutkan membaca. Periksa kata yang menentukan makna; bila kebingungan menghalangi pemahaman, buka kamus saat itu juga.
 
 ## Contoh: satu teks, dua tujuan
 
@@ -66,13 +67,15 @@ Baca teks pendek berikut.
 
 Perhatikan bahwa **teks yang sama menuntut cara baca yang berbeda** tergantung pertanyaannya.
 
+Membaca secara selektif (*skimming* atau *scanning*) bisa melewatkan informasi, jadi baca ulang bagian yang relevan.
+
 ## Mengukur kecepatan bacamu
 
 Kamu tidak perlu alat khusus. Rumusnya:
 
 **kecepatan (kata per menit) = jumlah kata ÷ lama membaca (menit)**
 
-Contoh: kamu membaca teks 300 kata dalam 2 menit 30 detik (2,5 menit). Kecepatanmu 300 ÷ 2,5 = 120 kata per menit. Ukur dengan teks yang kamu sukai dan cukup mudah, lalu catat pemahamanmu: setelah membaca, tutup teks dan tulis tiga hal yang kamu ingat. Angka kecepatan tanpa pemahaman tidak berarti apa-apa.
+Contoh: kamu membaca teks 300 kata dalam 2 menit 30 detik (2,5 menit). Kecepatanmu 300 ÷ 2,5 = 120 kata per menit. Ukur dengan teks yang kamu sukai dan cukup mudah, lalu catat pemahamanmu: setelah membaca, tutup teks dan tulis tiga hal yang kamu ingat. Angka kecepatan tanpa pemahaman tidak berarti apa-apa. Tiga ingatan itu hanya pemeriksaan sederhana, bukan tes baku; sesuaikan pertanyaan pemahaman dengan tujuan membacamu, dan jangan anggap naiknya kata per menit saja sebagai keberhasilan.
 
 Jangan membandingkan angkamu dengan orang lain atau mengejar angka tertentu. Bandingkan dengan dirimu sendiri dari minggu ke minggu, pada jenis teks yang serupa.
 
@@ -95,7 +98,7 @@ Jangan membandingkan angkamu dengan orang lain atau mengejar angka tertentu. Ban
 ```
 
 ```exercise
-{ "type": "mcq", "prompt": { "question": "Kamu membaca, lalu matamu terus kembali ke kalimat yang sudah dilewati tanpa alasan jelas. Kebiasaan ini disebut?", "options": ["Skimming", "Scanning", "Mengulang (regresi)", "Membaca teliti"] }, "answer": { "correct": "Mengulang (regresi)" }, "explanation_id": "Kembali ke bagian yang sudah dibaca secara otomatis disebut regresi. Sesekali wajar, tetapi kalau berlebihan membuat membaca lambat dan melelahkan." }
+{ "type": "mcq", "prompt": { "question": "Kamu membaca, lalu matamu terus kembali ke kalimat yang sudah dilewati tanpa alasan jelas. Kebiasaan ini disebut?", "options": ["Skimming", "Scanning", "Mengulang (regresi)", "Membaca teliti"] }, "answer": { "correct": "Mengulang (regresi)" }, "explanation_id": "Kembali ke bagian yang sudah dibaca secara otomatis disebut regresi. Ini wajar dan bisa membantu saat makna belum jelas." }
 ```
 
 ## Rangkuman
@@ -103,7 +106,7 @@ Jangan membandingkan angkamu dengan orang lain atau mengejar angka tertentu. Ban
 - Cara membaca mengikuti tujuan membaca: tanyakan dulu, "Apa yang ingin kudapatkan dari teks ini?"
 - Tiga cara membaca: teliti (rincian), skimming (gambaran umum), scanning (satu informasi tertentu).
 - Kecepatan yang baik adalah kecepatan yang sesuai tujuan dengan pemahaman yang cukup.
-- Kebiasaan yang memperlambat: membaca kata per kata, menyuarakan dalam hati, mengulang tanpa alasan, dan berhenti pada setiap kata asing.
+- Kebiasaan yang memperlambat: membaca kata per kata, menyuarakan dalam hati, mengulang, dan berhenti pada setiap kata asing.
 - Kecepatan baca = jumlah kata ÷ lama membaca (menit). Bandingkan dengan dirimu sendiri, bukan dengan orang lain.
 
 ## Tugas
