@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.15, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.16, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Core vocabulary: fifth A1 batch (0.5.16)
+
+This release prepares25 existing A1 entries at ranks101-125 with original Indonesian explanations, parts of speech and English examples. English definitions change only for child, last, too and problem under the approved decisions; other21 English definitions, ranks, estimated levels, forms, themes and earlier batches stay unchanged. Life retains the collective living-things sense, place remains a verb and lot is taught inside a lot of.
+
+Terriya and Astraiya each reviewed25/25 on the same content hash. The coordinator separately reviews and applies guarded forward/reverse SQL; deployment does not publish data. Coverage becomes125 of500 A1 entries only after publication. Level view/add-next-ten behavior, saved vocabulary and review schedules are unchanged. Application bands are not empirical CEFR validation. Material and evidence: data/core-a1-batch05 and docs/v6/core-a1-batch05.
 
 ## Core vocabulary: fourth A1 batch (0.5.15)
 

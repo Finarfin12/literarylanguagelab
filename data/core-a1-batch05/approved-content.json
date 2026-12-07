@@ -1,0 +1,744 @@
+{
+  "batch": "core-a1-05",
+  "version": 1,
+  "baselineSha": "d6d1ef7e0d5042783454e44b6861324c464102ac",
+  "author": "Sonnettia",
+  "status": "approved-editorial-only",
+  "scope": "25 existing ranks101-125; ID/example/POS and EN child/last/too/problem only; preserve other21 EN/rank/level/forms/theme/prior batches/runtime.",
+  "source": {
+    "title": "NGSL 1.2",
+    "authors": "Browne, Culligan and Phillips",
+    "url": "https://www.newgeneralservicelist.com/new-general-service-list",
+    "license": "CC BY-SA 4.0",
+    "adaptation": "Original Indonesian learning explanations, sense notes, POS choices and English examples by Sonnettia; not copied dictionary examples. Application A1 band is not validated CEFR."
+  },
+  "entries": [
+    {
+      "word": "last",
+      "band": 101,
+      "cefr_estimate": "A1",
+      "sense": "periode terbaru sebelum saat ini",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "the one before"
+      },
+      "proposed": {
+        "translation_id": "yang lalu; periode terbaru sebelum periode sekarang",
+        "example": "I visited my aunt last week.",
+        "pos": "adjective",
+        "definition_en": "the most recent one before the current one"
+      },
+      "preserve": {
+        "forms": [
+          "lasts",
+          "lasted",
+          "lasting"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "child",
+      "band": 102,
+      "cefr_estimate": "A1",
+      "sense": "anak yang belum dewasa",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "a very young person, between about 2 and 15"
+      },
+      "proposed": {
+        "translation_id": "anak; orang muda yang belum dewasa",
+        "example": "The child plays with a small ball.",
+        "pos": "noun",
+        "definition_en": "a young person who has not yet become an adult"
+      },
+      "preserve": {
+        "forms": [
+          "children"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "tell",
+      "band": 103,
+      "cefr_estimate": "A1",
+      "sense": "menyampaikan informasi kepada seseorang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "memberi tahu; menyampaikan informasi kepada seseorang",
+        "example": "Please tell me your name.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to say or communicate information to someone",
+        "forms": [
+          "tells",
+          "told",
+          "telling"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "really",
+      "band": 104,
+      "cefr_estimate": "A1",
+      "sense": "penguat sifat: sangat",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sangat; menguatkan sifat atau keadaan",
+        "example": "This soup is really hot.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "very",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "call",
+      "band": 105,
+      "cefr_estimate": "A1",
+      "sense": "menelepon seseorang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "menelepon; berbicara dengan seseorang melalui telepon",
+        "example": "I call my mother every evening.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to phone someone",
+        "forms": [
+          "calls",
+          "called",
+          "calling"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "before",
+      "band": 106,
+      "cefr_estimate": "A1",
+      "sense": "pada waktu sebelumnya tanpa objek",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sebelumnya; pada waktu yang lebih awal",
+        "example": "I have seen this film before.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "at a time earlier than the present; previously",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "company",
+      "band": 107,
+      "cefr_estimate": "A1",
+      "sense": "perusahaan yang menjual barang atau jasa",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "perusahaan; usaha yang menjual barang atau menyediakan jasa",
+        "example": "My sister works for a small company.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "a business that sells things or provides services",
+        "forms": [
+          "companies"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "through",
+      "band": 108,
+      "cefr_estimate": "A1",
+      "sense": "dari satu sisi melalui ke sisi lain",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "melalui; bergerak dari satu sisi ke sisi lain sesuatu",
+        "example": "We walk through the open door.",
+        "pos": "preposition"
+      },
+      "preserve": {
+        "definition_en": "from one end or side of something to the other end or side",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "down",
+      "band": 109,
+      "cefr_estimate": "A1",
+      "sense": "arah menuju posisi lebih rendah",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "ke bawah; menuju posisi yang lebih rendah",
+        "example": "The ball rolls down.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "going from a higher position to a lower position",
+        "forms": [
+          "downs",
+          "downed",
+          "downing"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "show",
+      "band": 110,
+      "cefr_estimate": "A1",
+      "sense": "menunjukkan cara melakukan sesuatu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "menunjukkan cara; menjelaskan atau memperagakan cara melakukan sesuatu",
+        "example": "Please show me how to open this box.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to explain or teach how something is done",
+        "forms": [
+          "shows",
+          "showed",
+          "showing",
+          "shown"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "life",
+      "band": 111,
+      "cefr_estimate": "A1",
+      "sense": "makhluk hidup secara keseluruhan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "makhluk hidup secara keseluruhan, termasuk hewan dan tumbuhan",
+        "example": "There is life in the sea: fish, plants and other living things.",
+        "pos": "uncountable noun"
+      },
+      "preserve": {
+        "definition_en": "all the living things (e.g., animals, plants, humans)",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "man",
+      "band": 112,
+      "cefr_estimate": "A1",
+      "sense": "laki-laki dewasa",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "laki-laki dewasa",
+        "example": "That man is my teacher.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "an adult male human being",
+        "forms": [
+          "mans",
+          "manned",
+          "manning",
+          "men"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "change",
+      "band": 113,
+      "cefr_estimate": "A1",
+      "sense": "menjadi berbeda",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "berubah; menjadi berbeda dari sebelumnya",
+        "example": "The leaves change colour in autumn.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to make or become different, or into something else",
+        "forms": [
+          "changes",
+          "changed",
+          "changing"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "place",
+      "band": 114,
+      "cefr_estimate": "A1",
+      "sense": "meletakkan sesuatu pada posisi tertentu",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "meletakkan; menaruh sesuatu di tempat tertentu",
+        "example": "Please place the cup on the table.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to put something in a certain location or position",
+        "forms": [
+          "places",
+          "placed",
+          "placing"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "long",
+      "band": 115,
+      "cefr_estimate": "A1",
+      "sense": "panjang secara fisik",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "panjang; berjarak jauh dari satu ujung ke ujung lainnya",
+        "example": "This is a long road.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "large distance from one end to the other",
+        "forms": [
+          "longs",
+          "longed",
+          "longing",
+          "longer",
+          "longest"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "between",
+      "band": 116,
+      "cefr_estimate": "A1",
+      "sense": "posisi di antara dua benda konkret",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "di antara; berada di ruang yang memisahkan dua benda yang disebutkan",
+        "example": "The ball is between two chairs.",
+        "pos": "preposition"
+      },
+      "preserve": {
+        "definition_en": "in the space that separates two objects",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "feel",
+      "band": 117,
+      "cefr_estimate": "A1",
+      "sense": "merasakan emosi",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "merasa; mengalami suatu emosi",
+        "example": "I feel happy today.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to be aware of or experience an emotion or sensation",
+        "forms": [
+          "feels",
+          "felt",
+          "feeling",
+          "feelings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "too",
+      "band": 118,
+      "cefr_estimate": "A1",
+      "sense": "melebihi batas yang diinginkan",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "say that something is more than you want"
+      },
+      "proposed": {
+        "translation_id": "terlalu; melebihi batas yang diinginkan atau sesuai",
+        "example": "This bag is too heavy for me.",
+        "pos": "adverb",
+        "definition_en": "more than is wanted or suitable"
+      },
+      "preserve": {
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "still",
+      "band": 119,
+      "cefr_estimate": "A1",
+      "sense": "keadaan terus berlanjut sampai sekarang",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "masih; keadaan yang sudah ada sebelumnya tetap berlanjut",
+        "example": "It is still raining.",
+        "pos": "adverb"
+      },
+      "preserve": {
+        "definition_en": "happening in the past and continuing into the present",
+        "forms": [
+          "stills",
+          "stilled",
+          "stilling",
+          "stiller",
+          "stillest"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "problem",
+      "band": 120,
+      "cefr_estimate": "A1",
+      "sense": "kesulitan yang perlu diatasi",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null,
+        "definition_en": "something difficult to deal with or causes trouble"
+      },
+      "proposed": {
+        "translation_id": "masalah; sesuatu yang sulit diatasi atau menimbulkan kesulitan",
+        "example": "We have a problem: the door will not open.",
+        "pos": "noun",
+        "definition_en": "something that is difficult to deal with or causes trouble"
+      },
+      "preserve": {
+        "forms": [
+          "problems"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "write",
+      "band": 121,
+      "cefr_estimate": "A1",
+      "sense": "membuat huruf dan kata",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "menulis; membuat huruf atau kata di kertas atau layar",
+        "example": "I write my name on the paper.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to make letters and words on paper or a screen",
+        "forms": [
+          "writes",
+          "wrote",
+          "writing",
+          "written",
+          "writings"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "same",
+      "band": 122,
+      "cefr_estimate": "A1",
+      "sense": "sama atau identik dalam the same",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sama; tidak berbeda",
+        "example": "We take the same bus to school.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "identical; not different",
+        "forms": [],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "lot",
+      "band": 123,
+      "cefr_estimate": "A1",
+      "sense": "jumlah banyak dalam frasa a lot of",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "jumlah banyak; dalam frasa a lot of berarti banyak",
+        "example": "There are a lot of books in this room.",
+        "pos": "noun"
+      },
+      "preserve": {
+        "definition_en": "A large quantity, or number taken together",
+        "forms": [
+          "lots"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "great",
+      "band": 124,
+      "cefr_estimate": "A1",
+      "sense": "sangat baik",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "sangat baik; menyenangkan atau mengagumkan",
+        "example": "We had a great day at the beach.",
+        "pos": "adjective"
+      },
+      "preserve": {
+        "definition_en": "very good; fantastic; wonderful",
+        "forms": [
+          "greater",
+          "greatest",
+          "greats"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    },
+    {
+      "word": "try",
+      "band": 125,
+      "cefr_estimate": "A1",
+      "sense": "berusaha dengan try to",
+      "expected": {
+        "translation_id": null,
+        "example": null,
+        "pos": null
+      },
+      "proposed": {
+        "translation_id": "berusaha; mencoba melakukan sesuatu",
+        "example": "I try to read a little every day.",
+        "pos": "verb"
+      },
+      "preserve": {
+        "definition_en": "to make an effort, to attempt to do something",
+        "forms": [
+          "tries",
+          "tried",
+          "trying"
+        ],
+        "theme": null
+      },
+      "review": {
+        "language": "pass",
+        "independent": "pass",
+        "contentSha256": "f2b1c49d560f3ada5bd036ab29b9f2fdad9b415aa37fcb5425ad4809d2720670"
+      }
+    }
+  ]
+}

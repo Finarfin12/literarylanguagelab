@@ -4,7 +4,13 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.15, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.16, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Kosakata Inti: batch A1 kelima (0.5.16)
+
+Batch ini menyiapkan25 entri rank101-125, arti Indonesia/POS/contoh Inggris orisinal. EN hanya child/last/too/problem diperbaiki sesuai keputusan; EN21 lain/rank/level/forms/theme/batchsebelumnya tetap. Life memakai sense makhluk hidup kolektif, place verb meletakkan, lot dalam a lot of.
+
+Terriya dan Astraiya masing-masing25/25 pada hash sama. Koordinator memasang SQL guarded sesudah review; deploy tidak menerbitkan data otomatis. Cakupan125 dari500 A1 hanya sesudah publikasi, bukan validasi CEFR empiris. Per level/Tambah10/vocabulary/jadwal Review pengguna tetap. Materi dan bukti: data/core-a1-batch05 dan docs/v6/core-a1-batch05.
 
 ## Kosakata Inti: batch A1 keempat (0.5.15)
 

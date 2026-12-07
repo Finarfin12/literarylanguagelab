@@ -1,0 +1,350 @@
+[
+  {
+    "word": "last",
+    "band": 101,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "the one before",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "lasts",
+      "lasted",
+      "lasting"
+    ]
+  },
+  {
+    "word": "child",
+    "band": 102,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "a very young person, between about 2 and 15",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "children"
+    ]
+  },
+  {
+    "word": "tell",
+    "band": 103,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to say or communicate information to someone",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "tells",
+      "told",
+      "telling"
+    ]
+  },
+  {
+    "word": "really",
+    "band": 104,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "very",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "call",
+    "band": 105,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to phone someone",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "calls",
+      "called",
+      "calling"
+    ]
+  },
+  {
+    "word": "before",
+    "band": 106,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "at a time earlier than the present; previously",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "company",
+    "band": 107,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "a business that sells things or provides services",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "companies"
+    ]
+  },
+  {
+    "word": "through",
+    "band": 108,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "from one end or side of something to the other end or side",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "down",
+    "band": 109,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "going from a higher position to a lower position",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "downs",
+      "downed",
+      "downing"
+    ]
+  },
+  {
+    "word": "show",
+    "band": 110,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to explain or teach how something is done",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "shows",
+      "showed",
+      "showing",
+      "shown"
+    ]
+  },
+  {
+    "word": "life",
+    "band": 111,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "all the living things (e.g., animals, plants, humans)",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "man",
+    "band": 112,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "an adult male human being",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "mans",
+      "manned",
+      "manning",
+      "men"
+    ]
+  },
+  {
+    "word": "change",
+    "band": 113,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to make or become different, or into something else",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "changes",
+      "changed",
+      "changing"
+    ]
+  },
+  {
+    "word": "place",
+    "band": 114,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to put something in a certain location or position",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "places",
+      "placed",
+      "placing"
+    ]
+  },
+  {
+    "word": "long",
+    "band": 115,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "large distance from one end to the other",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "longs",
+      "longed",
+      "longing",
+      "longer",
+      "longest"
+    ]
+  },
+  {
+    "word": "between",
+    "band": 116,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "in the space that separates two objects",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "feel",
+    "band": 117,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to be aware of or experience an emotion or sensation",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "feels",
+      "felt",
+      "feeling",
+      "feelings"
+    ]
+  },
+  {
+    "word": "too",
+    "band": 118,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "say that something is more than you want",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "still",
+    "band": 119,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "happening in the past and continuing into the present",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "stills",
+      "stilled",
+      "stilling",
+      "stiller",
+      "stillest"
+    ]
+  },
+  {
+    "word": "problem",
+    "band": 120,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "something difficult to deal with or causes trouble",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "problems"
+    ]
+  },
+  {
+    "word": "write",
+    "band": 121,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to make letters and words on paper or a screen",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "writes",
+      "wrote",
+      "writing",
+      "written",
+      "writings"
+    ]
+  },
+  {
+    "word": "same",
+    "band": 122,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "identical; not different",
+    "translation_id": null,
+    "theme": null,
+    "forms": []
+  },
+  {
+    "word": "lot",
+    "band": 123,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "A large quantity, or number taken together",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "lots"
+    ]
+  },
+  {
+    "word": "great",
+    "band": 124,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "very good; fantastic; wonderful",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "greater",
+      "greatest",
+      "greats"
+    ]
+  },
+  {
+    "word": "try",
+    "band": 125,
+    "cefr_estimate": "A1",
+    "pos": null,
+    "example": null,
+    "definition_en": "to make an effort, to attempt to do something",
+    "translation_id": null,
+    "theme": null,
+    "forms": [
+      "tries",
+      "tried",
+      "trying"
+    ]
+  }
+]
