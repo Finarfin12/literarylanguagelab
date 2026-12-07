@@ -11,10 +11,8 @@ objectives:
 - Menyelesaikan ambiguitas struktural dengan konteks dan memilih bacaan
 - Mendokumentasikan keputusan analisis sebagai dasar terjemahan dan catatan penerjemah
 sources:
-- English grammar (Wikipedia) | https://en.wikipedia.org/wiki/English_grammar | ok
-- Phrase structure rules (Wikipedia) | https://en.wikipedia.org/wiki/Phrase_structure_rules | ok
-- Dependency grammar (Wikipedia) | https://en.wikipedia.org/wiki/Dependency_grammar | ok
-- Syntax (Wikipedia) | https://en.wikipedia.org/wiki/Syntax | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- Stanford Encyclopedia of Philosophy, Philosophy of Linguistics | https://plato.stanford.edu/entries/linguistics/ | ok
 ---
 
 ## Menyatukan alat

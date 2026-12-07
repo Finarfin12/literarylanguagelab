@@ -11,9 +11,8 @@ objectives:
 - Mengenali tingkat kesopanan dan risiko slang (kasar, usang, terikat kelompok)
 - Memutuskan kapan memakai, mengerti saja, atau menghindari slang, serta menyampaikannya dalam bahasa lain
 sources:
-- Slang (Wikipedia) | https://en.wikipedia.org/wiki/Slang | ok
-- Language register (Wikipedia) | https://en.wikipedia.org/wiki/Language_register | ok
-- Sociolect (Wikipedia) | https://en.wikipedia.org/wiki/Sociolect | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Apa itu slang?

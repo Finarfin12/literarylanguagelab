@@ -12,12 +12,9 @@ outcomes:
 - Menjelaskan pasif, pertanyaan, klausa relatif, dan struktur pembelahan sebagai penataan ulang informasi
 - Menganalisis kalimat panjang secara bertingkat dan menurunkan keputusan terjemahan
 sources:
-- English grammar (Wikipedia) | https://en.wikipedia.org/wiki/English_grammar | ok
-- Morphology (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Morphology_(linguistics) | ok
-- Syntax (Wikipedia) | https://en.wikipedia.org/wiki/Syntax | ok
-- Phrase structure rules (Wikipedia) | https://en.wikipedia.org/wiki/Phrase_structure_rules | ok
-- Valency (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Valency_(linguistics) | ok
-- Non-finite clause (Wikipedia) | https://en.wikipedia.org/wiki/Non-finite_clause | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Stanford Encyclopedia of Philosophy, Philosophy of Linguistics | https://plato.stanford.edu/entries/linguistics/ | ok
 ---
 
 Mata pelajaran Fase 28. Isi ditulis sendiri; contoh kalimat ditulis sendiri. Sumber di atas hanya bacaan lanjutan. Mata pelajaran ini melanjutkan Pengantar Cara Kerja Bahasa dan Kalimat Panjang.

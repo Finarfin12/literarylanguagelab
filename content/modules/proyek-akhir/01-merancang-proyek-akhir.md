@@ -11,9 +11,8 @@ objectives:
 - Menyusun jadwal, mengidentifikasi risiko, dan menyiapkan rencana cadangan
 - Menulis proposal satu halaman yang jelas dan dapat dinilai
 sources:
-- Capstone course (Wikipedia) | https://en.wikipedia.org/wiki/Capstone_course | ok
-- Project management (Wikipedia) | https://en.wikipedia.org/wiki/Project_management | ok
-- Rubric (academic) (Wikipedia) | https://en.wikipedia.org/wiki/Rubric_(academic) | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- ICMJE, Preparing a Manuscript for Submission to a Medical Journal | https://www.icmje.org/recommendations/browse/manuscript-preparation/preparing-for-submission.html | ok
 ---
 
 ## Menutup perjalanan dengan karya

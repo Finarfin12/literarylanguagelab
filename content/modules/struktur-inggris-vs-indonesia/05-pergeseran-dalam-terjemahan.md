@@ -11,10 +11,8 @@ objectives:
 - Menilai apakah sebuah pergeseran perlu, wajar, atau berlebihan
 - Menerjemahkan sebuah paragraf dengan mengintegrasikan semua perbandingan struktur
 sources:
-- Contrastive linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Contrastive_linguistics | ok
-- Translation (Wikipedia) | https://en.wikipedia.org/wiki/Translation | ok
-- Dynamic and formal equivalence (Wikipedia) | https://en.wikipedia.org/wiki/Dynamic_and_formal_equivalence | ok
-- Calque (Wikipedia) | https://en.wikipedia.org/wiki/Calque | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Mengapa penerjemah "menggeser" struktur?

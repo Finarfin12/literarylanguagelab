@@ -11,10 +11,7 @@ objectives:
 - Menjelaskan pembentukan kata: afiksasi, pemajemukan, konversi, pemenggalan, dan percampuran
 - Memakai analisis morfem untuk memahami kata baru dan memilih padanan terjemahan
 sources:
-- Morphology (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Morphology_(linguistics) | ok
-- Allomorph (Wikipedia) | https://en.wikipedia.org/wiki/Allomorph | ok
-- Compound (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Compound_(linguistics) | ok
-- Conversion (word formation) (Wikipedia) | https://en.wikipedia.org/wiki/Conversion_(word_formation) | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Dari pengantar ke analisis rinci

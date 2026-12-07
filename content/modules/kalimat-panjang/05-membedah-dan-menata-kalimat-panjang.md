@@ -11,9 +11,8 @@ objectives:
 - Menulis ulang kalimat panjang yang kusut menjadi kalimat yang jelas tanpa kehilangan isi
 - Menerapkan hasil bedah ketika menerjemahkan kalimat panjang ke bahasa Indonesia
 sources:
-- Sentence clause structure (Wikipedia) | https://en.wikipedia.org/wiki/Sentence_clause_structure | ok
-- Independent clause (Wikipedia) | https://en.wikipedia.org/wiki/Independent_clause | ok
-- Relative clause (Wikipedia) | https://en.wikipedia.org/wiki/Relative_clause | ok
+- Purdue OWL, Concision | https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/index.html | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
 ---
 
 ## Dari satuan ke keseluruhan

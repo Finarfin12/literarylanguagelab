@@ -11,10 +11,8 @@ objectives:
 - Menerjemahkan kopula to be yang dihilangkan atau diganti dengan adalah, merupakan, dan tanpa penanda
 - Menerjemahkan klausa relatif dengan yang dan menyusun ulang bila panjang
 sources:
-- Passive voice (Wikipedia) | https://en.wikipedia.org/wiki/Passive_voice | ok
-- Relative clause (Wikipedia) | https://en.wikipedia.org/wiki/Relative_clause | ok
-- Contrastive linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Contrastive_linguistics | ok
-- Indonesian language (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_language | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Tiga struktur yang tampak sama tetapi bekerja berbeda

@@ -11,9 +11,8 @@ objectives:
 - Mengaplikasikan prosedur pada teks informatif dan sastra
 - Mendokumentasikan pilihan padanan dalam glosarium dan catatan
 sources:
-- Lexical semantics (Wikipedia) | https://en.wikipedia.org/wiki/Lexical_semantics | ok
-- Semantic field (Wikipedia) | https://en.wikipedia.org/wiki/Semantic_field | ok
-- Frame semantics (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Frame_semantics_(linguistics) | ok
+- Stanford Encyclopedia of Philosophy, Word Meaning | https://plato.stanford.edu/entries/word-meaning/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
 ---
 
 ## Dari teori makna ke keputusan kata

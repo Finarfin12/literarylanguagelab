@@ -11,9 +11,8 @@ objectives:
 - Membedakan gaya komunikasi tinggi konteks dan rendah konteks
 - Menerapkan sikap ingin tahu dan menunda penilaian saat bertemu perbedaan
 sources:
-- Intercultural communication (Wikipedia) | https://en.wikipedia.org/wiki/Intercultural_communication | ok
-- High-context and low-context cultures (Wikipedia) | https://en.wikipedia.org/wiki/High-context_and_low-context_cultures | ok
-- Culture (Wikipedia) | https://en.wikipedia.org/wiki/Culture | ok
+- Stanford Encyclopedia of Philosophy, Pragmatics | https://plato.stanford.edu/entries/pragmatics/ | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Kata saja tidak cukup

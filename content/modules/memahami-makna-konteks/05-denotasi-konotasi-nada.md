@@ -11,8 +11,8 @@ objectives:
 - Mengenali nada teks dari pilihan kata dan menyebut buktinya
 - Memilih kata yang sesuai dengan kesan yang diinginkan ketika menulis atau menerjemahkan
 sources:
-- Connotation (Wikipedia) | https://en.wikipedia.org/wiki/Connotation | ok
-- Denotation (Wikipedia) | https://en.wikipedia.org/wiki/Denotation | ok
+- Stanford Encyclopedia of Philosophy, Word Meaning | https://plato.stanford.edu/entries/word-meaning/ | ok
+- Excelsior OWL, Online Reading Comprehension Lab | https://owl.excelsior.edu/orc/ | ok
 ---
 
 ## Dua lapis makna

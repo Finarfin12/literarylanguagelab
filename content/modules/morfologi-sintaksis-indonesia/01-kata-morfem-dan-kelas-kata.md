@@ -11,9 +11,8 @@ objectives:
 - Menjelaskan ciri bahasa Indonesia yang berbeda dari bahasa Inggris: sedikit infleksi dan banyak afiks derivasional
 - Memakai uji distribusi untuk menentukan kelas kata ketika bentuknya tidak jelas
 sources:
-- Bahasa Indonesia (Wikipedia) | https://id.wikipedia.org/wiki/Bahasa_Indonesia | ok
-- Morfologi (linguistik) (Wikipedia) | https://id.wikipedia.org/wiki/Morfologi_(linguistik) | ok
-- Indonesian grammar (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_grammar | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 ## Mengenal bahasa sendiri dengan mata baru

@@ -11,11 +11,7 @@ objectives:
 - Menjelaskan hiponimi, hipernimi, dan meronimi serta kegunaannya dalam terjemahan
 - Memakai medan makna dan analisis komponen untuk membandingkan kata sejenis lintas bahasa
 sources:
-- Synonym (Wikipedia) | https://en.wikipedia.org/wiki/Synonym | ok
-- Antonym (Wikipedia) | https://en.wikipedia.org/wiki/Antonym | ok
-- Hyponymy and hypernymy (Wikipedia) | https://en.wikipedia.org/wiki/Hyponymy_and_hypernymy | ok
-- Meronymy (Wikipedia) | https://en.wikipedia.org/wiki/Meronymy | ok
-- Semantic field (Wikipedia) | https://en.wikipedia.org/wiki/Semantic_field | ok
+- Stanford Encyclopedia of Philosophy, Word Meaning | https://plato.stanford.edu/entries/word-meaning/ | ok
 ---
 
 ## Kata hidup dalam jaringan

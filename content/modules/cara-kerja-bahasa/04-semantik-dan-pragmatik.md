@@ -10,9 +10,9 @@ objectives:
 - Menjelaskan implikatur dan tindak tutur sebagai bagian pragmatik
 - Menerapkan pembedaan makna dan maksud dalam memilih padanan terjemahan
 sources:
-- Semantics (Wikipedia) | https://en.wikipedia.org/wiki/Semantics | ok
-- Pragmatics (Wikipedia) | https://en.wikipedia.org/wiki/Pragmatics | ok
-- Linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Linguistics | ok
+- Stanford Encyclopedia of Philosophy, Word Meaning | https://plato.stanford.edu/entries/word-meaning/ | ok
+- Stanford Encyclopedia of Philosophy, Pragmatics | https://plato.stanford.edu/entries/pragmatics/ | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
 ---
 
 ## Makna dan maksud tidak selalu sama

@@ -11,8 +11,8 @@ objectives:
 - Menjelaskan simpulan dengan menyebut bukti teks dan pengetahuan umum yang dipakai
 - Membedakan simpulan yang kuat dari tebakan liar
 sources:
-- Inference (Wikipedia) | https://en.wikipedia.org/wiki/Inference | ok
-- Reading comprehension (Wikipedia) | https://en.wikipedia.org/wiki/Reading_comprehension | ok
+- Excelsior OWL, Online Reading Comprehension Lab | https://owl.excelsior.edu/orc/ | ok
+- Bozarth (2019), 2.2: Reading & Writing Basics (LibreTexts) | https://human.libretexts.org/Courses/Community_College_of_Allegheny_County/Book%3A_Reading_and_Writing_for_Learning_(Bozarth)/2%3A_Comprehending_and_Communicating_Clearly/2.2%3A_READING__WRITING_BASICS__TWO_SIDES_OF_THE_SAME_COIN | ok
 ---
 
 ## Tidak semuanya ditulis langsung

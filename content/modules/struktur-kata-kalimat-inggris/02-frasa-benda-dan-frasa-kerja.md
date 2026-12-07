@@ -11,10 +11,8 @@ objectives:
 - Menguraikan rantai kata bantu dalam frasa kerja: modal, perfek, progresif, dan pasif
 - Menerjemahkan frasa benda dan frasa kerja berlapis ke dalam bahasa Indonesia yang wajar
 sources:
-- Noun phrase (Wikipedia) | https://en.wikipedia.org/wiki/Noun_phrase | ok
-- Verb phrase (Wikipedia) | https://en.wikipedia.org/wiki/Verb_phrase | ok
-- Auxiliary verb (Wikipedia) | https://en.wikipedia.org/wiki/Auxiliary_verb | ok
-- Phrase structure rules (Wikipedia) | https://en.wikipedia.org/wiki/Phrase_structure_rules | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Frasa sebagai satuan pembangun kalimat

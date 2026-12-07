@@ -11,10 +11,7 @@ objectives:
 - Menjelaskan gagasan makna inti (prototipe) dan makna periferal
 - Memakai peta makna untuk menjelaskan kata yang bermakna banyak
 sources:
-- Lexical semantics (Wikipedia) | https://en.wikipedia.org/wiki/Lexical_semantics | ok
-- Polysemy (Wikipedia) | https://en.wikipedia.org/wiki/Polysemy | ok
-- Homonym (Wikipedia) | https://en.wikipedia.org/wiki/Homonym | ok
-- Prototype theory (Wikipedia) | https://en.wikipedia.org/wiki/Prototype_theory | ok
+- Stanford Encyclopedia of Philosophy, Word Meaning | https://plato.stanford.edu/entries/word-meaning/ | ok
 ---
 
 ## Makna bukan satu hal

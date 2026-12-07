@@ -11,8 +11,7 @@ objectives:
 - Menemukan subjek dan kata kerja yang membentuk sebuah klausa
 - Menghitung klausa dalam sebuah kalimat untuk menentukan jenis kalimatnya
 sources:
-- Independent clause (Wikipedia) | https://en.wikipedia.org/wiki/Independent_clause | ok
-- Dependent clause (Wikipedia) | https://en.wikipedia.org/wiki/Dependent_clause | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
 ---
 
 ## Kalimat panjang bukan kata-kata yang panjang

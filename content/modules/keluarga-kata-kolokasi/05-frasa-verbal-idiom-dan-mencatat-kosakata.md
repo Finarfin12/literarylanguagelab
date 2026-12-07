@@ -11,9 +11,8 @@ objectives:
 - Mencatat kosakata sebagai satuan beserta keluarga kata dan kolokasinya
 - Menyusun kebiasaan mengulang kosakata yang realistis
 sources:
-- Phrasal verb (Wikipedia) | https://en.wikipedia.org/wiki/Phrasal_verb | ok
-- Idiom (Wikipedia) | https://en.wikipedia.org/wiki/Idiom | ok
-- Vocabulary (Wikipedia) | https://en.wikipedia.org/wiki/Vocabulary | ok
+- Excelsior OWL, Vocabulary Strategies | https://owl.excelsior.edu/orc/what-to-do-while-reading/vocabulary-strategies/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
 ---
 
 ## Kata yang artinya bukan jumlah bagiannya

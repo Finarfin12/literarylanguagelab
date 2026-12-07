@@ -11,10 +11,8 @@ objectives:
 - Mengenali tindak tutur tidak langsung (permintaan, penolakan, kritik) dan pelunaknya
 - Memilih tingkat kesopanan yang tepat saat membaca atau menulis dalam bahasa Inggris
 sources:
-- Politeness theory (Wikipedia) | https://en.wikipedia.org/wiki/Politeness_theory | ok
-- Speech act (Wikipedia) | https://en.wikipedia.org/wiki/Speech_act | ok
-- Pragmatics (Wikipedia) | https://en.wikipedia.org/wiki/Pragmatics | ok
-- Honorific (Wikipedia) | https://en.wikipedia.org/wiki/Honorific | ok
+- Stanford Encyclopedia of Philosophy, Speech Acts | https://plato.stanford.edu/entries/speech-acts/ | ok
+- Stanford Encyclopedia of Philosophy, Pragmatics | https://plato.stanford.edu/entries/pragmatics/ | ok
 ---
 
 ## Sopan di satu bahasa belum tentu sopan di bahasa lain

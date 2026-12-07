@@ -11,10 +11,8 @@ objectives:
 - Menjelaskan konsep World Englishes dan mengapa tidak ada satu ukuran "bahasa Inggris benar"
 - Membaca ejaan dialek dalam teks sastra dan memahami fungsinya
 sources:
-- English dialects (Wikipedia) | https://en.wikipedia.org/wiki/English_dialects | ok
-- Regional accents of English (Wikipedia) | https://en.wikipedia.org/wiki/Regional_accents_of_English | ok
-- World Englishes (Wikipedia) | https://en.wikipedia.org/wiki/World_Englishes | ok
-- Dialect (Wikipedia) | https://en.wikipedia.org/wiki/Dialect | ok
+- Linguistic Society of America (LSA), What is Linguistics? | https://www.linguisticsociety.org/what-linguistics | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
 ---
 
 ## Bahasa Inggris di banyak tempat

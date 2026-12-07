@@ -11,10 +11,8 @@ objectives:
 - Mengenali klausa tak terbatas (infinitif, -ing, -ed) dan fungsinya
 - Menggunakan pola klausa untuk menemukan inti kalimat panjang dan memandu terjemahan
 sources:
-- Clause (Wikipedia) | https://en.wikipedia.org/wiki/Clause | ok
-- Transitivity (grammar) (Wikipedia) | https://en.wikipedia.org/wiki/Transitivity_(grammar) | ok
-- Valency (linguistics) (Wikipedia) | https://en.wikipedia.org/wiki/Valency_(linguistics) | ok
-- Non-finite clause (Wikipedia) | https://en.wikipedia.org/wiki/Non-finite_clause | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
 ---
 
 ## Kata kerja menentukan bentuk klausa

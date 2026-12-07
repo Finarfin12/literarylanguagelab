@@ -11,8 +11,8 @@ objectives:
 - Memilih makna yang tepat di kamus dengan memeriksa kelas kata dan contoh kalimat
 - Memutuskan kapan perlu membuka kamus dan kapan cukup menebak
 sources:
-- Reading comprehension (Wikipedia) | https://en.wikipedia.org/wiki/Reading_comprehension | ok
-- Denotation (Wikipedia) | https://en.wikipedia.org/wiki/Denotation | ok
+- Excelsior OWL, Vocabulary Strategies | https://owl.excelsior.edu/orc/what-to-do-while-reading/vocabulary-strategies/ | ok
+- Stanford Encyclopedia of Philosophy, Word Meaning | https://plato.stanford.edu/entries/word-meaning/ | ok
 ---
 
 ## Kata tidak punya satu arti tetap

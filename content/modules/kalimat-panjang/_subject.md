@@ -12,10 +12,9 @@ outcomes:
 - Memakai klausa relatif (who, which, that) dan membedakan keterangan pembatas dari tambahan
 - Membedah kalimat panjang menjadi inti dan keterangan, lalu memecah atau menggabungkannya dengan sengaja
 sources:
-- Independent clause (Wikipedia) | https://en.wikipedia.org/wiki/Independent_clause | ok
-- Dependent clause (Wikipedia) | https://en.wikipedia.org/wiki/Dependent_clause | ok
-- Relative clause (Wikipedia) | https://en.wikipedia.org/wiki/Relative_clause | ok
-- Sentence clause structure (Wikipedia) | https://en.wikipedia.org/wiki/Sentence_clause_structure | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- Purdue OWL, Transitions and Transitional Devices | https://owl.purdue.edu/owl/general_writing/mechanics/transitions_and_transitional_devices/index.html | ok
+- Purdue OWL, Concision | https://owl.purdue.edu/owl/general_writing/academic_writing/conciseness/index.html | ok
 ---
 
 Mata pelajaran Fase 26. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

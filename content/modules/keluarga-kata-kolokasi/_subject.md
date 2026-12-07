@@ -12,9 +12,9 @@ outcomes:
 - Memahami frasa verbal dan idiom dari konteks, serta mencatatnya sebagai satu satuan
 - Mencatat kosakata baru bersama keluarga kata dan kolokasinya
 sources:
-- Word family (Wikipedia) | https://en.wikipedia.org/wiki/Word_family | ok
-- Collocation (Wikipedia) | https://en.wikipedia.org/wiki/Collocation | ok
-- Vocabulary (Wikipedia) | https://en.wikipedia.org/wiki/Vocabulary | ok
+- Excelsior OWL, Vocabulary Strategies | https://owl.excelsior.edu/orc/what-to-do-while-reading/vocabulary-strategies/ | ok
+- Purdue OWL, Appropriate Language: Overview | https://owl.purdue.edu/owl/general_writing/academic_writing/using_appropriate_language/index.html | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 Mata pelajaran Fase 25. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

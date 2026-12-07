@@ -11,9 +11,8 @@ objectives:
 - Menyusun paket akhir proyek: terjemahan, lembar analisis, glosarium, komentar, dan catatan revisi
 - Menilai hasil dengan rubrik dan umpan balik pembaca
 sources:
-- Project management (Wikipedia) | https://en.wikipedia.org/wiki/Project_management | ok
-- Rubric (academic) (Wikipedia) | https://en.wikipedia.org/wiki/Rubric_(academic) | ok
-- Reflective practice (Wikipedia) | https://en.wikipedia.org/wiki/Reflective_practice | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
+- Purdue OWL, Proofreading | https://owl.purdue.edu/owl/general_writing/the_writing_process/proofreading/index.html | ok
 ---
 
 ## Apa itu terjemahan beranotasi

@@ -11,10 +11,8 @@ objectives:
 - Menafsirkan idiom dan metafora yang bersumber dari budaya tertentu
 - Mengenali simbol, warna, angka, dan tabu yang berbeda maknanya antarbudaya
 sources:
-- Humour (Wikipedia) | https://en.wikipedia.org/wiki/Humour | ok
-- Idiom (Wikipedia) | https://en.wikipedia.org/wiki/Idiom | ok
-- Pragmatics (Wikipedia) | https://en.wikipedia.org/wiki/Pragmatics | ok
-- Intercultural communication (Wikipedia) | https://en.wikipedia.org/wiki/Intercultural_communication | ok
+- Stanford Encyclopedia of Philosophy, Pragmatics | https://plato.stanford.edu/entries/pragmatics/ | ok
+- ATA, Code of Ethics and Professional Responsibility | https://www.atanet.org/about-us/code-of-ethics/ | ok
 ---
 
 ## Mengapa lelucon sering tidak "sampai"

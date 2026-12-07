@@ -12,11 +12,10 @@ outcomes:
 - Menerjemahkan pasif, kopula, dan klausa relatif dengan struktur yang wajar dalam bahasa Indonesia
 - Menerapkan pergeseran struktur (transposisi, modulasi, penambahan, pelesapan) secara sadar dan seimbang
 sources:
-- Contrastive linguistics (Wikipedia) | https://en.wikipedia.org/wiki/Contrastive_linguistics | ok
-- Word order (Wikipedia) | https://en.wikipedia.org/wiki/Word_order | ok
-- Indonesian language (Wikipedia) | https://en.wikipedia.org/wiki/Indonesian_language | ok
-- Passive voice (Wikipedia) | https://en.wikipedia.org/wiki/Passive_voice | ok
-- Grammatical tense (Wikipedia) | https://en.wikipedia.org/wiki/Grammatical_tense | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
+- SIL International, Glossary of Linguistic Terms | https://glossary.sil.org/term | ok
+- SKASE JTL21 (2012), Dynamic Equivalence: Nida's Perspective and Beyond | https://www.skase.sk/Volumes/JTL21/pdf_doc/02.pdf | ok
+- Badan Bahasa Kemendikdasmen, EYD Edisi V | https://ejaan.kemendikdasmen.go.id/ | ok
 ---
 
 Mata pelajaran Fase 26. Isi ditulis sendiri; sumber di atas hanya bacaan lanjutan.

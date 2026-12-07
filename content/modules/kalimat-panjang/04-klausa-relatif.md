@@ -11,8 +11,7 @@ objectives:
 - Memilih kata ganti relatif yang tepat dan mengetahui kapan boleh dihilangkan
 - Mengenali klausa relatif ketika membaca kalimat panjang
 sources:
-- Relative clause (Wikipedia) | https://en.wikipedia.org/wiki/Relative_clause | ok
-- Dependent clause (Wikipedia) | https://en.wikipedia.org/wiki/Dependent_clause | ok
+- Excelsior OWL, Grammar Essentials | https://owl.excelsior.edu/grammar-essentials/ | ok
 ---
 
 ## Keterangan yang menempel pada kata benda
