@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.5.22] - Pelengkap di Bedah Sintaks
+
+- Peran baru Pelengkap (sian) terpisah dari Objek; prompt menyatukan frasa verba majemuk; versi cache syntax-v4.
+
 ## [0.5.21] - Sumber modul, gelombang 1
 
 - Koreksi keselamatan dosis: tanpa nol di belakang (5 mg, bukan 5.0 mg), nol di depan wajib (0,5 mg).

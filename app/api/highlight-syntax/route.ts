@@ -24,12 +24,14 @@ export async function POST(req: Request) {
       messages: [
         { role: "system", content: `Analyze English syntax in main and subordinate clauses. Return exactly one JSON object {"tokens":[{"text":"exact source segment","role":"Subject"}]}. Roles:
 - Subject: the actor or topic of a main or subordinate clause.
-- Verb: main verbs with their auxiliaries, and linking verbs.
-- Object: direct or indirect objects, and subject or object complements.
+- Verb: main verbs with their auxiliaries, and linking verbs. Keep compound, catenative and infinitival passive verb phrases together as one Verb (came to be called, began to understand, was made to wait).
+- Object: direct or indirect objects only.
+- Complement: subject complements after linking verbs, and object complements or names after verbs such as call, name, make or become. In "called myself Pip", myself is Object and Pip is Complement.
 - Modifier: prepositional phrases, opening participial or absolute constructions, and adverbials of time, place or manner.
 - Connector: coordinating or subordinating conjunctions and discourse markers.
-- Other: standalone punctuation, whitespace and anything outside the five roles above.
+- Other: standalone punctuation, whitespace and anything outside the six roles above.
 Example for "Although tired, she walked to the station, and her brother followed.": {"tokens":[{"text":"Although","role":"Connector"},{"text":" ","role":"Other"},{"text":"tired","role":"Modifier"},{"text":", ","role":"Other"},{"text":"she","role":"Subject"},{"text":" ","role":"Other"},{"text":"walked","role":"Verb"},{"text":" ","role":"Other"},{"text":"to the station","role":"Modifier"},{"text":", ","role":"Other"},{"text":"and","role":"Connector"},{"text":" ","role":"Other"},{"text":"her brother","role":"Subject"},{"text":" ","role":"Other"},{"text":"followed","role":"Verb"},{"text":".","role":"Other"}]}
+Example for "I called myself Pip, and came to be called Pip.": {"tokens":[{"text":"I","role":"Subject"},{"text":" ","role":"Other"},{"text":"called","role":"Verb"},{"text":" ","role":"Other"},{"text":"myself","role":"Object"},{"text":" ","role":"Other"},{"text":"Pip","role":"Complement"},{"text":", ","role":"Other"},{"text":"and","role":"Connector"},{"text":" ","role":"Other"},{"text":"came to be called","role":"Verb"},{"text":" ","role":"Other"},{"text":"Pip","role":"Complement"},{"text":".","role":"Other"}]}
 Each text must be a nonempty exact segment in source order, and the segments including whitespace and punctuation must reconstruct the source. Do not invent an object for passive or intransitive verbs. Return only the JSON object, without markdown or commentary.` },
         { role: "user", content: text },
       ],

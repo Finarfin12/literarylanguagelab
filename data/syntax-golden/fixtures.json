@@ -92,7 +92,15 @@
           "role": "Object"
         },
         {
-          "text": " Pip, ",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "Pip",
+          "role": "Complement"
+        },
+        {
+          "text": ", ",
           "role": "Other"
         },
         {
@@ -108,11 +116,19 @@
           "role": "Verb"
         },
         {
-          "text": " Pip.",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "Pip",
+          "role": "Complement"
+        },
+        {
+          "text": ".",
           "role": "Other"
         }
       ],
-      "note": "Synthetic: opening absolute construction and prepositional phrase are Modifier; So/and are Connector; predicative Pip after the second verbs remains neutral. Not production model output."
+      "note": "Synthetic: myself is Object and both final Pip are Complement; came to be called is one Verb; opening absolute construction is Modifier. Not production model output."
     },
     {
       "id": "great-expectations-2",
@@ -275,7 +291,15 @@
           "role": "Verb"
         },
         {
-          "text": " indebted for a belief I religiously entertained that they had all been born on their backs with their hands in their trousers-pockets, and had never taken them out in this state of existence.",
+          "text": " ",
+          "role": "Other"
+        },
+        {
+          "text": "indebted",
+          "role": "Complement"
+        },
+        {
+          "text": " for a belief I religiously entertained that they had all been born on their backs with their hands in their trousers-pockets, and had never taken them out in this state of existence.",
           "role": "Other"
         }
       ],
@@ -412,14 +436,14 @@
         },
         {
           "text": "quiet",
-          "role": "Object"
+          "role": "Complement"
         },
         {
           "text": ".",
           "role": "Other"
         }
       ],
-      "note": "quiet is a subject complement, grouped with Object (Objek/Pelengkap)."
+      "note": "quiet is a subject complement."
     }
   ]
 }

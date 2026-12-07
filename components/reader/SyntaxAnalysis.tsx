@@ -6,10 +6,11 @@ const ROLE_STYLE = {
   Subject: "bg-blue-500/30 border-b-2 border-blue-500 rounded-sm",
   Verb: "bg-red-500/30 border-b-2 border-red-500 rounded-sm",
   Object: "bg-amber-500/30 border-b-2 border-amber-500 rounded-sm",
+  Complement: "bg-cyan-500/30 border-b-2 border-cyan-600 dark:border-cyan-300 rounded-sm",
   Modifier: "bg-emerald-500/30 border-b-2 border-emerald-500 rounded-sm",
   Connector: "bg-violet-500/30 border-b-2 border-violet-500 rounded-sm", Other: "",
 };
-const LEGEND = [["Subject", "Subjek"], ["Verb", "Predikat"], ["Object", "Objek"], ["Modifier", "Penjelas"], ["Connector", "Penghubung"]] as const;
+const LEGEND = [["Subject", "Subjek"], ["Verb", "Predikat"], ["Object", "Objek"], ["Complement", "Pelengkap"], ["Modifier", "Penjelas"], ["Connector", "Penghubung"]] as const;
 
 export default function SyntaxAnalysis({ text, active }: { text: string; active: boolean }) {
   const session = useMemo(() => createSyntaxSession(text), [text]);
