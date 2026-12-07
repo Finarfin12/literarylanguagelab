@@ -22,7 +22,15 @@ export async function POST(req: Request) {
 
     const response = await runAI("highlight-syntax", {
       messages: [
-        { role: "system", content: `Analyze English syntax at main-clause level, preserving subordinate clauses in context. Return exactly one JSON object {"tokens":[{"text":"exact source segment","role":"Subject"}]}. Valid roles are Subject, Verb, Object and Other. Each text must be a nonempty exact segment in source order. Include whitespace and punctuation in the segments to reconstruct the source. Other is neutral and legitimate: do not force every word or clause into SVO or invent an object for passive or intransitive verbs. Return only the JSON object, without markdown or commentary.` },
+        { role: "system", content: `Analyze English syntax in main and subordinate clauses. Return exactly one JSON object {"tokens":[{"text":"exact source segment","role":"Subject"}]}. Roles:
+- Subject: the actor or topic of a main or subordinate clause.
+- Verb: main verbs with their auxiliaries, and linking verbs.
+- Object: direct or indirect objects, and subject or object complements.
+- Modifier: prepositional phrases, opening participial or absolute constructions, and adverbials of time, place or manner.
+- Connector: coordinating or subordinating conjunctions and discourse markers.
+- Other: standalone punctuation, whitespace and anything outside the five roles above.
+Example for "Although tired, she walked to the station, and her brother followed.": {"tokens":[{"text":"Although","role":"Connector"},{"text":" ","role":"Other"},{"text":"tired","role":"Modifier"},{"text":", ","role":"Other"},{"text":"she","role":"Subject"},{"text":" ","role":"Other"},{"text":"walked","role":"Verb"},{"text":" ","role":"Other"},{"text":"to the station","role":"Modifier"},{"text":", ","role":"Other"},{"text":"and","role":"Connector"},{"text":" ","role":"Other"},{"text":"her brother","role":"Subject"},{"text":" ","role":"Other"},{"text":"followed","role":"Verb"},{"text":".","role":"Other"}]}
+Each text must be a nonempty exact segment in source order, and the segments including whitespace and punctuation must reconstruct the source. Do not invent an object for passive or intransitive verbs. Return only the JSON object, without markdown or commentary.` },
         { role: "user", content: text },
       ],
       temperature: 0.1, max_tokens: 2048, response_format: { type: "json_object" },

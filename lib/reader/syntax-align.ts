@@ -3,13 +3,15 @@
 // teks "loncat" (ada kalimat/kata yang hilang). Di sini teks asli selalu ditampilkan utuh: token hanya dipakai untuk
 // memberi peran pada potongan yang ditemukan di teks; sisanya menjadi teks biasa (peran "Other").
 
-export type SyntaxRole = "Subject" | "Verb" | "Object" | "Other";
+import { SYNTAX_ROLES, type SyntaxRole } from "./syntax-contract.ts";
+
+export type { SyntaxRole };
 export interface SyntaxToken {
   word: string;
   role: SyntaxRole;
 }
 
-const ROLES: SyntaxRole[] = ["Subject", "Verb", "Object", "Other"];
+const ROLES: readonly SyntaxRole[] = SYNTAX_ROLES;
 
 function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
