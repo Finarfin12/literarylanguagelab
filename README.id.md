@@ -4,11 +4,15 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.10, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.11, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Saran Placement (0.5.11)
+
+Tes selesai hanya menyimpan saran. Hasil menampilkan level profil saat ini dan pilihan manual kosong. Profil berubah setelah pengguna memilih level dan menekan Gunakan level pilihan. Penyimpanan manual beserta reset skill dan riwayat bersumber manual bersifat atomik; galat tidak ditampilkan sebagai sukses. Hasil historis tidak diterapkan ulang. Algoritme adaptif tetap belum dikalibrasi. Migrasi aditif 0038 wajib dipasang sebelum merge aplikasi: RPC saran dan manual baru berversi, RPC lama dipertahankan untuk kompatibilitas rollout, dan aplikasi gagal tertutup jika RPC baru belum tersedia. Pencabutan RPC lama perlu keputusan rollout terpisah.
 
 ## Keamanan sesi Placement Test (0.5.10)
 
-Soal dan kunci disimpan dalam sesi khusus server. Server mencatat jawaban, menolak skor/level kiriman klien, melanjutkan sesi belum selesai, dan menyimpan hasil, level profil serta riwayat dalam satu transaksi. Submit bersamaan mengembalikan hasil tersimpan yang sama. Sesi berlaku satu jam; maksimal tiga sesi baru per hari ditambah batas permintaan yang sudah ada. Aturan adaptif 10 soal lama tetap dan belum dikalibrasi: hasil berlabel estimasi, bukan sertifikasi CEFR. Pilihan level manual tetap ada. Selama pemeriksaan sesi awal, tindakan dinonaktifkan sampai server menjawab agar respons resume lama tidak menimpa pilihan manual baru. Migrasi 0037 wajib dipasang sebelum kode ini diterapkan. Hasil resmi ada di sesi baru; alur baru tidak membaca atau mempercayai tabel hasil penempatan lama yang bisa ditulis pengguna.
+Soal dan kunci disimpan dalam sesi khusus server. Server mencatat jawaban, menolak skor/level kiriman klien, melanjutkan sesi belum selesai, dan menyimpan hasil saran dalam satu transaksi tanpa mengubah profil, skill, evidence atau riwayat. Submit bersamaan mengembalikan hasil tersimpan yang sama. Sesi berlaku satu jam; maksimal tiga sesi baru per hari ditambah batas permintaan yang sudah ada. Aturan adaptif 10 soal lama tetap dan belum dikalibrasi: hasil berlabel estimasi, bukan sertifikasi CEFR. Pilihan level manual tetap ada. Selama pemeriksaan sesi awal, tindakan dinonaktifkan sampai server menjawab agar respons resume lama tidak menimpa pilihan manual baru. Migrasi 0037 wajib dipasang sebelum kode ini diterapkan. Hasil resmi ada di sesi baru; alur baru tidak membaca atau mempercayai tabel hasil penempatan lama yang bisa ditulis pengguna.
 
 ## Catatan pendamping modul (0.5.9)
 

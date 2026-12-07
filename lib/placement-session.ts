@@ -5,7 +5,7 @@ export const PLACEMENT_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 export const PLACEMENT_ORDER: PlacementSection[] = ["reading", "reading", "reading", "grammar", "grammar", "grammar", "vocabulary", "vocabulary", "listening", "listening"];
 export type SessionQuestion = GeneratedQuestion & { index: number; section: PlacementSection; level: string };
 export interface PlacementState { questions: SessionQuestion[]; answers: string[] }
-export interface PlacementResult { finalLevel: string; estimated: true; instrumentVersion: string; scores: Record<PlacementSection | "total", number> }
+export interface PlacementResult { finalLevel: string; estimated: true; instrumentVersion: string; resultVersion?: "placement-advisory-v1"; scores: Record<PlacementSection | "total", number> }
 export interface PlacementSession { id: string; user_id: string; version: number; state: PlacementState; status: "open" | "submitted" | "expired"; expires_at: string; result: PlacementResult | null }
 export function validPlacementQuestion(value: unknown, section: PlacementSection): GeneratedQuestion {
   if (!value || typeof value !== "object") throw new Error("Invalid question");

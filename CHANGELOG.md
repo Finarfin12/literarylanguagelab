@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.11] - Mitigasi saran Placement
+
+- Submit/replay menyimpan hasil saran tanpa mutasi profil, skill, evidence atau riwayat; hasil lama tidak diterapkan ulang.
+- Hasil berjudul Saran titik awal belajar dengan catatan perkiraan, level profil dan pemilihan manual kosong.
+- Gunakan level pilihan menyimpan sumber manual secara atomik; kegagalan tidak tampil sukses.
+- Migrasi aditif 0038 memperkenalkan RPC saran/manual berversi; semantik RPC lama dipertahankan. Pasang sebelum merge, bukan melalui PR ini.
+- Algoritme, bobot, soal, Tes Naik Level dan profil lama tidak diubah. README EN/ID, FAQ dan APP_DOCS diselaraskan.
+
 ## [0.5.10] - R1a keamanan Placement Test
 
 - Kunci, penilaian dan alur adaptif lama pindah ke sesi server berversi; endpoint generate/finalize/skor klien lama ditolak.

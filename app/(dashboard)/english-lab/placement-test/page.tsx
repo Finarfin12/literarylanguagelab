@@ -55,18 +55,21 @@ export default function PlacementTestPage() {
     finalLevel: string;
     scores: { reading: number; grammar: number; vocabulary: number; listening: number; total: number };
   } | null>(null);
-  const [manualLevel, setManualLevel] = useState('B1');
+  const [manualLevel, setManualLevel] = useState('');
+  const [profileLevel, setProfileLevel] = useState<string | null>(null);
+  const [profileReady, setProfileReady] = useState(false);
   const [speaking, setSpeaking] = useState(false);
 
   const currentSection = SECTIONS[currentSectionIdx];
   const totalQuestions = SECTIONS.reduce((sum, s) => sum + s.questions, 0);
   const answeredQuestions = SECTIONS.slice(0, currentSectionIdx).reduce((sum, s) => sum + s.questions, 0) + currentQuestionIdx;
 
-  type Snapshot = { sessionId: string; index: number; question: Question | null; feedback: {selected: string; correct: string; explanation_id: string} | null; result: typeof finalResult; complete: boolean };
+  type Snapshot = { sessionId: string; index: number; question: Question | null; feedback: {selected: string; correct: string; explanation_id: string} | null; result: typeof finalResult; complete: boolean; profileLevel?: string | null };
   const applySnapshot = (data: Snapshot) => {
     setSessionId(data.sessionId);
+    if(data.profileLevel!==undefined){setProfileLevel(data.profileLevel);setProfileReady(true);}
     try { localStorage.setItem('lll.placement-session.v1',data.sessionId); } catch { /* Device storage is optional. */ }
-    if(data.result) { setFinalResult(data.result); setManualResult(false); setPhase('result'); try { localStorage.removeItem('lll.placement-session.v1'); } catch {} return; }
+    if(data.result) { setFinalResult(data.result); setManualLevel(''); setManualResult(false); setPhase('result'); try { localStorage.removeItem('lll.placement-session.v1'); } catch {} return; }
     let offset=data.index, section=0;
     while(section<SECTIONS.length-1&&offset>=SECTIONS[section].questions){offset-=SECTIONS[section].questions;section++;}
     setCurrentSectionIdx(section);setCurrentQuestionIdx(offset);setQuestion(data.question);
@@ -81,9 +84,21 @@ export default function PlacementTestPage() {
   };
   const fetchQuestion = () => requestSession(sessionId?'next':'start');
   useEffect(() => {
-    let cancelled=false;let id: string|null=null;try{id=localStorage.getItem('lll.placement-session.v1');}catch{}
-    if(!id){queueMicrotask(()=>{if(!cancelled)setLoading(false);});return ()=>{cancelled=true;};}
-    fetch('/api/placement-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'resume',sessionId:id})}).then(async res=>{const data=await res.json();if(cancelled)return;if(res.ok)applySnapshot(data);else {setError(data.error||'Sesi tidak tersedia.');try{localStorage.removeItem('lll.placement-session.v1');}catch{}}}).catch(()=>{if(!cancelled)setError('Sesi belum dapat dimuat. Mulai untuk melanjutkan.');}).finally(()=>{if(!cancelled)setLoading(false);});
+    let cancelled=false;
+    void (async()=>{
+      try {
+        const profile=await fetch('/api/placement-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'profile'})});
+        const data=await profile.json();if(cancelled)return;
+        if(!profile.ok)throw new Error(data.error||'Level profil belum dapat dimuat.');
+        setProfileLevel(data.profileLevel);setProfileReady(true);
+        let id: string|null=null;try{id=localStorage.getItem('lll.placement-session.v1');}catch{}
+        if(!id)return;
+        const res=await fetch('/api/placement-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'resume',sessionId:id})});
+        const snapshot=await res.json();if(cancelled)return;
+        if(res.ok)applySnapshot(snapshot);else {setError(snapshot.error||'Sesi tidak tersedia.');try{localStorage.removeItem('lll.placement-session.v1');}catch{}}
+      } catch(e){if(!cancelled)setError(e instanceof Error?e.message:'Sesi belum dapat dimuat. Muat ulang halaman.');}
+      finally{if(!cancelled)setLoading(false);}
+    })();
     return ()=>{cancelled=true;};
     // Resume once; all subsequent state is supplied by the authenticated server.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -106,15 +121,33 @@ export default function PlacementTestPage() {
   };
   const handleNext = () => requestSession(answeredQuestions===totalQuestions-1?'submit':'next');
   const handleSetManual = async () => {
+    if(!manualLevel||loading)return;
     setLoading(true);setError('');
     try {
       const res=await fetch('/api/placement-test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'set_level',level:manualLevel})});
-      const data=await res.json();if(!res.ok)throw new Error(data.error||'Level belum tersimpan.');
+      const data=await res.json();if(!res.ok||data.level!==manualLevel)throw new Error(data.error||'Level belum tersimpan.');
+      setProfileLevel(data.level);setProfileReady(true);
       setFinalResult({finalLevel:data.level,scores:{reading:0,grammar:0,vocabulary:0,listening:0,total:0}});setManualResult(true);setPhase('result');
       try{localStorage.removeItem('lll.placement-session.v1');}catch{}
     }catch(e){setError(e instanceof Error?e.message:'Level belum tersimpan.');}finally{setLoading(false);}
   };
   const errorNotice=error?<p role="alert" className="my-3 text-sm text-danger">{error}</p>:null;
+
+  const manualControls=(
+    <div className="border-t border-border pt-4 mt-4 mb-6">
+      <p className="text-sm text-muted-foreground mb-3">Level profil saat ini: <strong>{profileReady?(profileLevel??'Belum dipilih'):'Belum dapat dimuat'}</strong></p>
+      <label htmlFor="manual-level" className="block text-sm text-foreground mb-2">Pilih level belajar</label>
+      <div className="flex flex-col gap-2 items-stretch">
+        <select id="manual-level" value={manualLevel} disabled={loading||!profileReady} onChange={e=>setManualLevel(e.target.value)} className="bg-background border border-border rounded-control px-3 py-2 min-h-[44px] text-sm focus:outline-none focus:border-brand-solid">
+          <option value="" disabled>Pilih level</option>
+          {['A1','A2','B1','B2','C1','C2'].map(l=><option key={l} value={l}>{l} - {CEFR_DESCRIPTIONS[l].title}</option>)}
+        </select>
+        <button onClick={handleSetManual} disabled={loading||!manualLevel||!profileReady} className="px-4 py-2 min-h-[44px] bg-muted border border-border rounded-control text-sm font-bold text-foreground disabled:opacity-50">
+          {loading?'Menyimpan...':'Gunakan level pilihan'}
+        </button>
+      </div>
+    </div>
+  );
 
   // ========== INTRO SCREEN ==========
   if (phase === 'intro') {
@@ -127,7 +160,7 @@ export default function PlacementTestPage() {
             </div>
             <h1 className="text-[28px] md:text-4xl leading-[1.15] font-serif font-medium text-foreground mb-3">Placement Test</h1>
             <p className="text-muted-foreground mb-8 text-sm md:text-base leading-relaxed">
-              Perkirakan level awal bahasa Inggris melalui 10 soal adaptif. Hasil adalah estimasi dari instrumen yang belum dikalibrasi, bukan sertifikasi CEFR.
+              Perkirakan level awal bahasa Inggris melalui 10 soal adaptif. Hasil hanya saran dan tidak mengubah level profil. Instrumen belum dikalibrasi, bukan sertifikasi CEFR.
             </p>
 
             <div className="grid grid-cols-2 gap-3 mb-8">
@@ -144,34 +177,13 @@ export default function PlacementTestPage() {
 
             <button
               onClick={() => void requestSession('start')}
-              disabled={loading}
+              disabled={loading||!profileReady}
               className="w-full py-3.5 bg-brand-solid text-on-brand font-bold rounded-card transition-all mb-3 flex items-center justify-center gap-2"
             >
               {loading ? "Memuat sesi..." : "Mulai atau lanjutkan tes"} <ArrowRight className="w-4 h-4" />
             </button>
 
-            <div className="border-t border-border pt-4 mt-4">
-              <p className="text-xs text-muted-foreground mb-3">Atau pilih level manual:</p>
-              <div className="flex gap-2 items-center justify-center">
-                <select
-                  value={manualLevel}
-                  onChange={e => setManualLevel(e.target.value)}
-                  className="bg-background border border-border rounded-control px-3 py-2 min-h-[44px] text-sm focus:outline-none focus:border-brand-solid"
-                >
-                  {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(l => (
-                    <option key={l} value={l}>{l} — {CEFR_DESCRIPTIONS[l].title}</option>
-                  ))}
-                </select>
-                <button
-                  onClick={handleSetManual}
-                  aria-label="Pilih level manual"
-                  disabled={loading}
-                  className="px-4 py-2 min-h-[44px] bg-muted border border-border rounded-control text-sm font-bold text-foreground hover:bg-muted/80 transition-colors"
-                >
-                  {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Pilih'}
-                </button>
-              </div>
-            </div>
+            {manualControls}
           </div>
         </div>
       </div>
@@ -346,14 +358,14 @@ export default function PlacementTestPage() {
 
     return (
       <div className="min-h-full p-4 md:p-8 flex items-center justify-center">
-        <div className="max-w-lg w-full">
+        <div className="max-w-lg w-full">{errorNotice}
           <div className="bg-card border border-border rounded-card p-6 md:p-10 text-center">
             <div className="mb-6">
               <div className={`inline-flex items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br ${gradient}  mb-4`}>
                 <span className="text-3xl font-serif font-medium text-white">{level}</span>
               </div>
-              <h1 className="text-[28px] md:text-4xl leading-[1.15] font-serif font-medium text-foreground">{manualResult ? "Pilihan level manual" : "Estimasi level awal"}</h1>
-              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{manualResult ? "Level ini dipilih sendiri, bukan hasil tes." : "Hasil ini adalah estimasi; instrumen dan aturan level belum dikalibrasi. Gunakan untuk memilih titik awal belajar, bukan bukti sertifikasi CEFR."}</p>
+              <h1 className="text-[28px] md:text-4xl leading-[1.15] font-serif font-medium text-foreground">{manualResult ? "Pilihan level manual" : "Saran titik awal belajar"}</h1>
+              <p className="text-muted-foreground mt-2 text-sm leading-relaxed">{manualResult ? "Level ini dipilih sendiri, bukan hasil tes." : "Hasil ini merupakan perkiraan. Pilih level belajar yang paling sesuai untukmu."}</p>
             </div>
 
             {hasScores && (
@@ -375,6 +387,8 @@ export default function PlacementTestPage() {
               </div>
             )}
 
+            {!manualResult && manualControls}
+            {manualResult && <p role="status" className="mb-4 text-sm">Level profil saat ini: <strong>{profileLevel}</strong></p>}
             <Link
               href="/dashboard"
               className="block w-full py-3.5 bg-brand-solid text-on-brand font-bold rounded-card transition-all mb-3"
@@ -383,7 +397,8 @@ export default function PlacementTestPage() {
             </Link>
 
             <button
-              onClick={() => { setPhase('intro'); setSessionId(null); setQuestion(null); setFinalResult(null); setError(''); setCurrentSectionIdx(0); setCurrentQuestionIdx(0); }}
+              onClick={() => { setPhase('intro'); setSessionId(null); setQuestion(null); setFinalResult(null); setManualLevel(''); setError(''); setCurrentSectionIdx(0); setCurrentQuestionIdx(0); }}
+              disabled={loading}
               className="w-full py-3 bg-muted border border-border text-foreground font-bold rounded-card hover:bg-muted/80 transition-colors text-sm"
             >
               <RotateCcw className="w-4 h-4 inline mr-2" />
