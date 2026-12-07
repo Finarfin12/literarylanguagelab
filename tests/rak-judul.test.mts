@@ -66,23 +66,23 @@ test("href rak bacaan membawa ?title= dan ?author= (di-encode); teks Library tan
 });
 
 test("route teks mengembalikan title dan author dari header (dan mode meta=1 hanya awal berkas); /api/gutenberg/[id] berbatas 5 detik", () => {
-  const route = read("app/api/gutenberg/text/route.ts");
-  assert.match(route, /parseGutenbergHeader/);
+  const route = read("lib/gutenberg-text-response.ts");
+  assert.match(read("lib/gutenberg-text-validation.ts"), /parseGutenbergHeader/);
   assert.match(route, /title: header\.title, author: header\.author/);
   assert.match(route, /meta"\) === "1"/);
-  assert.match(route, /Range: "bytes=0-8191"/);
+  assert.match(read("lib/gutenberg-fetch.ts"), /Range: "bytes=0-8191"/);
   assert.match(read("app/api/gutenberg/[id]/route.ts"), /abort\(\), 5000\)/);
 });
 
 test("pembaca: pemulihan urut parameter rak, Gutendex, lalu header teks; placeholder dari cache dipulihkan; header dipakai bila meta kosong", () => {
-  const page = read("app/(dashboard)/gutenberg/[id]/page.tsx");
+  const page = read("app/(dashboard)/gutenberg/[id]/page.tsx") + read("components/reader/useGutenbergBook.ts");
   assert.match(page, /fetchMetaFromHeader/);
   assert.match(page, /resolveMeta = async/);
   assert.match(page, /paramTitle \? \{ title: paramTitle, author: paramAuthor \|\| meta\.author \} : await resolveMeta\(\)/);
-  assert.match(page, /isPlaceholder\(data\.title\)/);
+  assert.match(page, /isPlaceholder\(typeof data\.title/);
   assert.match(page, /isPlaceholderMeta/);
-  const heal = page.split("isPlaceholder(meta.title)")[1].slice(0, 600);
-  assert.match(heal, /saveBookToCache/, "hasil pemulihan disimpan kembali ke cache");
+  const heal = page.split("if (isPlaceholder(meta.title))")[1].slice(0, 600);
+  assert.match(heal, /save\(/, "hasil pemulihan disimpan kembali ke cache");
 });
 
 test("Beranda: tautan Lanjutkan membaca juga membawa judul dan penulis (shelfHref)", () => {

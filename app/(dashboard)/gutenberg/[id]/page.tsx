@@ -3,10 +3,11 @@ import { IconButton } from "@/components/ui/Tip";
 
 
 import { useState, useEffect, use, useRef, useCallback } from "react";
-import { Loader2, ArrowLeft, Book, BookmarkPlus, Highlighter, Download, Check, ScanSearch, BrainCircuit } from "lucide-react";
+import { ArrowLeft, BookmarkPlus, Highlighter, Check, ScanSearch, BrainCircuit } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams, useRouter } from "next/navigation";
-import { saveBookToCache, getCachedBook } from "@/utils/indexeddb";
+import { useSearchParams } from "next/navigation";
+import { useGutenbergBook } from "@/components/reader/useGutenbergBook";
+import BookLoadStatus from "@/components/reader/BookLoadStatus";
 import BookmarkSidebar from "@/components/reader/BookmarkSidebar";
 import type { ReaderLevel } from "@/lib/simplify-rules";
 import TextDisplay from "@/components/reader/TextDisplay";
@@ -14,8 +15,7 @@ import ResponsivePanel from "@/components/ui/ResponsivePanel";
 import SentenceAnalysisSidebar from "@/components/reader/SentenceAnalysisSidebar";
 import TopActions from "@/components/TopActions";
 import VocabFlashcardModal from "@/components/reader/VocabFlashcardModal";
-import { IA_NOTICE_OCR, iaIdFromReaderId } from "@/lib/internet-archive";
-import { isPlaceholderMeta } from "@/lib/book-blocks";
+import { IA_NOTICE_OCR } from "@/lib/internet-archive";
 
 /** Id dari URL bisa berbentuk "ia%3Anama"; samakan agar kunci penyimpanan dan penanda bacaan konsisten. */
 function decodeReaderId(raw: string): string {
@@ -25,16 +25,6 @@ function decodeReaderId(raw: string): string {
     return raw;
   }
 }
-
-type BookBlock = {
-  type: "heading" | "paragraph" | "verse";
-  text: string;
-};
-
-type BookMeta = {
-  title: string;
-  author: string;
-};
 
 type LocalBookmark = {
   id: string;
@@ -48,22 +38,18 @@ type LocalBookmark = {
 
 export default function GutenbergReaderPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
-  const searchParams = useSearchParams();
-  const router = useRouter();
   const gutenbergId = decodeReaderId(resolvedParams.id);
-  const [ocr, setOcr] = useState(false);
+  return <GutenbergReader key={gutenbergId} gutenbergId={gutenbergId} />;
+}
+
+function GutenbergReader({ gutenbergId }: { gutenbergId: string }) {
+  const searchParams = useSearchParams();
+  const { bookMeta, bookBlocks, loading, error, cached, ocr, retry } = useGutenbergBook(gutenbergId, searchParams.get("title"), searchParams.get("author"));
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const [bookMeta, setBookMeta] = useState<BookMeta>({
-    title: searchParams.get("title") || "Loading...",
-    author: searchParams.get("author") || "Project Gutenberg",
-  });
-  const [bookBlocks, setBookBlocks] = useState<BookBlock[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [bookmarkOpen, setBookmarkOpen] = useState(false);
   const [bookmarks, setBookmarks] = useState<LocalBookmark[]>([]);
-  const [cached, setCached] = useState(false);
+  const [bookmarksLoaded, setBookmarksLoaded] = useState(false);
   const [selection, setSelection] = useState<{ text: string; position: number } | null>(null);
   const [selectionCoords, setSelectionCoords] = useState<{ x: number; y: number } | null>(null);
   const [readerLevel, setReaderLevel] = useState<ReaderLevel>("A2");
@@ -84,128 +70,11 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
       const { bookmarks: savedBookmarks } = JSON.parse(saved);
       if (savedBookmarks) setBookmarks(savedBookmarks);
     }
+    setBookmarksLoaded(true);
   }, [gutenbergId]);
 
-  useEffect(() => { localStorage.setItem(`gutenberg-progress-${gutenbergId}`, JSON.stringify({ bookmarks })); }, [bookmarks, gutenbergId]);
+  useEffect(() => { if (bookmarksLoaded) localStorage.setItem(`gutenberg-progress-${gutenbergId}`, JSON.stringify({ bookmarks })); }, [bookmarks, gutenbergId, bookmarksLoaded]);
 
-  useEffect(() => {
-    // Judul/penulis yang tidak berguna (placeholder atau sisa cache lama yang tersimpan salah) dianggap belum ada
-    const isPlaceholder = isPlaceholderMeta;
-
-    async function fetchMeta(): Promise<BookMeta | null> {
-      try {
-        const metaRes = await fetch(`/api/gutenberg/${gutenbergId}`);
-        if (!metaRes.ok) return null;
-        const meta = await metaRes.json();
-        const title = meta.title as string | undefined;
-        const author = meta.authors?.map((a: { name: string }) => a.name.split(",").reverse().join(" ").trim()).join(", ") as string | undefined;
-        if (isPlaceholder(title)) return null;
-        return { title: title as string, author: author || "Unknown Author" };
-      } catch {
-        return null;
-      }
-    }
-
-    const iaIdent = iaIdFromReaderId(gutenbergId); // buku Internet Archive (A6): "ia:<identifier>"
-    const pgTextUrl = `https://www.gutenberg.org/cache/epub/${gutenbergId}/pg${gutenbergId}.txt`;
-
-    // Cadangan tanpa Gutendex: judul dan penulis dari header teks Project Gutenberg ("Title:", "Author:")
-    async function fetchMetaFromHeader(): Promise<BookMeta | null> {
-      if (iaIdent || !/^d+$/.test(gutenbergId)) return null;
-      try {
-        const r = await fetch(`/api/gutenberg/text?url=${encodeURIComponent(pgTextUrl)}&meta=1`);
-        if (!r.ok) return null;
-        const h = await r.json();
-        if (isPlaceholder(h.title)) return null;
-        return { title: h.title as string, author: isPlaceholder(h.author) ? "Unknown Author" : (h.author as string) };
-      } catch {
-        return null;
-      }
-    }
-    const resolveMeta = async (): Promise<BookMeta | null> => (await fetchMeta()) ?? (await fetchMetaFromHeader());
-
-    async function loadBook() {
-      try {
-        const paramTitle = searchParams.get("title");
-        const paramAuthor = searchParams.get("author");
-
-        const cachedData = await getCachedBook(gutenbergId);
-        if (cachedData) {
-          let meta: BookMeta = { title: cachedData.title, author: cachedData.author };
-          // Cache lama bisa berisi "Unknown" (bug closure basi): pulihkan dari parameter URL atau API metadata
-          if (isPlaceholder(meta.title)) {
-            // Urutan pemulihan: parameter URL (dari rak/pencarian), lalu Gutendex, lalu header teks Gutenberg
-            const healed: BookMeta | null = paramTitle ? { title: paramTitle, author: paramAuthor || meta.author } : await resolveMeta();
-            if (healed) {
-              meta = healed;
-              saveBookToCache({ ...cachedData, title: meta.title, author: meta.author });
-            }
-          }
-          setBookMeta(meta);
-          setBookBlocks(cachedData.blocks as BookBlock[]);
-          if (iaIdent) {
-            try {
-              setOcr(localStorage.getItem(`ia-ocr-${gutenbergId}`) === "1");
-            } catch {
-              // penyimpanan diblokir: tanpa pemberitahuan
-            }
-          }
-          setCached(true);
-          setLoading(false);
-          return;
-        }
-
-        // Judul: parameter URL (dari pencarian) → API metadata (mis. dari "Lanjutkan Membaca") → placeholder
-        let meta: BookMeta | null = paramTitle ? { title: paramTitle, author: paramAuthor || "Unknown Author" } : iaIdent ? await fetchMeta() : await resolveMeta();
-        if (meta) setBookMeta(meta);
-
-        let textUrl = `https://www.gutenberg.org/cache/epub/${gutenbergId}/pg${gutenbergId}.txt`;
-        let isOcr = false;
-        if (iaIdent) {
-          // Internet Archive: server memeriksa hak cipta dan memilih berkas teks; URL dibentuk di server
-          const infoRes = await fetch(`/api/ia/${encodeURIComponent(iaIdent)}`);
-          const info = await infoRes.json().catch(() => ({}));
-          if (!infoRes.ok) throw new Error(typeof info.error === "string" ? info.error : "Internet Archive sedang bermasalah. Coba OpenLibrary atau Gutendex.");
-          textUrl = info.textUrl as string;
-          isOcr = !!info.ocr;
-          if (!meta) meta = { title: info.title || "Unknown Title", author: info.author || "Unknown Author" };
-          setBookMeta(meta);
-        }
-        const textRes = await fetch(`/api/gutenberg/text?url=${encodeURIComponent(textUrl)}${iaIdent ? `&ocr=${isOcr ? 1 : 0}` : ""}`);
-        if (!textRes.ok) {
-          const body = await textRes.json().catch(() => ({}));
-          throw new Error(typeof body.error === "string" && iaIdent ? body.error : "Gagal memuat teks buku dari Project Gutenberg.");
-        }
-        const data = await textRes.json();
-        setBookBlocks(data.blocks);
-        if (iaIdent) {
-          setOcr(!!data.ocr || isOcr);
-          try {
-            localStorage.setItem(`ia-ocr-${gutenbergId}`, data.ocr || isOcr ? "1" : "0");
-          } catch {
-            // penyimpanan diblokir
-          }
-        }
-
-        // Tanpa meta dari parameter atau Gutendex: pakai header teks yang dikirim route teks, baru placeholder
-        meta = meta ?? { title: isPlaceholder(data.title) ? "Unknown Title" : data.title, author: isPlaceholder(data.author) ? "Unknown Author" : data.author };
-        setBookMeta(meta);
-        saveBookToCache({
-          id: gutenbergId,
-          title: meta.title,
-          author: meta.author,
-          blocks: data.blocks,
-          cachedAt: Date.now(),
-        });
-      } catch (err: unknown) {
-        console.error(err);
-        setError(err instanceof Error ? err.message : "Gagal memuat buku.");
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadBook();
-  }, [gutenbergId]);
 
   const handleTextSelect = () => {
     const sel = window.getSelection();
@@ -294,26 +163,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
     setVocabContextText(textSample);
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-[80vh] flex flex-col justify-center items-center gap-4">
-        <Loader2 className="w-12 h-12 text-foreground animate-spin" />
-        <p className="text-muted-foreground animate-pulse font-serif">Mengambil buku raksasa dari arsip Gutenberg...</p>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="p-4 md:p-8 max-w-4xl mx-auto text-center py-20">
-        <h2 className="text-2xl font-bold text-foreground mb-2">Error</h2>
-        <p className="text-muted-foreground">{error}</p>
-        <Link href="/baca" className="mt-6 inline-flex items-center gap-2 text-foreground hover:underline">
-          <ArrowLeft className="w-4 h-4" /> Kembali ke Pencarian
-        </Link>
-      </div>
-    );
-  }
+  if (loading || error) return <BookLoadStatus loading={loading} error={error} onRetry={retry} />;
 
   return (
     <div className="max-w-4xl mx-auto bg-card min-h-screen lg:border-x border-border relative">

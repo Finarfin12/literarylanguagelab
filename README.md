@@ -4,13 +4,42 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.27, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.30, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Gutenberg function duration (0.5.30)
+
+The text route explicitly requests a thirty-second function duration. The application budget remains twenty seconds, with eight seconds per attempt. This shared route also serves Internet Archive, whose transport remains unchanged. The declaration and local build manifest establish configuration intent; they do not prove the effective duration of a deployed function.
+
+The release addendum permits a GitHub pull request and automatic Preview after local checks and independent QA pass. Production merge remains subject to coordinator review and official deployment evidence of at least twenty-three seconds on the same commit. Earlier phase notes below describe their status at the time; this release process supersedes their push and Preview holds. Fallback remains disabled. No accounts, database writes or paid AI calls are needed.
+
+## Gutenberg reader resilience, phase 3 (0.5.29)
+
+The reader displays safe Indonesian error messages and a manual retry control only for eligible failures. A synchronous request latch prevents duplicate clicks. Book changes and unmounts abort pending requests; late responses cannot replace the current book or save stale results. A valid Retry-After on HTTP429 disables retry until its deadline; an unknown wait keeps retry disabled with an explanation. There is no automatic retry loop. Cached books remain readable without a network request.
+
+The loading pipeline preserves the existing metadata and book-cache order. Per-book component identity and a bookmark hydration barrier protect bookmark state during navigation. Existing reading, syntax roles, navigation, branding and service-worker policy are preserved. Compatibility checks now accept wrapped titles and the older comma-by-author markers only when the title, author and ebook ID agree.
+
+This remains a local candidate. Platform runtime of at least twenty-three seconds has not been proved, so there is no push, preview or deployment. Tests use isolated component/transport fixtures without accounts, database writes or paid AI. Authenticated reader sessions and physical phones have not been tested. Internet Archive retains its legacy transport limits; fallback remains disabled.
+
+## Gutenberg route resilience, phase 2 (0.5.28)
+
+The text endpoint now uses the bounded Gutenberg transport locally: eight seconds per attempt, twenty seconds overall including parsing and JSON serialization, at most three attempts and twelve network requests. It checks plain-text UTF-8 responses, the requested ebook identity and full-text start/end markers before returning readable blocks. Saved official headers pin the identities of Great Expectations (1400, English) and Kaksi kaupunkia (48023, Finnish); no replacement translation or fallback source is used. Metadata reads stop at 8,192 bytes and return only complete available fields without requiring an end marker.
+
+Success responses retain their existing shape and public cache durations. Errors add stable codes and retry eligibility and are not cached as books. Logs contain only bounded identity, timing, status and phase fields. The reader and retry controls were unchanged at the end of phase 2; phase 3 now adds the manual control locally. Internet Archive keeps its existing copyright, ownership and OCR checks, transport and text slicing; the new Gutenberg body deadline and byte cap do not apply to that path yet.
+
+This integration is a local, undeployed preparation. The effective platform runtime limit of at least twenty-three seconds is still unverified, so pushing, previewing and deployment remain held. Tests use synthetic bodies with saved historical headers; no new live book probes, database writes or paid AI calls were made.
 
 ## Open book and quill brand icon (0.5.27)
 
 The selected green-and-gold SVG is the source for the favicon, app icon, install icons and brand marks on the home page, login and sidebar. Navigation and feature icons keep their existing meanings. Compatibility images include PNG 192/512, Apple 180 and an ICO with 16/32/48 entries. The maskable icon uses an opaque green canvas with the artwork inside the central safe circle. Rebuild derivatives with `node scripts/export-brand-icons.mjs`.
 
 The manual service worker refreshes the versioned brand assets without deleting book, progress or offline caches. The generated-worker plugin is disabled so webpack cannot overwrite that policy or register a competing worker. Each icon URL has one owner. Installed launcher icons can take longer to refresh depending on the operating system; device launchers have not been verified.
+
+## Gutenberg transport preparation (0.5.26)
+
+Phase 1 adds an isolated, tested text transport helper. Each attempt is limited to eight seconds; the twenty-second total includes backoff and synchronous parsing. It allows at most three logical attempts, three redirects per attempt and twelve network requests. Full text has a 16 MiB byte limit and a six-million-character limit. Metadata stops at 8,192 bytes without treating a split UTF-8 character as corrupt input. Cancellation disposes timers and streams.
+
+At the end of phase 1, the helper was isolated from the API and reader. Phase 2 now integrates the route locally; the retry control remains a later phase. Fallback stays disabled. The effective platform runtime limit has not been verified; deployment is held pending that gate and review.
+
 
 ## Module sources, wave 4 (0.5.25)
 

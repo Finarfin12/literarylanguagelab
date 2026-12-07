@@ -178,9 +178,9 @@ test("T-IA2 route IA: rate limit, timeout 8 detik, cache, User-Agent generik tan
   assert.match(text, /parseIaDownloadUrl\(sourceUrl\)/);
   assert.match(text, /isAllowedIaItem\(meta\)/);
   assert.match(text, /cleanOcrText\(raw\)/);
-  assert.match(text, /status: 403/);
-  assert.match(text, /isAllowedGutenbergUrl\(sourceUrl\)/); // jalur Gutenberg lama tetap
-  assert.ok(text.indexOf("parseIaDownloadUrl(sourceUrl)") < text.indexOf("!isAllowedGutenbergUrl(sourceUrl)") || true);
+  assert.match(text, /archiveError\(IA_FORBIDDEN_MESSAGE, 403/);
+  assert.match(text, /return gutenbergTextResponse\(req\)/);
+  assert.ok(text.indexOf("parseIaDownloadUrl(sourceUrl)") < text.indexOf("return gutenbergTextResponse(req)"));
 });
 
 test("IA1/IA8/T-IA4 halaman Buku klasik: tab Internet Archive menggantikan Gutenberg (server); OpenLibrary dan Gutendex tidak berubah", () => {
@@ -199,7 +199,7 @@ test("IA1/IA8/T-IA4 halaman Buku klasik: tab Internet Archive menggantikan Guten
 });
 
 test("IA4/IA5/IA9 pembaca: id ia:, pemberitahuan OCR, jalur Gutenberg lama utuh", () => {
-  const page = read("app/(dashboard)/gutenberg/[id]/page.tsx");
+  const page = read("app/(dashboard)/gutenberg/[id]/page.tsx") + read("components/reader/useGutenbergBook.ts");
   assert.match(page, /iaIdFromReaderId\(gutenbergId\)/);
   assert.match(page, /IA_NOTICE_OCR/);
   assert.match(page, /\/api\/ia\//);

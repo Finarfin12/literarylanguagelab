@@ -4,13 +4,42 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.27, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.30, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Durasi fungsi Gutenberg (0.5.30)
+
+Route teks meminta durasi fungsi tiga puluh detik secara eksplisit. Budget aplikasi tetap dua puluh detik, dengan delapan detik per attempt. Route bersama juga melayani Internet Archive yang transportnya tetap. Deklarasi dan manifest build lokal membuktikan konfigurasi yang diminta, belum membuktikan durasi efektif fungsi deployment.
+
+Adendum rilis mengizinkan PR GitHub dan Preview otomatis setelah pemeriksaan lokal serta QA independen lulus. Merge produksi tetap memerlukan review koordinator dan bukti resmi deployment minimal dua puluh tiga detik pada commit yang sama. Catatan fase lama di bawah menggambarkan status saat itu; proses rilis ini menggantikan penahanan push dan Preview sebelumnya. Fallback tetap nonaktif. Tidak memerlukan akun, DB write atau AI berbayar.
+
+## Ketahanan reader Gutenberg, fase 3 (0.5.29)
+
+Reader menampilkan pesan galat Indonesia yang aman dan tombol Coba lagi hanya untuk kegagalan yang layak diulang. Pengunci request sinkron mencegah klik ganda. Pergantian buku dan unmount membatalkan request; respons lama tidak boleh menimpa buku baru atau menyimpan hasil basi. Retry-After valid pada HTTP429 menahan retry sampai waktunya; waktu tunggu yang tidak diketahui membuat tombol tetap nonaktif dengan penjelasan. Tidak ada loop retry otomatis. Buku cache tetap dapat dibaca tanpa request jaringan.
+
+Urutan metadata dan cache buku tetap. Identitas komponen per buku dan penahan penulisan sebelum bookmark selesai dimuat melindungi bookmark saat navigasi. Reader bacaan, peran sintaks, navigasi, logo dan kebijakan service worker tetap. Validator kini menerima judul terbungkus serta marker lama koma-by-author hanya jika judul, penulis dan ID ebook cocok.
+
+Masih kandidat lokal. Runtime platform minimal23detik belum terbukti sehingga tidak ada push, Preview atau deploy. Pengujian memakai fixture komponen/transport terisolasi tanpa akun, DB write atau AI berbayar. Sesi reader terautentikasi dan HP fisik belum diuji. IA mempertahankan batas transport lamanya; fallback tetap nonaktif.
+
+## Ketahanan route Gutenberg, fase 2 (0.5.28)
+
+Endpoint teks kini memakai transport Gutenberg bounded secara lokal: delapan detik per attempt, dua puluh detik total termasuk parsing dan serialisasi JSON, maksimal tiga attempt dan dua belas request jaringan. Respons harus berupa plain-text UTF-8; identitas ebook serta penanda awal/akhir teks penuh diperiksa sebelum blok bacaan dikembalikan. Header resmi tersimpan mengunci identitas Great Expectations (1400, English) dan Kaksi kaupunkia (48023, Finnish); tidak ada penggantian terjemahan atau fallback. Metadata berhenti pada8.192byte dan hanya mengembalikan field lengkap yang tersedia, tanpa wajib penanda akhir.
+
+Bentuk sukses dan durasi cache publik tetap. Galat mendapat kode stabil dan kelayakan retry serta tidak dicache sebagai buku. Log hanya memuat identitas, waktu, status dan fase yang dibatasi. Pada akhir fase2 reader belum berubah; fase3 kini menambahkan retry manual secara lokal. Internet Archive mempertahankan pemeriksaan hak cipta, kepemilikan berkas dan OCR serta transport/pemotongan teks lamanya; deadline body dan cap byte Gutenberg baru belum berlaku di jalur IA.
+
+Integrasi masih lokal, belum dideploy. Batas runtime platform efektif minimal23detik belum terbukti sehingga push/Preview/deployment tetap ditahan. Uji memakai body sintetis dengan header historis tersimpan; tidak ada probe buku live baru, DB write atau AI berbayar.
 
 ## Ikon merek buku terbuka dan pena (0.5.27)
 
 SVG hijau?emas terpilih menjadi sumber favicon, ikon aplikasi, ikon instalasi dan merek di beranda, login serta sidebar. Ikon navigasi dan fitur tetap. Turunan kompatibilitas meliputi PNG192/512, Apple180 dan ICO16/32/48. Ikon maskable memakai kanvas hijau penuh dengan seluruh simbol di dalam lingkaran aman tengah. Buat ulang turunannya dengan `node scripts/export-brand-icons.mjs`.
 
 Service worker manual menyegarkan aset merek berversi tanpa menghapus cache buku, progres atau offline. Plugin pembuat worker dinonaktifkan agar build webpack tidak menimpa kebijakan tersebut atau mendaftarkan worker pesaing. Tiap URL ikon punya satu pemilik. Launcher OS dapat memperbarui ikon lebih lambat; launcher perangkat asli belum diverifikasi.
+
+## Persiapan transport Gutenberg (0.5.26)
+
+Fase 1 menambahkan helper pengambilan teks terisolasi yang sudah diuji. Batas tiap attempt delapan detik dan total dua puluh detik termasuk backoff dan parsing sinkron. Maksimal tiga attempt logis, tiga redirect per attempt dan dua belas request jaringan. Teks penuh dibatasi 16 MiB dan enam juta karakter; metadata berhenti pada 8.192 byte tanpa menganggap karakter UTF-8 terpotong sebagai data rusak. Pembatalan membersihkan timer dan stream.
+
+Pada akhir fase 1 helper masih terisolasi dari API dan reader. Fase 2 kini mengintegrasikan route secara lokal; tombol coba lagi tetap fase berikutnya. Fallback tetap nonaktif. Batas runtime platform efektif belum terverifikasi; deployment ditahan sampai gerbang tersebut dan review selesai.
+
 
 ## Sumber modul, gelombang 4 (0.5.25)
 

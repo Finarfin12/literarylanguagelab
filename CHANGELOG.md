@@ -1,9 +1,34 @@
 # Changelog
 
+## [0.5.30] - Konfigurasi durasi fungsi Gutenberg
+
+- Route teks mengekspor maxDuration 30 detik; budget aplikasi 20 detik dan attempt 8 detik tetap. IA tetap transport legacy.
+- Adendum mengizinkan PR/Preview setelah build, suite akhir dan QA; menggantikan penahanan push/Preview pada catatan fase lama. Merge tetap koordinator setelah bukti runtime deployment minimal 23 detik.
+- Deklarasi sumber dan manifest lokal dibedakan dari bukti deployment resmi; fallback nonaktif, tanpa migrasi atau perubahan data pengguna.
+
+## [0.5.29] - Reader Gutenberg, fase 3 (lokal)
+
+- Galat bertipe dengan pesan Indonesia, retry manual, pencegahan klik ganda, abort dan pengabaian respons basi; Retry-After429 dihormati tanpa loop.
+- State per buku dan penahan penulisan bookmark saat pemuatan awal; urutan metadata/cache dan peran sintaks tetap.
+- Kompatibilitas marker lama koma-by-author serta judul multibaris, dengan validasi ID/judul/penulis tetap ketat.
+- Bukti fixture375/1280 terang/gelap; fallback nonaktif dan IA legacy tetap. Push/Preview/deploy ditahan menunggu bukti runtime platform.
+
+## [0.5.28] - Integrasi route Gutenberg, fase 2 (lokal)
+
+- Helper bounded dipasang ke route Gutenberg dengan validasi MIME/UTF-8/identitas dan penanda teks penuh; metadata parsial tidak wajib penanda akhir.
+- Galat berkode dan no-store, log aman, bentuk/cache sukses tetap; fixture route cold/warm/error, abort, cap dan regresi IA.
+- Fallback tetap nonaktif, reader fase3 belum diubah, IA tetap transport lama. Push/Preview/deploy ditahan sampai batas runtime platform terverifikasi.
+
 ## [0.5.27] - Ikon buku terbuka dan pena
 
 - SVG konsep A hijau?emas diterapkan ke merek, favicon, metadata, manifest/PWA; turunan PNG/ICO dan safe-area maskable.
 - Pemilik URL icon.png tunggal; pembaruan cache merek mempertahankan cache offline/buku/progres. Worker manual tetap pemilik tunggal, generator webpack dinonaktifkan.
+
+## [0.5.26] - Persiapan helper Gutenberg, fase 1
+
+- Helper terisolasi: deadline headers/body, streaming bounded, retry terkontrol, validasi redirect dan cleanup; belum dipasang ke route atau reader.
+- Tes deterministik dan waktu nyata; fallback nonaktif, tanpa perubahan cache/progres/DB. Deployment ditahan sampai batas platform efektif dan review terverifikasi.
+
 
 ## [0.5.25] - Sumber modul, gelombang 4
 
