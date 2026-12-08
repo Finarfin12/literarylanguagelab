@@ -39,7 +39,12 @@ export function createListeningAudio(options: ListeningAudioOptions) {
     }
   };
   const ended = () => update({ status: "idle" });
-  const playing = () => { if (!audio?.paused) update({ status: "playing", message: "" }); };
+  const playing = () => {
+    if (audio?.paused) return;
+    const nativeStart = !!audio && (state.status === "idle" || state.status === "error");
+    update({ status: "playing", message: "" });
+    if (nativeStart) options.onStart();
+  };
   const paused = () => { if (state.status !== "idle") update({ status: "paused" }); };
   if (!browser) {
     audio = options.audioFactory(options.source);

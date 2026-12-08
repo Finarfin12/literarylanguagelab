@@ -12,6 +12,8 @@ Dictation now measures normalized transcript agreement with ordered token edit d
 
 Audio files and browser speech share play, pause, resume, replay and speed controls. Changing browser speech speed restarts the passage from the beginning; changing speed while paused makes the next playback start from the beginning. Unsupported speech and playback failures show a readable message. Leaving or replacing an exercise cancels its speech, pending generation and audio playback, releases audio resources and revokes uploaded blob URLs.
 
+Audio files retain native seeking and volume controls. Native play and pause also update the shared player state; browser speech uses its own controls.
+
 This repair is local and awaits coordinator review before any push or deployment. Tests use synthetic transcripts, mocked speech and a silent local WAV fixture without accounts, database writes or paid AI. Audible speech quality, device-specific pause behavior and authenticated production sessions have not been verified. Other Room I audit findings and lesson pilots are outside this patch.
 
 ## Open book and quill brand icon (0.5.27)

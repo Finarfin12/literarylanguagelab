@@ -12,6 +12,8 @@ Dikte kini menghitung kecocokan transkrip yang dinormalisasi melalui jarak edit 
 
 Audio berkas dan suara browser memiliki kontrol putar, jeda, lanjut, ulang dan kecepatan. Mengubah kecepatan suara browser memulai bacaan dari awal; bila sedang dijeda, pemutaran berikutnya dimulai dari awal. Suara yang tidak didukung atau gagal diputar menampilkan pesan. Pergantian latihan dan navigasi membatalkan suara, request pembuatan latihan dan audio, melepas sumber audio serta mencabut URL blob unggahan.
 
+Audio berkas tetap memiliki kontrol posisi dan volume bawaan browser. Putar dan jeda dari kontrol bawaan juga memperbarui status pemutar; suara browser memakai kontrol tersendiri.
+
 Patch masih lokal dan menunggu review koordinator sebelum push atau deploy. Uji memakai transkrip sintetis, mock suara dan WAV lokal hening tanpa akun, DB write atau AI berbayar. Mutu suara yang terdengar, perilaku jeda perangkat asli dan sesi produksi terautentikasi belum diverifikasi. Temuan Ruang I lain serta pilot pelajaran di luar patch ini.
 
 ## Ikon merek buku terbuka dan pena (0.5.27)

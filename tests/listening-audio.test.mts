@@ -64,6 +64,14 @@ await test("pause during pending audio play ignores its late play event and prom
   f.audio.dispatchEvent(new Event("play")); f.audio.resolve?.(); await Promise.resolve();
   assert.equal(f.state.status, "paused"); assert.equal(f.starts, 0); f.player.dispose();
 });
+await test("native audio controls synchronize play/pause without duplicate start counts", async () => {
+  const f = fixture(false); f.audio.play(); f.audio.dispatchEvent(new Event("play"));
+  assert.equal(f.state.status, "playing"); assert.equal(f.starts, 1);
+  f.audio.pause(); f.audio.dispatchEvent(new Event("pause")); assert.equal(f.state.status, "paused");
+  f.audio.play(); f.audio.dispatchEvent(new Event("play")); assert.equal(f.starts, 1);
+  f.audio.dispatchEvent(new Event("ended")); f.player.play(); f.audio.dispatchEvent(new Event("play"));
+  f.audio.resolve?.(); await Promise.resolve(); assert.equal(f.starts, 2); f.player.dispose();
+});
 await test("source switch cleans old owner and ignores old callbacks", () => {
   const old = fixture(); old.player.play(); const late = old.spoken[0].onend; old.player.dispose();
   const current = fixture(false); current.player.play(); late(); assert.equal(current.state.status, "loading"); current.player.dispose();
