@@ -21,6 +21,8 @@ import { parseLessonMarkup, lessonPlainText } from "@/lib/lesson-markup";
 import { subjectCode } from "@/lib/learning-path";
 import { resolveItem } from "@/lib/rooms";
 import { MENU_GROUPS } from "@/lib/menu-config";
+import LessonJourney from "@/components/study/LessonJourney";
+import { enabledJourneyForLesson } from "@/lib/lesson-journey/runtime.server";
 
 export const dynamic = "force-dynamic";
 
@@ -60,6 +62,10 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
   const previewOnly = access.isAdmin && lesson.status === "draft";
   // v6 A4: markup konten (Istilah, Diagram bertahap, Kenapa ini penting) dan waktu baca
   const parsed = parseLessonMarkup(lesson.body_md);
+  const journey = enabledJourneyForLesson(lesson.slug, lesson.body_md);
+  const fullReading = <article aria-label="Isi pelajaran" className="bg-background rounded-card">
+    {parsed.blocks.map((b, i) => (b.type === "md" ? <LessonMarkdown key={i}>{b.text}</LessonMarkdown> : <StepDiagram key={i} steps={b.steps} />))}
+  </article>;
   const code = subjectCode(index.subjects, subjectSlug);
   const nextSubject = next ? index.subjects.find((s) => s.slug === next.subject_slug) : null;
 
@@ -101,9 +107,7 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
 
       {parsed.why && <WhyBox>{parsed.why}</WhyBox>}
 
-      <article aria-label="Isi pelajaran" className="bg-background rounded-card">
-        {parsed.blocks.map((b, i) => (b.type === "md" ? <LessonMarkdown key={i}>{b.text}</LessonMarkdown> : <StepDiagram key={i} steps={b.steps} />))}
-      </article>
+      {journey && user ? <LessonJourney userId={user.id} presentation={journey}>{fullReading}</LessonJourney> : fullReading}
 
       <div className="mt-10 space-y-6">
         {exerciseCount > 0 && (

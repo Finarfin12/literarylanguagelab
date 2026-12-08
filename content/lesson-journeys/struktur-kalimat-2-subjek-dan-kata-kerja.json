@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-kalimat-2-subjek-dan-kata-kerja",
+  "revision": "b0-r1-20261208",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Rutinitas keluarga",
+      "text": "Kamu akan memperkenalkan rutinitas keluargamu kepada teman baru. Coba perhatikan siapa yang melakukan kegiatan dan bentuk kata kerjanya. Pelajari bagian singkat dari materi lama, lalu kerjakan aktivitas untuk memilih bentuk yang sesuai. Jawaban yang belum tepat tidak mengunci bacaan. Kamu juga dapat membuka penjelasan atau memilih Baca lengkap kapan saja."
+    },
+    {
+      "id": "read-pola-kalimat-dasar",
+      "kind": "reading",
+      "anchor": "pola-kalimat-dasar"
+    },
+    {
+      "id": "read-bentuk-kata-kerja-mengikuti-subjek",
+      "kind": "reading",
+      "anchor": "bentuk-kata-kerja-mengikuti-subjek"
+    },
+    {
+      "id": "activity-grammar-agreement",
+      "kind": "activity",
+      "activityId": "grammar-agreement",
+      "title": "Coba terapkan"
+    },
+    {
+      "id": "read-verb-to-be-dan-kawan-kawannya",
+      "kind": "reading",
+      "anchor": "verb-to-be-dan-kawan-kawannya"
+    },
+    {
+      "id": "activity-grammar-be",
+      "kind": "activity",
+      "activityId": "grammar-be",
+      "title": "Coba terapkan"
+    },
+    {
+      "id": "read-menentukan-subjek-yang-sebenarnya",
+      "kind": "reading",
+      "anchor": "menentukan-subjek-yang-sebenarnya"
+    },
+    {
+      "id": "read-contoh-dan-pembahasan",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "read-kalimat-negatif-dan-pertanyaan-di-present-simple",
+      "kind": "reading",
+      "anchor": "kalimat-negatif-dan-pertanyaan-di-present-simple"
+    },
+    {
+      "id": "activity-grammar-final",
+      "kind": "activity",
+      "activityId": "grammar-final",
+      "title": "Praktik akhir"
+    }
+  ]
+}
