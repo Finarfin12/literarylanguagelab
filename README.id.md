@@ -4,7 +4,15 @@
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.27, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.31, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+
+## Perbaikan skor dan pemutar Listening (0.5.31, kandidat lokal)
+
+Dikte kini menghitung kecocokan transkrip yang dinormalisasi melalui jarak edit token berurutan. Skor selalu nol sampai seratus; repetisi, kata hilang, substitusi dan tambahan kata memengaruhi hasil. Nilai ini bukan ukuran kemampuan menyimak terkalibrasi. Audio unggahan tanpa transkrip acuan menjadi latihan tanpa nilai dan tidak mengirim evidence skor. Kuis kosong tidak menghasilkan nilai angka yang tidak sah. Progres historis tetap.
+
+Audio berkas dan suara browser memiliki kontrol putar, jeda, lanjut, ulang dan kecepatan. Mengubah kecepatan suara browser memulai bacaan dari awal; bila sedang dijeda, pemutaran berikutnya dimulai dari awal. Suara yang tidak didukung atau gagal diputar menampilkan pesan. Pergantian latihan dan navigasi membatalkan suara, request pembuatan latihan dan audio, melepas sumber audio serta mencabut URL blob unggahan.
+
+Patch masih lokal dan menunggu review koordinator sebelum push atau deploy. Uji memakai transkrip sintetis, mock suara dan WAV lokal hening tanpa akun, DB write atau AI berbayar. Mutu suara yang terdengar, perilaku jeda perangkat asli dan sesi produksi terautentikasi belum diverifikasi. Temuan Ruang I lain serta pilot pelajaran di luar patch ini.
 
 ## Ikon merek buku terbuka dan pena (0.5.27)
 

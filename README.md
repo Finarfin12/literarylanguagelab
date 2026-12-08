@@ -4,7 +4,15 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.27, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.31, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Listening score and playback repair (0.5.31, local candidate)
+
+Dictation now measures normalized transcript agreement with ordered token edit distance. Scores remain between zero and one hundred; repeated words, missing words, substitutions and added words affect the result. This is not a calibrated measure of listening ability. Uploaded audio without a reference transcript remains an unscored exercise and sends no score evidence. Empty quizzes cannot produce an invalid numeric score. Existing historical progress is unchanged.
+
+Audio files and browser speech share play, pause, resume, replay and speed controls. Changing browser speech speed restarts the passage from the beginning; changing speed while paused makes the next playback start from the beginning. Unsupported speech and playback failures show a readable message. Leaving or replacing an exercise cancels its speech, pending generation and audio playback, releases audio resources and revokes uploaded blob URLs.
+
+This repair is local and awaits coordinator review before any push or deployment. Tests use synthetic transcripts, mocked speech and a silent local WAV fixture without accounts, database writes or paid AI. Audible speech quality, device-specific pause behavior and authenticated production sessions have not been verified. Other Room I audit findings and lesson pilots are outside this patch.
 
 ## Open book and quill brand icon (0.5.27)
 
