@@ -1,9 +1,10 @@
 "use client";
-import { IconButton } from "@/components/ui/Tip";
+import ListeningAudioPlayer from "@/components/listening/ListeningAudioPlayer";
+import { scoreListeningDictation, isReportableListeningScore } from "@/lib/listening-score";
 
 
-import { useState, useRef, useEffect } from "react";
-import { Headphones, Loader2, Play, Pause, RotateCcw, Upload, FileAudio, CheckCircle, XCircle, Trophy, RefreshCw, Volume2 } from "lucide-react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { Headphones, Loader2, Upload, FileAudio, CheckCircle, XCircle, Trophy, RefreshCw, Volume2 } from "lucide-react";
 import Swal from "sweetalert2";
 
 type Level = "A1" | "A2" | "B1" | "B2";
@@ -35,17 +36,16 @@ export default function ListeningTestPage() {
   const [testData, setTestData] = useState<TestData | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   
-  // Audio Player State
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [playbackRate, setPlaybackRate] = useState(1);
   const [replayCount, setReplayCount] = useState(0);
+  const countPlayback = useCallback(() => setReplayCount(count => count + 1), []);
+  const requestRef = useRef<AbortController | null>(null);
+  const requestGeneration = useRef(0);
 
   // Quiz State
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [dictationAnswer, setDictationAnswer] = useState("");
   const [showResults, setShowResults] = useState(false);
-  const [score, setScore] = useState(0);
+  const [score, setScore] = useState<number | null>(null);
 
   // Upload State
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -60,99 +60,29 @@ export default function ListeningTestPage() {
     };
   }, [audioUrl]);
 
-  const togglePlay = () => {
-    if (!audioRef.current) return;
-    if (isPlaying) {
-      audioRef.current.pause();
-    } else {
-      audioRef.current.play();
-    }
-    setIsPlaying(!isPlaying);
-  };
+  useEffect(() => () => { requestGeneration.current++; requestRef.current?.abort(); }, []);
 
-  const changeSpeed = () => {
-    if (!audioRef.current) return;
-    const nextRate = playbackRate === 1 ? 0.75 : playbackRate === 0.75 ? 1.25 : 1;
-    audioRef.current.playbackRate = nextRate;
-    setPlaybackRate(nextRate);
-  };
-
-  const replay = () => {
-    if (!audioRef.current) return;
-    audioRef.current.currentTime = 0;
-    audioRef.current.play();
-    setIsPlaying(true);
-    setReplayCount(prev => prev + 1);
-  };
-
-  const handleAudioEnded = () => {
-    setIsPlaying(false);
-  };
-
-  const fetchTTS = async (text: string) => {
-    const ttsEngine = localStorage.getItem("tts_engine") || "browser";
-    
-    if (ttsEngine === "groq") {
+  const fetchTTS = async (text: string, signal: AbortSignal): Promise<string> => {
+    let engine = "browser";
+    try { engine = localStorage.getItem("tts_engine") || "browser"; } catch { /* browser audio remains available */ }
+    if (engine === "groq") {
       try {
-        const res = await fetch("/api/tts", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text })
-        });
-        
+        const res = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text }), signal });
         if (res.ok) {
           const blob = await res.blob();
-          const url = URL.createObjectURL(blob);
-          setAudioUrl(url);
-          return;
+          if (signal.aborted) throw new DOMException("Aborted", "AbortError");
+          return URL.createObjectURL(blob);
         }
-      } catch (err) {
-        console.error("Groq TTS failed, falling back to browser TTS", err);
-      }
+      } catch (error) { if (signal.aborted) throw error; }
     }
-    
-    // Browser TTS Fallback (we synthesize it into a Blob via MediaRecorder if possible, 
-    // but standard SpeechSynthesis doesn't support streaming to audio tag easily.
-    // So if it's browser, we just use SpeechSynthesisUtterance directly when "playing")
-    setAudioUrl("browser-tts");
-  };
-
-  const playBrowserTTS = () => {
-    if (!testData) return;
-    if (window.speechSynthesis) {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(testData.passage);
-      u.lang = "en-US";
-      u.rate = playbackRate;
-      
-      u.onstart = () => setIsPlaying(true);
-      u.onend = () => setIsPlaying(false);
-      u.onerror = () => setIsPlaying(false);
-      
-      window.speechSynthesis.speak(u);
-    }
-  };
-
-  const stopBrowserTTS = () => {
-    if (window.speechSynthesis) {
-      window.speechSynthesis.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const handleTogglePlay = () => {
-    if (audioUrl === "browser-tts") {
-      if (isPlaying) {
-        stopBrowserTTS();
-      } else {
-        playBrowserTTS();
-      }
-    } else {
-      togglePlay();
-    }
+    return "browser-tts";
   };
 
   const generateTest = async () => {
+    requestRef.current?.abort();
+    const controller = new AbortController();
+    requestRef.current = controller;
+    const generation = ++requestGeneration.current;
     setLoading(true);
     setTestData(null);
     setAudioUrl(null);
@@ -161,24 +91,31 @@ export default function ListeningTestPage() {
     setShowResults(false);
     setReplayCount(0);
     setUploadedFileName(null);
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
 
     try {
       const res = await fetch("/api/listening-test/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ level, mode }),
+        signal: controller.signal,
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
+      if (controller.signal.aborted || generation !== requestGeneration.current) return;
       
+      const nextAudio = await fetchTTS(data.passage, controller.signal);
+      if (controller.signal.aborted || generation !== requestGeneration.current) {
+        if (nextAudio.startsWith("blob:")) URL.revokeObjectURL(nextAudio);
+        return;
+      }
       setTestData(data);
-      await fetchTTS(data.passage);
+      setAudioUrl(nextAudio);
       
-    } catch (err: any) {
-      Swal.fire({ title: "Error", text: err.message, icon: "error", confirmButtonColor: "#2fa16b" });
+    } catch (err: unknown) {
+      if (controller.signal.aborted || generation !== requestGeneration.current) return;
+      Swal.fire({ title: "Error", text: err instanceof Error ? err.message : "Latihan belum dapat dimuat.", icon: "error", confirmButtonColor: "#2fa16b" });
     } finally {
-      setLoading(false);
+      if (generation === requestGeneration.current) setLoading(false);
     }
   };
 
@@ -191,27 +128,19 @@ export default function ListeningTestPage() {
       return;
     }
 
-    if (audioUrl && audioUrl.startsWith('blob:')) {
-      URL.revokeObjectURL(audioUrl);
-    }
-
+    requestRef.current?.abort();
+    requestGeneration.current++;
     const url = URL.createObjectURL(file);
     setAudioUrl(url);
     setUploadedFileName(file.name);
-    
-    // If no test data exists, create a dummy one for dictation mode since we can't generate questions from audio easily
-    if (!testData) {
-      setMode("dictation");
-      setTestData({
-        title: "Manual Audio Dictation",
-        passage: "TRANSKRIP_TIDAK_TERSEDIA",
-        questions: []
-      });
-    }
+    setMode("dictation");
+    setTestData({ title: "Dikte audio manual", passage: "TRANSKRIP_TIDAK_TERSEDIA", questions: [] });
+    setAnswers({}); setDictationAnswer(""); setScore(null); setShowResults(false); setReplayCount(0); setLoading(false);
   };
 
-  // Skor Listening Test dicatat sebagai bukti menyimak. Dikte audio manual tanpa transkrip (skor tiruan 100) dilewati.
-  const reportScore = (value: number) => {
+  // Hanya nilai finite yang benar-benar dihitung dikirim; latihan tanpa target tidak dinilai.
+  const reportScore = (value: number | null) => {
+    if (!isReportableListeningScore(value)) return;
     fetch("/api/skill-evidence", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -222,45 +151,24 @@ export default function ListeningTestPage() {
   };
 
   const submitQuiz = () => {
-    if (!testData) return;
+    if (!testData || showResults) return;
     
     if (mode === "quiz") {
       let correct = 0;
       testData.questions.forEach((q, i) => {
         if (answers[i]?.startsWith(q.correct)) correct++;
       });
-      const quizScore = Math.round((correct / testData.questions.length) * 100);
+      const quizScore = testData.questions.length ? Math.round((correct / testData.questions.length) * 100) : null;
       setScore(quizScore);
       reportScore(quizScore);
     } else {
-      if (testData.passage === "TRANSKRIP_TIDAK_TERSEDIA") {
-        setScore(100); // Dummy score for manual audio without transcript
-      } else {
-        // Simple string comparison for dictation
-        const cleanUser = dictationAnswer.toLowerCase().replace(/[^\w\s]/g, "").trim();
-        const cleanTarget = testData.passage.toLowerCase().replace(/[^\w\s]/g, "").trim();
-        
-        // Very basic Levenshtein approximation could be here, but for now exact or includes
-        let dictationScore: number;
-        if (cleanUser === cleanTarget) {
-          dictationScore = 100;
-        } else if (cleanTarget.includes(cleanUser) && cleanUser.length > cleanTarget.length * 0.8) {
-          dictationScore = 80;
-        } else {
-          // Calculate word match percentage
-          const targetWords = cleanTarget.split(" ");
-          const userWords = cleanUser.split(" ");
-          let matchCount = 0;
-          userWords.forEach(w => { if (targetWords.includes(w)) matchCount++; });
-          dictationScore = Math.round((matchCount / Math.max(targetWords.length, 1)) * 100);
-        }
-        setScore(dictationScore);
-        reportScore(dictationScore);
-      }
+      const value = testData.passage === "TRANSKRIP_TIDAK_TERSEDIA"
+        ? null : scoreListeningDictation(testData.passage, dictationAnswer);
+      setScore(value);
+      reportScore(value);
     }
     
     setShowResults(true);
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
   };
 
   return (
@@ -360,24 +268,8 @@ export default function ListeningTestPage() {
         <div className="space-y-6">
           {/* Audio Player Card */}
           <div className="bg-card border border-border rounded-card p-6 flex flex-col md:flex-row items-center gap-6">
-            <div className="w-full md:w-auto shrink-0 flex flex-col items-center justify-center bg-brand-tint border border-brand/20 rounded-card p-6">
-              <div className="relative">
-                <div className={`absolute inset-0 bg-brand-tint rounded-full transition-all duration-1000 ${isPlaying ? 'scale-150 opacity-100' : 'scale-100 opacity-0'}`} />
-                <button
-                  onClick={handleTogglePlay}
-                  className="relative w-20 h-20 bg-brand-solid text-on-brand rounded-full flex items-center justify-center transition-all "
-                >
-                  {isPlaying ? <Pause className="w-8 h-8 fill-current" /> : <Play className="w-8 h-8 fill-current ml-1" />}
-                </button>
-              </div>
-              <div className="mt-4 flex items-center gap-2">
-                <IconButton onClick={replay} className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted" tip="Ulangi">
-                  <RotateCcw className="w-4 h-4" />
-                </IconButton>
-                <button onClick={changeSpeed} className="px-3 py-1 bg-muted rounded-lg text-xs font-bold font-mono hover:bg-muted/80 transition-colors">
-                  {playbackRate}x
-                </button>
-              </div>
+            <div className="w-full md:w-64 shrink-0 rounded-card bg-brand-tint p-4">
+              {audioUrl && <ListeningAudioPlayer key={audioUrl + testData.passage} source={audioUrl} text={testData.passage} stopped={showResults} onStart={countPlayback} />}
             </div>
 
             <div className="flex-1 w-full space-y-4">
@@ -392,16 +284,7 @@ export default function ListeningTestPage() {
                 </div>
               </div>
 
-              {audioUrl && audioUrl !== "browser-tts" && (
-                <audio 
-                  ref={audioRef} 
-                  src={audioUrl} 
-                  onEnded={handleAudioEnded} 
-                  className="w-full h-10 outline-none" 
-                  controls 
-                  controlsList="nodownload noplaybackrate"
-                />
-              )}
+
             </div>
           </div>
 
@@ -437,8 +320,10 @@ export default function ListeningTestPage() {
           {/* Dictation Mode */}
           {mode === "dictation" && !showResults && (
             <div className="bg-card border border-border rounded-card p-6">
-              <h3 className="font-bold text-foreground mb-4">Ketik Transkrip Audio:</h3>
+              <label htmlFor="dictation-answer" className="block font-bold text-foreground mb-4">Ketik transkrip audio</label>
+              {testData.passage === "TRANSKRIP_TIDAK_TERSEDIA" && <p className="mb-3 text-sm text-muted-foreground">Audio ini tidak memiliki transkrip acuan. Anda dapat berlatih tanpa nilai.</p>}
               <textarea
+                id="dictation-answer"
                 value={dictationAnswer}
                 onChange={(e) => setDictationAnswer(e.target.value)}
                 placeholder="Tulis persis seperti apa yang Anda dengar..."
@@ -452,7 +337,7 @@ export default function ListeningTestPage() {
             <div className="flex justify-end pt-4">
               <button
                 onClick={submitQuiz}
-                disabled={(mode === "quiz" && Object.keys(answers).length < testData.questions.length) || (mode === "dictation" && !dictationAnswer.trim())}
+                disabled={(mode === "quiz" && (!testData.questions.length || Object.keys(answers).length < testData.questions.length)) || (mode === "dictation" && !dictationAnswer.trim())}
                 className="px-4 md:px-8 py-4 bg-brand-solid text-on-brand font-bold rounded-control disabled:opacity-50 transition-all flex items-center gap-2"
               >
                 <CheckCircle className="w-5 h-5" /> Kumpulkan Jawaban
@@ -464,10 +349,11 @@ export default function ListeningTestPage() {
           {showResults && (
             <div className="bg-card border border-border rounded-card p-4 sm:p-8 animate-in fade-in slide-in-from-bottom-4">
               <div className="text-center mb-8">
-                <div className={`inline-flex items-center justify-center w-24 h-24 rounded-full mb-4 ${score >= 80 ? "bg-brand-tint text-brand-ink" : score >= 60 ? "bg-warning-tint text-warning-ink" : "bg-danger-tint text-danger"}`}>
-                  <Trophy className="w-12 h-12" />
+                <div className={`inline-flex items-center justify-center w-24 h-24 rounded-full mb-4 ${score === null ? "bg-muted text-muted-foreground" : score >= 80 ? "bg-brand-tint text-brand-ink" : score >= 60 ? "bg-warning-tint text-warning-ink" : "bg-danger-tint text-danger"}`}>
+                  {score === null ? <Headphones className="w-12 h-12" /> : <Trophy className="w-12 h-12" />}
                 </div>
-                <h2 className="text-3xl font-serif font-medium text-foreground">Skor: {score} / 100</h2>
+                <h2 className="text-3xl font-serif font-medium text-foreground">{score === null ? "Latihan tanpa nilai" : `Skor: ${score} / 100`}</h2>
+                <p className="mt-2 text-sm text-muted-foreground">{score === null ? "Tidak ada transkrip atau soal acuan untuk menilai jawaban ini." : mode === "dictation" ? "Nilai menunjukkan kecocokan transkrip, bukan ukuran kemampuan menyimak yang terkalibrasi." : "Nilai berdasarkan jawaban kuis ini."}</p>
                 <p className="text-muted-foreground mt-2">Anda memutar audio sebanyak {replayCount} kali.</p>
               </div>
 
@@ -507,7 +393,7 @@ export default function ListeningTestPage() {
 
               <div className="mt-8 flex justify-center">
                 <button
-                  onClick={() => { setTestData(null); setShowResults(false); }}
+                  onClick={() => { setTestData(null); setAudioUrl(null); setShowResults(false); setScore(null); }}
                   className="px-6 py-3 bg-muted hover:bg-muted/80 text-foreground font-bold rounded-control transition-all flex items-center gap-2"
                 >
                   <RefreshCw className="w-5 h-5" /> Latihan Lagi

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.31] - Listening F1/F2 (kandidat PR)
+
+- Skor dikte memakai jarak edit token berurutan dan dibatasi 0–100; audio tanpa transkrip tidak dinilai atau dikirim sebagai evidence. Kuis kosong tidak membagi nol.
+- Dua engine audio mendapat putar/jeda/lanjut/ulang/kecepatan yang konsisten, penjelasan restart suara browser, galat dan cleanup navigasi/sumber.
+- Kontrol posisi dan volume bawaan audio berkas dipertahankan; putar/jeda bawaan tersinkron dengan status pemutar.
+- Fixture lokal, regresi skor/lifecycle dan screenshot responsif; tanpa perubahan progres historis, DB, provider atau temuan F3–F8. PR terpisah setelah pemeriksaan lokal/QA; merge produksi menunggu review koordinator.
+
 ## [0.5.27] - Ikon buku terbuka dan pena
 
 - SVG konsep A hijau?emas diterapkan ke merek, favicon, metadata, manifest/PWA; turunan PNG/ICO dan safe-area maskable.
