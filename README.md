@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.31, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.32, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## P1 access and signup repair (0.5.32, local review candidate)
+
+The guarded database candidate restricts text updates to their owner or an administrator, preserves public reads and existing delete access, and prevents ownership transfer. New avatar uploads use an account namespace with matching Storage ownership. Legacy avatar objects remain readable and immutable. The signup trigger uses the current profile schema, ignores metadata roles and handles username collisions without overwriting profiles.
+
+This patch is local only. It has not changed production, introduced email codes or included the separate lesson pilot work. See [security behavior, migration prerequisites, SQL checks and safe containment rollback](docs/security/P1.md). Native PostgreSQL checks do not replace full Supabase Auth and Storage HTTP tests; those service-level checks remain required before release approval.
 
 ## Listening score and playback repair (0.5.31, pull request candidate)
 
