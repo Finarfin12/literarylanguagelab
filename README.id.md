@@ -1,10 +1,16 @@
 # Literary Language Lab
 
+## Perbaikan akses dan signup P1 (0.5.32, kandidat review lokal)
+
+Kandidat migrasi membatasi perubahan teks ke pemilik atau admin, mempertahankan baca publik dan hak hapus yang ada, serta mencegah pemindahan kepemilikan. Avatar baru memakai namespace akun dengan metadata pemilik Storage yang sesuai. Avatar lama tetap dapat dibaca dan tidak dapat diubah. Trigger signup memakai skema profil sekarang, mengabaikan role dari metadata, dan menangani benturan username tanpa menimpa profil.
+
+Paket ini baru lokal, belum mengubah produksi, menambah kode email atau mencampur pilot pelajaran. Lihat [perilaku keamanan, prasyarat migrasi, uji SQL dan rollback penahanan aman](docs/security/P1.md). Bukti PostgreSQL native belum menggantikan pengujian HTTP Supabase Auth/Storage yang masih diperlukan sebelum persetujuan rilis.
+
 **Belajar bahasa Inggris melalui bacaan, pelajaran terarah, latihan kosakata, dan percakapan bersama Kala.**
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.31, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.32, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
 
 ## Perbaikan skor dan pemutar Listening (0.5.31, kandidat PR)
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.32] - Keamanan P1 (kandidat lokal, belum produksi)
+
+- SEC01: cabut UPDATE teks publik/anon, batasi ke owner/admin dengan pelindung OR, cegah transfer owner, pertahankan SELECT publik, DELETE lama dan FK SET NULL.
+- SEC02: unggahan Avatar memakai namespace userId/objectId; policy INSERT/UPDATE/DELETE memerlukan owner metadata dan path yang cocok. Objek legacy tanpa bukti ownership tetap immutable, tanpa pemindahan atau penghapusan data nyata.
+- AUTH01: trigger signup tanpa xp/streak, search_path eksplisit, role user tetap, nama dibatasi, collision/race username ditangani tanpa menimpa profil.
+- Migrasi guarded, rollback penahanan yang tidak membuka celah lama, fixture PostgreSQL native dan dokumentasi batas uji layanan. Tanpa OTP/P2/B1, DB produksi, push atau deploy.
+
 ## [0.5.31] - Listening F1/F2 (kandidat PR)
 
 - Skor dikte memakai jarak edit token berurutan dan dibatasi 0–100; audio tanpa transkrip tidak dinilai atau dikirim sebagai evidence. Kuis kosong tidak membagi nol.

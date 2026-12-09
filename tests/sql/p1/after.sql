@@ -1,0 +1,100 @@
+SELECT public.p1_assert(NOT has_any_column_privilege('anon','public.texts','UPDATE'),'anon table and column UPDATE revoked');
+SELECT public.p1_assert(NOT EXISTS(SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='texts' AND policyname='Users can update own texts'),'old public UPDATE policy removed');
+SELECT public.p1_assert((SELECT proconfig @> ARRAY['search_path=pg_catalog, public'] FROM pg_proc WHERE oid='public.handle_new_user()'::regprocedure),'signup search_path explicit');
+BEGIN;
+SET LOCAL ROLE anon;
+SELECT public.p1_assert((SELECT count(*)=2 FROM public.texts),'anon public SELECT preserved, private hidden');
+SELECT public.p1_expect_denied($q$UPDATE public.texts SET content='bad'$q$,'anon UPDATE denied');
+SELECT public.p1_expect_denied($q$INSERT INTO storage.objects(bucket_id,name,owner_id) VALUES('Avatar','x','x')$q$,'anon avatar INSERT denied');
+WITH changed AS (UPDATE storage.objects SET metadata='{"bad":true}' RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'anon avatar UPDATE denied');
+WITH changed AS (DELETE FROM storage.objects RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'anon avatar DELETE denied');
+WITH changed AS (DELETE FROM public.texts RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'anon DELETE not broadened');
+ROLLBACK;
+BEGIN;
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+SET LOCAL request.jwt.claim.role='authenticated';
+SELECT public.p1_assert((SELECT count(*)=2 FROM public.texts),'B sees public only');
+WITH changed AS (UPDATE public.texts SET content='bad' RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'B cannot edit public A/NULL or private rows');
+WITH changed AS (DELETE FROM public.texts RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'B text DELETE remains denied');
+WITH changed AS (UPDATE storage.objects SET metadata='{"bad":true}' RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'B cannot update A/legacy/unowned avatar');
+WITH changed AS (DELETE FROM storage.objects RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'B cannot delete A/legacy/unowned avatar');
+SELECT public.p1_expect_denied($q$INSERT INTO storage.objects(bucket_id,name,owner_id) VALUES('Avatar','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/10000000-0000-4000-8000-000000000001.png','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb') ON CONFLICT(bucket_id,name COLLATE "C") WHERE archived_at IS NULL DO UPDATE SET metadata='{"bad":true}',owner_id=EXCLUDED.owner_id$q$,'B cross-account upsert denied');
+SELECT public.p1_expect_denied($q$INSERT INTO storage.objects(bucket_id,name,owner_id) VALUES('Avatar','bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb/10000000-0000-4000-8000-000000000001.png','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa')$q$,'path alone cannot forge object owner');
+ROLLBACK;
+BEGIN;
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+SET LOCAL request.jwt.claim.role='authenticated';
+SELECT public.p1_assert((SELECT count(*)=3 FROM public.texts),'A sees own private plus public');
+WITH changed AS (UPDATE public.texts SET content='owner edit' WHERE owner_id=auth.uid() RETURNING *) SELECT public.p1_assert((SELECT count(*)=2 FROM changed),'A edits own public/private');
+SELECT public.p1_expect_denied($q$UPDATE public.texts SET owner_id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb' WHERE owner_id=auth.uid()$q$,'A cannot transfer ownership');
+SELECT public.p1_expect_denied($q$UPDATE public.texts SET owner_id=NULL WHERE owner_id=auth.uid()$q$,'A cannot clear ownership');
+WITH changed AS (DELETE FROM public.texts RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'A text DELETE remains denied');
+WITH changed AS (UPDATE storage.objects SET metadata='{"own":true}' RETURNING *) SELECT public.p1_assert((SELECT count(*)=1 FROM changed),'A updates owned namespace only');
+SELECT public.p1_expect_denied($q$UPDATE storage.objects SET owner_id='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb' WHERE owner_id=auth.uid()::text$q$,'A cannot transfer avatar owner');
+SELECT public.p1_expect_denied($q$UPDATE storage.objects SET name='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb/10000000-0000-4000-8000-000000000001.png' WHERE owner_id=auth.uid()::text$q$,'A cannot move avatar to B namespace');
+SELECT public.p1_expect_denied($q$INSERT INTO storage.objects(bucket_id,name,owner_id) VALUES('Avatar','avatars/new.png',auth.uid()::text)$q$,'legacy-shaped upload denied');
+SELECT public.p1_expect_denied($q$INSERT INTO storage.objects(bucket_id,name,owner_id) VALUES('Avatar','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/../new.png',auth.uid()::text)$q$,'path traversal denied');
+INSERT INTO storage.objects(bucket_id,name,owner_id) VALUES('Avatar','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/10000000-0000-4000-8000-000000000077.png',auth.uid()::text);
+SELECT public.p1_assert(EXISTS(SELECT 1 FROM storage.objects WHERE name LIKE '%000000000077.png'),'A creates fresh owned avatar');
+DELETE FROM storage.objects WHERE name LIKE '%000000000077.png';
+INSERT INTO storage.objects(bucket_id,name,owner_id) VALUES('Avatar','aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/10000000-0000-4000-8000-000000000001.png',auth.uid()::text)
+  ON CONFLICT(bucket_id,name COLLATE "C") WHERE archived_at IS NULL DO UPDATE SET metadata='{"upsert":true}';
+SELECT public.p1_assert((SELECT metadata->>'upsert'='true' FROM storage.objects WHERE owner_id=auth.uid()::text),'A SQL upsert succeeds');
+WITH changed AS (DELETE FROM storage.objects RETURNING *) SELECT public.p1_assert((SELECT count(*)=1 FROM changed),'A deletes only proven own namespace, legacy immutable');
+INSERT INTO storage.objects(bucket_id,name,owner_id) VALUES('forum_images','existing-behavior.png',auth.uid()::text);
+SELECT public.p1_assert((SELECT count(*)=1 FROM storage.objects WHERE bucket_id='forum_images'),'other bucket INSERT unchanged');
+DO $$ BEGIN
+  BEGIN
+    UPDATE public.profiles SET role='admin' WHERE id=auth.uid();
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM NOT LIKE 'Akses ditolak:%' THEN RAISE; END IF;
+    RAISE NOTICE 'PASS existing role guard preserved'; RETURN;
+  END;
+  RAISE EXCEPTION 'FAIL role guard allowed escalation';
+END $$;
+ROLLBACK;
+BEGIN;
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub='dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+SET LOCAL request.jwt.claim.role='authenticated';
+SELECT public.p1_assert((SELECT count(*)=4 FROM public.texts),'admin reads all rows including private NULL');
+WITH changed AS (UPDATE public.texts SET content='admin edit' RETURNING *) SELECT public.p1_assert((SELECT count(*)=4 FROM changed),'admin edits owner and NULL rows');
+SELECT public.p1_expect_denied($q$UPDATE public.texts SET owner_id=auth.uid() WHERE owner_id IS NULL$q$,'admin cannot silently claim ownership');
+WITH changed AS (DELETE FROM public.texts RETURNING *) SELECT public.p1_assert((SELECT count(*)=4 FROM changed),'existing admin DELETE preserved');
+ROLLBACK;
+-- Adversarial OR regression: permissive rules cannot bypass restrictive write boundaries.
+BEGIN;
+CREATE POLICY "fixture broad texts" ON public.texts FOR UPDATE TO authenticated USING(true) WITH CHECK(true);
+CREATE POLICY "fixture broad objects" ON storage.objects FOR ALL TO authenticated USING(true) WITH CHECK(true);
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+SET LOCAL request.jwt.claim.role='authenticated';
+WITH changed AS (UPDATE public.texts SET content='bad' RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'extra permissive text OR cannot bypass');
+WITH changed AS (UPDATE storage.objects SET metadata='{"bad":true}' RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'extra permissive avatar UPDATE OR cannot bypass');
+WITH changed AS (DELETE FROM storage.objects RETURNING *) SELECT public.p1_assert((SELECT count(*)=0 FROM changed),'extra permissive avatar DELETE OR cannot bypass');
+SELECT public.p1_expect_denied($q$INSERT INTO storage.objects(bucket_id,name,owner_id) VALUES('Avatar','avatars/legacy2.png',auth.uid()::text)$q$,'extra permissive avatar INSERT OR cannot bypass');
+ROLLBACK;
+-- Signup actual trigger invocation against schema without xp/streak, no provider or email.
+INSERT INTO auth.users(id,email,raw_user_meta_data) VALUES
+('cccccccc-cccc-4ccc-8ccc-cccccccccccc','p1-collision@example.test',jsonb_build_object('role','admin','username','p1-admin','full_name',repeat('x',200))),
+('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee','p1-collision@other.invalid','{}');
+SELECT public.p1_assert((SELECT role='user' AND length(full_name)=120 AND vocab_count=0 FROM public.profiles WHERE id='cccccccc-cccc-4ccc-8ccc-cccccccccccc'),'signup ignores role/username metadata and bounds name');
+SELECT public.p1_assert((SELECT count(DISTINCT username)=2 FROM public.profiles WHERE id IN('cccccccc-cccc-4ccc-8ccc-cccccccccccc','eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee')),'username collision preserves both profiles');
+-- Exercise conflict-id path without inventing an orphan FK row.
+BEGIN;
+CREATE TABLE public.p1_replay (LIKE auth.users);
+CREATE TRIGGER p1_replay AFTER INSERT ON public.p1_replay FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+INSERT INTO public.p1_replay(id,email,raw_user_meta_data) VALUES('cccccccc-cccc-4ccc-8ccc-cccccccccccc','p1-replay@example.test','{"full_name":"overwrite","role":"admin"}');
+SELECT public.p1_assert((SELECT full_name=repeat('x',120) AND role='user' FROM public.profiles WHERE id='cccccccc-cccc-4ccc-8ccc-cccccccccccc'),'id conflict never overwrites profile');
+ROLLBACK;
+BEGIN;
+INSERT INTO auth.users(id,email) VALUES('ffffffff-ffff-4fff-8fff-ffffffffffff','p1-rollback@example.test');
+SELECT public.p1_assert(EXISTS(SELECT 1 FROM public.profiles WHERE id='ffffffff-ffff-4fff-8fff-ffffffffffff'),'trigger creates profile within transaction');
+ROLLBACK;
+SELECT public.p1_assert(NOT EXISTS(SELECT 1 FROM auth.users WHERE id='ffffffff-ffff-4fff-8fff-ffffffffffff') AND NOT EXISTS(SELECT 1 FROM public.profiles WHERE id='ffffffff-ffff-4fff-8fff-ffffffffffff'),'auth/profile transaction rollback atomic');
+BEGIN;
+DELETE FROM auth.users WHERE id='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+SELECT public.p1_assert((SELECT count(*)=4 FROM public.texts WHERE owner_id IS NULL),'account deletion preserves FK SET NULL');
+ROLLBACK;

@@ -40,6 +40,7 @@ yarn-error.log*
 *.sql
 !supabase/migrations/**
 !supabase/content-patches/**
+!tests/sql/p1/**
 *.md
 !README.md
 !docs/**

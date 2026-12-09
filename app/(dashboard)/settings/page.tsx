@@ -5,6 +5,7 @@ import { User, Settings, Save, Upload, Loader2, Mail, ShieldAlert, Globe2, Bell,
 import { createClient } from "@/utils/supabase/client";
 import Swal from "sweetalert2";
 import LearningGoalSection from "@/components/settings/LearningGoalSection";
+import { avatarUploadPath } from "@/lib/avatar-path";
 import { isDailyMinutes, isLearningGoal, type DailyMinutes, type LearningGoal } from "@/lib/learning-goals";
 
 interface UserPreferences {
@@ -164,11 +165,11 @@ export default function SettingsPage() {
     setMessage("");
 
     try {
+      const { data: { user: currentUser }, error: userError } = await supabase.auth.getUser();
+      if (userError || !currentUser) throw new Error("Sesi berakhir. Silakan masuk kembali.");
       let finalAvatarUrl = avatarUrl;
       if (file) {
-        const fileExt = file.name.split('.').pop();
-        const fileName = `${crypto.randomUUID()}.${fileExt}`;
-        const filePath = `avatars/${fileName}`;
+        const filePath = avatarUploadPath(currentUser.id, crypto.randomUUID(), file.name);
 
         const { error: uploadError } = await supabase.storage.from('Avatar').upload(filePath, file);
         if (uploadError) throw uploadError;
@@ -177,7 +178,6 @@ export default function SettingsPage() {
       }
 
       const updates = { data: { full_name: fullName, about_me: aboutMe, avatar_url: finalAvatarUrl } };
-      const { data: { user: currentUser } } = await supabase.auth.getUser();
       
       if (email && email !== currentUser?.email) {
         const { error: emailError } = await supabase.auth.updateUser({ email });
