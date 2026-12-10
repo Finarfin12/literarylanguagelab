@@ -1,5 +1,7 @@
 # Journey B1 DDL/RPC proposal — review only
 
+B1 implementation note: the original B0 proposal below is preserved for traceability. The complete executable implementation is `supabase/migrations/0040_lesson_journey_pilot.sql`; local execution instructions and the atomic-command adapter refinement are in `JOURNEY_B1_LOCAL.md`. Local tests do not authorize production installation. Do not execute these historical snippets as a migration.
+
 This is an unapplied design draft for coordinator review, not a migration. No SQL below has been executed. Choose the next migration slot only after B0 review and checking the latest main. B0 production repositories remain disabled. PostgreSQL syntax, privileges and two-connection races must be verified in B1; a JavaScript memory queue does not prove them.
 
 The three approved lesson revisions and all nine activity keys are new. They must never be duplicated into legacy published exercises. Existing exercise policies, historical progress and evidence are outside this change.

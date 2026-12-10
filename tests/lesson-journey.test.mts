@@ -110,13 +110,30 @@ await test("answer-first/reveal-second race preserves the independent first answ
 await test("HTTP auth/no-store/malformed handling and dormant production repository",async()=>{
   const s=await createSandbox(),c=s.service();assert.equal((await journeyHttp(request({}),"session",null,c)).status,401);
   const r=await journeyHttp(new Request("http://fixture.invalid",{method:"POST",headers:{"Content-Type":"application/json"},body:"{"}),"session","a",c);assert.equal(r.status,400);assert.match(r.headers.get("cache-control"),/no-store/);
-  assert.equal((await journeyHttp(request({}),"session","a",null)).status,503);assert.equal(productionJourneyRepository(),null);assert.equal(productionJourneyService(),null);assert.equal(enabledJourneyForLesson(slug,""),null);
+  assert.equal((await journeyHttp(request({}),"session","a",null)).status,503);assert.equal(productionJourneyRepository(),null);assert.equal(productionJourneyService(),null);assert.equal(await enabledJourneyForLesson(slug,""),null);
 });
 await test("position keys isolate identities/revisions and logout clears only journey data",()=>{
   assert.notEqual(positionKey("a",slug,revision),positionKey("b",slug,revision));assert.notEqual(positionKey("a",slug,revision),positionKey("a",slug,"other"));
   const data=new Map([[positionKey("a",slug,revision),"2"],["other-progress","keep"]]);clearJourneyPositions({get length(){return data.size;},key:(i:number)=>[...data.keys()][i],removeItem:(k:string)=>data.delete(k)});assert.equal(data.size,1);assert.equal(data.get("other-progress"),"keep");
   clearJourneyPositions({get length(){throw Error("storage unavailable");}});
   clearJourneyBrowserPositions(()=>{throw Error("storage getter denied");});
+});
+await test("configured runtime fails closed to full reading for missing migration/seed without memory persistence",async()=>{
+  const oldUrl=process.env.NEXT_PUBLIC_SUPABASE_URL,oldKey=process.env.SUPABASE_SERVICE_ROLE_KEY,oldFetch=globalThis.fetch;
+  const sandbox=await createSandbox();let calls=0;
+  process.env.NEXT_PUBLIC_SUPABASE_URL="http://fixture.invalid";process.env.SUPABASE_SERVICE_ROLE_KEY="fixture-only-not-a-secret";
+  try {
+    for(const message of ["Could not find the function public.journey_resume_v1", "REVISION_UNAVAILABLE"]) {
+      globalThis.fetch=async()=>{calls++;return Response.json({code:message.startsWith("Could")?"PGRST202":"P0001",message},{status:400});};
+      const repository=productionJourneyRepository();assert.ok(repository&&"executeAtomic" in repository);
+      assert.equal(await enabledJourneyForLesson(slug,sandbox.bodies.get(slug),"11111111-1111-4111-8111-111111111111"),null);
+    }
+    assert.equal(calls,2);
+  }finally{
+    globalThis.fetch=oldFetch;
+    if(oldUrl===undefined)delete process.env.NEXT_PUBLIC_SUPABASE_URL;else process.env.NEXT_PUBLIC_SUPABASE_URL=oldUrl;
+    if(oldKey===undefined)delete process.env.SUPABASE_SERVICE_ROLE_KEY;else process.env.SUPABASE_SERVICE_ROLE_KEY=oldKey;
+  }
 });
 await test("no pilot evidence/completion paths and no private imports in client graph",()=>{
   const client=fs.readFileSync(path.join(repo,"components/study/LessonJourney.tsx"),"utf8"),service=fs.readFileSync(path.join(repo,"lib/lesson-journey/service.server.ts"),"utf8");

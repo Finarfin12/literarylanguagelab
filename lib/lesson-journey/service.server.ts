@@ -15,14 +15,28 @@ const record = (x: unknown): x is Record<string, unknown> => !!x && typeof x ===
 const exact = (x: Record<string, unknown>, keys: string[]) => Object.keys(x).every(k => keys.includes(k)) && keys.every(k => Object.hasOwn(x, k));
 const str = (x: unknown): x is string => typeof x === "string" && x.length <= 300;
 const strings = (x: unknown, count: number): x is string[] => Array.isArray(x) && x.length === count && x.every(str);
+/** Repeated at both HTTP service and atomic adapter boundaries, before any database call. */
+export function validateJourneyRequest(operation: JourneyOperation, userId: string, raw: unknown): asserts raw is Record<string, unknown> {
+  if (!userId) return reject("UNAUTHORIZED", "Silakan masuk untuk belajar.",401);
+  if (!["session","answer","reveal","finish"].includes(operation) || !record(raw)) return reject();
+  if (Buffer.byteLength(JSON.stringify(raw), "utf8") > 8192) return reject("REQUEST_TOO_LARGE", "Jawaban terlalu panjang.",413);
+  const fields = operation === "session" ? ["lessonSlug","revision"] : operation === "answer" ? ["sessionId","revision","activityId","response"] : operation === "reveal" ? ["sessionId","revision","activityId"] : ["sessionId","revision"];
+  if (!exact(raw,fields) || typeof raw.revision !== "string" || !/^b0-r\d+-\d{8}$/.test(raw.revision)) return reject();
+  if (operation === "session") {
+    if (typeof raw.lessonSlug !== "string" || !/^[a-z0-9-]{2,100}$/.test(raw.lessonSlug)) return reject();
+  } else {
+    if (typeof raw.sessionId !== "string" || !/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(raw.sessionId)) return reject();
+    if ((operation === "answer" || operation === "reveal") && (typeof raw.activityId !== "string" || raw.activityId.length > 100)) return reject();
+  }
+}
 /** JSONB-like structural equality: object key order ignored, string content/array order preserved. */
 export function canonicalResponse(x: unknown): string {
   if (Array.isArray(x)) return `[${x.map(canonicalResponse).join(",")}]`;
   if (record(x)) return `{${Object.keys(x).sort().map(k => JSON.stringify(k) + ":" + canonicalResponse(x[k])).join(",")}}`;
   return JSON.stringify(x);
 }
-function responseFor(activity: PrivateActivity, raw: unknown): ExerciseResponse {
-  if (!record(raw) || JSON.stringify(raw).length > 4000) return reject();
+export function responseFor(activity: PrivateActivity, raw: unknown): ExerciseResponse {
+  if (!record(raw) || Buffer.byteLength(JSON.stringify(raw), "utf8") > 4000) return reject();
   const e = activity.exercise;
   if (e.type === "mcq" && exact(raw, ["choice"]) && str(raw.choice) && e.prompt.options.includes(raw.choice)) return { choice: raw.choice };
   if (e.type === "cloze" && exact(raw, ["blanks"]) && strings(raw.blanks, (e.prompt.text.match(/___/g) ?? []).length)) return { blanks: raw.blanks };
@@ -60,12 +74,11 @@ export function createJourneyService(deps: JourneyDependencies) {
   const publicSession = (s: StoredSession, r: JourneyRevision): PublicJourneySession => ({ sessionId:s.id,revision:s.revision,status:s.status,config:{schemaVersion:1,lessonSlug:r.config.lessonSlug,revision:r.config.revision,steps:r.config.steps.map(step=>step.kind==="reading"?{id:step.id,kind:step.kind,anchor:step.anchor}:step.kind==="activity"?{id:step.id,kind:step.kind,activityId:step.activityId,title:step.title}:{id:step.id,kind:step.kind,title:step.title,text:step.text})},exercises:r.activities.map(publicExercise),results:s.results.map(publicResult),summary:s.summary });
   return {
     async execute(operation: JourneyOperation, userId: string, raw: unknown): Promise<PublicJourneySession | ActivityResult | JourneySummary> {
-      if (!userId) return reject("UNAUTHORIZED", "Silakan masuk untuk belajar.",401);
-      if (!record(raw)) return reject();
-      const fields = operation === "session" ? ["lessonSlug","revision"] : operation === "answer" ? ["sessionId","revision","activityId","response"] : operation === "reveal" ? ["sessionId","revision","activityId"] : ["sessionId","revision"];
-      if (!exact(raw, fields) || typeof raw.revision !== "string" || !/^b0-r\d+-\d{8}$/.test(raw.revision)) return reject();
+      validateJourneyRequest(operation,userId,raw);
+      if (typeof raw.revision !== "string") return reject();
       if (operation === "session") {
         if (typeof raw.lessonSlug !== "string" || !/^[a-z0-9-]{2,100}$/.test(raw.lessonSlug)) return reject();
+        if ("executeAtomic" in deps.repository) return deps.repository.executeAtomic(operation, userId, raw);
         const lesson = raw.lessonSlug, version = raw.revision, r = revision(lesson, version);
         if (!await deps.isPublished(lesson)) return reject("LESSON_UNAVAILABLE", "Pelajaran belum tersedia.",404);
         return deps.repository.transaction(async tx => {
@@ -76,6 +89,8 @@ export function createJourneyService(deps: JourneyDependencies) {
         });
       }
       if (typeof raw.sessionId !== "string" || !/^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/i.test(raw.sessionId)) return reject();
+      if ((operation === "answer" || operation === "reveal") && typeof raw.activityId !== "string") return reject();
+      if ("executeAtomic" in deps.repository) return deps.repository.executeAtomic(operation, userId, raw);
       const sessionId = raw.sessionId;
       return deps.repository.transaction(async tx => {
         const s = await tx.get(sessionId);

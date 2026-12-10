@@ -41,6 +41,7 @@ yarn-error.log*
 !supabase/migrations/**
 !supabase/content-patches/**
 !tests/sql/p1/**
+!tests/sql/journey/**
 *.md
 !README.md
 !docs/**

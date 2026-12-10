@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import type { ExerciseDraft } from "../exercises/types";
-import { validateExerciseDraft } from "../exercises/grade.ts";
+import { validateExerciseDraft, gradeAnswer } from "../exercises/grade.ts";
 
 // Original pilot material, isolated from legacy published exercises and from client imports.
 export const PRIVATE_CATALOG_MARKER = "journey-private-keys-b0-20261208";
@@ -58,4 +58,19 @@ export const PILOT_ACTIVITIES: Record<string, PrivateActivity[]> = {
       })
   ]
 };
-export const keyVersion = (lesson: string) => createHash("sha256").update(JSON.stringify(PILOT_ACTIVITIES[lesson] ?? [])).digest("hex");
+export function canonicalArtifact(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonicalArtifact).join(",")}]`;
+  if (value && typeof value === "object") {
+    const row = value as Record<string, unknown>;
+    return `{${Object.keys(row).sort().map(k => JSON.stringify(k) + ":" + canonicalArtifact(row[k])).join(",")}}`;
+  }
+  return JSON.stringify(value);
+}
+/** Hash the complete reviewed manifest + private keys, not only a mutable filename. */
+export function revisionKeyVersion(manifest: unknown, activities: PrivateActivity[]) {
+  const keys = activities.map((a, i) => ({ activity_id:a.id, ordinal:i+1, type:a.exercise.type,
+    prompt:a.exercise.prompt, answer:a.exercise.answer, explanation:a.exercise.explanation_id,
+    option_rationales:a.rationales, expected_display:gradeAnswer(a.exercise, {}).expected }));
+  return createHash("sha256").update(canonicalArtifact({manifest, keys})).digest("hex");
+}
+export const keyVersion = (lesson: string, manifest: unknown) => revisionKeyVersion(manifest, PILOT_ACTIVITIES[lesson] ?? []);

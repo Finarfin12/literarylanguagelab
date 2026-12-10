@@ -1,9 +1,9 @@
 import "server-only";
-import type { JourneyRepository, JourneyTransaction, StoredSession } from "../../lib/lesson-journey/repository.server";
+import type { CallbackJourneyRepository, JourneyTransaction, StoredSession } from "../../lib/lesson-journey/repository.server";
 export function memoryState() { return { sessions:new Map<string,StoredSession>(), queue:Promise.resolve(), failInsert:0,failFinish:0,failAfterInsert:0,failAfterFinish:0,creates:0,inserts:0,finishes:0 }; }
 export type MemoryState=ReturnType<typeof memoryState>;
 /** Synthetic transaction fixture only: one JS queue, no disk, database or multi-connection proof. */
-export function memoryRepository(state:MemoryState):JourneyRepository {
+export function memoryRepository(state:MemoryState):CallbackJourneyRepository {
   return {async transaction<T>(work:(tx:JourneyTransaction)=>Promise<T>) {
     const previous=state.queue; let release=()=>{};state.queue=new Promise<void>(resolve=>{release=resolve;});await previous;
     const sessions=structuredClone(state.sessions);let creates=0,inserts=0,finishes=0;

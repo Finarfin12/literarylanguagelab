@@ -1,5 +1,5 @@
 import "server-only";
-import type { ActivityResult, JourneySummary } from "./contracts";
+import type { ActivityResult, JourneySummary, JourneyOperation, PublicJourneySession } from "./contracts";
 export interface StoredResult extends ActivityResult { canonicalResponse: string | null }
 export interface StoredSession {
   id: string; userId: string; lessonSlug: string; revision: string; keyVersion: string;
@@ -15,4 +15,9 @@ export interface JourneyTransaction {
 }
 /** B1 must implement atomic rollback, owner/revision checks and consistent session->activity locks.
  * A callback-backed memory fixture is NOT evidence of Postgres durability or multi-connection locks. */
-export interface JourneyRepository { transaction<T>(work: (tx: JourneyTransaction) => Promise<T>): Promise<T> }
+export interface CallbackJourneyRepository { transaction<T>(work: (tx: JourneyTransaction) => Promise<T>): Promise<T> }
+/** One reviewed RPC per write. Never wrap independent HTTP CRUD calls in a fake transaction. */
+export interface AtomicJourneyRepository {
+  executeAtomic(operation: JourneyOperation, userId: string, request: Record<string, unknown>): Promise<PublicJourneySession | ActivityResult | JourneySummary>;
+}
+export type JourneyRepository = CallbackJourneyRepository | AtomicJourneyRepository;

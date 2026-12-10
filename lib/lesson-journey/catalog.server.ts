@@ -13,5 +13,5 @@ export function loadPilotPresentation(lesson: string, body: string) {
 }
 export function loadPilotRevision(lesson: string, version: string, body: string): JourneyRevision | null {
   const p = loadPilotPresentation(lesson,body);
-  return p && p.config.revision === version ? {config:p.config,keyVersion:keyVersion(lesson),retired:false,activities:PILOT_ACTIVITIES[lesson]} : null;
+  return p && p.config.revision === version ? {config:p.config,keyVersion:keyVersion(lesson,p.config),retired:false,activities:PILOT_ACTIVITIES[lesson]} : null;
 }

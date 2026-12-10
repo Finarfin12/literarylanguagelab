@@ -62,7 +62,7 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
   const previewOnly = access.isAdmin && lesson.status === "draft";
   // v6 A4: markup konten (Istilah, Diagram bertahap, Kenapa ini penting) dan waktu baca
   const parsed = parseLessonMarkup(lesson.body_md);
-  const journey = enabledJourneyForLesson(lesson.slug, lesson.body_md);
+  const journey = await enabledJourneyForLesson(lesson.slug, lesson.body_md, user?.id);
   const fullReading = <article aria-label="Isi pelajaran" className="bg-background rounded-card">
     {parsed.blocks.map((b, i) => (b.type === "md" ? <LessonMarkdown key={i}>{b.text}</LessonMarkdown> : <StepDiagram key={i} steps={b.steps} />))}
   </article>;
