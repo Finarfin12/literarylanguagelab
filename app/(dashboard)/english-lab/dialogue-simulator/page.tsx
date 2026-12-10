@@ -1,4 +1,5 @@
 "use client";
+import type { LucideIcon } from "lucide-react";
 
 import Markdown from "@/components/ui/Markdown";
 import { useState, useRef, useEffect } from "react";
@@ -10,7 +11,7 @@ import { createClient } from "@/utils/supabase/client";
 import Swal from "sweetalert2";
 import { useToastOn } from "@/lib/swal";
 
-const ICON_MAP: Record<string, any> = { Coffee, Briefcase, Plane, Building, Stethoscope, UtensilsCrossed, Users, Headphones };
+const ICON_MAP: Record<string, LucideIcon> = { Coffee, Briefcase, Plane, Building, Stethoscope, UtensilsCrossed, Users, Headphones };
 
 interface ChatMessage { role: "user" | "assistant"; content: string; }
 
@@ -144,7 +145,8 @@ export default function DialogueSimulatorPage() {
       const aiMsg: ChatMessage = { role: "assistant", content: data.reply };
       setMessages(prev => [...prev, aiMsg]);
       playTTS(data.reply);
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({ title: "Error", text: err.message, icon: "error", confirmButtonColor: "#2fa16b" });
     } finally { setLoading(false); }
   };
@@ -179,7 +181,8 @@ export default function DialogueSimulatorPage() {
           feedback: data,
         });
       }
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({ title: "Error", text: err.message, icon: "error", confirmButtonColor: "#2fa16b" });
     } finally { setLoadingFeedback(false); }
   };
@@ -261,7 +264,7 @@ export default function DialogueSimulatorPage() {
           <div className="bg-muted border border-border rounded-card p-5 mb-6">
             <h3 className="text-sm font-bold text-brand-ink uppercase tracking-wider mb-3 flex items-center gap-2"><Star className="w-4 h-4" /> Saran Kosakata</h3>
             <div className="space-y-2">{feedback.vocabulary_suggestions.map((v, i) => (
-              <div key={i} className="text-sm"><span className="text-muted-foreground">Anda menggunakan "</span><span className="text-foreground font-bold">{v.used}</span><span className="text-muted-foreground">" → coba "</span><span className="text-blue-400 font-bold">{v.better}</span><span className="text-muted-foreground">"</span><div className="text-xs text-muted-foreground mt-0.5"><Markdown>{v.context_id}</Markdown></div></div>
+              <div key={i} className="text-sm"><span className="text-muted-foreground">Anda menggunakan &quot;</span><span className="text-foreground font-bold">{v.used}</span><span className="text-muted-foreground">&quot; → coba &quot;</span><span className="text-blue-400 font-bold">{v.better}</span><span className="text-muted-foreground">&quot;</span><div className="text-xs text-muted-foreground mt-0.5"><Markdown>{v.context_id}</Markdown></div></div>
             ))}</div>
           </div>
         )}

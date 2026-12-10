@@ -79,7 +79,7 @@ export async function POST(req: Request) {
     let parsedResult;
     try {
       parsedResult = JSON.parse(resultText);
-    } catch (e) {
+    } catch {
       console.error("Failed to parse JSON from AI:", resultText);
       return NextResponse.json({ error: "AI returned invalid JSON" }, { status: 500 });
     }
@@ -97,7 +97,8 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(parsedResult);
-  } catch (error: any) {
+  } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
     console.error("Sentence Parser Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

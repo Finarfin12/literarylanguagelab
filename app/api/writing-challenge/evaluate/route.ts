@@ -47,7 +47,7 @@ Evaluate their response and return ONLY a raw JSON object (no markdown, no quote
     let scores;
     try {
       scores = JSON.parse(evaluationJSON.replace(/```json/g, "").replace(/```/g, "").trim());
-    } catch (e) {
+    } catch {
       console.error("Failed to parse evaluation JSON", evaluationJSON);
       return NextResponse.json({ error: "Failed to evaluate response" }, { status: 500 });
     }
@@ -110,7 +110,8 @@ Evaluate their response and return ONLY a raw JSON object (no markdown, no quote
     });
 
     return NextResponse.json({ success: true, scores });
-  } catch (error: any) {
+  } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
     console.error("Writing Challenge Error:", error);
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }

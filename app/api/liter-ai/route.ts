@@ -1,7 +1,6 @@
 import { runAI } from "@/lib/ai/run";
 import { guardAIRoute } from "@/lib/ai/guard";
 import { featureListForAI } from "@/lib/feature-search";
-import { getRateLimit } from "@/lib/ai-config";
 import { NextResponse } from "next/server";
 
 

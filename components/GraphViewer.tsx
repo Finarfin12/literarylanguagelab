@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useMemo, useState, useCallback } from 'react';
 import dynamic from 'next/dynamic';
 import { useTheme } from "next-themes";
 
@@ -23,34 +23,14 @@ export interface GraphLink {
 }
 
 export default function GraphViewer({ data }: { data: string }) {
-  const [graphData, setGraphData] = useState<{ nodes: GraphNode[], links: GraphLink[] } | null>(null);
-
-  useEffect(() => {
+  const graphData=useMemo<{nodes:GraphNode[];links:GraphLink[]}|null>(()=>{
     try {
-      let jsonStr = data;
-      // First try to extract from markdown code blocks
-      const codeBlockMatch = data.match(/```(?:json)?\s*(\{[\s\S]*?\})\s*```/);
-      if (codeBlockMatch) {
-        jsonStr = codeBlockMatch[1];
-      } else {
-        // Fallback to finding the outermost curly braces
-        const braceMatch = data.match(/\{[\s\S]*\}/);
-        if (braceMatch) {
-          jsonStr = braceMatch[0];
-        }
-      }
-      
-      const parsed = JSON.parse(jsonStr);
-      const links = parsed.links || parsed.edges;
-      if (parsed.nodes && links) {
-        setGraphData({ nodes: parsed.nodes, links: links });
-      } else {
-        console.error("Missing nodes or links/edges in parsed JSON");
-      }
-    } catch (e) {
-      console.error("Invalid JSON for graph", e);
-    }
-  }, [data]);
+      const code=data.match(/```(?:json)?\s*(\{[\s\S]*?\})\s*```/);
+      const raw=code?.[1]??data.match(/\{[\s\S]*\}/)?.[0]??data;
+      const parsed=JSON.parse(raw),links=parsed.links??parsed.edges;
+      return Array.isArray(parsed.nodes)&&Array.isArray(links)?{nodes:parsed.nodes,links}:null;
+    }catch{return null;}
+  },[data]);
 
   const { resolvedTheme } = useTheme();
   const [hoverNode, setHoverNode] = useState<GraphNode | null>(null);
@@ -102,15 +82,15 @@ export default function GraphViewer({ data }: { data: string }) {
       <ForceGraph2D
         graphData={graphData}
         backgroundColor={colors.bg}
-        linkColor={(link: any) => {
+        linkColor={(link) => {
           if (!hoverNode) return colors.link;
           return highlightedLinks.has(link) ? colors.activeLink : colors.dimmedLink;
         }}
-        linkWidth={(link: any) => highlightedLinks.has(link) ? 2.5 : 1}
-        linkDirectionalArrowLength={(link: any) => highlightedLinks.has(link) ? 6 : 4}
+        linkWidth={(link) => highlightedLinks.has(link) ? 2.5 : 1}
+        linkDirectionalArrowLength={(link) => highlightedLinks.has(link) ? 6 : 4}
         linkDirectionalArrowRelPos={1}
-        onNodeHover={(node: any) => setHoverNode(node || null)}
-        nodeCanvasObject={(node: any, ctx: CanvasRenderingContext2D, globalScale: number) => {
+        onNodeHover={(node) => setHoverNode(node ? node as GraphNode : null)}
+        nodeCanvasObject={(node, ctx: CanvasRenderingContext2D, globalScale: number) => {
           const n = node as GraphNode;
           const label = n.label || n.id || "?";
           const fontSize = 16 / globalScale;
@@ -177,7 +157,7 @@ export default function GraphViewer({ data }: { data: string }) {
           ctx.globalAlpha = 1;
           n.__bckgDimensions = bckgDimensions;
         }}
-        nodePointerAreaPaint={(node: any, color: string, ctx: CanvasRenderingContext2D) => {
+        nodePointerAreaPaint={(node, color: string, ctx: CanvasRenderingContext2D) => {
           const n = node as GraphNode;
           ctx.fillStyle = color;
           const bckgDimensions = n.__bckgDimensions;

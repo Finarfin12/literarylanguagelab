@@ -70,7 +70,7 @@ export default function VocabFlashcardModal({ textContext, textId, onClose }: Vo
       });
       if (res.ok) {
         setSavedWords(new Set([...savedWords, wordObj.word]));
-        (Swal as any).fire({
+        Swal.fire({
           title: "Tersimpan",
           icon: "success",
           toast: true,
@@ -169,7 +169,7 @@ export default function VocabFlashcardModal({ textContext, textId, onClose }: Vo
             <h2 className="text-2xl sm:text-3xl font-serif font-bold text-foreground mb-3 sm:mb-4">{currentWord.word}</h2>
             <div className="text-lg sm:text-xl text-brand-ink font-medium mb-4 sm:mb-6"><Markdown>{currentWord.definition}</Markdown></div>
             <div className="bg-muted/50 p-3 sm:p-4 rounded-xl text-sm italic text-muted-foreground border-l-4 border-l-brand w-full">
-              "{currentWord.example}"
+              &quot;{currentWord.example}&quot;
             </div>
 
             <div className="absolute top-4 right-4 sm:top-6 sm:right-6">

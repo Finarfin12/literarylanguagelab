@@ -23,7 +23,7 @@ interface ChatSession {
 }
 
 export default function AlterEgoChatPage() {
-  const supabase = createClient();
+  const [supabase] = useState(() => createClient());
   const [author, setAuthor] = useState(DEFAULT_AUTHOR);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
@@ -58,14 +58,28 @@ export default function AlterEgoChatPage() {
   };
 
   useEffect(() => {
-    loadSessions();
-  }, []);
+    let active = true;
+    async function initSessions() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || !active) return;
+      const { data } = await supabase
+        .from('chat_sessions')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (active) {
+        if (data) setSessions(data);
+        setLoadingSessions(false);
+      }
+    }
+    void initSessions();
+    return () => { active = false; };
+  }, [supabase]);
 
   // Load Messages when activeSessionId changes
   useEffect(() => {
+    let active = true;
     async function loadMessages() {
       if (!activeSessionId) {
-        setMessages([]);
         return;
       }
       const { data } = await supabase
@@ -74,20 +88,21 @@ export default function AlterEgoChatPage() {
         .eq('session_id', activeSessionId)
         .order('created_at', { ascending: true });
       
-      if (data) {
+      if (active && data) {
         setMessages(data.map(d => ({ id: d.id, role: d.role as "user"|"assistant", content: d.content })));
       }
     }
-    loadMessages();
-  }, [activeSessionId]);
+    void loadMessages();
+    return () => { active = false; };
+  }, [activeSessionId, supabase]);
 
   const handleAuthorChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setAuthor(e.target.value);
-    setActiveSessionId(null);
+    setActiveSessionId(null);setMessages([]);
   };
 
   const handleNewSession = () => {
-    setActiveSessionId(null);
+    setActiveSessionId(null);setMessages([]);
     setMessages([]);
   };
 
@@ -108,7 +123,7 @@ export default function AlterEgoChatPage() {
     
     await supabase.from('chat_sessions').delete().eq('id', id);
     if (activeSessionId === id) {
-      setActiveSessionId(null);
+      setActiveSessionId(null);setMessages([]);
       setMessages([]);
     }
     loadSessions();
@@ -181,7 +196,8 @@ export default function AlterEgoChatPage() {
       // Update session updated_at
       await supabase.from('chat_sessions').update({ updated_at: new Date().toISOString() }).eq('id', currentSessionId);
       
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({ title: "Informasi", text: String("Error: " + error.message), icon: "warning", confirmButtonColor: "#2fa16b" });
     } finally {
       setLoading(false);

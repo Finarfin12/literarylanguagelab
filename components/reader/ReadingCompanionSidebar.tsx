@@ -55,7 +55,8 @@ export default function ReadingCompanionSidebar({ title, author, content, onClos
       if (!res.ok) throw new Error(data.error);
 
       setMessages([...newMessages, { role: "assistant", content: data.result }]);
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire("Gagal", "Error: " + error.message, "error");
     } finally {
       setLoading(false);

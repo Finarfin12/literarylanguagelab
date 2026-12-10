@@ -8,6 +8,7 @@ import { CheckCircle, XCircle, AlertTriangle, Loader2, Mic, MicOff, Sparkles, Ar
 import { useSpeechToText } from "@/hooks/useSpeechToText";
 import Swal from "sweetalert2";
 
+interface Weakness {category:string;percentage:number;examples:{original:string;corrected:string}[]}
 interface Correction {
   original: string;
   corrected: string;
@@ -69,23 +70,20 @@ export default function GrammarClinicPage() {
   const [copied, setCopied] = useState(false);
 
   // Stats State
-  const [stats, setStats] = useState<any>(null);
+  const [stats, setStats] = useState<{totalErrors:number;totalSessions:number;averageScore:number;topWeaknesses:Weakness[]} | null>(null);
   const [statsLoading, setStatsLoading] = useState(true);
 
   // Mini Lesson State
   const [miniLessonLoading, setMiniLessonLoading] = useState(false);
-  const [miniLessonData, setMiniLessonData] = useState<any>(null);
+  const [miniLessonData, setMiniLessonData] = useState<{title:string;lesson_text:string;quiz:{sentence:string;answer:string;options:string[]}[]} | null>(null);
   const [showMiniLesson, setShowMiniLesson] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<Record<number, string>>({});
   const [quizChecked, setQuizChecked] = useState(false);
 
-  useEffect(() => {
-    fetchStats();
-  }, []);
+
 
   const fetchStats = async () => {
     try {
-      setStatsLoading(true);
       const res = await fetch("/api/grammar-clinic/stats");
       if (res.ok) {
         const data = await res.json();
@@ -97,6 +95,25 @@ export default function GrammarClinicPage() {
       setStatsLoading(false);
     }
   };
+
+  useEffect(() => {
+    let active = true;
+    async function loadInitialStats() {
+      try {
+        const res = await fetch("/api/grammar-clinic/stats");
+        if (res.ok && active) {
+          const data = await res.json();
+          if (active) setStats(data);
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        if (active) setStatsLoading(false);
+      }
+    }
+    void loadInitialStats();
+    return () => { active = false; };
+  }, []);
 
   const { isRecording, isProcessing, transcript, startRecording, stopRecording } = useSpeechToText({
     onComplete: (speechText) => {
@@ -125,15 +142,16 @@ export default function GrammarClinicPage() {
       if (!res.ok) throw new Error(data.error || "Gagal menganalisis");
       setResult(data);
       // Refresh stats after analysis
-      fetchStats();
-    } catch (err: any) {
+      setStatsLoading(true);fetchStats();
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({ title: "Gagal", text: err.message, icon: "error", confirmButtonColor: "#2fa16b" });
     } finally {
       setLoading(false);
     }
   };
 
-  const handleOpenMiniLesson = async (weakness: any) => {
+  const handleOpenMiniLesson = async (weakness: Weakness) => {
     setMiniLessonLoading(true);
     setShowMiniLesson(true);
     setMiniLessonData(null);
@@ -153,7 +171,8 @@ export default function GrammarClinicPage() {
       if (!res.ok) throw new Error("Gagal mengambil materi");
       const data = await res.json();
       setMiniLessonData(data);
-    } catch (e: any) {
+    } catch (caught) {
+      const e = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       setShowMiniLesson(false);
       Swal.fire("Gagal", e.message, "error");
     } finally {
@@ -228,7 +247,7 @@ export default function GrammarClinicPage() {
             <div className="flex-1 flex flex-col items-center justify-center text-center text-muted-foreground">
               <CheckCircle className="w-16 h-16 mb-4 opacity-20" />
               <p className="text-lg">Hasil koreksi akan muncul di sini.</p>
-              <p className="text-sm mt-1">Masukkan teks di sebelah kiri dan tekan "Periksa Grammar".</p>
+              <p className="text-sm mt-1">Masukkan teks di sebelah kiri dan tekan &quot;Periksa Grammar&quot;.</p>
             </div>
           ) : loading ? (
             <div className="flex-1 flex flex-col items-center justify-center text-brand-ink">
@@ -340,7 +359,7 @@ export default function GrammarClinicPage() {
                 <AlertTriangle className="w-4 h-4 text-warning-ink" /> Top 3 Kelemahan Anda
               </h3>
               <div className="space-y-4">
-                {stats.topWeaknesses.map((weakness: any, i: number) => (
+                {stats.topWeaknesses.map((weakness, i: number) => (
                   <div key={i} className="bg-muted/50 border border-border rounded-control p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-2">
@@ -352,7 +371,7 @@ export default function GrammarClinicPage() {
                       <div className="w-full h-2 bg-background rounded-full overflow-hidden">
                         <div className="h-full bg-brand rounded-full" style={{ width: `${weakness.percentage}%` }} />
                       </div>
-                      <p className="text-xs text-muted-foreground mt-2 italic">Contoh salah: "{weakness.examples[0]?.original}"</p>
+                      <p className="text-xs text-muted-foreground mt-2 italic">Contoh salah: &quot;{weakness.examples[0]?.original}&quot;</p>
                     </div>
                     <button 
                       onClick={() => handleOpenMiniLesson(weakness)}
@@ -398,7 +417,7 @@ export default function GrammarClinicPage() {
                   <div className="bg-brand-tint border border-brand/20 rounded-card p-6">
                     <h3 className="font-bold text-foreground mb-4 uppercase tracking-wider text-sm flex items-center gap-2"><Play className="w-4 h-4 text-brand-ink" /> Latihan Isian Rumpang</h3>
                     <div className="space-y-6">
-                      {miniLessonData.quiz.map((q: any, idx: number) => {
+                      {miniLessonData.quiz.map((q, idx: number) => {
                         const parts = q.sentence.split("____");
                         const answered = quizAnswers[idx];
                         const isCorrect = answered === q.answer;

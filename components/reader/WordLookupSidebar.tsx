@@ -25,8 +25,8 @@ interface WordLookupSidebarProps {
   positionOffset?: number | null;
   title: string;
   author: string;
-  dictionaryPrefs?: any;
-  learningPrefs?: any;
+  dictionaryPrefs?: import("@/lib/user-preferences").ReaderPreferences["dictionary"];
+  learningPrefs?: import("@/lib/user-preferences").ReaderPreferences["learning"];
   /** Isi buku yang sedang dibuka, untuk lensa "Kutipan di buku ini". */
   units?: QuoteUnit[];
   pages?: QuotePage[];
@@ -58,16 +58,17 @@ const MAP_LEGEND = [
   { label: "Makna serupa", color: "#ef4444" },
 ];
 
-export default function WordLookupSidebar({ word, contextSentence, textId, positionOffset, title, author, dictionaryPrefs, learningPrefs, units = [], pages = [], chapters = [], onJumpToQuote, onClose }: WordLookupSidebarProps) {
+export default function WordLookupSidebar(props:WordLookupSidebarProps) {return <WordLookupView key={`${props.word}:${props.contextSentence}`} {...props}/>;}
+function WordLookupView({ word, contextSentence, textId, positionOffset, title, author, dictionaryPrefs, learningPrefs, units = [], pages = [], chapters = [], onJumpToQuote, onClose }: WordLookupSidebarProps) {
   const [state, dispatch] = useReducer(lensReducer, initialLensState);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [emoji, setEmoji] = useState<string | null>(null);
 
   const stateRef = useRef(state);
-  stateRef.current = state;
+  useEffect(()=>{stateRef.current=state;},[state]);
   const propsRef = useRef({ word, contextSentence, title, author, dictionaryPrefs });
-  propsRef.current = { word, contextSentence, title, author, dictionaryPrefs };
+  useEffect(()=>{propsRef.current={word,contextSentence,title,author,dictionaryPrefs};},[word,contextSentence,title,author,dictionaryPrefs]);
   // Epoch naik tiap kata ATAU kalimat konteks berganti; respons dari epoch lama dibuang (bug respons lama menimpa kata baru).
   const epochRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
@@ -108,54 +109,6 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
     return postLookup(lens, signal);
   }, [postLookup]);
 
-  const runLens = useCallback(async (lens: string, force = false) => {
-    dispatch({ type: "select", lens });
-    if (lens === "book-quotes") return;
-    const epoch = epochRef.current;
-    const existing = stateRef.current.entries[lens];
-    if (existing && existing.status !== "error" && !force) return;
-    dispatch({ type: "start", lens, epoch });
-    const controller = abortRef.current ?? new AbortController();
-    abortRef.current = controller;
-    try {
-      const built = await fetchView(lens, controller.signal);
-      if (epoch !== epochRef.current) return;
-      if (built.ok) dispatch({ type: "done", lens, epoch, view: built.view });
-      else dispatch({ type: "fail", lens, epoch, message: built.message });
-    } catch {
-      // dibatalkan karena kata/konteks berganti
-    }
-  }, [fetchView]);
-
-  useEffect(() => {
-    if (!word) return;
-    abortRef.current?.abort();
-    abortRef.current = new AbortController();
-    epochRef.current += 1;
-    const epoch = epochRef.current;
-    const lens = initialLens(word);
-    dispatch({ type: "open", epoch, word, context: contextSentence ?? "", lens });
-    setSaved(false);
-    setEmoji(null);
-    void runLens(lens, true);
-    void (async () => {
-      try {
-        const res = await fetch("/api/lookup", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal: abortRef.current?.signal,
-          body: JSON.stringify({ word, mode: "pictionary", contextSentence, title, author }),
-        });
-        const data = await res.json().catch(() => null);
-        if (epoch === epochRef.current && res.ok && typeof data?.result === "string") setEmoji(data.result);
-      } catch {
-        // abaikan
-      }
-    })();
-    return () => abortRef.current?.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [word, contextSentence]);
-
   const postVocabulary = useCallback(async (payload: Record<string, unknown>) => {
     setSaving(true);
     try {
@@ -177,16 +130,59 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
     }
   }, [word, contextSentence, title, author, learningPrefs, textId, positionOffset]);
 
-  // Simpan kata otomatis (pengaturan belajar) setelah Fokus sastra pertama berhasil.
+  const runLens = useCallback(async (lens: string, force = false) => {
+    dispatch({ type: "select", lens });
+    if (lens === "book-quotes") return;
+    const epoch = epochRef.current;
+    const existing = stateRef.current.entries[lens];
+    if (existing && existing.status !== "error" && !force) return;
+    dispatch({ type: "start", lens, epoch });
+    const controller = abortRef.current ?? new AbortController();
+    abortRef.current = controller;
+    try {
+      const built = await fetchView(lens, controller.signal);
+      if (epoch !== epochRef.current) return;
+      if (built.ok) {
+        const action={type:"done" as const,lens,epoch,view:built.view};
+        dispatch(action);
+        if(lens==="literary-focus" && learningPrefs?.auto_add_vocab && autoSavedEpoch.current!==epoch){
+          const definition=savableDefinition(lensReducer(stateRef.current,action));
+          if(definition){autoSavedEpoch.current=epoch;void postVocabulary({definition});}
+        }
+      }
+      else dispatch({ type: "fail", lens, epoch, message: built.message });
+    } catch {
+      // dibatalkan karena kata/konteks berganti
+    }
+  }, [fetchView,learningPrefs,postVocabulary]);
+
   useEffect(() => {
-    const entry = state.entries["literary-focus"];
-    if (!learningPrefs?.auto_add_vocab || saved || saving) return;
-    if (entry?.status !== "ok" || autoSavedEpoch.current === state.epoch) return;
-    const definition = savableDefinition(state);
-    if (!definition) return;
-    autoSavedEpoch.current = state.epoch;
-    void postVocabulary({ definition });
-  }, [state, learningPrefs, saved, saving, postVocabulary]);
+    if (!word) return;
+    abortRef.current?.abort();
+    abortRef.current = new AbortController();
+    epochRef.current += 1;
+    const epoch = epochRef.current;
+    const lens = initialLens(word);
+    dispatch({ type: "open", epoch, word, context: contextSentence ?? "", lens });
+
+    void runLens(lens, true);
+    void (async () => {
+      try {
+        const res = await fetch("/api/lookup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: abortRef.current?.signal,
+          body: JSON.stringify({ word, mode: "pictionary", contextSentence, title, author }),
+        });
+        const data = await res.json().catch(() => null);
+        if (epoch === epochRef.current && res.ok && typeof data?.result === "string") setEmoji(data.result);
+      } catch {
+        // abaikan
+      }
+    })();
+    return () => abortRef.current?.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [word, contextSentence]);
 
   const handleSave = async () => {
     if (!word) return;
@@ -240,7 +236,7 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
         const p = JSON.parse(savedPrefs);
         if (p.reading?.tts_provider) ttsProvider = p.reading.tts_provider;
       }
-    } catch (e) {}
+    } catch {}
 
     window.speechSynthesis.cancel();
     if (audioRef.current) {
@@ -347,7 +343,7 @@ export default function WordLookupSidebar({ word, contextSentence, textId, posit
       <div data-testid="lookup-body" className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6 z-10 relative">
         <div className="bg-card border border-border rounded-card p-4 mb-6">
           <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wider font-bold">Konteks Kalimat</p>
-          <p data-testid="lookup-context" className="text-sm italic text-foreground/80 leading-relaxed">"{contextSentence}"</p>
+          <p data-testid="lookup-context" className="text-sm italic text-foreground/80 leading-relaxed">&quot;{contextSentence}&quot;</p>
         </div>
 
         {activeRelevance.dim && (

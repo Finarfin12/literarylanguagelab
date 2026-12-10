@@ -1,4 +1,4 @@
-const fs = require('fs');
+import fs from 'node:fs';
 
 const files = ['schema_canonical.sql', 'schema_config_system.sql'];
 

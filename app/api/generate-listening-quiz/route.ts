@@ -58,7 +58,8 @@ ${text.substring(0, 15000)}
     }
 
     return NextResponse.json({ questions: parsed.questions });
-  } catch (error: any) {
+  } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
     console.error("Listening Quiz Generation Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

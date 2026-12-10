@@ -60,7 +60,8 @@ export default function RoleDropdown({ userId, userName, currentRole }: RoleDrop
           showConfirmButton: false
         });
         router.refresh();
-      } catch (error: any) {
+      } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
         Swal.fire('Gagal!', error.message || "Terjadi kesalahan", 'error');
       } finally {
         setUpdating(false);
@@ -100,7 +101,8 @@ export default function RoleDropdown({ userId, userName, currentRole }: RoleDrop
           showConfirmButton: false
         });
         router.refresh();
-      } catch (error: any) {
+      } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
         Swal.fire('Gagal!', error.message || "Terjadi kesalahan", 'error');
         setUpdating(false);
       }

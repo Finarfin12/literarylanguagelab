@@ -2,13 +2,13 @@
 
 import Markdown from "@/components/ui/Markdown";
 import { useState } from "react";
-import { CheckCircle2, RotateCcw, Brain, RefreshCcw, Loader2, BookOpen } from "lucide-react";
+import { CheckCircle2, RotateCcw, Loader2, BookOpen } from "lucide-react";
 import Link from "next/link";
 import Swal from "sweetalert2";
 
 interface ReviewClientProps {
-  dueVocab: any[];
-  learningPrefs?: any;
+  dueVocab: import("@/lib/reader-response-types").VocabularyReviewItem[];
+  learningPrefs?: import("@/lib/user-preferences").ReaderPreferences["learning"];
 }
 
 // Tautan ke posisi kata di teks sumber (F-03): /read/<uuid>#block-N atau /gutenberg/<id>#block-N
@@ -65,7 +65,7 @@ export default function ReviewClient({ dueVocab, learningPrefs }: ReviewClientPr
         // Finished all items
         setItems([]);
       }
-    } catch (error) {
+    } catch {
       Swal.fire("Gagal", "Error submitting review", "error");
     } finally {
       setSubmitting(null);
@@ -109,7 +109,7 @@ export default function ReviewClient({ dueVocab, learningPrefs }: ReviewClientPr
             {learningPrefs?.show_context !== false && (
               <div className="text-left">
                 <p className="text-sm font-medium text-muted-foreground mb-1">Konteks:</p>
-                <p className="text-foreground italic">"{currentItem.context_sentence}"</p>
+                <p className="text-foreground italic">&quot;{currentItem.context_sentence}&quot;</p>
                 {currentItem.context_source && <p className="text-xs text-muted-foreground mt-1">{currentItem.context_source}</p>}
                 {sourceHref(currentItem) && (
                   <Link href={sourceHref(currentItem)!} className="inline-flex items-center gap-1.5 mt-2 min-h-[44px] text-sm font-bold text-brand-ink">

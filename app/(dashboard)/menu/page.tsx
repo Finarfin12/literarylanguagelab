@@ -1,4 +1,6 @@
 "use client";
+import { useHydrated } from "@/hooks/useHydrated";
+import Image from "next/image";
 import { IconLink } from "@/components/ui/Tip";
 
 
@@ -84,7 +86,7 @@ const ADMIN_GROUP: MenuGroup = {
 };
 
 export default function MobileMenuPage() {
-  const [userProfile, setUserProfile] = useState<any>(null);
+  const [userProfile, setUserProfile] = useState<{avatar?:string;name?:string;email?:string} | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [query, setQuery] = useState("");
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
@@ -93,11 +95,7 @@ export default function MobileMenuPage() {
   const studyVisible = useStudyVisible();
   const unreadMessages = useUnreadMessages();
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   useEffect(() => {
     async function loadUser() {
@@ -128,7 +126,7 @@ export default function MobileMenuPage() {
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    window.location.href = "/login";
+    window.location.assign(new URL("/login", window.location.origin).toString());
   };
 
   return (
@@ -139,7 +137,7 @@ export default function MobileMenuPage() {
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-full bg-brand-tint border-2 border-brand/20 overflow-hidden flex items-center justify-center shrink-0">
             {userProfile?.avatar ? (
-              <img src={userProfile.avatar} alt="Avatar" className="w-full h-full object-cover" />
+              <Image unoptimized loading="eager" width={128} height={128} src={userProfile.avatar} alt="Avatar" className="w-full h-full object-cover" />
             ) : (
               <User className="w-6 h-6 text-brand-ink" />
             )}

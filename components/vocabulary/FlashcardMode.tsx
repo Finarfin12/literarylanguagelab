@@ -70,7 +70,7 @@ export default function FlashcardMode({ vocab, onExit }: FlashcardModeProps) {
       } else {
         setFinished(true);
       }
-    } catch (e) {
+    } catch {
       Swal.fire("Gagal", "Gagal menyimpan progress.", "error");
     } finally {
       setUpdating(false);
@@ -103,7 +103,7 @@ export default function FlashcardMode({ vocab, onExit }: FlashcardModeProps) {
             <h2 className="text-3xl md:text-5xl font-serif font-medium text-foreground capitalize mb-8">{currentCard.word}</h2>
             {currentCard.context_sentence && (
               <div className="bg-muted/50 p-6 rounded-control text-left border-l-4 border-brand max-w-md w-full opacity-80">
-                <p className="text-sm italic font-serif leading-relaxed text-foreground/80">"{currentCard.context_sentence}"</p>
+                <p className="text-sm italic font-serif leading-relaxed text-foreground/80">&quot;{currentCard.context_sentence}&quot;</p>
                 {currentCard.context_source && <p className="text-xs text-muted-foreground mt-3 font-bold uppercase tracking-wider">— {currentCard.context_source}</p>}
               </div>
             )}

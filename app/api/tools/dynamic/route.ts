@@ -1,7 +1,6 @@
 import { runAI } from "@/lib/ai/run";
 import { guardAIRoute } from "@/lib/ai/guard";
 import { NextResponse } from "next/server";
-import { getRateLimit } from "@/lib/ai-config";
 import { formatAITextResponse, withAITextOutputRules } from "@/lib/ai-output";
 import { TOOLS } from "@/lib/tools-config";
 
@@ -48,7 +47,8 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ result });
-  } catch (error: any) {
+  } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
     console.error("Dynamic Tool Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

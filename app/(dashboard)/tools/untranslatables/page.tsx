@@ -3,7 +3,7 @@
 import TryExampleButton from "@/components/ui/TryExampleButton";
 import { UNTRANSLATABLES_EXAMPLE } from "@/lib/tool-examples";
 import { useState } from "react";
-import { Globe2, Search, ArrowRight, Loader2, Library, Info, Lightbulb, Sparkles } from "lucide-react";
+import { Globe2, Loader2, Sparkles } from "lucide-react";
 import Swal from "sweetalert2";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -31,7 +31,8 @@ export default function UntranslatablesPage() {
       if (!res.ok) throw new Error(data.error);
 
       setResult(data.result);
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       console.error(error);
       Swal.fire("Gagal", "Error: " + error.message, "error");
     } finally {

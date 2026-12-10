@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ArrowLeft, Clock, GitCompare, Loader2, ChevronLeft, ChevronRight, Plus, Save } from "lucide-react";
+import { ArrowLeft, Clock, GitCompare, Loader2, ChevronLeft, Plus, Save } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
 import Swal from "sweetalert2";
@@ -30,17 +30,24 @@ export default function TimelapsePage() {
   const [loading, setLoading] = useState(true);
   const [addContent, setAddContent] = useState("");
   const [saving, setSaving] = useState(false);
-  const supabase = createClient();
+  const [supabase] = useState(() => createClient());
 
-  useEffect(() => { loadTranslations(); }, []);
 
-  async function loadTranslations() {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-    const { data } = await supabase.from("translations").select("*, texts(title)").eq("user_id", user.id).order("created_at", { ascending: false });
-    setTranslations(data || []);
-    setLoading(false);
-  }
+
+  useEffect(() => {
+    let active = true;
+    async function loadTranslations() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || !active) return;
+      const { data } = await supabase.from("translations").select("*, texts(title)").eq("user_id", user.id).order("created_at", { ascending: false });
+      if (active) {
+        setTranslations(data || []);
+        setLoading(false);
+      }
+    }
+    void loadTranslations();
+    return () => { active = false; };
+  }, [supabase]);
 
   async function loadRevisions(transId: string) {
     const { data } = await supabase.from("translation_revisions").select("*").eq("translation_id", transId).order("version", { ascending: true });
@@ -92,7 +99,7 @@ export default function TimelapsePage() {
             translations.map((t) => (
               <button key={t.id} onClick={() => selectTranslation(t)} className="w-full text-left bg-card border border-border rounded-card p-4 hover:border-brand/30 hover:bg-muted transition-all group">
                 <p className="text-sm font-bold text-foreground mb-1">{t.texts?.title || "Untitled"}</p>
-                <p className="text-xs text-muted-foreground line-clamp-2 italic mb-2">"{t.user_translation}"</p>
+                <p className="text-xs text-muted-foreground line-clamp-2 italic mb-2">&quot;{t.user_translation}&quot;</p>
                 <span className="text-[10px] text-muted-foreground">{new Date(t.created_at).toLocaleDateString("id-ID")}</span>
               </button>
             ))

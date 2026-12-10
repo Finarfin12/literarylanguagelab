@@ -44,7 +44,7 @@ export async function POST(req: Request) {
 
     const result = formatAITextResponse(completion.content || "");
     return NextResponse.json({ result });
-  } catch (error: unknown) {
+  } catch {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

@@ -1,4 +1,5 @@
 "use client";
+import { browserSpeech, type BrowserRecognition } from "@/lib/browser-speech";
 
 import { useState, useRef, useCallback, useEffect } from 'react';
 
@@ -16,7 +17,7 @@ export function useSpeechToText(options?: STTOptions) {
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<BrowserRecognition | null>(null);
 
   const processWhisper = useCallback(async (audioBlob: Blob, extension: string = 'webm') => {
     setIsProcessing(true);
@@ -38,7 +39,8 @@ export function useSpeechToText(options?: STTOptions) {
       if (options?.onComplete) {
         options.onComplete(data.text);
       }
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       console.error(err);
       setError(err.message);
     } finally {
@@ -54,7 +56,7 @@ export function useSpeechToText(options?: STTOptions) {
     const engine = (localStorage.getItem('stt_engine') as STTEngine) || 'browser';
 
     if (engine === 'browser') {
-      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      const SpeechRecognition = browserSpeech(window).SpeechRecognition || browserSpeech(window).webkitSpeechRecognition;
       if (!SpeechRecognition) {
         setError('Browser ini tidak mendukung Native Speech Recognition. Silakan gunakan Google Chrome atau ubah engine ke Whisper di Pengaturan.');
         return;
@@ -65,7 +67,7 @@ export function useSpeechToText(options?: STTOptions) {
       recognition.interimResults = true;
       recognition.continuous = false;
 
-      recognition.onresult = (event: any) => {
+      recognition.onresult = (event) => {
         let currentTranscript = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
           currentTranscript += event.results[i][0].transcript;
@@ -73,7 +75,7 @@ export function useSpeechToText(options?: STTOptions) {
         setTranscript(currentTranscript);
       };
 
-      recognition.onerror = (event: any) => {
+      recognition.onerror = (event) => {
         console.error("Speech recognition error", event.error);
         let errorMsg = `Error: ${event.error}`;
         if (event.error === 'not-allowed') {
@@ -100,7 +102,8 @@ export function useSpeechToText(options?: STTOptions) {
       try {
         recognition.start();
         setIsRecording(true);
-      } catch (err: any) {
+      } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
         setError(err.message);
       }
     } else {
@@ -112,7 +115,7 @@ export function useSpeechToText(options?: STTOptions) {
           audioChunksRef.current = [];
 
           // Voice Activity Detection (VAD)
-          const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+          const audioContext = new (window.AudioContext || browserSpeech(window).webkitAudioContext!)();
           const source = audioContext.createMediaStreamSource(stream);
           const analyser = audioContext.createAnalyser();
           analyser.minDecibels = -45;

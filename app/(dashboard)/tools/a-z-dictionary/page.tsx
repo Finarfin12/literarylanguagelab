@@ -8,7 +8,7 @@ const ALPHABETS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
 export default function AZDictionaryPage() {
   const [activeLetter, setActiveLetter] = useState("A");
-  const [words, setWords] = useState<any[]>([]);
+  const [words, setWords] = useState<{word:string;score?:number;numSyllables?:number;defs?:string[]}[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
@@ -137,7 +137,7 @@ export default function AZDictionaryPage() {
             {words.filter(w => w.word.toLowerCase().includes(searchTerm.toLowerCase())).length === 0 && (
               <div className="col-span-full text-center py-20 text-muted-foreground">
                 <Hash className="w-12 h-12 opacity-20 mx-auto mb-4" />
-                <p>Tidak ada kata yang ditemukan untuk "{searchTerm || activeLetter}".</p>
+                <p>Tidak ada kata yang ditemukan untuk &quot;{searchTerm || activeLetter}&quot;.</p>
               </div>
             )}
           </div>

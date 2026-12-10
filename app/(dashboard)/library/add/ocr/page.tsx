@@ -91,7 +91,8 @@ export default function OCRLensPage() {
       setResultText((prev) => (prev.trim() ? `${prev.trimEnd()}\n\n${data.result}` : data.result));
       setPagesScanned((n) => n + 1);
       setImage(null);
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({ title: "Informasi", text: String("Gagal melakukan scan: " + error.message), icon: "warning", confirmButtonColor: "#2fa16b" });
     } finally {
       setLoading(false);
@@ -135,7 +136,8 @@ export default function OCRLensPage() {
       if (!res.ok) throw new Error("Gagal menyimpan teks");
 
       router.push("/library");
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({ title: "Informasi", text: String(error.message), icon: "warning", confirmButtonColor: "#2fa16b" });
     } finally {
       setSaving(false);

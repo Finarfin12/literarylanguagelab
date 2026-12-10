@@ -12,8 +12,8 @@ interface PreviewVocab {
   example: string;
 }
 
-export default function PreviewPage() {
-  const { id } = useParams() as { id: string };
+export default function PreviewPage() {const {id}=useParams() as {id:string};return <PreviewContent key={id} id={id}/>;}
+function PreviewContent({id}:{id:string}) {
   const router = useRouter();
   
   const [loading, setLoading] = useState(true);
@@ -24,28 +24,30 @@ export default function PreviewPage() {
   const [savedWords, setSavedWords] = useState<Set<string>>(new Set());
   const [savingWord, setSavingWord] = useState<string | null>(null);
 
-  useEffect(() => {
-    fetchVocab();
-  }, [id]);
 
-  const fetchVocab = async () => {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/analyze-text/vocab", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ textId: id })
-      });
-      const data = await res.json();
-      if (data.vocab) {
-        setVocabList(data.vocab);
+
+  useEffect(() => {
+    let active = true;
+    async function loadVocab() {
+      try {
+        const res = await fetch("/api/analyze-text/vocab", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ textId: id })
+        });
+        const data = await res.json();
+        if (active && data.vocab) {
+          setVocabList(data.vocab);
+        }
+      } catch (e) {
+        console.error(e);
+      } finally {
+        if (active) setLoading(false);
       }
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
     }
-  };
+    void loadVocab();
+    return () => { active = false; };
+  }, [id]);
 
   const handleStartReading = () => {
     router.push(`/read/${id}`);
@@ -68,7 +70,7 @@ export default function PreviewPage() {
       });
       if (res.ok) {
         setSavedWords(new Set([...savedWords, wordObj.word]));
-        (Swal as any).fire({
+        Swal.fire({
           title: "Tersimpan",
           icon: "success",
           toast: true,
@@ -210,7 +212,7 @@ export default function PreviewPage() {
             <h2 className="text-2xl sm:text-3xl font-serif font-medium text-foreground mb-2 sm:mb-4 pt-8 sm:pt-0">{currentWord.word}</h2>
             <div className="text-lg sm:text-xl text-brand-ink font-medium mb-4 sm:mb-6"><Markdown>{currentWord.definition}</Markdown></div>
             <div className="bg-muted/50 p-3 sm:p-4 rounded-control text-xs sm:text-sm italic text-muted-foreground border-l-4 border-l-brand w-full overflow-hidden">
-              "{currentWord.example}"
+              &quot;{currentWord.example}&quot;
             </div>
 
             <div className="absolute top-4 sm:top-6 right-4 sm:right-6">

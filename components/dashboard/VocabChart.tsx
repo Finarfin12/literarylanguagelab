@@ -1,6 +1,6 @@
 "use client";
+import { useHydrated } from "@/hooks/useHydrated";
 
-import { useState, useEffect } from "react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 interface VocabChartProps {
@@ -8,8 +8,7 @@ interface VocabChartProps {
 }
 
 export default function VocabChart({ data }: VocabChartProps) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useHydrated();
 
   if (!mounted) {
     return <div className="flex items-center justify-center h-full w-full min-h-[200px]" />;

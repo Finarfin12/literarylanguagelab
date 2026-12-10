@@ -2,7 +2,7 @@
 import { IconButton } from "@/components/ui/Tip";
 
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, Suspense, useEffectEvent } from "react";
 import { Search, Volume2, BookMarked, Loader2, Sparkles, AlertCircle, Mic, MicOff } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { useSearchParams } from "next/navigation";
@@ -11,10 +11,13 @@ import { useSpeechToText } from "@/hooks/useSpeechToText";
 
 function SearchParamHandler({ onSearch }: { onSearch: (w: string) => void }) {
   const params = useSearchParams();
+  const triggerSearch = useEffectEvent((w: string) => {
+    onSearch(w);
+  });
   useEffect(() => {
     const w = params.get("word");
     if (w) {
-      onSearch(w);
+      triggerSearch(w);
     }
   }, [params]);
   return null;
@@ -23,7 +26,7 @@ function SearchParamHandler({ onSearch }: { onSearch: (w: string) => void }) {
 export default function LexiconSearchPage() {
   const [word, setWord] = useState("");
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<any>(null);
+  const [result, setResult] = useState<{dictionary?:{word:string;phonetic?:string;phonetics:{audio?:string}[];meanings:{partOfSpeech:string;definitions:{definition:string;example?:string}[]}[]}[];translation?:string;synonyms?:string[];rhymes?:string[];dictionaryStatus?:string} | null>(null);
   const [saving, setSaving] = useState(false);
   const supabase = createClient();
 
@@ -51,7 +54,8 @@ export default function LexiconSearchPage() {
       if (!res.ok) throw new Error(data.error);
 
       setResult(data);
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({
         icon: 'error',
         title: 'Oops...',
@@ -127,7 +131,8 @@ export default function LexiconSearchPage() {
         timer: 2000,
         showConfirmButton: false
       });
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({
         icon: 'error',
         title: 'Gagal Menyimpan',
@@ -198,9 +203,9 @@ export default function LexiconSearchPage() {
               <div className="flex items-center gap-4 text-muted-foreground">
                 <span className="font-mono text-lg">{result.dictionary[0].phonetic}</span>
                 
-                {result.dictionary[0].phonetics?.find((p:any) => p.audio)?.audio ? (
+                {result.dictionary[0].phonetics?.find((p) => p.audio)?.audio ? (
                   <IconButton
-                    onClick={() => playAudio(result.dictionary[0].phonetics.find((p:any) => p.audio).audio, result.dictionary[0].word)}
+                    onClick={() => playAudio(result.dictionary?.[0]?.phonetics.find((p) => p.audio)?.audio ?? "", result.dictionary?.[0]?.word ?? "")}
                     className="p-2 hover:bg-muted rounded-full transition-colors text-brand-ink"
                     tip="Dengarkan pelafalan"
                   >
@@ -208,7 +213,7 @@ export default function LexiconSearchPage() {
                   </IconButton>
                 ) : (
                   <IconButton
-                    onClick={() => playAudio("", result.dictionary[0].word)}
+                    onClick={() => playAudio("", result.dictionary?.[0]?.word ?? "")}
                     className="p-2 hover:bg-muted rounded-full transition-colors text-brand-ink"
                     tip="Dengarkan pelafalan"
                   >
@@ -231,19 +236,19 @@ export default function LexiconSearchPage() {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Left Column: Dictionary Definitions */}
             <div className="lg:col-span-2 space-y-8">
-              {result.dictionary[0].meanings.map((meaning: any, idx: number) => (
+              {result.dictionary[0].meanings.map((meaning, idx: number) => (
                 <div key={idx} className="space-y-4">
                   <h3 className="text-xl font-bold text-foreground flex items-center gap-2 italic">
                     <div className="w-2 h-2 rounded-full bg-brand/50"></div>
                     {meaning.partOfSpeech}
                   </h3>
                   <ul className="space-y-4 pl-6">
-                    {meaning.definitions.slice(0, 3).map((def: any, i: number) => (
+                    {meaning.definitions.slice(0, 3).map((def, i: number) => (
                       <li key={i} className="list-disc text-muted-foreground text-lg leading-relaxed marker:text-muted-foreground">
                         {def.definition}
                         {def.example && (
                           <div className="mt-2 text-brand/80 italic text-base border-l-2 border-brand/20 pl-4 py-1">
-                            "{def.example}"
+                            &quot;{def.example}&quot;
                           </div>
                         )}
                       </li>

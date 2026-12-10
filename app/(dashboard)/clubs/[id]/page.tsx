@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { createClient } from "@/utils/supabase/server";
 import { notFound } from "next/navigation";
 import { Users, BookOpen, MessageSquare, Shield, Clock, Search, ChevronLeft } from "lucide-react";
@@ -37,11 +38,11 @@ export default async function ClubDetailPage({ params }: { params: Promise<{ id:
     return notFound();
   }
 
-  const isMember = user ? group.members.some((m: any) => m.user.id === user.id) : false;
-  const isAdmin = user ? group.members.some((m: any) => m.user.id === user.id && m.role === 'admin') : false;
+  const isMember = user ? group.members.some((m: {user:{id:string};role:string}) => m.user.id === user.id) : false;
+  const isAdmin = user ? group.members.some((m: {user:{id:string};role:string}) => m.user.id === user.id && m.role === 'admin') : false;
 
   // Sorting discussions
-  const discussions = group.discussions?.sort((a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()) || [];
+  const discussions = group.discussions?.sort((a: {created_at:string}, b: {created_at:string}) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()) || [];
 
   return (
     <div className="max-w-6xl mx-auto py-8 px-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -77,7 +78,7 @@ export default async function ClubDetailPage({ params }: { params: Promise<{ id:
               <p className="text-sm font-bold text-foreground">{group.creator?.name}</p>
             </div>
             <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-brand bg-muted">
-              <img src={group.creator?.avatar_url || "/default-avatar.png"} alt="Creator" className="w-full h-full object-cover" />
+              <Image unoptimized loading="eager" width={128} height={128} src={group.creator?.avatar_url || "/default-avatar.png"} alt="Creator" className="w-full h-full object-cover" />
             </div>
           </div>
         </div>
@@ -140,10 +141,10 @@ export default async function ClubDetailPage({ params }: { params: Promise<{ id:
                     <p>Belum ada diskusi. Jadilah yang pertama memulai obrolan!</p>
                   </div>
                 ) : (
-                  discussions.map((msg: any) => (
+                  discussions.map((msg: {id:string;content:string;message:string;chapter_or_paragraph?:string;created_at:string;user:{id:string;name:string;avatar_url:string}}) => (
                     <div key={msg.id} className="flex gap-4">
                       <div className="w-10 h-10 rounded-full overflow-hidden bg-muted shrink-0 border border-border">
-                        <img src={msg.user?.avatar_url || "/default-avatar.png"} alt={msg.user?.name} className="w-full h-full object-cover" />
+                        <Image unoptimized loading="eager" width={128} height={128} src={msg.user?.avatar_url || "/default-avatar.png"} alt={msg.user?.name} className="w-full h-full object-cover" />
                       </div>
                       <div className="flex-1 bg-muted rounded-card rounded-tl-none p-4 border border-border">
                         <div className="flex items-center justify-between mb-2">
@@ -179,11 +180,11 @@ export default async function ClubDetailPage({ params }: { params: Promise<{ id:
               
               {group.readings && group.readings.length > 0 ? (
                 <div className="space-y-4">
-                  {group.readings.filter((r: any) => r.is_active).map((reading: any) => (
+                  {group.readings.filter((r: {is_active:boolean}) => r.is_active).map((reading: {id:string;start_date:string;end_date:string;text:{id:string;title:string;author:string;cover_image:string}}) => (
                     <div key={reading.id} className="flex gap-4">
                       <div className="w-16 h-24 bg-muted rounded-lg border border-border overflow-hidden shrink-0">
                         {reading.text?.cover_image ? (
-                           <img src={reading.text.cover_image} alt="Cover" className="w-full h-full object-cover" />
+                           <Image unoptimized loading="eager" width={128} height={128} src={reading.text.cover_image} alt="Cover" className="w-full h-full object-cover" />
                         ) : (
                            <div className="w-full h-full flex items-center justify-center bg-muted text-brand-ink"><BookOpen className="w-6 h-6" /></div>
                         )}
@@ -214,10 +215,10 @@ export default async function ClubDetailPage({ params }: { params: Promise<{ id:
               </h2>
               
               <div className="space-y-3">
-                {group.members.map((member: any) => (
+                {group.members.map((member: {role:string;joined_at:string;user:{id:string;name:string;username:string;avatar_url:string}}) => (
                   <div key={member.user.id} className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full overflow-hidden bg-muted border border-border shrink-0">
-                      <img src={member.user.avatar_url || "/default-avatar.png"} alt={member.user.name} className="w-full h-full object-cover" />
+                      <Image unoptimized loading="eager" width={128} height={128} src={member.user.avatar_url || "/default-avatar.png"} alt={member.user.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-bold text-foreground truncate">{member.user.name}</p>

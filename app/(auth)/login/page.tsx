@@ -65,7 +65,7 @@ export default async function LoginPage({
         </div>
 
         <p className="mt-8 text-center text-sm text-muted-foreground">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <Link href="/register" className="font-semibold text-brand-ink hover:underline transition-colors">
             Register here
           </Link>

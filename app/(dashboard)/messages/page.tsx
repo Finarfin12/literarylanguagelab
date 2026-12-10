@@ -1,8 +1,9 @@
 "use client";
+import Image from "next/image";
 import { IconButton } from "@/components/ui/Tip";
 
 
-import { useEffect, useState, useRef, Suspense } from "react";
+import { useEffect, useState, useRef, Suspense, useEffectEvent } from "react";
 import { createClient } from "@/utils/supabase/client";
 import { Search, Send, Loader2, MessageSquare, Check, CheckCheck, ArrowLeft, Trash2 } from "lucide-react";
 import Swal from "sweetalert2";
@@ -32,8 +33,8 @@ type Conversation = {
 };
 
 function MessagesContent() {
-  const supabase = createClient();
-  const [currentUser, setCurrentUser] = useState<any>(null);
+  const [supabase] = useState(() => createClient());
+  const [currentUser, setCurrentUser] = useState<import("@supabase/supabase-js").User | null>(null);
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeUserId, setActiveUserId] = useState<string | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -52,42 +53,47 @@ function MessagesContent() {
   const searchParams = useSearchParams();
   const initialUserId = searchParams.get("user_id");
 
-  useEffect(() => {
-    async function init() {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) return;
-      setCurrentUser(user);
-      await fetchConversations(user.id);
-      setLoading(false);
+  const onInitUser = useEffectEvent(async (userId: string) => {
+    await fetchConversations(userId);
+    setLoading(false);
+    if (initialUserId) {
+      const { data } = await supabase.from("profiles").select("*").eq("id", initialUserId).single();
+      if (data) startChat(data);
+    }
+  });
 
-      if (initialUserId) {
-        // Fetch profile and start chat
-        const { data } = await supabase.from("profiles").select("*").eq("id", initialUserId).single();
-        if (data) startChat(data);
+  const onRealtimeChange = useEffectEvent(async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user) {
+      await fetchConversations(user.id);
+      if (activeUserId) {
+        await fetchMessages(user.id, activeUserId);
       }
     }
-    init();
+  });
+
+  useEffect(() => {
+    let active = true;
+    async function init() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || !active) return;
+      setCurrentUser(user);
+      await onInitUser(user.id);
+    }
+    void init();
 
     // Set up Realtime for ANY message involving this user
     const channel = supabase.channel('messages_page')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'direct_messages' }, async (payload) => {
-        // Only refresh conversations if we are logged in
-        const { data: { user } } = await supabase.auth.getUser();
-        if (user) {
-          fetchConversations(user.id);
-          
-          // If a new message arrives for the active chat, fetch messages again
-          if (activeUserId) {
-            fetchMessages(user.id, activeUserId);
-          }
-        }
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'direct_messages' }, () => {
+        void onRealtimeChange();
       })
       .subscribe();
 
     return () => {
+      active = false;
       supabase.removeChannel(channel);
     };
-  }, [activeUserId]);
+  }, [supabase]);
 
   useEffect(() => {
     // Scroll to bottom when messages change
@@ -172,7 +178,7 @@ function MessagesContent() {
       .from("profiles")
       .select("id, full_name, avatar_url")
       .ilike("full_name", `%${searchQuery}%`)
-      .neq("id", currentUser.id)
+      .neq("id", currentUser?.id)
       .limit(5);
       
     setSearchResults(data || []);
@@ -183,6 +189,7 @@ function MessagesContent() {
     setSearchResults([]);
     setActiveUserId(profile.id);
     setChatLoading(true);
+    if(!currentUser)return;
     await fetchMessages(currentUser.id, profile.id);
     setChatLoading(false);
   }
@@ -197,7 +204,7 @@ function MessagesContent() {
     // Optimistic UI update
     const tempMsg: Message = {
       id: "temp-" + Date.now(),
-      sender_id: currentUser.id,
+      sender_id: currentUser?.id,
       receiver_id: activeUserId,
       content,
       is_read: false,
@@ -206,7 +213,7 @@ function MessagesContent() {
     setMessages(prev => [...prev, tempMsg]);
 
     await supabase.from("direct_messages").insert({
-      sender_id: currentUser.id,
+      sender_id: currentUser?.id,
       receiver_id: activeUserId,
       content
     });
@@ -214,7 +221,7 @@ function MessagesContent() {
 
   // Hapus pesan sendiri. Pesan yang sudah terkirim ke penerima ikut hilang untuk keduanya.
   async function deleteMessage(msg: Message) {
-    if (!currentUser || msg.sender_id !== currentUser.id || msg.id.startsWith("temp-")) return;
+    if (!currentUser || msg.sender_id !== currentUser?.id || msg.id.startsWith("temp-")) return;
     const confirm = await Swal.fire({
       title: "Hapus pesan ini?",
       text: "Pesan akan hilang dari percakapan untuk kamu dan penerima.",
@@ -230,7 +237,7 @@ function MessagesContent() {
       .from("direct_messages")
       .delete()
       .eq("id", msg.id)
-      .eq("sender_id", currentUser.id)
+      .eq("sender_id", currentUser?.id)
       .select("id");
     if (error || !data || data.length === 0) {
       // 0 baris terhapus = kebijakan RLS belum mengizinkan (migrasi 0017 belum dijalankan)
@@ -243,7 +250,7 @@ function MessagesContent() {
       return;
     }
     setMessages((prev) => prev.filter((m) => m.id !== msg.id));
-    fetchConversations(currentUser.id);
+    fetchConversations(currentUser?.id);
   }
 
   // Hapus seluruh percakapan dengan satu orang: pesan kedua arah dihapus permanen untuk kedua pihak.
@@ -261,7 +268,7 @@ function MessagesContent() {
     });
     if (!confirm.isConfirmed) return;
 
-    const me = currentUser.id;
+    const me = currentUser?.id;
     const other = activeUserId;
     const { data, error } = await supabase
       .from("direct_messages")
@@ -322,7 +329,7 @@ function MessagesContent() {
                   onClick={() => startChat(user)}
                   className="w-full flex items-center gap-3 p-3 hover:bg-muted/50 rounded-control transition-colors text-left"
                 >
-                  <img src={user.avatar_url || "https://ui-avatars.com/api/?name=U"} alt="" className="w-10 h-10 rounded-full bg-muted" />
+                  <Image unoptimized loading="eager" width={128} height={128} src={user.avatar_url || "https://ui-avatars.com/api/?name=U"} alt="" className="w-10 h-10 rounded-full bg-muted" />
                   <span className="font-medium text-sm">{user.full_name}</span>
                 </button>
               ))}
@@ -344,7 +351,7 @@ function MessagesContent() {
                 className={`w-full flex items-center gap-3 p-3 rounded-control transition-colors text-left mb-1 ${activeUserId === c.other_user.id ? 'bg-muted' : 'hover:bg-muted/50'}`}
               >
                 <div className="relative">
-                  <img src={c.other_user.avatar_url || "https://ui-avatars.com/api/?name=U"} alt="" className="w-12 h-12 rounded-full bg-muted object-cover border border-border" />
+                  <Image unoptimized loading="eager" width={128} height={128} src={c.other_user.avatar_url || "https://ui-avatars.com/api/?name=U"} alt="" className="w-12 h-12 rounded-full bg-muted object-cover border border-border" />
                   {c.unread_count > 0 && (
                     <span className="absolute -top-1 -right-1 bg-danger text-on-brand text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-card">
                       {c.unread_count}
@@ -389,7 +396,7 @@ function MessagesContent() {
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
-              <img src={activeContact?.avatar_url || "https://ui-avatars.com/api/?name=U"} alt="" className="w-10 h-10 rounded-full bg-muted object-cover" />
+              <Image unoptimized loading="eager" width={128} height={128} src={activeContact?.avatar_url || "https://ui-avatars.com/api/?name=U"} alt="" className="w-10 h-10 rounded-full bg-muted object-cover" />
               <div>
                 <h3 className="font-bold text-foreground">{activeContact?.full_name}</h3>
                 {activeUserId && onlineIds.has(activeUserId) ? (

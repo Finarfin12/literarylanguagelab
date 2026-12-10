@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import { useState, useEffect } from "react";
 import { User, Settings, Save, Upload, Loader2, Mail, ShieldAlert, Globe2, Bell, AlertTriangle, BookOpen, BrainCircuit } from "lucide-react";
@@ -8,57 +9,7 @@ import LearningGoalSection from "@/components/settings/LearningGoalSection";
 import { avatarUploadPath } from "@/lib/avatar-path";
 import { isDailyMinutes, isLearningGoal, type DailyMinutes, type LearningGoal } from "@/lib/learning-goals";
 
-interface UserPreferences {
-  reading: {
-    font_family: string;
-    font_size: number;
-    line_height: number;
-    text_width: string;
-    theme: string;
-    auto_save: boolean;
-    highlight_color: string;
-    line_numbers: boolean;
-    highlight_idioms: boolean;
-    tts_enabled: boolean;
-    tts_provider: string;
-    enable_quizzes: boolean;
-    enable_writing_prompts: boolean;
-    enable_vocab_preview: boolean;
-    enable_listening_challenge: boolean;
-  };
-  dictionary: {
-    auto_lookup: boolean;
-    show_register: boolean;
-    show_etymology: boolean;
-    def_language: string;
-  };
-  learning: {
-    default_mastery: number;
-    auto_add_vocab: boolean;
-    cards_per_session: number;
-    show_context: boolean;
-  };
-  display: {
-    show_reading_time: boolean;
-    high_contrast: boolean;
-    screen_reader: boolean;
-    keyboard_shortcuts: boolean;
-    enable_animations: boolean;
-  };
-  privacy: {
-    show_online_status?: boolean;
-    allow_analytics: boolean;
-    share_anonymous_data: boolean;
-    public_profile: boolean;
-  };
-  performance: {
-    offline_mode: boolean;
-    preload_next_text: boolean;
-  };
-  developer: {
-    debug_mode: boolean;
-  };
-}
+import type { UserPreferences } from "@/lib/user-preferences";
 
 const defaultPreferences: UserPreferences = {
   reading: { font_family: "serif", font_size: 16, line_height: 1.75, text_width: "medium", theme: "light", auto_save: true, highlight_color: "#FFD700", line_numbers: false, highlight_idioms: true, tts_enabled: false, tts_provider: "browser", enable_quizzes: true, enable_writing_prompts: true, enable_vocab_preview: true, enable_listening_challenge: true },
@@ -149,7 +100,7 @@ export default function SettingsPage() {
     loadProfile();
   }, [supabase]);
 
-  const updatePref = (category: keyof UserPreferences, key: string, value: any) => {
+  const updatePref = <C extends keyof UserPreferences, K extends keyof UserPreferences[C]>(category: C, key: K, value: UserPreferences[C][K]) => {
     setPreferences(prev => ({
       ...prev,
       [category]: {
@@ -221,7 +172,8 @@ export default function SettingsPage() {
         showConfirmButton: false
       });
       setMessage("");
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       console.error(err);
       setMessage(`Gagal menyimpan: ${err.message}`);
     } finally {
@@ -246,8 +198,9 @@ export default function SettingsPage() {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(typeof body.error === 'string' ? body.error : 'Server menolak permintaan.');
       await supabase.auth.signOut();
-      window.location.href = '/login';
-    } catch (err: any) {
+      window.location.assign(new URL('/login', window.location.origin).toString());
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       console.error("Delete account error:", err);
       setMessage(`Gagal menghapus akun: ${err.message}`);
       setDeleting(false);
@@ -296,7 +249,8 @@ export default function SettingsPage() {
       URL.revokeObjectURL(url);
       
       setMessage(`Berhasil mengekspor data ${type}.`);
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       console.error(`Export ${type} error:`, err);
       setMessage(`Gagal mengekspor: ${err.message}`);
     } finally {
@@ -330,7 +284,8 @@ export default function SettingsPage() {
       if (rError) throw rError;
 
       setMessage("Berhasil menghapus semua data Vocabulary dan Riwayat Membaca.");
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       console.error("Delete data error:", err);
       setMessage(`Gagal menghapus data: ${err.message}`);
     } finally {
@@ -345,7 +300,8 @@ export default function SettingsPage() {
       const cacheNames = await caches.keys();
       await Promise.all(cacheNames.map(name => caches.delete(name)));
       setMessage("Cache aplikasi berhasil dibersihkan.");
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       setMessage(`Gagal membersihkan cache: ${err.message}`);
     } finally {
       setClearingCache(false);
@@ -395,7 +351,7 @@ export default function SettingsPage() {
               <div className="flex items-center gap-6">
                 <div className="w-24 h-24 rounded-full overflow-hidden bg-foreground/5 flex items-center justify-center shrink-0 border-2 border-brand/30">
                   {avatarUrl || (file && URL.createObjectURL(file)) ? (
-                    <img src={file ? URL.createObjectURL(file) : avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
+                    <Image unoptimized loading="eager" width={128} height={128} src={file ? URL.createObjectURL(file) : avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
                   ) : <User className="w-10 h-10 text-muted-foreground" />}
                 </div>
                 <div className="flex-1">

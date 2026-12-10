@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 
-export async function GET(req: Request) {
+export async function GET() {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
@@ -33,7 +33,7 @@ export async function GET(req: Request) {
     // Process stats
     let totalScore = 0;
     let totalErrorsCount = 0;
-    const categoryCounts: Record<string, { count: number, examples: any[] }> = {};
+    const categoryCounts: Record<string, { count: number, examples: {original:string;corrected:string;category:string}[] }> = {};
     const recentScores = [...sessions].reverse().map(s => ({
       date: new Date(s.created_at).toLocaleDateString(),
       score: s.score
@@ -81,7 +81,8 @@ export async function GET(req: Request) {
       totalErrors: totalErrorsCount
     });
 
-  } catch (error: any) {
+  } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
     console.error("Grammar Stats Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

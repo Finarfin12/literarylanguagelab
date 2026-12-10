@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import Markdown from "@/components/ui/Markdown";
 import { useState } from "react";
-import { BookMarked, Search, Filter, Trash2, Edit3, Save, X, BrainCircuit } from "lucide-react";
+import { BookMarked, Search, Trash2, Edit3, Save, X, BrainCircuit } from "lucide-react";
 import { deleteVocab, updateNotes } from "@/app/(dashboard)/vocabulary/actions";
 import FlashcardMode from "./FlashcardMode";
 import Swal from "sweetalert2";
@@ -61,7 +61,7 @@ export default function VocabularyBankClient({ initialVocab }: VocabularyBankCli
           timer: 1500,
           showConfirmButton: false
         });
-      } catch (e) {
+      } catch {
         Swal.fire("Gagal", "Terjadi kesalahan saat menghapus kata.", "error");
       }
     }
@@ -77,7 +77,7 @@ export default function VocabularyBankClient({ initialVocab }: VocabularyBankCli
       await updateNotes(id, editNotes);
       setVocab(vocab.map(v => v.id === id ? { ...v, notes: editNotes } : v));
       setEditingId(null);
-    } catch (e) {
+    } catch {
       Swal.fire("Gagal", "Terjadi kesalahan saat menyimpan catatan.", "error");
     }
   };
@@ -161,7 +161,7 @@ export default function VocabularyBankClient({ initialVocab }: VocabularyBankCli
                 
                 <div className="mt-4 pt-4 border-t border-border space-y-4">
                   <div>
-                    <p className="text-sm text-muted-foreground italic font-serif leading-relaxed">"{item.context_sentence}"</p>
+                    <p className="text-sm text-muted-foreground italic font-serif leading-relaxed">&quot;{item.context_sentence}&quot;</p>
                   </div>
 
                   <div className="pt-2">

@@ -6,13 +6,13 @@ import { createClient } from "@/utils/supabase/client";
 import Swal from "sweetalert2";
 
 export default function HistoryPage() {
-  const [logs, setLogs] = useState<any[]>([]);
+  const [logs, setLogs] = useState<{id:string;action_type:string;created_at:string}[]>([]);
   const [loading, setLoading] = useState(true);
   const [wordsMastered, setWordsMastered] = useState(0);
   const [weakWords, setWeakWords] = useState(0);
   const [analysesRun, setAnalysesRun] = useState(0);
   const [timeSpentSeconds, setTimeSpentSeconds] = useState(0);
-  const [vocabData, setVocabData] = useState<any[]>([]);
+  const [vocabData, setVocabData] = useState<{word:string;definition?:string;context_sentence?:string;next_review_at?:string;mastery_level:number;repetition_count:number}[]>([]);
 
   useEffect(() => {
     async function fetchData() {
@@ -49,8 +49,8 @@ export default function HistoryPage() {
       
       const vData = vocabDataRes || [];
       setVocabData(vData);
-      setWordsMastered(vData.filter((v: any) => v.mastery_level >= 3).length);
-      setWeakWords(vData.filter((v: any) => v.mastery_level === 0 && v.repetition_count > 2).length);
+      setWordsMastered(vData.filter((v) => v.mastery_level >= 3).length);
+      setWeakWords(vData.filter((v) => v.mastery_level === 0 && v.repetition_count > 2).length);
 
       // Fetch Time Spent
       const { data: sessionsData } = await supabase
@@ -58,7 +58,7 @@ export default function HistoryPage() {
         .select('time_spent_seconds')
         .eq('user_id', user.id);
         
-      const totalSeconds = sessionsData?.reduce((acc: number, cur: any) => acc + (cur.time_spent_seconds || 0), 0) || 0;
+      const totalSeconds = sessionsData?.reduce((acc: number, cur) => acc + (cur.time_spent_seconds || 0), 0) || 0;
       setTimeSpentSeconds(totalSeconds);
 
       setLoading(false);

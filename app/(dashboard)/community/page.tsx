@@ -1,10 +1,11 @@
 "use client";
+import Image from "next/image";
 import { IconLink } from "@/components/ui/Tip";
 
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
-import { Users, Search, UserPlus, UserCheck, Loader2, GraduationCap, MessageSquare } from "lucide-react";
+import { Users, Search, UserPlus, Loader2, GraduationCap, MessageSquare } from "lucide-react";
 import Swal from 'sweetalert2';
 
 interface PublicProfile {
@@ -20,7 +21,7 @@ export default function CommunityPage() {
   const [profiles, setProfiles] = useState<PublicProfile[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentUser, setCurrentUser] = useState<any>(null);
+  const [currentUser, setCurrentUser] = useState<import("@supabase/supabase-js").User | null>(null);
 
   useEffect(() => {
     async function fetchCommunity() {
@@ -28,7 +29,7 @@ export default function CommunityPage() {
       setCurrentUser(user);
 
       // Fetch public profiles
-      const { data: publicProfiles, error } = await supabase
+      const { data: publicProfiles } = await supabase
         .from('profiles')
         .select('id, full_name, avatar_url, cefr_level')
         .eq('is_public', true)
@@ -54,7 +55,7 @@ export default function CommunityPage() {
       setLoading(false);
     }
     fetchCommunity();
-  }, []);
+  }, [supabase]);
 
   const handleFollowToggle = async (targetId: string, currentlyFollowing: boolean) => {
     if (!currentUser) {
@@ -117,7 +118,7 @@ export default function CommunityPage() {
           <div key={profile.id} className="bg-card border border-foreground/10 rounded-card p-6 transition-all hover:border-brand/30 flex flex-col items-center text-center">
             <div className="w-20 h-20 rounded-full bg-brand-tint border-2 border-brand/20 overflow-hidden mb-4 flex items-center justify-center">
               {profile.avatar_url ? (
-                <img src={profile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
+                <Image unoptimized loading="eager" width={128} height={128} src={profile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
               ) : (
                 <span className="text-brand-ink font-bold text-2xl uppercase">{profile.full_name?.charAt(0) || '?'}</span>
               )}

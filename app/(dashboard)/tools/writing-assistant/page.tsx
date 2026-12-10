@@ -64,7 +64,8 @@ export default function WritingAssistantPage() {
       if (!response.ok) throw new Error(data.error || "Gagal menganalisis teks");
       
       setResult(data);
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       setError(err.message);
     } finally {
       setLoading(false);
@@ -184,9 +185,9 @@ export default function WritingAssistantPage() {
                     {result.register_analysis.map((item, idx) => (
                       <div key={idx} className="bg-muted/50 rounded-card p-4 border border-border">
                         <p className="text-sm text-muted-foreground mb-2">Alih-alih menggunakan:</p>
-                        <p className="text-foreground bg-background border border-border rounded-control p-3 text-sm mb-3">"{item.original}"</p>
+                        <p className="text-foreground bg-background border border-border rounded-control p-3 text-sm mb-3">&quot;{item.original}&quot;</p>
                         <p className="text-sm text-muted-foreground mb-2">Coba alternatif akademis ini:</p>
-                        <p className="text-brand-ink font-medium bg-brand-tint border border-brand/30 rounded-control p-3 text-sm mb-3">"{item.suggestion}"</p>
+                        <p className="text-brand-ink font-medium bg-brand-tint border border-brand/30 rounded-control p-3 text-sm mb-3">&quot;{item.suggestion}&quot;</p>
                         <p className="text-sm text-muted-foreground flex items-start gap-2 italic">
                           {item.explanation}
                         </p>
@@ -237,7 +238,7 @@ export default function WritingAssistantPage() {
                         
                         <p className="text-sm font-bold text-foreground mb-2">Contoh Revisi:</p>
                         <p className="text-warning-ink bg-warning-tint border border-warning-ink/30 rounded-control p-3 text-sm italic">
-                          "{item.example_revision}"
+                          &quot;{item.example_revision}&quot;
                         </p>
                       </div>
                     ))}

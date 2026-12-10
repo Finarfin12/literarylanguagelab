@@ -34,7 +34,8 @@ export default function DeleteTextButton({ textId, title }: { textId: string, ti
         } else {
           Swal.fire('Terhapus!', 'Teks telah dihapus.', 'success');
         }
-      } catch (error: any) {
+      } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
         Swal.fire('Gagal!', error.message || "Terjadi kesalahan", 'error');
       } finally {
         setDeleting(false);
