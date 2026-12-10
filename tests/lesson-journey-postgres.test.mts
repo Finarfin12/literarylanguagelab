@@ -27,7 +27,7 @@ const owner:PgClient=new Client({connectionString:endpoint.href});await owner.co
 const one:PgClient=new Client({connectionString:endpoint.href}),two:PgClient=new Client({connectionString:endpoint.href});
 const checks:{name:string;status:string}[]=[];
 async function test(name:string,fn:()=>Promise<void>){await fn();checks.push({name,status:'PASS'});console.log('PASS '+name);}
-const sigs:Record<string,string[]>={journey_resume_v1:['p_user','p_lesson','p_revision'],journey_private_revision_v1:['p_user','p_session','p_revision'],journey_record_v1:['p_user','p_session','p_revision','p_key_version','p_activity','p_operation','p_response','p_evaluation'],journey_finish_v1:['p_user','p_session','p_revision']};
+const sigs:Record<string,string[]>={journey_readiness_v1:['p_user','p_lesson','p_revision'],journey_resume_v1:['p_user','p_lesson','p_revision'],journey_private_revision_v1:['p_user','p_session','p_revision'],journey_record_v1:['p_user','p_session','p_revision','p_key_version','p_activity','p_operation','p_response','p_evaluation'],journey_finish_v1:['p_user','p_session','p_revision']};
 function transport(client:PgClient) {
   let queue=Promise.resolve();let hook:(()=>Promise<void>)|null=null;
   return {beforeCommit(fn:(()=>Promise<void>)|null){hook=fn;},async call(name:string,params:Record<string,unknown>){
@@ -79,6 +79,7 @@ try {
   for(const art of artifacts)await query("INSERT INTO public.study_lessons(slug,status) VALUES($1,'published')",[art.lesson_slug]);
   const before=await fingerprint();
   await query(fs.readFileSync('supabase/migrations/0040_lesson_journey_pilot.sql','utf8'));
+  await query(fs.readFileSync('supabase/migrations/0041_journey_readiness.sql','utf8')); 
   await one.connect();await two.connect();
   const pids=[(await one.query('SELECT pg_backend_pid() pid')).rows[0].pid,(await two.query('SELECT pg_backend_pid() pid')).rows[0].pid];
   assert.notEqual(pids[0],pids[1]);write('connections.json',{database:db,pids,independent:true});
@@ -86,6 +87,15 @@ try {
     const dry=await seedPilot(owner,{dryRun:true});assert.equal((await query('SELECT count(*) FROM journey_private.revisions')).rows[0].count,'0');
     const seeded=await seedPilot(owner);const replay=await seedPilot(owner);assert.ok(replay.plan.every((p:{action:string})=>p.action==='unchanged'));
     assert.equal((await query('SELECT count(*) FROM journey_private.activity_keys')).rows[0].count,'9');write('seed-readback.json',{dry,seeded,replay});
+  });
+  await test('readiness is STABLE, minimal, actor-bound and session-write-free',async()=>{
+    const user=actor();const count=async()=>(await query('SELECT (SELECT count(*) FROM public.journey_sessions) sessions,(SELECT count(*) FROM public.journey_activity_results) results')).rows[0];
+    const before=await count();
+    for(let i=0;i<4;i++){const r=await t1.call('journey_readiness_v1',{p_user:user,p_lesson:slug,p_revision:revision});assert.deepEqual(Object.keys(r).sort(),['keyVersion','revision']);assert.equal(r.keyVersion,artifacts[0].key_version);}
+    assert.deepEqual(await count(),before);
+    const r=(await query("SELECT provolatile FROM pg_proc WHERE oid='public.journey_readiness_v1(uuid,text,text)'::regprocedure")).rows[0];assert.equal(r.provolatile,'s');
+    for(const user of [randomUUID(),users[44]])await assert.rejects(()=>t1.call('journey_readiness_v1',{p_user:user,p_lesson:slug,p_revision:revision}),{message:'UNAUTHORIZED'});
+    for(const role of ['anon','authenticated']){await query('BEGIN; SET LOCAL ROLE '+role);await assert.rejects(()=>query('SELECT public.journey_readiness_v1(null,null,null)'),{code:'42501'});await query('ROLLBACK');}
   });
   await test('AC2 exact owner/search_path/ACL/RLS/default privilege catalog',async()=>{
     const functions=(await query(`SELECT n.nspname schema,p.proname name,pg_get_function_identity_arguments(p.oid) args,
@@ -105,7 +115,7 @@ try {
     const defaults=(await query('SELECT pg_get_userbyid(defaclrole) owner,defaclnamespace::regnamespace::text schema,defaclobjtype,defaclacl::text acl FROM pg_default_acl ORDER BY 1,2,3')).rows;
     const policies=(await query("SELECT schemaname,tablename,policyname,roles,cmd,qual,with_check FROM pg_policies WHERE tablename IN ('journey_sessions','journey_activity_results') ORDER BY tablename")).rows;
     const mismatches:string[]=[];
-    if(functions.length!==6)mismatches.push('function count');
+    if(functions.length!==7)mismatches.push('function count');
     for(const f of functions)if(f.anon_execute||f.authenticated_execute||f.service_execute!==(f.schema==='public')||!f.prosecdef||!f.proconfig.includes('search_path=pg_catalog')||f.owner!=='postgres')mismatches.push(f.name);
     for(const t of tables)if(!t.rls||t.anon_select||t.authenticated_write||t.service_direct||t.authenticated_select!==(t.schema==='public'))mismatches.push(t.name);
     if(schemas.some(r=>r.anon_usage||r.authenticated_usage||r.service_usage))mismatches.push('private schema usage');

@@ -41,7 +41,7 @@ function JourneyView({userId,presentation,children,endpoint="/api/lesson-journey
       if(operation==="session")setSession(data as PublicJourneySession);
       else if(operation==="finish")setSession(s=>s?{...s,status:"finished",summary:data as JourneySummary}:s);
       else setSession(s=>s?{...s,results:[...s.results.filter(r=>r.activityId!==(data as ActivityResult).activityId),data as ActivityResult]}:s);
-    } catch(e){if(id===epoch.current&&!controller.signal.aborted)setError(e instanceof Error?e.message:"Jaringan belum tersedia. Coba lagi.");}
+    } catch(e){if(id===epoch.current&&!controller.signal.aborted)setError(e instanceof Error&&e.message?e.message:"Koneksi terputus atau respons tidak diterima. Muat ulang sesi untuk memeriksa status.");}
     finally{if(id===epoch.current){flight.current=false;setBusy(false);}}
   },[endpoint,storageKey]);
   const start=useCallback(()=>perform("session",{lessonSlug:config.lessonSlug,revision:config.revision}),[perform,config.lessonSlug,config.revision]);
@@ -49,7 +49,7 @@ function JourneyView({userId,presentation,children,endpoint="/api/lesson-journey
   useEffect(()=>{let cancelled=false;queueMicrotask(()=>{if(cancelled)return;try{const value=JSON.parse(sessionStorage.getItem(storageKey)??"null");if(Number.isInteger(value)&&value>=0&&value<config.steps.length)setIndex(value);}catch{}setHydrated(true);});return()=>{cancelled=true;};},[storageKey,config.steps.length]);
   useEffect(()=>{if(hydrated)try{sessionStorage.setItem(storageKey,JSON.stringify(index));}catch{}},[hydrated,index,storageKey]);
   const cancel=useCallback(()=>{epoch.current++;abort.current?.abort();flight.current=false;},[]);
-  useEffect(()=>{let cancelled=false;queueMicrotask(()=>{if(!cancelled)void start();});return()=>{cancelled=true;cancel();};},[start,cancel]);
+  useEffect(()=>cancel,[cancel]);
   useEffect(()=>{if(hydrated)heading.current?.focus();},[index,session?.results.length,error,hydrated]);
   const step=config.steps[index], exercise=step.kind==="activity"?session?.exercises.find(e=>e.id===step.activityId):undefined;
   const currentResult=exercise?session?.results.find(r=>r.activityId===exercise.id):undefined;
@@ -59,7 +59,7 @@ function JourneyView({userId,presentation,children,endpoint="/api/lesson-journey
     {mode==="full"?children:<div className="bg-card rounded-card border border-border p-4 sm:p-6 space-y-4" aria-busy={busy}>
       <p className="text-sm text-muted-foreground">Bagian {index+1} dari {config.steps.length}. Kamu dapat lanjut membaca meski jawaban belum tepat.</p>
       <h2 ref={heading} tabIndex={-1} className="font-serif text-2xl leading-tight">{step.kind==="intro"?step.title:step.kind==="activity"?step.title:"Baca dan pahami"}</h2>
-      {!session&&<p role="status">{busy?"Memuat latihan…":"Latihan belum dimuat. Bacaan lengkap tetap tersedia."}</p>}
+      {!session&&<div className="flex flex-wrap items-center gap-3 rounded-control border border-border bg-background/60 p-3"><p role="status" className="flex-1 text-sm text-muted-foreground">{busy?"Memuat latihan…":"Latihan bertahap siap dimulai. Bacaan lengkap tetap tersedia."}</p><button type="button" disabled={busy} className={button.replace("bg-card","bg-brand-solid text-on-brand")} onClick={()=>void start()}>{busy?"Memuat…":"Mulai latihan"}</button></div>}
       {step.kind==="intro"&&<LessonMarkdown>{step.text}</LessonMarkdown>}
       {step.kind==="reading"&&<Reading markdown={sections.find(s=>s.anchor===step.anchor)?.markdown??""}/>}
       {step.kind==="activity"&&exercise&&session&&<Activity key={exercise.id} exercise={exercise} result={currentResult} busy={busy} onAnswer={response=>void perform("answer",{sessionId:session.sessionId,revision:session.revision,activityId:exercise.id,response})} onReveal={()=>void perform("reveal",{sessionId:session.sessionId,revision:session.revision,activityId:exercise.id})}/>}
