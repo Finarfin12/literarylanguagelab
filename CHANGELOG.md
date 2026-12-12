@@ -2,6 +2,7 @@
 
 ## [0.5.33] - Pilot Modul Belajar interaktif
 
+- Koreksi seed additive r2: riwayat r1 dipertahankan sebagai retired; sembilan display menggunakan text, dengan table lock dan readback canonical penuh.
 - Tiga pilot dan sembilan aktivitas memakai penilaian server serta penyimpanan atomik terisolasi dari latihan/progres lama.
 - Mulai latihan lewat POST eksplisit; render, GET, HEAD, RSC dan prefetch hanya membaca kesiapan. Baca lengkap tetap tersedia; flag server memagari seluruh endpoint.
 - Migrasi additive 0040/0041 menyediakan tabel private, RLS owner-read dan lima RPC service-only dengan ACL eksplisit; seed dibatasi tiga revisi reviewed.

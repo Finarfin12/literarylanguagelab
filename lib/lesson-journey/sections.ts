@@ -19,7 +19,7 @@ export function journeySections(body: string): JourneySection[] {
 export function validateJourney(raw: unknown, lessonSlug: string, body: string, activityIds: readonly string[]): JourneyPresentation | null {
   if (!raw || typeof raw !== "object") return null;
   const c = raw as JourneyConfig;
-  if (c.schemaVersion !== 1 || c.lessonSlug !== lessonSlug || !/^b0-r\d+-\d{8}$/.test(c.revision) || !Array.isArray(c.steps) || c.steps.length > 40) return null;
+  if (c.schemaVersion !== 1 || c.lessonSlug !== lessonSlug || !/^(?:b0|pilot)-r\d+-\d{8}$/.test(c.revision) || !Array.isArray(c.steps) || c.steps.length > 40) return null;
   const sections = journeySections(body), anchors = sections.map(s => s.anchor), seen = new Set<string>(), read: string[] = [], activities: string[] = [];
   if (new Set(anchors).size !== anchors.length || c.steps[0]?.kind !== "intro") return null;
   for (const s of c.steps) {

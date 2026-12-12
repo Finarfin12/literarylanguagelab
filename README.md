@@ -12,6 +12,8 @@ Three reviewed lessons add two inline activities and a final practice: subjects 
 
 The server grades answers and stores the first answer or explicit explanation reveal atomically. A repeat request resumes the saved result; a conflicting answer is rejected. Revealed explanations are counted as assisted practice. Practice does not change CEFR, spaced repetition, skill evidence or official lesson completion. The core flow uses no paid AI.
 
+The active pilot manifest revision is `pilot-r2-20261212`. Seed exports use typed PostgreSQL text literals for answer displays and JSONB only for structured fields. Recovery preserves retired revision history, takes table locks, and verifies all authored fields before commit.
+
 Availability requires the existing study feature flag, published private pilot revisions and matching server hashes. Missing configuration or unavailable readiness falls back to full reading. Migrations 0040 and 0041 must precede the application merge; production release and authenticated smoke results are recorded separately. Next.js and its lint configuration are pinned to 16.5.1; the manual service worker remains in place.
 
 ## P1 access and signup repair (0.5.32)

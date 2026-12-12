@@ -16,7 +16,8 @@ const {positionKey,clearJourneyPositions,clearJourneyBrowserPositions}=await loa
 const {productionJourneyRepository,productionJourneyService,enabledJourneyForLesson}=await load("lib/lesson-journey/runtime.server.ts");
 const {gradeAnswer}=await load("lib/exercises/grade.ts");
 const {publicExercise}=await load("lib/lesson-journey/service.server.ts");
-const slug="struktur-kalimat-2-subjek-dan-kata-kerja",revision="b0-r1-20261208";
+const slug="struktur-kalimat-2-subjek-dan-kata-kerja";
+const revision=JSON.parse(fs.readFileSync(path.join(repo,"content/lesson-journeys",slug+".json"),"utf8")).revision;
 let passed=0;async function test(name:string,fn:()=>void|Promise<void>){await fn();passed++;console.log(`ok - ${name}`);}
 const request=(data:unknown)=>new Request("http://fixture.invalid/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
 await test("three reviewed-shaped configs cover all old sections and three original activities",async()=>{
@@ -28,6 +29,9 @@ await test("three reviewed-shaped configs cover all old sections and three origi
     const altered=structuredClone(p.config);altered.steps.push(altered.steps[0]);assert.equal(validateJourney(altered,lesson,s.bodies.get(lesson),ids),null);
     assert.equal(validateJourney({...p.config,lessonSlug:"foreign"},lesson,s.bodies.get(lesson),ids),null);
     assert.equal(validateJourney({...p.config,revision:"stale"},lesson,s.bodies.get(lesson),ids),null);
+    assert.ok(validateJourney({...p.config,revision:"pilot-r2-20261212"},lesson,s.bodies.get(lesson),ids));
+    assert.ok(validateJourney({...p.config,revision:"b0-r1-20261208"},lesson,s.bodies.get(lesson),ids));
+    assert.equal(validateJourney({...p.config,revision:"unreviewed-r2-20261212"},lesson,s.bodies.get(lesson),ids),null);
     const missing=structuredClone(p.config);missing.steps=missing.steps.filter(x=>x.kind!=="reading");assert.equal(validateJourney(missing,lesson,s.bodies.get(lesson),ids),null);
     assert.equal(validateJourney(p.config,lesson,s.bodies.get(lesson)+"\n## Pola kalimat dasar\nDuplicate",ids),null);
   }

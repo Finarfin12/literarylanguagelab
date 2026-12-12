@@ -21,7 +21,7 @@ export function validateJourneyRequest(operation: JourneyOperation, userId: stri
   if (!["session","answer","reveal","finish"].includes(operation) || !record(raw)) return reject();
   if (Buffer.byteLength(JSON.stringify(raw), "utf8") > 8192) return reject("REQUEST_TOO_LARGE", "Jawaban terlalu panjang.",413);
   const fields = operation === "session" ? ["lessonSlug","revision"] : operation === "answer" ? ["sessionId","revision","activityId","response"] : operation === "reveal" ? ["sessionId","revision","activityId"] : ["sessionId","revision"];
-  if (!exact(raw,fields) || typeof raw.revision !== "string" || !/^b0-r\d+-\d{8}$/.test(raw.revision)) return reject();
+  if (!exact(raw,fields) || typeof raw.revision !== "string" || !/^(?:b0|pilot)-r\d+-\d{8}$/.test(raw.revision)) return reject();
   if (operation === "session") {
     if (typeof raw.lessonSlug !== "string" || !/^[a-z0-9-]{2,100}$/.test(raw.lessonSlug)) return reject();
   } else {

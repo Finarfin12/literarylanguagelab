@@ -4,6 +4,8 @@
 
 Tiga pelajaran reviewed, yaitu subjek dan kata kerja, kolokasi, serta ide pokok, menyediakan dua aktivitas sela dan satu praktik akhir. Tekan **Mulai latihan** untuk membuat atau melanjutkan sesi server. Membuka, memuat ulang, atau melakukan prefetch halaman tidak memulai sesi. **Baca lengkap** mempertahankan materi, sumber, tugas, dan tombol penyelesaian lama.
 
+Manifest pilot aktif memakai revisi `pilot-r2-20261212`. Ekspor seed membedakan kolom text dari JSONB; recovery mempertahankan riwayat revisi retired, mengunci tabel, dan memeriksa seluruh field sebelum commit.
+
 Jawaban pertama atau tindakan **Lihat penjelasan** disimpan secara atomik di server. Permintaan ulang memakai hasil yang sama; jawaban berbeda ditolak. Penjelasan yang dibuka dihitung sebagai latihan berbantuan. Latihan ini tidak mengubah CEFR, SRS, bukti kemampuan, atau penyelesaian resmi pelajaran, dan tidak membutuhkan AI berbayar. Jika konfigurasi, hash, atau layanan kesiapan tidak tersedia, bacaan lengkap tetap muncul. Migrasi 0040/0041 dipasang sebelum merge aplikasi; hasil deploy dan smoke produksi dicatat terpisah.
 
 ## Perbaikan akses dan signup P1 (0.5.32)

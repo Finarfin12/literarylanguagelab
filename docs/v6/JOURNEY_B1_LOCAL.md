@@ -1,6 +1,6 @@
 ﻿# Journey B1: local PostgreSQL implementation
 
-Scope: three pilot lessons, four atomic service-only RPCs, one isolated schema. This branch remains v0.5.32; release notes, version bump, live preflight, production migration/seed and deployment belong to phase C. No production account or data is needed for B1.
+Scope: three pilot lessons, four atomic service-only RPCs, one read-only readiness RPC and one isolated schema. Phase C prepares v0.5.33; application deployment remains subject to PR review. No production account or user data is needed for B1.
 
 ## Persistence boundary
 
@@ -11,6 +11,10 @@ The adapter reconstructs and validates the private key through the existing grad
 Runtime requires the existing server Supabase configuration. Missing configuration returns null. `enabledJourneyForLesson` takes the authenticated page actor and calls the read-only `public.journey_readiness_v1` RPC (`0041_journey_readiness.sql`, `STABLE SECURITY DEFINER`, `service_role` only, `SET search_path = pg_catalog`, 5-second application timeout) to verify the published revision and expected SHA256 `key_version` without creating any session or exposing private keys. Opening a lesson via GET/HEAD/RSC/prefetch never writes to `journey_sessions` or `journey_activity_results`. The client renders an explicit **Mulai latihan** button that triggers the first `POST /api/lesson-journey/session` request; retries and concurrent clicks reuse the server-selected UUID. All four `/api/lesson-journey/*` endpoints enforce authentication, origin/CSRF checks, and a fresh server-side `modul_belajar` feature flag gate (`503 PILOT_UNAVAILABLE` when disabled), while keeping the complete reading always accessible. No private schema exposure or direct service-role table grant is added.
 
 ## Seed
+
+The active source manifests use `pilot-r2-20261212`. The parser accepts both historical `b0-rN-YYYYMMDD` and reviewed `pilot-rN-YYYYMMDD` names; exact publication, ownership and canonical hash checks still decide availability. Retired revisions are never silently reused.
+
+Offline SQL exports use `scripts/lib/journey-seed-sql.mjs`: `expected_display` and explanations are PostgreSQL text, while prompts, answers and rationale maps are JSONB. A JSON cast on a text display preserves JSON quotes and is invalid even when the declared hash matches. `tests/journey-seed-sql.test.mts` covers the literal boundary; real PostgreSQL recovery tests additionally compare every field with the authoring catalog independently of the exporter. A recovery must lock usage, revision and key tables in a consistent order before checking zero usage, retain immutable history, verify exact old IDs/content, and recheck complete new artifacts before COMMIT. Any drift, timeout or ambiguous result stops execution for readback rather than blind retry.
 
 The administrator seed validates all three original reading-section manifests and all nine grader shapes. `key_version` hashes the canonical complete `{manifest, keys}` artifact, including the expected display from the existing grader. Changed published artifacts are rejected, never overwritten. Publication holds the revision row lock, inserts keys while draft, and publishes in one transaction. `--retire` requires exact reviewed hashes/key counts, retains referenced history and never re-publishes a retired edition.
 
