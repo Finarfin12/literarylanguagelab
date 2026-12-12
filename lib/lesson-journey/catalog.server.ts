@@ -4,6 +4,9 @@ import path from "node:path";
 import { validateJourney } from "./sections.ts";
 import { PILOT_ACTIVITIES, keyVersion } from "./pilots.server.ts";
 import type { JourneyRevision } from "./service.server";
+export function isPilotLesson(lesson: string): boolean {
+  return Object.hasOwn(PILOT_ACTIVITIES, lesson);
+}
 export function loadPilotPresentation(lesson: string, body: string) {
   if (!Object.hasOwn(PILOT_ACTIVITIES,lesson)) return null;
   try {

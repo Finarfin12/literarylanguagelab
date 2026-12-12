@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.33] - Pilot Modul Belajar interaktif
+
+- Tiga pilot dan sembilan aktivitas memakai penilaian server serta penyimpanan atomik terisolasi dari latihan/progres lama.
+- Mulai latihan lewat POST eksplisit; render, GET, HEAD, RSC dan prefetch hanya membaca kesiapan. Baca lengkap tetap tersedia; flag server memagari seluruh endpoint.
+- Migrasi additive 0040/0041 menyediakan tabel private, RLS owner-read dan lima RPC service-only dengan ACL eksplisit; seed dibatasi tiga revisi reviewed.
+- Next.js/eslint-config-next 16.5.1, penghapusan wrapper PWA nonaktif, serta koreksi lint lifecycle/typing. Logo dan service worker manual dipertahankan.
+- README EN/ID, pusat bantuan dan panduan Liter AI diperbarui. Hasil integrasi database, PR/Preview dan produksi dicatat terpisah; dokumen ini bukan bukti sudah live.
+
 ## [0.5.32] - Keamanan P1 (kandidat lokal, belum produksi)
 
 - SEC01: cabut UPDATE teks publik/anon, batasi ke owner/admin dengan pelindung OR, cegah transfer owner, pertahankan SELECT publik, DELETE lama dan FK SET NULL.

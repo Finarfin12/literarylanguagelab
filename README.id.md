@@ -1,16 +1,22 @@
 # Literary Language Lab
 
-## Perbaikan akses dan signup P1 (0.5.32, kandidat review lokal)
+## Pilot Modul Belajar interaktif (0.5.33)
+
+Tiga pelajaran reviewed, yaitu subjek dan kata kerja, kolokasi, serta ide pokok, menyediakan dua aktivitas sela dan satu praktik akhir. Tekan **Mulai latihan** untuk membuat atau melanjutkan sesi server. Membuka, memuat ulang, atau melakukan prefetch halaman tidak memulai sesi. **Baca lengkap** mempertahankan materi, sumber, tugas, dan tombol penyelesaian lama.
+
+Jawaban pertama atau tindakan **Lihat penjelasan** disimpan secara atomik di server. Permintaan ulang memakai hasil yang sama; jawaban berbeda ditolak. Penjelasan yang dibuka dihitung sebagai latihan berbantuan. Latihan ini tidak mengubah CEFR, SRS, bukti kemampuan, atau penyelesaian resmi pelajaran, dan tidak membutuhkan AI berbayar. Jika konfigurasi, hash, atau layanan kesiapan tidak tersedia, bacaan lengkap tetap muncul. Migrasi 0040/0041 dipasang sebelum merge aplikasi; hasil deploy dan smoke produksi dicatat terpisah.
+
+## Perbaikan akses dan signup P1 (0.5.32)
 
 Kandidat migrasi membatasi perubahan teks ke pemilik atau admin, mempertahankan baca publik dan hak hapus yang ada, serta mencegah pemindahan kepemilikan. Avatar baru memakai namespace akun dengan metadata pemilik Storage yang sesuai. Avatar lama tetap dapat dibaca dan tidak dapat diubah. Trigger signup memakai skema profil sekarang, mengabaikan role dari metadata, dan menangani benturan username tanpa menimpa profil.
 
-Paket ini baru lokal, belum mengubah produksi, menambah kode email atau mencampur pilot pelajaran. Lihat [perilaku keamanan, prasyarat migrasi, uji SQL dan rollback penahanan aman](docs/security/P1.md). Bukti PostgreSQL native belum menggantikan pengujian HTTP Supabase Auth/Storage yang masih diperlukan sebelum persetujuan rilis.
+Patch P1 beserta koreksi izin helper Avatar sudah diterapkan bersama versi 0.5.32. Kode email berada di luar cakupannya. Lihat [perilaku keamanan, prasyarat migrasi, uji SQL dan rollback penahanan aman](docs/security/P1.md). Bukti PostgreSQL native tidak menggantikan pengujian HTTP Supabase Auth/Storage; hasil dan batas verifikasi layanan dicatat terpisah.
 
 **Belajar bahasa Inggris melalui bacaan, pelajaran terarah, latihan kosakata, dan percakapan bersama Kala.**
 
 [Buka situs](https://www.literarylanguagelab.my.id) · [English documentation](README.md)
 
-Panduan ini mencakup versi 0.5.32, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
+Panduan ini mencakup versi 0.5.33, termasuk pembaruan lensa kata, Teks sesuai level (0.5.6), pembaruan audit sumber modul Struktur Kalimat Dasar tanggal 6 Desember 2026, dan pembaruan navigasi Ruang desktop. Ketersediaan konten dan AI mengikuti pengaturan admin serta migrasi yang terpasang.
 
 ## Perbaikan skor dan pemutar Listening (0.5.31, kandidat PR)
 

@@ -23,6 +23,8 @@ import { resolveItem } from "@/lib/rooms";
 import { MENU_GROUPS } from "@/lib/menu-config";
 import LessonJourney from "@/components/study/LessonJourney";
 import { enabledJourneyForLesson } from "@/lib/lesson-journey/runtime.server";
+import { isPilotLesson } from "@/lib/lesson-journey/catalog.server";
+import { getFeatureFlagStatus } from "@/lib/ai/flags";
 
 export const dynamic = "force-dynamic";
 
@@ -31,13 +33,8 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
   const { supabase, user } = await getRequestUser();
   const access = await getStudyAccess(supabase, user?.id);
 
-  if (!access.visible) {
-    return (
-      <AnimatedPage className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 pb-24">
-        <Card><EmptyState title="Segera hadir" description="Modul Belajar sedang disiapkan." /></Card>
-      </AnimatedPage>
-    );
-  }
+  // Flag mematikan latihan, bukan bacaan terbit pada tautan pelajaran.
+  // Auth layout dan RLS tetap membatasi akun serta akses draf; navigasi modul mengikuti flag lama.
 
   const [{ available, lesson }, index] = await Promise.all([loadLesson(supabase, lessonSlug), loadStudyIndex(supabase)]);
   if (!available || !index.available) {
@@ -48,6 +45,13 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
     );
   }
   if (!lesson || lesson.subject_slug !== subjectSlug) notFound();
+  if (!access.visible && !isPilotLesson(lesson.slug)) {
+    return (
+      <AnimatedPage className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 pb-24">
+        <Card><EmptyState title="Segera hadir" description="Modul Belajar sedang disiapkan." /></Card>
+      </AnimatedPage>
+    );
+  }
   const subject = index.subjects.find((s) => s.slug === subjectSlug);
   if (!subject) notFound();
 
@@ -62,7 +66,8 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
   const previewOnly = access.isAdmin && lesson.status === "draft";
   // v6 A4: markup konten (Istilah, Diagram bertahap, Kenapa ini penting) dan waktu baca
   const parsed = parseLessonMarkup(lesson.body_md);
-  const journey = await enabledJourneyForLesson(lesson.slug, lesson.body_md, user?.id, access.flagOn);
+  const pilotFlag = isPilotLesson(lesson.slug) ? await getFeatureFlagStatus({ fresh: true }) : null;
+  const journey = await enabledJourneyForLesson(lesson.slug, lesson.body_md, user?.id, pilotFlag?.readable === true && pilotFlag.flags.modul_belajar === true);
   const fullReading = <article aria-label="Isi pelajaran" className="bg-background rounded-card">
     {parsed.blocks.map((b, i) => (b.type === "md" ? <LessonMarkdown key={i}>{b.text}</LessonMarkdown> : <StepDiagram key={i} steps={b.steps} />))}
   </article>;
