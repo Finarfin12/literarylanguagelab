@@ -64,7 +64,7 @@ The user is struggling with the grammar category: "${category}".
 This error makes up ${percentage}% of their recent mistakes.${levelRule ? `\n${levelRule}` : ""}
 
 Here are some real examples of their mistakes in this category:
-${examples.map((ex: any) => `- Wrote: "${ex.original}" | Should be: "${ex.corrected}"`).join("\n")}
+${examples.map((ex: {original:string;corrected:string}) => `- Wrote: "${ex.original}" | Should be: "${ex.corrected}"`).join("\n")}
 
 Your task is to generate a JSON response containing a short mini-lesson and a 5-question fill-in-the-blank quiz (rumpang) targeting this specific weakness. Use classic English literature style for the quiz sentences.
 

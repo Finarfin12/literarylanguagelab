@@ -1,11 +1,12 @@
 "use client";
+import {useLocalJson} from "@/hooks/useLocalJson";
 import { IconButton } from "@/components/ui/Tip";
 
 
 import { useState, useEffect, use, useRef, useCallback } from "react";
-import { Loader2, ArrowLeft, Book, BookmarkPlus, Highlighter, Download, Check, ScanSearch, BrainCircuit } from "lucide-react";
+import { Loader2, ArrowLeft, BookmarkPlus, Highlighter, Check, ScanSearch, BrainCircuit } from "lucide-react";
 import Link from "next/link";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { saveBookToCache, getCachedBook } from "@/utils/indexeddb";
 import BookmarkSidebar from "@/components/reader/BookmarkSidebar";
 import type { ReaderLevel } from "@/lib/simplify-rules";
@@ -49,7 +50,6 @@ type LocalBookmark = {
 export default function GutenbergReaderPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = use(params);
   const searchParams = useSearchParams();
-  const router = useRouter();
   const gutenbergId = decodeReaderId(resolvedParams.id);
   const [ocr, setOcr] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -62,7 +62,9 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [bookmarkOpen, setBookmarkOpen] = useState(false);
-  const [bookmarks, setBookmarks] = useState<LocalBookmark[]>([]);
+  const [progress,setProgress]=useLocalJson<{bookmarks:LocalBookmark[]}>(`gutenberg-progress-${gutenbergId}`,{bookmarks:[]});
+  const bookmarks=progress.bookmarks??[];
+  const setBookmarks=(next:import("react").SetStateAction<LocalBookmark[]>)=>setProgress(old=>({bookmarks:typeof next==="function"?next(old.bookmarks??[]):next}));
   const [cached, setCached] = useState(false);
   const [selection, setSelection] = useState<{ text: string; position: number } | null>(null);
   const [selectionCoords, setSelectionCoords] = useState<{ x: number; y: number } | null>(null);
@@ -78,15 +80,6 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
     currentBlockRef.current = blockIndex;
   }, []);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(`gutenberg-progress-${gutenbergId}`);
-    if (saved) {
-      const { bookmarks: savedBookmarks } = JSON.parse(saved);
-      if (savedBookmarks) setBookmarks(savedBookmarks);
-    }
-  }, [gutenbergId]);
-
-  useEffect(() => { localStorage.setItem(`gutenberg-progress-${gutenbergId}`, JSON.stringify({ bookmarks })); }, [bookmarks, gutenbergId]);
 
   useEffect(() => {
     // Judul/penulis yang tidak berguna (placeholder atau sisa cache lama yang tersimpan salah) dianggap belum ada
@@ -205,7 +198,7 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
       }
     }
     loadBook();
-  }, [gutenbergId]);
+  }, [gutenbergId, searchParams]);
 
   const handleTextSelect = () => {
     const sel = window.getSelection();

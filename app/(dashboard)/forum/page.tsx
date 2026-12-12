@@ -1,11 +1,13 @@
 "use client";
+import Image from "next/image";
+import type { LucideIcon } from "lucide-react";
 import { IconButton } from "@/components/ui/Tip";
 
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
-import { MessageSquare, Plus, Clock, Users, Book, PenTool, Coffee, HelpCircle, Gamepad2, Search, ArrowLeft, Pin, Sparkles, Trash2, X, Save, Loader2 } from "lucide-react";
+import { MessageSquare, Plus, Clock, Users, Book, PenTool, Coffee, HelpCircle, Gamepad2, ArrowLeft, Pin, Sparkles, Trash2, X, Save, Loader2 } from "lucide-react";
 import Swal from 'sweetalert2';
 
 interface Category {
@@ -16,6 +18,7 @@ interface Category {
 }
 
 interface Thread {
+  is_announcement?: boolean;
   id: string;
   title: string;
   content: string;
@@ -30,7 +33,7 @@ interface Thread {
   }
 }
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, LucideIcon> = {
   'book': Book,
   'pen-tool': PenTool,
   'coffee': Coffee,
@@ -51,8 +54,8 @@ export default function ForumPage() {
   const [newCatIcon, setNewCatIcon] = useState("message-square");
   const [addingCat, setAddingCat] = useState(false);
   
-  const [currentUser, setCurrentUser] = useState<any>(null);
-  const [currentUserProfile, setCurrentUserProfile] = useState<any>(null);
+  const [currentUser, setCurrentUser] = useState<import("@supabase/supabase-js").User | null>(null);
+  const [currentUserProfile, setCurrentUserProfile] = useState<{role:string} | null>(null);
 
   useEffect(() => {
     async function loadData() {
@@ -89,13 +92,13 @@ export default function ForumPage() {
       if (thError) {
          console.error(thError);
       } else if (ths) {
-        const userIds = [...new Set(ths.map((t: any) => t.user_id))];
+        const userIds = [...new Set(ths.map((t) => t.user_id))];
         const { data: profilesData } = await supabase
           .from('profiles')
           .select('id, full_name, avatar_url')
           .in('id', userIds);
 
-        const profileMap: Record<string, any> = {};
+        const profileMap: Record<string, {id:string;full_name:string;avatar_url:string|null}> = {};
         if (profilesData) {
           profilesData.forEach(p => profileMap[p.id] = p);
         }
@@ -111,7 +114,7 @@ export default function ForumPage() {
       setLoading(false);
     }
     loadData();
-  }, []);
+  }, [supabase]);
 
   const handleDeleteThread = async (e: React.MouseEvent, threadId: string) => {
     e.preventDefault();
@@ -143,8 +146,8 @@ export default function ForumPage() {
     ? threads.filter(t => t.category_id === activeCategory.id)
     : [];
 
-  const announcements = threads.filter((t: any) => t.is_announcement);
-  const recentThreads = threads.filter((t: any) => !t.is_announcement).slice(0, 3);
+  const announcements = threads.filter((t) => t.is_announcement);
+  const recentThreads = threads.filter((t) => !t.is_announcement).slice(0, 3);
 
   const isAdmin = currentUserProfile?.role === 'admin';
 
@@ -195,13 +198,13 @@ export default function ForumPage() {
             <div className="flex items-center gap-2 mb-2">
               <div className="w-6 h-6 rounded-full overflow-hidden bg-brand-tint border border-brand/20 shrink-0 flex items-center justify-center">
                 {thread.author?.avatar_url ? (
-                  <img src={thread.author.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
+                  <Image unoptimized loading="eager" width={128} height={128} src={thread.author.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
                 ) : (
                   <span className="text-brand-ink font-bold text-[10px] uppercase">{thread.author?.full_name?.charAt(0) || '?'}</span>
                 )}
               </div>
               <span className="text-xs font-bold text-muted-foreground">{thread.author?.full_name}</span>
-              {(thread as any).is_announcement && (
+              {thread.is_announcement && (
                 <span className="flex items-center gap-1 bg-danger-tint text-danger text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider ml-2">
                   <Pin className="w-3 h-3" /> PENGUMUMAN
                 </span>

@@ -29,7 +29,7 @@ interface SemanticMapViewerProps {
 }
 
 export default function SemanticMapViewer({ data }: SemanticMapViewerProps) {
-  const fgRef = useRef<any>(null);
+  const fgRef = useRef<import("react-force-graph-2d").ForceGraphMethods<Node,Link> | undefined>(undefined);
   const [dimensions, setDimensions] = useState({ width: 300, height: 300 });
   const containerRef = useRef<HTMLDivElement>(null);
   const { resolvedTheme } = useTheme();
@@ -111,15 +111,15 @@ export default function SemanticMapViewer({ data }: SemanticMapViewerProps) {
         height={dimensions.height}
         graphData={data}
         backgroundColor={colors.bg}
-        linkColor={(link: any) => {
+        linkColor={(link) => {
           if (!hoverNode) return colors.link;
           return highlightedLinks.has(link) ? colors.activeLink : colors.dimmedLink;
         }}
-        linkWidth={(link: any) => highlightedLinks.has(link) ? 2.5 : 1}
-        linkDirectionalArrowLength={(link: any) => highlightedLinks.has(link) ? 6 : 4}
+        linkWidth={(link) => highlightedLinks.has(link) ? 2.5 : 1}
+        linkDirectionalArrowLength={(link) => highlightedLinks.has(link) ? 6 : 4}
         linkDirectionalArrowRelPos={1}
-        onNodeHover={(node: any) => setHoverNode(node || null)}
-        nodeCanvasObject={(node: any, ctx, globalScale) => {
+        onNodeHover={(node) => setHoverNode(node || null)}
+        nodeCanvasObject={(node, ctx, globalScale) => {
           const label = node.id || "?";
           const fontSize = 16 / globalScale;
           ctx.font = `bold ${fontSize}px Sans-Serif`;
@@ -131,7 +131,7 @@ export default function SemanticMapViewer({ data }: SemanticMapViewerProps) {
           const textWidth = ctx.measureText(label).width;
           const paddingX = fontSize * 0.8;
           const paddingY = fontSize * 0.5;
-          const bckgDimensions = [textWidth + paddingX * 2, fontSize + paddingY * 2];
+          const bckgDimensions: [number,number] = [textWidth + paddingX * 2, fontSize + paddingY * 2];
           
           const colorIndex = (node.group ?? 1) % colors.nodeColors.length;
           const baseColor = colors.nodeColors[colorIndex];
@@ -149,8 +149,8 @@ export default function SemanticMapViewer({ data }: SemanticMapViewerProps) {
           // Draw Rounded Rectangle (Pill shape)
           ctx.beginPath();
           const r = bckgDimensions[1] / 2;
-          const x = node.x - bckgDimensions[0] / 2;
-          const y = node.y - bckgDimensions[1] / 2;
+          const x = node.x! - bckgDimensions[0] / 2;
+          const y = node.y! - bckgDimensions[1] / 2;
           const w = bckgDimensions[0];
           const h = bckgDimensions[1];
           ctx.moveTo(x + r, y);
@@ -178,16 +178,16 @@ export default function SemanticMapViewer({ data }: SemanticMapViewerProps) {
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillStyle = baseColor;
-          ctx.fillText(label, node.x, node.y);
+          ctx.fillText(label, node.x!, node.y!);
           
           ctx.globalAlpha = 1;
           node.__bckgDimensions = bckgDimensions;
         }}
-        nodePointerAreaPaint={(node: any, color, ctx) => {
+        nodePointerAreaPaint={(node, color, ctx) => {
           ctx.fillStyle = color;
           const bckgDimensions = node.__bckgDimensions;
           if (bckgDimensions) {
-            ctx.fillRect(node.x - bckgDimensions[0] / 2, node.y - bckgDimensions[1] / 2, bckgDimensions[0], bckgDimensions[1]);
+            ctx.fillRect(node.x! - bckgDimensions[0] / 2, node.y! - bckgDimensions[1] / 2, bckgDimensions[0], bckgDimensions[1]);
           }
         }}
         d3VelocityDecay={0.1}

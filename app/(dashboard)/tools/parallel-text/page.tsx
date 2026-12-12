@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback } from "react";
 import { ArrowLeft, Columns2 } from "lucide-react";
 import Link from "next/link";
 
@@ -11,15 +11,6 @@ export default function ParallelTextPage() {
   const leftRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
   const [syncedSentence, setSyncedSentence] = useState<number | null>(null);
-
-  // Sync delete: kalau English kosong, kosongkan Indonesian juga, dan sebaliknya
-  useEffect(() => {
-    if (english === "" && indonesian !== "") setIndonesian("");
-  }, [english]);
-
-  useEffect(() => {
-    if (indonesian === "" && english !== "") setEnglish("");
-  }, [indonesian]);
 
   const handleScroll = useCallback((source: "left" | "right") => {
     if (leftRef.current && rightRef.current) {
@@ -53,7 +44,7 @@ export default function ParallelTextPage() {
           </div>
           <textarea
             value={english}
-            onChange={(e) => setEnglish(e.target.value)}
+            onChange={(e) => {setEnglish(e.target.value);if(!e.target.value)setIndonesian("");}}
             placeholder="Paste English text here..."
             className="flex-1 p-4 bg-transparent text-foreground font-serif leading-relaxed resize-none focus:outline-none text-sm md:text-base"
           />
@@ -65,7 +56,7 @@ export default function ParallelTextPage() {
           </div>
           <textarea
             value={indonesian}
-            onChange={(e) => setIndonesian(e.target.value)}
+            onChange={(e) => {setIndonesian(e.target.value);if(!e.target.value)setEnglish("");}}
             placeholder="Paste Indonesia text here..."
             className="flex-1 p-4 bg-transparent text-foreground leading-relaxed resize-none focus:outline-none text-sm md:text-base"
           />

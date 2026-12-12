@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
 import { Users, BookOpen, Shield, Globe, Lock, Search } from "lucide-react";
@@ -26,7 +27,7 @@ export default async function ClubsPage() {
   }
 
   // Fetch all clubs that are public OR the user is a member of
-  let query = supabase
+  const query = supabase
     .from("study_groups")
     .select(`
       *,
@@ -105,11 +106,10 @@ export default async function ClubsPage() {
   );
 }
 
-function ClubCard({ club, isMember }: { club: any, isMember: boolean }) {
-  // @ts-ignore - Supabase count returns array with count object
+function ClubCard({ club, isMember }: { club: {id:string;is_public:boolean;name:string;description?:string;max_members:number;members?:{count:number}[];creator?:{name:string;avatar_url:string}}, isMember: boolean }) {
   const memberCount = club.members?.[0]?.count || 0;
   
-  const CardContent = () => (
+  const cardContent = (
     <div className="bg-card border border-border rounded-card p-6 h-full flex flex-col hover:border-brand/30 transition-all duration-300 relative overflow-hidden group">
       {/* Background Decoration */}
       <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity pointer-events-none">
@@ -138,7 +138,7 @@ function ClubCard({ club, isMember }: { club: any, isMember: boolean }) {
       <div className="flex items-center justify-between pt-4 border-t border-border mt-auto relative z-10">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-full overflow-hidden bg-muted border border-border shrink-0">
-            <img src={club.creator?.avatar_url || "/default-avatar.png"} alt="Creator" className="w-full h-full object-cover" />
+            <Image unoptimized loading="eager" width={128} height={128} src={club.creator?.avatar_url || "/default-avatar.png"} alt="Creator" className="w-full h-full object-cover" />
           </div>
           <span className="text-xs text-muted-foreground truncate max-w-[100px]">
             {club.creator?.name || "Unknown"}
@@ -163,14 +163,14 @@ function ClubCard({ club, isMember }: { club: any, isMember: boolean }) {
   if (isMember) {
     return (
       <Link href={`/clubs/${club.id}`} className="block h-full">
-        <CardContent />
+        {cardContent}
       </Link>
     );
   }
 
   return (
     <div className="h-full">
-      <CardContent />
+      {cardContent}
     </div>
   );
 }

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "keluarga-kata-3-kolokasi-pasangan-alami",
+  "revision": "pilot-r2-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Menyusun rencana bersama",
+      "text": "Kelompokmu sedang membagi tugas presentasi. Kalian perlu menyusun rencana, mengerjakan tugas, dan menyisihkan waktu istirahat. Pilih pasangan kata yang sesuai dengan maksudmu, lalu baca alasan pemilihannya. Materi lengkap tetap tersedia. Kegiatan ini bukan tes level; gunakan kesalahan sebagai petunjuk untuk melihat kembali bagian yang relevan."
+    },
+    {
+      "id": "read-kata-punya-teman-favorit",
+      "kind": "reading",
+      "anchor": "kata-punya-teman-favorit"
+    },
+    {
+      "id": "read-mengapa-kolokasi-perlu-dipelajari",
+      "kind": "reading",
+      "anchor": "mengapa-kolokasi-perlu-dipelajari"
+    },
+    {
+      "id": "read-pola-kolokasi-yang-paling-berguna",
+      "kind": "reading",
+      "anchor": "pola-kolokasi-yang-paling-berguna"
+    },
+    {
+      "id": "activity-collocation-plan",
+      "kind": "activity",
+      "activityId": "collocation-plan",
+      "title": "Coba terapkan"
+    },
+    {
+      "id": "read-cara-belajar-kolokasi",
+      "kind": "reading",
+      "anchor": "cara-belajar-kolokasi"
+    },
+    {
+      "id": "read-contoh-dan-pembahasan",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "activity-collocation-pairs",
+      "kind": "activity",
+      "activityId": "collocation-pairs",
+      "title": "Coba terapkan"
+    },
+    {
+      "id": "read-kolokasi-tidak-selalu-bisa-diprediksi",
+      "kind": "reading",
+      "anchor": "kolokasi-tidak-selalu-bisa-diprediksi"
+    },
+    {
+      "id": "activity-collocation-final",
+      "kind": "activity",
+      "activityId": "collocation-final",
+      "title": "Praktik akhir"
+    }
+  ]
+}

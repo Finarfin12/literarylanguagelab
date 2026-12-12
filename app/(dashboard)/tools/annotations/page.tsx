@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { ArrowLeft, Plus, MessageSquare, Globe, Lock, Trash2, Loader2, Tag, Download, FileText } from "lucide-react";
+import { ArrowLeft, Plus, MessageSquare, Globe, Lock, Trash2, Loader2, Download } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
 import Swal from "sweetalert2";
@@ -29,13 +29,11 @@ export default function AnnotationsPage() {
   const [saving, setSaving] = useState(false);
   const [filter, setFilter] = useState("");
   const [texts, setTexts] = useState<{ id: string; title: string }[]>([]);
-  const supabase = createClient();
+  const [supabase] = useState(() => createClient());
 
-  useEffect(() => {
-    loadData();
-  }, []);
 
-  async function loadData() {
+
+  const loadData = async () => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return;
     const { data: anns } = await supabase.from("annotations").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
@@ -43,7 +41,24 @@ export default function AnnotationsPage() {
     setAnnotations(anns || []);
     setTexts(txts || []);
     setLoading(false);
-  }
+  };
+
+  useEffect(() => {
+    let active = true;
+    async function initData() {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user || !active) return;
+      const { data: anns } = await supabase.from("annotations").select("*").eq("user_id", user.id).order("created_at", { ascending: false });
+      const { data: txts } = await supabase.from("texts").select("id, title").eq("is_public", true);
+      if (active) {
+        setAnnotations(anns || []);
+        setTexts(txts || []);
+        setLoading(false);
+      }
+    }
+    void initData();
+    return () => { active = false; };
+  }, [supabase]);
 
   async function handleAdd() {
     if (!newText.trim() || !selectedTextId) return;
@@ -137,7 +152,7 @@ export default function AnnotationsPage() {
             filtered.map((ann) => (
               <div key={ann.id} className="bg-card border border-border rounded-card p-4 group relative hover:border-brand/30 transition-colors">
                 <button onClick={() => handleDelete(ann.id)} className="absolute top-3 right-3 text-muted-foreground hover:text-red-400 opacity-0 group-hover:opacity-100 transition-all"><Trash2 className="w-4 h-4" /></button>
-                <blockquote className="border-l-2 border-brand/40 pl-3 mb-3 text-sm font-serif italic text-foreground/80">"{ann.highlighted_text}"</blockquote>
+                <blockquote className="border-l-2 border-brand/40 pl-3 mb-3 text-sm font-serif italic text-foreground/80">&quot;{ann.highlighted_text}&quot;</blockquote>
                 {ann.note && <p className="text-sm text-muted-foreground mb-3">{ann.note}</p>}
                 <div className="flex flex-wrap gap-2 items-center">
                   {ann.tags?.map((t) => (<span key={t} className="px-2 py-0.5 bg-muted border border-border rounded-md text-[10px] font-bold text-muted-foreground uppercase">{t}</span>))}

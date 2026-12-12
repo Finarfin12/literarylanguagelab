@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useSpeechToText } from '@/hooks/useSpeechToText';
 import { Mic, MicOff, Loader2, Volume2, ArrowRight } from 'lucide-react';
 
@@ -44,14 +44,9 @@ function calculateSimilarity(target: string, spoken: string): number {
 
 export default function PronunciationLab() {
   const [targetText, setTargetText] = useState("");
-  const { isRecording, isProcessing, transcript, error, startRecording, stopRecording } = useSpeechToText();
+  const { isRecording, isProcessing, transcript, error, startRecording, stopRecording } = useSpeechToText({onComplete: spoken=>setScore(calculateSimilarity(targetText,spoken))});
   const [score, setScore] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (transcript && targetText && !isRecording && !isProcessing) {
-      setScore(calculateSimilarity(targetText, transcript));
-    }
-  }, [transcript, isRecording, isProcessing]);
 
   const handleTTS = () => {
     if (!targetText) return;

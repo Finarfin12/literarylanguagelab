@@ -19,7 +19,9 @@ export default function ToolExecutionPage() {
   const tool = TOOLS.find(t => t.id === id);
 
   const [text, setText] = useState("");
-  const [configValue, setConfigValue] = useState("");
+  const [choice, setChoice] = useState<{toolId:unknown;value:string}|null>(null);
+  const configValue=choice && choice.toolId===id?choice.value:tool?.options?.[0]??"";
+  const setConfigValue=(value:string)=>setChoice({toolId:id,value});
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<string | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -30,11 +32,7 @@ export default function ToolExecutionPage() {
     };
   }, []);
 
-  useEffect(() => {
-    if (tool?.options?.length) {
-      setConfigValue(tool.options[0]);
-    }
-  }, [tool]);
+
 
   if (!tool) {
     return <div className="p-4 md:p-8 text-center text-danger">Tool not found</div>;
@@ -60,7 +58,8 @@ export default function ToolExecutionPage() {
       if (!res.ok) throw new Error(data.error);
 
       setResult(data.result);
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({ title: "Informasi", text: String(error.message), icon: "warning", confirmButtonColor: "#2fa16b" });
     } finally {
       setLoading(false);

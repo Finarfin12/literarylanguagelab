@@ -39,7 +39,7 @@ Keep your answers focused, academic, and engaging. Use Markdown formatting.`;
 
     const formattedMessages = [
       { role: "system", content: withAITextOutputRules(systemPrompt) },
-      ...messages.map((m: any) => ({
+      ...messages.map((m) => ({
         role: m.role,
         content: m.content
       }))

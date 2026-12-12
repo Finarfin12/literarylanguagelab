@@ -2,8 +2,8 @@
 
 import TryExampleButton from "@/components/ui/TryExampleButton";
 import { COMPARATOR_EXAMPLE } from "@/lib/tool-examples";
-import { useState, useEffect } from "react";
-import { Scale, Loader2, ArrowRightLeft, Type, Info, CheckCircle2, History, GitCompare, ArrowRight, BookOpen } from "lucide-react";
+import { useState } from "react";
+import { Loader2, GitCompare, BookOpen } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Swal from "sweetalert2";
@@ -31,7 +31,8 @@ export default function ComparatorPage() {
       if (!res.ok) throw new Error(data.error);
 
       setResult(data.result);
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       console.error(error);
       Swal.fire("Gagal", "Error: " + error.message, "error");
     } finally {

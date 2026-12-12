@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Search, Sparkles, Loader2, BookmarkPlus, Mic, MicOff, Hash, BookOpen, Quote, TrendingUp, CheckCircle } from "lucide-react";
+import { Search, Sparkles, Loader2, BookmarkPlus, Mic, MicOff, Hash, Quote, TrendingUp } from "lucide-react";
 import { useSpeechToText } from "@/hooks/useSpeechToText";
 import { TRENDING_SLANG } from "@/lib/trending-slang";
 import { createClient } from "@/utils/supabase/client";
@@ -62,7 +62,8 @@ export default function SlangDecoderPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setResult(data);
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({ title: "Error", text: err.message, icon: "error", confirmButtonColor: "#2fa16b" });
     } finally {
       setLoading(false);
@@ -100,7 +101,8 @@ export default function SlangDecoderPage() {
         timer: 2000,
         showConfirmButton: false
       });
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({ title: "Info", text: err.message, icon: "info", confirmButtonColor: "#2fa16b" });
     } finally {
       setSaving(null);
@@ -159,7 +161,7 @@ export default function SlangDecoderPage() {
               {result.overall_meaning_id && result.phrases.length > 0 && (
                 <div className="bg-brand-tint border border-brand/20 rounded-card p-5">
                   <h3 className="text-xs font-bold text-brand-ink uppercase tracking-wider mb-2 flex items-center gap-2"><Quote className="w-4 h-4" /> Terjemahan Kalimat</h3>
-                  <p className="text-foreground text-lg italic">"{result.overall_meaning_id}"</p>
+                  <p className="text-foreground text-lg italic">&quot;{result.overall_meaning_id}&quot;</p>
                 </div>
               )}
 

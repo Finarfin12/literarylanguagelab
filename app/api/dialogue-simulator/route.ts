@@ -33,7 +33,8 @@ export async function POST(req: Request) {
     const reply = completion.content || "I'm sorry, could you repeat that?";
 
     return NextResponse.json({ reply });
-  } catch (error: any) {
+  } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
     console.error("Dialogue Simulator Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Source_Sans_3, Alegreya } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import PwaRegister from "@/components/PwaRegister";
+import JourneyPositionGuard from "@/components/study/JourneyPositionGuard";
 import "./globals.css";
 
 // Sans untuk seluruh UI. Serif = Michelangelus (hanya lewat local(), lihat globals.css) lalu Alegreya.
@@ -49,6 +50,7 @@ export default function RootLayout({
       className={`${sourceSans.variable} ${alegreya.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
+        <JourneyPositionGuard />
         <PwaRegister />
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           {children}

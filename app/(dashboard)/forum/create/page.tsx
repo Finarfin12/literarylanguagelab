@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
-import { ArrowLeft, Send, Loader2, Book, PenTool, Coffee, HelpCircle, Gamepad2, Bold, Italic, Link as LinkIcon, Image as ImageIcon, Heading, Strikethrough, Code, Quote, List, ListOrdered, Mic, MicOff } from "lucide-react";
+import { ArrowLeft, Send, Loader2, Bold, Italic, Link as LinkIcon, Image as ImageIcon, Heading, Strikethrough, Code, Quote, List, ListOrdered, Mic, MicOff } from "lucide-react";
 import Swal from 'sweetalert2';
 import { useSpeechToText } from "@/hooks/useSpeechToText";
 
@@ -16,13 +16,6 @@ interface Category {
   icon: string;
 }
 
-const iconMap: Record<string, any> = {
-  'book': Book,
-  'pen-tool': PenTool,
-  'coffee': Coffee,
-  'help-circle': HelpCircle,
-  'gamepad-2': Gamepad2
-};
 
 export default function CreateThreadPage() {
   const router = useRouter();
@@ -37,7 +30,7 @@ export default function CreateThreadPage() {
   const [loading, setLoading] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [isAnnouncement, setIsAnnouncement] = useState(false);
-  const [currentUserProfile, setCurrentUserProfile] = useState<any>(null);
+  const [currentUserProfile, setCurrentUserProfile] = useState<{role:string} | null>(null);
 
   const { isRecording, isProcessing, transcript, startRecording, stopRecording } = useSpeechToText({
     onComplete: (speechText) => {
@@ -64,7 +57,7 @@ export default function CreateThreadPage() {
       }
     }
     loadCategories();
-  }, [defaultCategoryId]);
+  }, [defaultCategoryId, supabase]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,7 +144,7 @@ export default function CreateThreadPage() {
     const fileExt = file.name.split('.').pop();
     const fileName = `${Math.random().toString(36).substring(2)}_${Date.now()}.${fileExt}`;
     
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('forum_images')
       .upload(`posts/${fileName}`, file);
 

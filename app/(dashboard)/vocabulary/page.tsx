@@ -6,7 +6,7 @@ export default async function VocabularyPage() {
   
   const { data: { user } } = await supabase.auth.getUser();
   
-  const { data: vocab, error } = await supabase
+  const { data: vocab } = await supabase
     .from("vocabulary")
     .select("*")
     .eq("user_id", user?.id)

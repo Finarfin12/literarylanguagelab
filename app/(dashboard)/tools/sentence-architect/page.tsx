@@ -52,7 +52,8 @@ export default function SentenceArchitectPage() {
       if (!response.ok) throw new Error(data.error || "Gagal menganalisis kalimat");
       
       setResult(data);
-    } catch (err: any) {
+    } catch (caught) {
+      const err = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       setError(err.message);
     } finally {
       setLoading(false);
@@ -122,7 +123,7 @@ export default function SentenceArchitectPage() {
                       <span className="w-2 h-2 rounded-full bg-brand"></span>
                       {clause.type}
                     </span>
-                    <span className="text-sm text-muted-foreground italic truncate max-w-lg">"{clause.text}"</span>
+                    <span className="text-sm text-muted-foreground italic truncate max-w-lg">&quot;{clause.text}&quot;</span>
                   </div>
                   
                   {/* Clause Children (Nested Cards) */}

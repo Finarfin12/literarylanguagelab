@@ -197,7 +197,7 @@ function CulturalTooltip({ reference, text }: { reference: CulturalReference, te
             {reference.indonesian_equivalent && (
               <span className="block pt-3 mt-3 border-t border-border">
                 <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider block mb-1">Padanan Indonesia</span>
-                <span className="font-medium text-emerald-600">"{reference.indonesian_equivalent}"</span>
+                <span className="font-medium text-emerald-600">&quot;{reference.indonesian_equivalent}&quot;</span>
               </span>
             )}
             <span className="block mt-3 text-xs text-muted-foreground italic">Origin: {reference.origin}</span>

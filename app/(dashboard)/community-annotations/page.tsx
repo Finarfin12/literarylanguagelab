@@ -79,7 +79,7 @@ export default async function CommunityAnnotationsPage() {
               <p>Belum ada catatan komunitas. Jadilah yang pertama membagikan ilmu!</p>
             </div>
           ) : (
-            annotations?.map((ann: any) => (
+            annotations?.map((ann) => (
               <div key={ann.id} className="bg-card border border-border p-6 rounded-card flex gap-6 transition-all">
                 {/* Voting column */}
                 <div className="flex flex-col items-center gap-1">

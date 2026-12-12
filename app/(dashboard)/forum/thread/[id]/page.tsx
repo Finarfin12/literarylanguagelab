@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { IconButton } from "@/components/ui/Tip";
 
 
@@ -6,7 +7,7 @@ import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
-import { ArrowLeft, MessageSquare, Clock, User, Trash2, Edit, Send, Loader2, Save, X, Bold, Italic, Link as LinkIcon, Image as ImageIcon, ShieldAlert, Mic, MicOff } from "lucide-react";
+import { ArrowLeft, MessageSquare, Clock, User, Trash2, Edit, Send, Loader2, Save, Bold, Italic, Link as LinkIcon, Image as ImageIcon, ShieldAlert, Mic, MicOff } from "lucide-react";
 import Swal from 'sweetalert2';
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -45,7 +46,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
   
   const [thread, setThread] = useState<Thread | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
-  const [currentUser, setCurrentUser] = useState<any>(null);
+  const [currentUser, setCurrentUser] = useState<import("@supabase/supabase-js").User | null>(null);
   const [currentUserProfile, setCurrentUserProfile] = useState<UserProfile | null>(null);
   const [threadAuthor, setThreadAuthor] = useState<UserProfile>({ full_name: "Penulis", role: "user", level: "intermediate" });
   
@@ -64,7 +65,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
   const [editTitle, setEditTitle] = useState("");
   const [editContent, setEditContent] = useState("");
   const [editCategoryId, setEditCategoryId] = useState("");
-  const [categories, setCategories] = useState<any[]>([]);
+  const [categories, setCategories] = useState<{id:string;name:string;slug:string}[]>([]);
   const [savingEdit, setSavingEdit] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
 
@@ -102,7 +103,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
         .order('created_at', { ascending: true });
 
       // Fetch profiles
-      let userMap: Record<string, UserProfile> = {};
+      const userMap: Record<string, UserProfile> = {};
       const userIdsToFetch = [threadData.user_id];
       if (commentsData) {
         commentsData.forEach(c => userIdsToFetch.push(c.user_id));
@@ -131,7 +132,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
       setThreadAuthor(userMap[threadData.user_id] || { full_name: "Penulis", role: "user", level: "intermediate" });
 
       if (commentsData) {
-        const formattedComments = commentsData.map((c: any) => ({
+        const formattedComments = commentsData.map((c) => ({
           ...c,
           author: userMap[c.user_id] || { full_name: "Penulis", role: "user", level: "intermediate" }
         }));
@@ -144,7 +145,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
       setLoading(false);
     }
     loadData();
-  }, [threadId, router]);
+  }, [threadId, router, supabase]);
 
   const canEditOrDelete = (ownerId: string) => {
     if (!currentUser) return false;
@@ -263,7 +264,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
     const fileExt = file.name.split('.').pop();
     const fileName = `${Math.random().toString(36).substring(2)}_${Date.now()}.${fileExt}`;
     
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from('forum_images')
       .upload(`posts/${fileName}`, file);
 
@@ -392,7 +393,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
             <div className="flex items-center gap-3 mb-8 pb-6 border-b border-border">
               <div className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 border ${threadAuthor.role === 'admin' ? 'bg-danger-tint border-danger/30 text-danger' : 'bg-brand-tint border-brand/30 text-brand-ink'} overflow-hidden`}>
                 {threadAuthor.avatar_url ? (
-                  <img src={threadAuthor.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
+                  <Image unoptimized loading="eager" width={128} height={128} src={threadAuthor.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
                 ) : (
                   threadAuthor.role === 'admin' ? <ShieldAlert className="w-6 h-6" /> : <User className="w-6 h-6" />
                 )}
@@ -445,7 +446,7 @@ export default function ThreadPage({ params }: { params: Promise<{ id: string }>
             <div className="flex items-center gap-3 mb-4">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border ${comment.author.role === 'admin' ? 'bg-danger-tint border-danger/30 text-danger' : 'bg-muted border-border text-brand-ink'} overflow-hidden`}>
                 {comment.author.avatar_url ? (
-                  <img src={comment.author.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
+                  <Image unoptimized loading="eager" width={128} height={128} src={comment.author.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
                 ) : (
                   comment.author.role === 'admin' ? <ShieldAlert className="w-5 h-5" /> : <User className="w-5 h-5" />
                 )}

@@ -1,7 +1,7 @@
 "use client";
 import { IconButton } from "@/components/ui/Tip";
 
-import { X, BookmarkPlus, Trash2, Highlighter } from "lucide-react";
+import { X, BookmarkPlus, Trash2 } from "lucide-react";
 import ResponsivePanel from "@/components/ui/ResponsivePanel";
 
 type Bookmark = {
@@ -81,7 +81,7 @@ export default function BookmarkSidebar({ open, bookmarks, onGoTo, onDelete, onC
                   style={{ borderLeftColor: h.color || "#FFEB3B", backgroundColor: `${h.color || "#FFEB3B"}10` }}
                   onClick={() => onGoTo(h.position)}
                 >
-                  <p className="text-sm text-foreground italic line-clamp-3 mb-1">"{h.quoteText}"</p>
+                  <p className="text-sm text-foreground italic line-clamp-3 mb-1">&quot;{h.quoteText}&quot;</p>
                   {h.note && <p className="text-xs text-muted-foreground">{h.note}</p>}
                   <IconButton tip="Hapus penanda"
                     onClick={(e) => { e.stopPropagation(); onDelete(h.id); }}

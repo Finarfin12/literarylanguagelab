@@ -1,16 +1,17 @@
 "use client";
+import { browserSpeech, type BrowserRecognition } from "@/lib/browser-speech";
 import { IconButton } from "@/components/ui/Tip";
 
 import { formatReadingTime } from "@/lib/reading-time";
 import Markdown from "@/components/ui/Markdown";
 import Link from "next/link";
-import { useState, useRef, useEffect, useMemo, useCallback } from "react";
-import { MessageSquareQuote, Clock, Keyboard, BrainCircuit, Loader2, CheckCircle2, XCircle, BookOpen, Mic, Square, Play, Headphones, Wand2, X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
+import { useState, useRef, useEffect, useEffectEvent, useMemo, useCallback } from "react";
+import { MessageSquareQuote, Clock, Keyboard, BrainCircuit, Loader2, CheckCircle2, XCircle, BookOpen, Mic, Square, Headphones, Wand2, X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
 import WordLookupSidebar from "./WordLookupSidebar";
 import ResponsivePanel from "@/components/ui/ResponsivePanel";
 import ReadingCompanionSidebar from "./ReadingCompanionSidebar";
 import { createClient } from "@/utils/supabase/client";
-import CulturalTextRenderer, { CulturalReference, type IdiomMark } from "./CulturalTextRenderer";
+import { CulturalReference, type IdiomMark } from "./CulturalTextRenderer";
 import ReaderBlock, { type ReaderUnit } from "./ReaderBlock";
 import InteractiveParagraph from "./InteractiveParagraph";
 import MagicWandButton from "./MagicWandButton";
@@ -83,7 +84,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
   }, []);
   const [showCompanion, setShowCompanion] = useState(false);
   const [culturalRefs, setCulturalRefs] = useState<CulturalReference[]>([]);
-  const [prefs, setPrefs] = useState<any>(null);
+  const [prefs, setPrefs] = useState<import("@/lib/user-preferences").ReaderPreferences | null>(null);
   const [speakingIndex, setSpeakingIndex] = useState<number | null>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   
@@ -107,7 +108,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
   const [activeSyntaxIndex, setActiveSyntaxIndex] = useState<number | null>(null);
 
   // Quiz State
-  const [quizData, setQuizData] = useState<any>(null);
+  const [quizData, setQuizData] = useState<import("@/lib/reader-response-types").ReadingQuiz | null>(null);
   const [quizLoading, setQuizLoading] = useState(false);
   const [showQuizModal, setShowQuizModal] = useState(false);
   const [lastQuizHeadingIdx, setLastQuizHeadingIdx] = useState<number>(-1);
@@ -118,18 +119,18 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
   const [writingPromptVocab, setWritingPromptVocab] = useState<string[]>([]);
   const [writingResponse, setWritingResponse] = useState("");
   const [writingEvaluating, setWritingEvaluating] = useState(false);
-  const [writingResult, setWritingResult] = useState<any>(null);
+  const [writingResult, setWritingResult] = useState<import("@/lib/reader-response-types").WritingFeedback | null>(null);
 
   // Listening Challenge State
   const [showListeningModal, setShowListeningModal] = useState(false);
   const [listeningLoading, setListeningLoading] = useState(false);
-  const [listeningQuestions, setListeningQuestions] = useState<any[]>([]);
+  const [listeningQuestions, setListeningQuestions] = useState<import("@/lib/reader-response-types").ListeningQuestion[]>([]);
   const [currentListeningIdx, setCurrentListeningIdx] = useState(0);
   const [listeningAnswers, setListeningAnswers] = useState<{question: string, expected_answer: string, user_transcript: string}[]>([]);
-  const [listeningResult, setListeningResult] = useState<any>(null);
+  const [listeningResult, setListeningResult] = useState<import("@/lib/reader-response-types").ListeningFeedback | null>(null);
   const [isRecording, setIsRecording] = useState(false);
   const [recordingTranscript, setRecordingTranscript] = useState("");
-  const recognitionRef = useRef<any>(null);
+  const recognitionRef = useRef<BrowserRecognition | null>(null);
 
   // Satu daftar unit untuk teks Library (string) maupun buku Gutenberg (blok)
   const units: ReaderUnit[] = useMemo(
@@ -631,28 +632,6 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
     }
   };
 
-  // Quiz Intersection Observer (Detect Chapter Changes)
-  useEffect(() => {
-    if (prefs?.reading?.enable_quizzes === false) return; // Disabled in settings
-    if (!blocks || blocks.length === 0) return;
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const idx = parseInt(entry.target.getAttribute("data-block-idx") || "-1");
-          // Ensure we actually scrolled to it (from bottom or top) and not just loaded the page
-          if (idx > 10 && idx > lastQuizHeadingIdx && entry.intersectionRatio > 0) { 
-             triggerQuiz(idx);
-          }
-        }
-      });
-    }, { root: null, rootMargin: "0px", threshold: 0.1 });
-
-    const headingEls = document.querySelectorAll(".gutenberg-heading");
-    headingEls.forEach(el => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, [prefs, lastQuizHeadingIdx, blocks]);
 
   const handleCloseQuiz = async () => {
     setShowQuizModal(false);
@@ -684,13 +663,13 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
 
   const initSpeechRecognition = () => {
     if (typeof window !== "undefined") {
-      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      const SpeechRecognition = browserSpeech(window).SpeechRecognition || browserSpeech(window).webkitSpeechRecognition;
       if (SpeechRecognition) {
         const recognition = new SpeechRecognition();
         recognition.lang = "en-US";
         recognition.interimResults = true;
         recognition.continuous = true;
-        recognition.onresult = (event: any) => {
+        recognition.onresult = (event) => {
           let finalTranscript = "";
           for (let i = event.resultIndex; i < event.results.length; ++i) {
             if (event.results[i].isFinal) {
@@ -736,7 +715,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
       } else {
         setShowListeningModal(false);
       }
-    } catch (e) {
+    } catch {
       setShowListeningModal(false);
     } finally {
       setListeningLoading(false);
@@ -839,7 +818,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
       } else {
         setShowQuizModal(false); // Fail silently
       }
-    } catch (e) {
+    } catch {
       setShowQuizModal(false);
     } finally {
       setQuizLoading(false);
@@ -847,6 +826,30 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
   };
 
   // Determine dynamic styles based on preferences
+  const onQuizHeading=useEffectEvent((idx:number)=>{void triggerQuiz(idx);});
+  // Quiz Intersection Observer (Detect Chapter Changes)
+  useEffect(() => {
+    if (prefs?.reading?.enable_quizzes === false) return; // Disabled in settings
+    if (!blocks || blocks.length === 0) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const idx = parseInt(entry.target.getAttribute("data-block-idx") || "-1");
+          // Ensure we actually scrolled to it (from bottom or top) and not just loaded the page
+          if (idx > 10 && idx > lastQuizHeadingIdx && entry.intersectionRatio > 0) { 
+             onQuizHeading(idx);
+          }
+        }
+      });
+    }, { root: null, rootMargin: "0px", threshold: 0.1 });
+
+    const headingEls = document.querySelectorAll(".gutenberg-heading");
+    headingEls.forEach(el => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, [prefs, lastQuizHeadingIdx, blocks]);
+
   const readPrefs = prefs?.reading || {};
   const displayPrefs = prefs?.display || {};
   
@@ -1010,7 +1013,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
               <select value={beginnerLevel} aria-label="Level teks" onChange={e => changeReaderLevel(e.target.value as ReaderLevel)} className="bg-card border border-border rounded-control px-2 py-1 min-h-[44px] text-sm focus:outline-none focus:border-brand-solid">
                 {READER_LEVELS.map(level => <option key={level} value={level}>{READER_LEVEL_LABELS[level]}</option>)}
               </select>
-              <select aria-label="Tampilan teks" value={beginnerLayout} onChange={e => setBeginnerLayout(e.target.value as any)} className="bg-card border border-border rounded-control px-2 py-1 min-h-[44px] text-sm focus:outline-none focus:border-brand-solid">
+              <select aria-label="Tampilan teks" value={beginnerLayout} onChange={e => setBeginnerLayout(e.target.value as typeof beginnerLayout)} className="bg-card border border-border rounded-control px-2 py-1 min-h-[44px] text-sm focus:outline-none focus:border-brand-solid">
                 <option value="inline">Ganti Teks (Inline)</option>
                 <option value="below">Berdampingan (Bawah)</option>
                 <option value="split">Layar Belah (Split)</option>
@@ -1223,7 +1226,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
                     <div className="text-sm text-muted-foreground"><Markdown>{listeningResult.feedback}</Markdown></div>
                   </div>
                   <div className="space-y-4 mt-4 max-h-40 overflow-y-auto pr-2">
-                    {listeningResult.evaluations?.map((ev: any, i: number) => (
+                    {listeningResult.evaluations?.map((ev, i: number) => (
                       <div key={i} className={`p-3 rounded-xl border text-sm ${ev.is_correct ? 'bg-brand-tint border-brand/30' : 'bg-danger-tint border-danger/30'}`}>
                         <p className="font-bold flex items-center gap-2">Q{ev.question_number} {ev.is_correct ? <CheckCircle2 className="w-4 h-4 text-brand-ink"/> : <XCircle className="w-4 h-4 text-danger"/>}</p>
                         <div className="text-muted-foreground mt-1"><Markdown>{ev.feedback}</Markdown></div>
@@ -1362,7 +1365,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
                   {writingResult.corrected_text && writingResult.corrected_text !== writingResponse && (
                      <div className="bg-brand-tint p-4 rounded-xl border border-brand/30 mt-4">
                        <p className="text-sm font-bold text-brand-ink mb-2">Koreksi:</p>
-                       <p className="text-sm text-foreground italic">"{writingResult.corrected_text}"</p>
+                       <p className="text-sm text-foreground italic">&quot;{writingResult.corrected_text}&quot;</p>
                      </div>
                   )}
 
@@ -1422,7 +1425,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
           
           <div className="bg-muted p-4 rounded-card mb-6">
             <p className="text-lg font-serif italic text-foreground leading-relaxed">
-              "{inspectedSentence}"
+              &quot;{inspectedSentence}&quot;
             </p>
           </div>
 

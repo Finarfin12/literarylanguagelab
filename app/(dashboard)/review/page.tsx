@@ -13,7 +13,7 @@ export default async function ReviewPage() {
   // Fetch words due for review (next_review_at <= now)
   const now = new Date().toISOString();
   
-  const { data: dueVocab, error } = await supabase
+  const { data: dueVocab } = await supabase
     .from("vocabulary")
     .select("*")
     .eq("user_id", user?.id)

@@ -5,7 +5,7 @@ import { createClient } from "@/utils/supabase/client";
 import { BookOpen, RefreshCw, CheckCircle, XCircle } from "lucide-react";
 
 export default function FlashcardReviewPage() {
-  const [cards, setCards] = useState<any[]>([]);
+  const [cards, setCards] = useState<{id:string;word:string;meaning:string;context?:string}[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -28,7 +28,7 @@ export default function FlashcardReviewPage() {
       setLoading(false);
     }
     fetchVocab();
-  }, []);
+  }, [supabase]);
 
   if (loading) return <div className="p-4 md:p-8 text-center text-muted-foreground animate-pulse">Memuat kartu flashcard...</div>;
   if (cards.length === 0) return <div className="p-4 md:p-8 text-center text-muted-foreground mt-20">Kamus Anda masih kosong. Simpan beberapa kata terlebih dahulu dari Text Library!</div>;
@@ -91,7 +91,7 @@ export default function FlashcardReviewPage() {
             <p className="text-2xl md:text-4xl font-serif font-medium text-foreground mb-8">{currentCard.meaning}</p>
             {currentCard.context && (
               <div className="bg-black/30 p-6 rounded-card max-w-lg border border-border">
-                <p className="text-lg text-muted-foreground italic">"{currentCard.context}"</p>
+                <p className="text-lg text-muted-foreground italic">&quot;{currentCard.context}&quot;</p>
               </div>
             )}
           </div>

@@ -1,4 +1,5 @@
 "use client";
+import type { LucideIcon } from "lucide-react";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -10,7 +11,7 @@ import {
   Shuffle, Swords, BarChart3, Quote, Mic, Landmark, Globe, BookOpen, Filter
 } from "lucide-react";
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, LucideIcon> = {
   Wand2, Hourglass, Eye, Ear, Search, Sparkles, FlaskConical, Building2, Palette, 
   Image: ImageIcon, PenTool, ListOrdered, CheckSquare, Shuffle, Swords, BarChart3, 
   Quote, Mic, Landmark, Globe, BookOpen
@@ -124,7 +125,7 @@ export default function ToolsDashboardPage() {
         <div className="text-center py-20 bg-muted/50 rounded-card border border-dashed border-border">
           <Search className="w-12 h-12 text-muted-foreground opacity-50 mx-auto mb-4" />
           <h3 className="text-xl font-bold text-foreground">Tidak Ditemukan</h3>
-          <p className="text-muted-foreground mt-2">Tidak ada alat yang cocok dengan pencarian "{searchQuery}".</p>
+          <p className="text-muted-foreground mt-2">Tidak ada alat yang cocok dengan pencarian &quot;{searchQuery}&quot;.</p>
         </div>
       ) : (
         <div className="space-y-12">

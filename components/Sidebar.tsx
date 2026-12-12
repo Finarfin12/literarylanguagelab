@@ -1,4 +1,6 @@
 "use client";
+import { useHydrated } from "@/hooks/useHydrated";
+import Image from "next/image";
 import { IconButton, IconLink } from "@/components/ui/Tip";
 import BrandIcon from "@/components/BrandIcon";
 
@@ -49,8 +51,11 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
   const studyVisible = useStudyVisible();
   const supabase = createClient();
   
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [sidebarChoice, setSidebarChoice] = useState({path:pathname,open:false});
+  const isSidebarOpen=sidebarChoice.path===pathname?sidebarChoice.open:!isMobile;
+  const setIsSidebarOpen=(open:boolean)=>setSidebarChoice({path:pathname,open});
+
 
   const [localAvatar, setLocalAvatar] = useState(userAvatar);
   const [localName, setLocalName] = useState(userName);
@@ -61,7 +66,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
     const check = () => {
       const mobile = window.innerWidth < 1024;
       setIsMobile(mobile);
-      setIsSidebarOpen(!mobile);
+      setSidebarChoice({path:window.location.pathname,open:!mobile});
     };
     check();
     window.addEventListener("resize", check);
@@ -81,12 +86,9 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
       }
     }
     loadProfile();
-  }, []);
+  }, [supabase]);
 
-  // Auto-close sidebar on mobile after navigation
-  useEffect(() => {
-    if (isMobile) setIsSidebarOpen(false);
-  }, [pathname, isMobile]);
+
   const activeKey = activeNavKey(pathname);
   const menu = MENU_GROUPS.flatMap((g) => g.items);
   const rooms = learningRoomNav(menu, courseVisible, studyVisible);
@@ -118,8 +120,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
     }
   };
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const mounted = useHydrated();
 
   return (
     <>
@@ -393,7 +394,7 @@ export default function Sidebar({ userEmail, userName, userAvatar }: SidebarProp
       <div className="p-4 border-t border-border shrink-0 bg-background flex items-center justify-between gap-2">
         <Link href="/profile" className="flex items-center gap-3 hover:bg-muted p-2 rounded-control transition-colors flex-1 overflow-hidden group">
           {localAvatar ? (
-            <img src={localAvatar} alt="User Avatar" className="w-10 h-10 rounded-full object-cover border border-foreground/10" />
+            <Image unoptimized loading="eager" width={128} height={128} src={localAvatar} alt="User Avatar" className="w-10 h-10 rounded-full object-cover border border-foreground/10" />
           ) : (
             <div className="w-10 h-10 rounded-full bg-brand-tint border border-brand/20 flex items-center justify-center text-brand-ink font-bold text-lg">
               {localName?.charAt(0) || "U"}

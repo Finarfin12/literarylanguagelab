@@ -68,7 +68,7 @@ export async function POST(req: Request) {
     let parsedResult;
     try {
       parsedResult = JSON.parse(resultText);
-    } catch (e) {
+    } catch {
       console.error("Failed to parse JSON from AI:", resultText);
       return NextResponse.json({ error: "AI returned invalid JSON" }, { status: 500 });
     }
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
 
         // Phase 12: Personalized Error-Based Vocabulary Priority
         if (parsedResult.grammar_corrections && Array.isArray(parsedResult.grammar_corrections) && parsedResult.grammar_corrections.length > 0) {
-          const originalWords = parsedResult.grammar_corrections.map((c: any) => (c.original || "").toLowerCase().split(/\W+/)).flat().filter(Boolean);
+          const originalWords = parsedResult.grammar_corrections.map((c: {original?:string}) => (c.original || "").toLowerCase().split(/\W+/)).flat().filter(Boolean);
           const { data: userVocab } = await supabase.from('vocabulary').select('id, word').eq('user_id', user.id);
           
           if (userVocab && userVocab.length > 0) {
@@ -104,7 +104,8 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(parsedResult);
-  } catch (error: any) {
+  } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
     console.error("Writing Feedback Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

@@ -70,7 +70,8 @@ export default function TranslationWorkshopPage() {
       if (!res.ok) throw new Error(data.error);
 
       setResult(data.result);
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       console.error(error);
       Swal.fire({ title: "Error", text: error.message, icon: "error", confirmButtonColor: "#2fa16b" });
     } finally {

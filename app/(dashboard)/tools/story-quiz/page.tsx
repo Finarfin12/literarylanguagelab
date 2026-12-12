@@ -48,7 +48,8 @@ export default function StoryQuizPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setQuizData(data);
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       setErrorMsg(error.message);
     } finally {
       setLoading(false);

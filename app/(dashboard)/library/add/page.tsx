@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { addText } from "../actions";
 import SubmitButton from "@/components/ui/SubmitButton";
-import { Sparkles, PenTool, BookOpen, Loader2 } from "lucide-react";
+import { Sparkles, PenTool, Loader2 } from "lucide-react";
 import Swal from "sweetalert2";
 
 export default function AddTextPage() {
@@ -46,7 +46,8 @@ export default function AddTextPage() {
         color: "#ededed",
         confirmButtonColor: "#3ecf8e",
       });
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({
         title: "Gagal membuat teks",
         text: error.message,

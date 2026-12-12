@@ -1,13 +1,4 @@
 import type { NextConfig } from "next";
-import withPWAInit from "@ducanh2912/next-pwa";
-
-const withPWA = withPWAInit({
-  dest: "public",
-  // PwaRegister owns the hand-written /sw.js on both bundlers. Generated workers
-  // otherwise overwrite its narrow brand-cache upgrade during webpack builds.
-  disable: true,
-  register: false,
-});
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -27,4 +18,5 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPWA(nextConfig);
+// Worker manual /sw.js tetap dikelola PwaRegister; tidak perlu generator PWA yang nonaktif.
+export default nextConfig;

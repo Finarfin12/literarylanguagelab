@@ -2,15 +2,12 @@
 import { IconButton, IconLink } from "@/components/ui/Tip";
 
 
-import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { HelpCircle, MessageSquare, Search } from "lucide-react";
 import { openFeatureSearch } from "@/components/FeatureSearch";
-import { createClient } from "@/utils/supabase/client";
 import { useUnreadMessages } from "@/hooks/useUnreadMessages";
 
 export default function TopActions({ className }: { className?: string }) {
-  const supabase = createClient();
   const pathname = usePathname();
   const unreadMessages = useUnreadMessages();
 

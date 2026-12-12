@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "membaca-cepat-4-ide-pokok-kalimat-topik",
+  "revision": "pilot-r2-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Memahami pengumuman",
+      "text": "Kamu membaca pengumuman sebelum pergi ke perpustakaan. Temukan perubahan utama dan informasi yang perlu kamu tindak lanjuti. Di akhir, coba terapkan cara yang sama pada pengumuman baru. Kamu tidak perlu membaca dengan batas waktu. Pisahkan informasi yang dinyatakan teks dari dugaan, dan kembali ke materi lengkap bila ingin memeriksa konsepnya."
+    },
+    {
+      "id": "read-satu-paragraf-satu-gagasan-utama",
+      "kind": "reading",
+      "anchor": "satu-paragraf-satu-gagasan-utama"
+    },
+    {
+      "id": "read-empat-istilah-yang-perlu-dibedakan",
+      "kind": "reading",
+      "anchor": "empat-istilah-yang-perlu-dibedakan"
+    },
+    {
+      "id": "activity-reading-main",
+      "kind": "activity",
+      "activityId": "reading-main",
+      "title": "Coba terapkan"
+    },
+    {
+      "id": "read-tiga-posisi-ide-pokok",
+      "kind": "reading",
+      "anchor": "tiga-posisi-ide-pokok"
+    },
+    {
+      "id": "activity-reading-detail",
+      "kind": "activity",
+      "activityId": "reading-detail",
+      "title": "Coba terapkan"
+    },
+    {
+      "id": "read-cara-menemukan-ide-pokok",
+      "kind": "reading",
+      "anchor": "cara-menemukan-ide-pokok"
+    },
+    {
+      "id": "read-jebakan-yang-perlu-diwaspadai",
+      "kind": "reading",
+      "anchor": "jebakan-yang-perlu-diwaspadai"
+    },
+    {
+      "id": "activity-reading-final",
+      "kind": "activity",
+      "activityId": "reading-final",
+      "title": "Praktik akhir"
+    }
+  ]
+}

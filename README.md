@@ -4,15 +4,25 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.32, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.33, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
 
-## P1 access and signup repair (0.5.32, local review candidate)
+## Interactive lesson pilot (0.5.33)
+
+Three reviewed lessons add two inline activities and a final practice: subjects and verbs, collocations, and main ideas. Select **Start practice** to create or resume a private server session. Opening, refreshing or prefetching a lesson does not start practice. **Read in full** preserves the original material, sources, tasks and completion control.
+
+The server grades answers and stores the first answer or explicit explanation reveal atomically. A repeat request resumes the saved result; a conflicting answer is rejected. Revealed explanations are counted as assisted practice. Practice does not change CEFR, spaced repetition, skill evidence or official lesson completion. The core flow uses no paid AI.
+
+The active pilot manifest revision is `pilot-r2-20261212`. Seed exports use typed PostgreSQL text literals for answer displays and JSONB only for structured fields. Recovery preserves retired revision history, takes table locks, and verifies all authored fields before commit.
+
+Availability requires the existing study feature flag, published private pilot revisions and matching server hashes. Missing configuration or unavailable readiness falls back to full reading. Migrations 0040 and 0041 must precede the application merge; production release and authenticated smoke results are recorded separately. Next.js and its lint configuration are pinned to 16.5.1; the manual service worker remains in place.
+
+## P1 access and signup repair (0.5.32)
 
 The guarded database candidate restricts text updates to their owner or an administrator, preserves public reads and existing delete access, and prevents ownership transfer. New avatar uploads use an account namespace with matching Storage ownership. Legacy avatar objects remain readable and immutable. The signup trigger uses the current profile schema, ignores metadata roles and handles username collisions without overwriting profiles.
 
-This patch is local only. It has not changed production, introduced email codes or included the separate lesson pilot work. See [security behavior, migration prerequisites, SQL checks and safe containment rollback](docs/security/P1.md). Native PostgreSQL checks do not replace full Supabase Auth and Storage HTTP tests; those service-level checks remain required before release approval.
+The P1 database patch and avatar permission correction were deployed with version 0.5.32. Email codes are outside this patch. See [security behavior, migration prerequisites, SQL checks and safe containment rollback](docs/security/P1.md). Native PostgreSQL checks do not replace full Supabase Auth and Storage HTTP tests; those service-level checks remain required before release approval.
 
-## Listening score and playback repair (0.5.31, pull request candidate)
+## Listening score and playback repair (0.5.31)
 
 Dictation now measures normalized transcript agreement with ordered token edit distance. Scores remain between zero and one hundred; repeated words, missing words, substitutions and added words affect the result. This is not a calibrated measure of listening ability. Uploaded audio without a reference transcript remains an unscored exercise and sends no score evidence. Empty quizzes cannot produce an invalid numeric score. Existing historical progress is unchanged.
 
@@ -20,13 +30,13 @@ Audio files and browser speech share play, pause, resume, replay and speed contr
 
 Audio files retain native seeking and volume controls. Native play and pause also update the shared player state; browser speech uses its own controls.
 
-This repair is prepared as a separate GitHub pull request after local checks and independent QA. Production merge remains subject to coordinator review. Tests use synthetic transcripts, mocked speech and a silent local WAV fixture without accounts, database writes or paid AI. Audible speech quality, device-specific pause behavior and authenticated production sessions have not been verified. Other Room I audit findings and lesson pilots are outside this patch.
+This repair was merged separately before version 0.5.32. Tests use synthetic transcripts, mocked speech and a silent local WAV fixture without accounts, database writes or paid AI. Audible speech quality, device-specific pause behavior and authenticated production sessions have not been verified. Other Room I audit findings and lesson pilots are outside this patch.
 
 ## Open book and quill brand icon (0.5.27)
 
 The selected green-and-gold SVG is the source for the favicon, app icon, install icons and brand marks on the home page, login and sidebar. Navigation and feature icons keep their existing meanings. Compatibility images include PNG 192/512, Apple 180 and an ICO with 16/32/48 entries. The maskable icon uses an opaque green canvas with the artwork inside the central safe circle. Rebuild derivatives with `node scripts/export-brand-icons.mjs`.
 
-The manual service worker refreshes the versioned brand assets without deleting book, progress or offline caches. The generated-worker plugin is disabled so webpack cannot overwrite that policy or register a competing worker. Each icon URL has one owner. Installed launcher icons can take longer to refresh depending on the operating system; device launchers have not been verified.
+The manual service worker refreshes the versioned brand assets without deleting book, progress or offline caches. The inactive generated-worker plugin has been removed so webpack cannot overwrite that policy or register a competing worker. Each icon URL has one owner. Installed launcher icons can take longer to refresh depending on the operating system; device launchers have not been verified.
 
 ## Module sources, wave 4 (0.5.25)
 

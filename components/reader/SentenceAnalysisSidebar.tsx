@@ -1,7 +1,7 @@
 "use client";
 import { IconButton } from "@/components/ui/Tip";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { X, Languages, BookOpen, Search, GitMerge, Zap, Music } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -9,6 +9,7 @@ import { lookupErrorKind, lookupErrorMessage } from "@/lib/lens-safe";
 
 import { coverageLabel, type ReaderLevel } from "@/lib/simplify-rules";
 
+interface GrammarTree {tree:{type:string;text:string;children:{type:string;text:string}[]}[];anatomy_explanation?:string;}
 interface SentenceAnalysisSidebarProps {
   sentence: string | null;
   level: ReaderLevel;
@@ -25,93 +26,53 @@ const MODES = [
   { id: "simplify", label: "Simplify", icon: Zap },
 ];
 
-export default function SentenceAnalysisSidebar({ sentence, title, author, onClose, level }: SentenceAnalysisSidebarProps) {
-  const requestRef = useRef<AbortController | null>(null);
-  const [activeMode, setActiveMode] = useState("sentence-translation");
-  const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<string | null>(null);
-  const [cache, setCache] = useState<Record<string, string>>({});
-
-  useEffect(() => {
-    requestRef.current?.abort();
-    if (sentence) {
-      setCache({});
-      setResult(null);
-      fetchAnalysis(sentence, "sentence-translation", true);
+export default function SentenceAnalysisSidebar(props:SentenceAnalysisSidebarProps) {
+  return <SentenceAnalysisView key={JSON.stringify([props.sentence,props.level,props.title,props.author])} {...props}/>;
+}
+function SentenceAnalysisView({ sentence, title, author, onClose, level }: SentenceAnalysisSidebarProps) {
+  const requestRef=useRef<AbortController|null>(null);
+  const [activeMode,setActiveMode]=useState("sentence-translation");
+  const [loading,setLoading]=useState(!!sentence);
+  const [result,setResult]=useState<string|GrammarTree|null>(null);
+  const [cache,setCache]=useState<Record<string,string|GrammarTree>>({});
+  const loadAnalysis=useCallback(async(targetSentence:string,mode:string,signal:AbortSignal):Promise<string|GrammarTree>=>{
+    const res=await fetch(mode==="sentence-grammar"?"/api/parse-sentence":"/api/lookup",{
+      method:"POST",signal,headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(mode==="sentence-grammar"?{text:targetSentence}:{word:targetSentence,contextSentence:targetSentence,title,author,mode,level})
+    });
+    const data=await res.json().catch(()=>null);
+    if(!res.ok)return lookupErrorMessage(lookupErrorKind(res.status));
+    if(mode==="sentence-grammar") {
+      if(!data || !Array.isArray(data.tree) || !data.tree.every((node:unknown)=>{
+        if(typeof node!=="object"||node===null||!("type" in node)||typeof node.type!=="string"||!("text" in node)||typeof node.text!=="string")return false;
+        if(!("children" in node))return false;
+        return Array.isArray(node.children)&&node.children.every((child:unknown)=>typeof child==="object"&&child!==null&&"type" in child&&typeof child.type==="string"&&"text" in child&&typeof child.text==="string");
+      }))return lookupErrorMessage("invalid");
+      return data as GrammarTree;
     }
-    return () => requestRef.current?.abort();
-  }, [sentence, level]);
-
-  const fetchAnalysis = async (targetSentence: string, mode: string, initialLoad: boolean = false) => {
-    requestRef.current?.abort();
-    const controller = new AbortController();
-    requestRef.current = controller;
-    const cacheKey = `${mode}:${level}`;
-    setActiveMode(mode);
-    
-    if (cache[cacheKey] && !initialLoad) {
-      setLoading(false);
-      setResult(cache[cacheKey]);
-      return;
-    }
-
-    setLoading(true);
-    setResult(null);
-
-    try {
-      if (mode === "sentence-grammar") {
-        const res = await fetch("/api/parse-sentence", {
-          method: "POST",
-          signal: controller.signal,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: targetSentence }),
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error);
-        
-        // Respons lama (kalimat/lensa/level sebelumnya) tidak boleh menimpa hasil terbaru.
-        if (controller.signal.aborted) return;
-        setResult(data as any); // Storing the JSON object
-        setCache(prev => ({ ...prev, [cacheKey]: data }));
-      } else {
-        const res = await fetch("/api/lookup", {
-          method: "POST",
-          signal: controller.signal,
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ 
-            word: targetSentence,
-            contextSentence: targetSentence, 
-            title, 
-            author, 
-            mode, level
-          }),
-        });
-
-        const data = await res.json().catch(() => null);
-        if (!res.ok) {
-          if (controller.signal.aborted) return;
-          setResult(lookupErrorMessage(lookupErrorKind(res.status)));
-          return;
-        }
-        if (typeof data?.result !== "string" || !data.result.trim()) {
-          if (controller.signal.aborted) return;
-          setResult(lookupErrorMessage("invalid"));
-          return;
-        }
-
-        if (controller.signal.aborted) return;
-        const output = mode === "simplify" ? `${data.result}\n\n${coverageLabel(data.level, data.coveragePct, data.meetsTarget)}` : data.result;
-        setResult(output);
-        setCache(prev => ({ ...prev, [cacheKey]: output }));
-      }
-    } catch (err) {
-      if (controller.signal.aborted) return;
-      console.error(err);
-      setResult("Terjadi kesalahan saat memproses permintaan. Silakan coba lagi." as any);
-    } finally {
-      if (!controller.signal.aborted) setLoading(false);
-    }
+    if(typeof data?.result!=="string"||!data.result.trim())return lookupErrorMessage("invalid");
+    return mode==="simplify"?data.result+"\n\n"+coverageLabel(data.level,data.coveragePct,data.meetsTarget):data.result;
+  },[title,author,level]);
+  useEffect(()=>{
+    if(!sentence)return;
+    const controller=new AbortController();requestRef.current=controller;
+    void loadAnalysis(sentence,"sentence-translation",controller.signal).then(output=>{
+      if(controller.signal.aborted)return;
+      setResult(output);setCache({["sentence-translation:"+level]:output});
+    }).catch(()=>{if(!controller.signal.aborted)setResult(lookupErrorMessage("invalid"));})
+      .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
+    return ()=>controller.abort();
+  },[sentence,level,loadAnalysis]);
+  const fetchAnalysis=async(targetSentence:string,mode:string)=>{
+    requestRef.current?.abort();const controller=new AbortController();requestRef.current=controller;
+    setActiveMode(mode);const cacheKey=mode+":"+level;
+    if(cache[cacheKey]){setResult(cache[cacheKey]);setLoading(false);return;}
+    setLoading(true);setResult(null);
+    try{const output=await loadAnalysis(targetSentence,mode,controller.signal);if(controller.signal.aborted)return;setResult(output);setCache(previous=>({...previous,[cacheKey]:output}));}
+    catch{if(!controller.signal.aborted)setResult(lookupErrorMessage("invalid"));}
+    finally{if(!controller.signal.aborted)setLoading(false);}
   };
+  useEffect(()=>()=>requestRef.current?.abort(),[]);
 
   const getBadgeColor = (type: string) => {
     const t = type.toLowerCase();
@@ -163,7 +124,7 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
       {/* Target Sentence Display */}
       <div className="p-4 bg-brand-tint border-b border-brand/10">
         <p className="text-sm italic font-serif leading-relaxed text-foreground opacity-90 border-l-2 border-brand pl-3">
-          "{sentence}"
+          &quot;{sentence}&quot;
         </p>
       </div>
 
@@ -183,7 +144,7 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
               <GitMerge className="w-5 h-5 text-brand-ink" /> Dependency Tree
             </h3>
             <div className="space-y-4">
-              {(result as any).tree?.map((clause: any, idx: number) => (
+              {(typeof result === "object" ? result?.tree : undefined)?.map((clause, idx: number) => (
                 <div key={idx} className="bg-card border border-border rounded-2xl overflow-hidden shadow-sm">
                   {/* Clause Header */}
                   <div className="bg-muted p-3 border-b border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -191,12 +152,12 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
                       <span className="w-2 h-2 rounded-full bg-brand"></span>
                       {clause.type}
                     </span>
-                    <span className="text-xs text-muted-foreground italic truncate max-w-[200px]">"{clause.text}"</span>
+                    <span className="text-xs text-muted-foreground italic truncate max-w-[200px]">&quot;{clause.text}&quot;</span>
                   </div>
                   
                   {/* Clause Children (Nested Cards) */}
                   <div className="p-3 pl-6 sm:pl-8 flex flex-col gap-2">
-                    {clause.children?.map((child: any, cIdx: number) => {
+                    {clause.children?.map((child, cIdx: number) => {
                       const isLast = cIdx === clause.children.length - 1;
                       const isFirst = cIdx === 0;
                       
@@ -228,7 +189,7 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
             
             <h3 className="text-lg font-bold text-foreground mt-8 mb-4 border-b border-border pb-2">Penjelasan Tata Bahasa</h3>
             <div className="prose prose-sm dark:prose-invert max-w-none text-muted-foreground">
-              <p>{(result as any).anatomy_explanation || "Kalimat ini dipecah ke dalam berbagai klausa utama dan klausa pelengkap seperti yang divisualisasikan di atas."}</p>
+              <p>{(typeof result === "object" ? result?.anatomy_explanation : undefined) || "Kalimat ini dipecah ke dalam berbagai klausa utama dan klausa pelengkap seperti yang divisualisasikan di atas."}</p>
             </div>
           </div>
         ) : typeof result === "string" ? (
@@ -241,7 +202,7 @@ export default function SentenceAnalysisSidebar({ sentence, title, author, onClo
   );
 }
 
-function SparklesIcon(props: any) {
+function SparklesIcon(props: import("react").SVGProps<SVGSVGElement>) {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
       <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>

@@ -8,7 +8,7 @@ export function useUnreadMessages() {
   const [unreadMessages, setUnreadMessages] = useState(0);
 
   useEffect(() => {
-    let channel: any = null;
+    let channel: import("@supabase/supabase-js").RealtimeChannel | null = null;
 
     async function initMessages() {
       const { data: { user } } = await supabase.auth.getUser();
@@ -54,7 +54,7 @@ export function useUnreadMessages() {
     return () => {
       if (channel) supabase.removeChannel(channel);
     };
-  }, []);
+  }, [supabase]);
 
   return unreadMessages;
 }

@@ -86,7 +86,7 @@ export async function POST(req: Request) {
     try {
       if (user && parsed.corrections) {
         // Extract unique categories
-        const categories = Array.from(new Set(parsed.corrections.map((c: any) => c.category).filter(Boolean)));
+        const categories = Array.from(new Set(parsed.corrections.map((c: {category?:string}) => c.category).filter(Boolean)));
         
         await supabase.from("grammar_sessions").insert({
           user_id: user.id,
@@ -99,7 +99,7 @@ export async function POST(req: Request) {
 
         // Phase 12: Personalized Error-Based Vocabulary Priority
         if (parsed.corrections && parsed.corrections.length > 0) {
-          const originalWords = parsed.corrections.map((c: any) => (c.original || "").toLowerCase().split(/\W+/)).flat().filter(Boolean);
+          const originalWords = parsed.corrections.map((c: {original?:string}) => (c.original || "").toLowerCase().split(/\W+/)).flat().filter(Boolean);
           const { data: userVocab } = await supabase.from('vocabulary').select('id, word').eq('user_id', user.id);
           
           if (userVocab && userVocab.length > 0) {
@@ -120,7 +120,8 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(parsed);
-  } catch (error: any) {
+  } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
     console.error("Grammar Clinic Error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }

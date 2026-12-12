@@ -16,30 +16,48 @@ interface Challenge {
 export default function ParaphraseChallengePage() {
   const [level, setLevel] = useState("B2");
   const [challenge, setChallenge] = useState<Challenge | null>(null);
-  const [loadingChallenge, setLoadingChallenge] = useState(false);
+  const [loadingChallenge, setLoadingChallenge] = useState(true);
   
   const [paraphrase, setParaphrase] = useState("");
   const [loadingEval, setLoadingEval] = useState(false);
   const [result, setResult] = useState<string | null>(null);
 
-  const generateChallenge = async (targetLevel = level) => {
-    setLoadingChallenge(true);
-    setResult(null);
-    setParaphrase("");
+  const loadChallenge = async (targetLevel: string) => {
     try {
       const res = await fetch(`/api/tools/paraphrase/generate?level=${targetLevel}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setChallenge(data);
-    } catch (error) {
+    } catch {
       Swal.fire({ title: "Perhatian", text: "Gagal memuat tantangan.", icon: "info", confirmButtonColor: "#2fa16b" });
     } finally {
       setLoadingChallenge(false);
     }
   };
 
+  const generateChallenge = (targetLevel = level) => {
+    setLoadingChallenge(true);
+    setResult(null);
+    setParaphrase("");
+    void loadChallenge(targetLevel);
+  };
+
   useEffect(() => {
-    generateChallenge();
+    let active = true;
+    async function initChallenge() {
+      try {
+        const res = await fetch("/api/tools/paraphrase/generate?level=B2");
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        if (active) setChallenge(data);
+      } catch {
+        if (active) Swal.fire({ title: "Perhatian", text: "Gagal memuat tantangan.", icon: "info", confirmButtonColor: "#2fa16b" });
+      } finally {
+        if (active) setLoadingChallenge(false);
+      }
+    }
+    void initChallenge();
+    return () => { active = false; };
   }, []);
 
   const handleLevelChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -60,7 +78,8 @@ export default function ParaphraseChallengePage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setResult(data.result);
-    } catch (error: any) {
+    } catch (caught) {
+      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
       Swal.fire({ title: "Informasi", text: String(error.message), icon: "warning", confirmButtonColor: "#2fa16b" });
     } finally {
       setLoadingEval(false);
@@ -114,7 +133,7 @@ export default function ParaphraseChallengePage() {
               </div>
             ) : (
               <>
-                <p className="text-2xl font-serif text-foreground/90 italic leading-relaxed text-center mb-6">"{challenge.quote}"</p>
+                <p className="text-2xl font-serif text-foreground/90 italic leading-relaxed text-center mb-6">&quot;{challenge.quote}&quot;</p>
                 <div className="text-center text-sm font-bold text-muted-foreground uppercase tracking-widest">
                   — {challenge.author}, <span className="text-brand-ink">{challenge.book}</span>
                 </div>

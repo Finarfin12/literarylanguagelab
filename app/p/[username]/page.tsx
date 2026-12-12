@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { createClient } from "@/utils/supabase/server";
 import { getServiceClient } from "@/lib/ai/admin-client";
 import { notFound } from "next/navigation";
@@ -68,7 +69,7 @@ export default async function PublicPortfolioPage({ params }: { params: Promise<
             
             <div className="relative z-10 shrink-0">
               {profile.avatar_url ? (
-                <img src={profile.avatar_url} alt={profile.full_name} className="w-32 h-32 rounded-full object-cover border-4 border-brand/20 " />
+                <Image unoptimized loading="eager" width={128} height={128} src={profile.avatar_url} alt={profile.full_name} className="w-32 h-32 rounded-full object-cover border-4 border-brand/20 " />
               ) : (
                 <div className="w-32 h-32 rounded-full bg-brand-tint flex items-center justify-center border-4 border-brand/20 ">
                   <User className="w-16 h-16 text-brand-ink" />
@@ -141,7 +142,7 @@ export default async function PublicPortfolioPage({ params }: { params: Promise<
                 <div key={mem.id} className="bg-card border border-border rounded-card p-6 transition-shadow">
                   <p className="font-serif text-lg font-medium text-brand-ink mb-2">{mem.source_phrase}</p>
                   <p className="font-serif text-lg text-foreground mb-4">{mem.translated_phrase}</p>
-                  {mem.context && <p className="text-sm text-muted-foreground italic pl-4 border-l-2 border-brand/50">" {mem.context} "</p>}
+                  {mem.context && <p className="text-sm text-muted-foreground italic pl-4 border-l-2 border-brand/50">&quot; {mem.context} &quot;</p>}
                 </div>
               ))}
             </div>
