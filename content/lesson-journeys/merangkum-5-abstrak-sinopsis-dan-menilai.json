@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "merangkum-5-abstrak-sinopsis-dan-menilai",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Abstrak, sinopsis, dan menilai ringkasan",
+      "text": "Kamu memilih bentuk ringkasan untuk laporan dan cerita. Sesuaikan unsur yang diprioritaskan dengan tujuan serta pembacanya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "satu-keterampilan-beberapa-bentuk"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "abstrak"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "ringkasan-eksekutif"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "sinopsis-karya-sastra"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menilai-ringkasan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "satu-sumber-beberapa-tujuan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "meneliti-terjemahan-4-ringkasan-statistik-dan-reliabilitas",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Ringkasan statistik dasar dan reliabilitas penilai",
+      "text": "Kamu merangkum hitungan strategi dan kesepakatan penilai. Periksa penyebut dan sebaran sebelum menuliskan klaim dari angka."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "angka-sebagai-ringkasan-bukan-hiasan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "frekuensi-dan-persentase"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "rata-rata-median-dan-simpangan-baku"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "kesepakatan-antarpenilai"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "tabel-dan-grafik-yang-jujur"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "batas-klaim"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "analisis-tematik-kualitatif-singkat"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

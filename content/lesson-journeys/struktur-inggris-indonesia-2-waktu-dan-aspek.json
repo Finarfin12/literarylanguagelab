@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-inggris-indonesia-2-waktu-dan-aspek",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Waktu dan aspek: dari kala Inggris ke penanda Indonesia",
+      "text": "Kamu menerjemahkan catatan kegiatan kemarin dan yang masih berlangsung. Bedakan waktu acuan dari aspek tanpa menempelkan sudah pada setiap verba Inggris."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dua-cara-menandai-waktu"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "kala-sederhana"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "aspek-sedang-sudah-belum"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "present-perfect-hati-hati"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kapan-penanda-tidak-diperlukan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "cerita-masa-lalu"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

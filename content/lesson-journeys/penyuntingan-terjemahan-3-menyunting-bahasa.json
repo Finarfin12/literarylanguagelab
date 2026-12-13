@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "penyuntingan-terjemahan-3-menyunting-bahasa",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Menyunting bahasa: wajar tanpa menulis ulang berlebihan",
+      "text": "Kamu membaca terjemahan sebagai pembaca Indonesia. Ringankan frasa kaku dengan perubahan yang cukup, sambil menjaga isi dan suara."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "terjemahan-yang-benar-belum-tentu-wajar"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "membaca-seperti-pembaca-sasaran"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kekakuan-yang-paling-sering-muncul"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "intervensi-sekecil-yang-cukup"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menjaga-suara-dan-konsistensi"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "komentar-kepada-penerjemah"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

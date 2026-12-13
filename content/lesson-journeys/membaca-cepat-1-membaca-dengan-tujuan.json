@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "membaca-cepat-1-membaca-dengan-tujuan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Membaca dengan tujuan: cepat, tetapi tetap paham",
+      "text": "Kamu perlu mencari jam layanan lalu memahami perubahan aturannya. Pilih strategi membaca menurut kebutuhan, bukan mengejar kecepatan sebagai satu-satunya tujuan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "mengapa-cara-membaca-harus-berbeda-beda"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tiga-cara-membaca"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kecepatan-bukan-satu-satunya-ukuran"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "kebiasaan-yang-memperlambat"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "contoh-satu-teks-dua-tujuan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "mengukur-kecepatan-bacamu"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

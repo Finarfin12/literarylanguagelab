@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "penyuntingan-terjemahan-4-ketikan-konsistensi-dan-panduan-gaya",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Ketikan, konsistensi, dan panduan gaya",
+      "text": "Kamu melakukan pemeriksaan akhir setelah isi mantap. Gunakan panduan gaya dan glosarium untuk membedakan keputusan istilah dari koreksi ketikan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "tahap-terakhir-tetapi-bukan-yang-paling-remeh"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "mengapa-mata-melewatkan-kesalahan"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "jenis-pemeriksaan"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "konsistensi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "panduan-gaya-dan-glosarium"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "daftar-periksa-akhir"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

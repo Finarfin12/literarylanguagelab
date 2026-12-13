@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "merangkum-1-ringkasan-parafrasa-kutipan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Ringkasan, parafrasa, dan kutipan: apa bedanya",
+      "text": "Kamu menyiapkan catatan bacaan untuk diskusi. Bedakan salinan kata, penyataan ulang, dan pemadatan ide tanpa menyelipkan pendapat sebagai isi sumber."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "mengapa-merangkum"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "empat-teknik-yang-berbeda"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "ciri-ringkasan-yang-baik"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "dari-panjang-ke-pendek-seberapa-pendek"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kesalahan-yang-paling-sering"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

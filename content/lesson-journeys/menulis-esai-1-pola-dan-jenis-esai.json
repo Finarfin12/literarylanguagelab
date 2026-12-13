@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menulis-esai-1-pola-dan-jenis-esai",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Pola dan jenis esai",
+      "text": "Kamu menerima tugas membandingkan dua cara belajar. Baca perintah dan batasnya sebelum mengumpulkan semua hal yang kamu ketahui."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "esai-adalah-tulisan-dengan-satu-arah"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tiga-bagian-esai"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "gagasan-pusat-tesis"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "empat-jenis-esai"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "membaca-perintah-esai"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "gambaran-besar-sebelum-menulis"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

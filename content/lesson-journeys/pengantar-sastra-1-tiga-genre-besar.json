@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "pengantar-sastra-1-tiga-genre-besar",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Tiga genre besar: prosa, puisi, dan drama",
+      "text": "Kamu memilah potongan karya untuk klub baca: narasi berparagraf, larik puisi, dan naskah berpentas. Kenali bentuk tanpa menganggap batas genre selalu kaku."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "mengapa-mulai-dari-genre"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "prosa"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "puisi"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "drama"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "tabel-perbandingan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "genre-menentukan-cara-membaca"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

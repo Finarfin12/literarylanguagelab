@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "teori-penerjemahan-5-memadukan-teori-untuk-keputusan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Memadukan teori untuk keputusan dan catatan penerjemah",
+      "text": "Kamu menulis alasan untuk satu keputusan sulit. Hubungkan tujuan, pembaca, prioritas, arah budaya, dan teknik yang benar-benar digunakan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "satu-keputusan-banyak-lensa"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "kerangka-lima-pertanyaan"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "contoh-terapan-lelucon"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "catatan-penerjemah"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "tanggung-jawab-etis"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "menilai-terjemahan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "dari-teori-ke-kebiasaan"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

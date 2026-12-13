@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menerjemahkan-karya-fiksi-2-prosa-suara-dialog-dan-irama",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Prosa fiksi: suara, dialog, dan irama",
+      "text": "Kamu meninjau dialog dua tokoh yang hubungannya berubah. Periksa sudut pandang, sapaan, dan irama tanpa meratakan semua suara menjadi gaya penyunting."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "suara-adalah-segalanya-dalam-prosa"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "pencerita-dan-sudut-pandang"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "tuturan-tak-langsung-bebas"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "dialog"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "irama-kalimat"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "kata-kerja-dan-kata-keterangan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

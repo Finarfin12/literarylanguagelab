@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "penyuntingan-terjemahan-1-peran-dan-urutan-penyuntingan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Peran dan urutan penyuntingan",
+      "text": "Kamu menerima draf yang diminta diperiksa isinya dan bahasanya. Tentukan lingkup dan urutan agar perubahan kecil tidak menutupi kesalahan besar."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "terjemahan-tidak-selesai-ketika-kalimat-terakhir-ditulis"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tiga-jenis-penyuntingan"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "mengapa-urutan-penting"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "menyunting-terjemahan-sendiri-dan-milik-orang-lain"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "lingkup-dan-tingkat-intervensi"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "menyunting-hasil-mesin"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

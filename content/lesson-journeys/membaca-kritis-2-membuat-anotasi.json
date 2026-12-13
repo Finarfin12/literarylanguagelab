@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "membaca-kritis-2-membuat-anotasi",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Membuat anotasi yang berguna",
+      "text": "Kamu mencatat artikel untuk diskusi minggu depan. Buat anotasi yang membantu mengingat klaim, bukti, dan pertanyaan, bukan sekadar memberi warna."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "anotasi-adalah-percakapan-dengan-teks"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "sistem-tanda-yang-konsisten"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "catatan-margin"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "anotasi-berlapis-tiga-kali-baca"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "anotasi-pada-teks-sastra-dan-teks-akademik"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "dari-anotasi-ke-tulisan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

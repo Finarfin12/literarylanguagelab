@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "proyek-akhir-2-terjemahan-beranotasi",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Mengerjakan terjemahan beranotasi",
+      "text": "Kamu menyusun komentar atas keputusan menerjemahkan satu bagian sulit. Tunjukkan masalah, alternatif, alasan, dan kompromi agar peninjau dapat mengikuti prosesnya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "apa-itu-terjemahan-beranotasi"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tahap-1-lembar-analisis"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "tahap-2-glosarium"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "tahap-3-draf-dan-revisi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "tahap-4-komentar-beranotasi"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "panjang-komentar-dan-keseimbangan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "tahap-5-catatan-revisi-dan-refleksi"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "penilaian-diri-dengan-rubrik"
+    },
+    {
+      "id": "read-9",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

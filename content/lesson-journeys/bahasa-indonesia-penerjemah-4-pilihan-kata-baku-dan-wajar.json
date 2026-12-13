@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "bahasa-indonesia-penerjemah-4-pilihan-kata-baku-dan-wajar",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Pilihan kata: baku, wajar, dan sesuai nada",
+      "text": "Kamu menerjemahkan percakapan teman dan catatan resmi. Tentukan ragam lebih dahulu, lalu periksa kata semu dan konsistensi padanan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "baku-bukan-berarti-selalu-benar"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "baku-tidak-baku-dan-ragam"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "menjaga-nada"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "gaya-terjemahan-yang-kaku"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "serapan-atau-padanan-asli"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "kata-yang-menjebak-kata-semu"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

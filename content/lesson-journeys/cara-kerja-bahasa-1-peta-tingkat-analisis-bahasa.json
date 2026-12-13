@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "cara-kerja-bahasa-1-peta-tingkat-analisis-bahasa",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Peta tingkat analisis bahasa",
+      "text": "Kamu membantu teman memberi alasan atas revisi terjemahan. Pilih tingkat analisis yang menjelaskan masalahnya, bukan sekadar menyebut kalimat terdengar janggal."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "bahasa-sebagai-objek-yang-bisa-dipelajari"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "deskriptif-bukan-preskriptif"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "lima-tingkat-analisis"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "menerapkan-peta-pada-masalah-nyata"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "bahasa-itu-sistematis-sewenang-wenang-dan-berubah"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

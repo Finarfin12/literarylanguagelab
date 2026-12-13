@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "pemikiran-teori-kritis-5-memilih-lensa-dan-menulis-kritik",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Memilih lensa dan menulis kritik",
+      "text": "Kamu menyusun kritik dari pertanyaan tentang narator yang sering menyebut rumah 'aman'. Pilih lensa dan periksa tafsir tandingan sebelum menulis kesimpulan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "teori-sebagai-alat-bukan-tujuan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "mulai-dari-pertanyaan"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "memilih-dan-menggabungkan-lensa"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "menyusun-argumen-kritik"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kejujuran-tentang-batas"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "menghubungkan-dengan-terjemahan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "penyuntingan-terjemahan-2-menyunting-substansi",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Menyunting substansi: membandingkan dengan sumber",
+      "text": "Kamu memeriksa pengumuman yang diterjemahkan. Soroti negasi, angka, kuantifikasi, dan rujukan yang mudah berubah meski kalimat terdengar lancar."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "pemeriksaan-isi-adalah-pemeriksaan-yang-paling-bernilai"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "cara-membandingkan"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "jenis-kesalahan-substansi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "tingkat-keparahan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "contoh-dan-analisis"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "menyunting-hasil-mesin"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "terjemahan-balik-sebagai-pemeriksaan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

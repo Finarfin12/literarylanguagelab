@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "membaca-kritis-3-memetakan-argumen",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Memetakan argumen: klaim, alasan, dan bukti",
+      "text": "Kamu memetakan usulan taman kota. Bedakan klaim, alasan, data, dan asumsi agar hubungan argumen terlihat sebelum dinilai."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "argumen-bukan-pertengkaran"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "komponen-argumen"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "memetakan-argumen"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "menilai-kekuatan-bukti"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "alasan-yang-bertumpuk"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "sanggahan-dan-tanggapan-balik"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

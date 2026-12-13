@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menerjemahkan-teks-informatif-5-akademik-populer-dan-alur-kerja",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Teks akademik populer dan alur kerja terjemah, sunting, periksa",
+      "text": "Kamu menyiapkan artikel populer berbasis penelitian. Ringankan kepadatan kalimat sambil menjaga definisi, perkiraan angka, dan kehati-hatian klaim."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "di-antara-jurnal-dan-koran"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "ciri-khas-dan-akibatnya"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "nominalisasi-dan-kepadatan"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "alur-kerja-untuk-naskah-panjang"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "daftar-periksa-naskah-akhir"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "catatan-akhir"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

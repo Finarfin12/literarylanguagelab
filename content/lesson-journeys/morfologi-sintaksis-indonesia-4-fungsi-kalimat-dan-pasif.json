@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "morfologi-sintaksis-indonesia-4-fungsi-kalimat-dan-pasif",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Fungsi dalam kalimat, predikat nomina, dan pasif",
+      "text": "Kamu meninjau kalimat Indonesia dengan predikat nomina dan pasif persona. Tentukan fungsi unsur tanpa memaksakan semua pola bahasa Inggris."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "fungsi-bukan-kelas-kata"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "lima-fungsi-utama"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "predikat-tidak-harus-verba"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "aktif-dan-pasif"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "topikalisasi-dan-pelesapan-subjek"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-analisis"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

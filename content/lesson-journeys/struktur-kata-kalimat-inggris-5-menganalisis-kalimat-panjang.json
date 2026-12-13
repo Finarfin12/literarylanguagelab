@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-kata-kalimat-inggris-5-menganalisis-kalimat-panjang",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Menganalisis kalimat panjang secara bertingkat",
+      "text": "Kamu membaca laporan dengan sisipan relatif dan klausa sebab. Buat peta hubungan sebelum menulis ulang agar inti serta batas penjelas tidak bergeser."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "menyatukan-alat"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "prosedur-lima-langkah"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "menyelesaikan-ambiguitas"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "dari-analisis-ke-terjemahan"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "dokumentasi-keputusan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

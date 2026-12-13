@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "pemikiran-teori-kritis-1-peta-pendekatan-dan-garis-waktu",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Peta pendekatan dan garis waktu teori sastra",
+      "text": "Kamu membaca kritik dari beberapa pendekatan. Kenali pusat pertanyaannya, kemudian sadari asumsi yang dibawa pembaca saat menafsirkan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "mengapa-ada-teori-sastra"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "empat-arah-pendekatan"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "garis-waktu-singkat"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "hermeneutika-ilmu-menafsir"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "mengapa-penerjemah-perlu-peta-ini"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

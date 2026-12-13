@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "analisis-teks-sumber-5-lembar-analisis-dan-rencana",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Lembar analisis dan rencana penerjemahan",
+      "text": "Kamu menyiapkan terjemahan sambutan sekolah untuk dibacakan. Susun catatan masalah, keputusan istilah, dan waktu pemeriksaan sebelum mulai."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dari-pengamatan-ke-rencana"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "lembar-analisis-satu-halaman"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "mengelompokkan-masalah"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "glosarium-awal"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "rencana-kerja"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "memakai-lembar-analisis-saat-peninjauan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "batas-analisis"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

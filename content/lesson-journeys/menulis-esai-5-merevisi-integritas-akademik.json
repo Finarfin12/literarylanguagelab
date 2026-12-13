@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menulis-esai-5-merevisi-integritas-akademik",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Merevisi esai dan menjaga integritas akademik",
+      "text": "Kamu menyiapkan draf akhir dengan gagasan dari bacaan. Periksa isi lebih dahulu, lalu pastikan parafrasa, kutipan, dan rujukan dibedakan jelas."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "draf-pertama-bukan-esai-jadi"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tingkat-1-isi-dan-struktur"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "tingkat-2-kalimat"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "tingkat-3-koreksi-akhir"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "integritas-akademik-kutipan-parafrase-ringkasan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "plagiarisme"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

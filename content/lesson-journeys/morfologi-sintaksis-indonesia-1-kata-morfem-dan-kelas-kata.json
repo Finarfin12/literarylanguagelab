@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "morfologi-sintaksis-indonesia-1-kata-morfem-dan-kelas-kata",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Kata, morfem, dan kelas kata dalam bahasa Indonesia",
+      "text": "Kamu menjelaskan alasan suntingan Indonesia dengan melihat bentuk dan distribusi kata, bukan hanya intuisi. Bedakan kelas kata dari fungsi dalam kalimat."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "mengenal-bahasa-sendiri-dengan-mata-baru"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "kata-dasar-dan-afiks"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "sedikit-infleksi-banyak-derivasi"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "kelas-kata"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "uji-distribusi"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "perbandingan-ringkas-dengan-bahasa-inggris"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

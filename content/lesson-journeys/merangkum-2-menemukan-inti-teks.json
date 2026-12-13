@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "merangkum-2-menemukan-inti-teks",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Menemukan inti sebelum menulis",
+      "text": "Kamu membaca artikel tentang program kebun warga. Petakan ide utama, alasan, dan contoh sebelum menyusun ringkasan dengan kata sendiri."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "merangkum-dimulai-dari-membaca-bukan-menulis"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tiga-lapis-informasi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "menemukan-gagasan-utama-paragraf"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "menemukan-inti-seluruh-teks"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menandai-sambil-membaca"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "membuat-peta-teks"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "jenis-teks-mempengaruhi-cara-membaca-inti"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

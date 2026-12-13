@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menerjemahkan-karya-fiksi-3-puisi-bentuk-citra-dan-bunyi",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Puisi: bentuk, citra, dan bunyi",
+      "text": "Kamu membuat peta puisi sebelum menerjemahkan. Pisahkan bentuk, citra, dan bunyi, lalu jelaskan kompromi; latihan ini tidak menilai keindahan puisi secara otomatis."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "puisi-kepadatan-dan-bentuk"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "memetakan-bentuk"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "memetakan-citra-dan-bunyi"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "tiga-strategi-dasar"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "pengorbanan-dan-kompensasi"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "menimbang-bacaan-keras"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

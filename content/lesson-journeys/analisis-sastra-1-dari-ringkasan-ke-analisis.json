@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "analisis-sastra-1-dari-ringkasan-ke-analisis",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Dari ringkasan ke analisis",
+      "text": "Kamu menulis tanggapan tentang cerita orisinal: seorang anak menyimpan surat, lalu membukanya saat hujan berhenti. Bedakan peristiwa, tafsir, dan cara teks membentuk efek."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "kesalahan-paling-umum-menceritakan-ulang"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "pertanyaan-analitis"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "unsur-yang-dapat-dianalisis"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "contoh-mengubah-ringkasan-menjadi-analisis"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "cara-menguji-kalimatmu"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

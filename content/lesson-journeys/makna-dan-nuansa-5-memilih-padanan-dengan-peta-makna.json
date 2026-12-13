@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "makna-dan-nuansa-5-memilih-padanan-dengan-peta-makna",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Memilih padanan dengan peta makna",
+      "text": "Kamu membandingkan kandidat padanan untuk ulasan pameran. Tulis alasan yang dapat ditinjau, bukan hanya memilih kata yang terdengar menarik."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dari-teori-makna-ke-keputusan-kata"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "prosedur-enam-langkah"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "tabel-keputusan"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "kata-dengan-banyak-padanan-sesuai-konteks"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menerapkan-pada-dua-jenis-teks"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "dokumentasi"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

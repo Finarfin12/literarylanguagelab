@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "keluarga-kata-5-frasa-verbal-idiom",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Frasa verbal, idiom, dan cara mencatat kosakata",
+      "text": "Kamu mencatat percakapan tentang tawaran kerja dan rencana perjalanan. Pelajari frasa sebagai satuan lengkap beserta pola objek dan konteksnya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "kata-yang-artinya-bukan-jumlah-bagiannya"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "satu-verb-satu-pilihan-arti"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "cara-memahami-idiom"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "mencatat-kosakata-dengan-cara-yang-bertahan-lama"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

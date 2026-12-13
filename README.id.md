@@ -2,6 +2,8 @@
 
 ## Pilot Modul Belajar interaktif (0.5.33)
 
+Kandidat perluasan lokal mencakup seluruh 150 pelajaran published dalam 30 modul, dengan 450 aktivitas yang dinilai server. Tiga revisi pilot dan bacaan lengkap dipertahankan. Kandidat ini belum dirilis. Setiap pelajaran tetap memerlukan revisi server published dengan hash yang sesuai; bila tidak tersedia atau tidak cocok, Baca lengkap tetap muncul. Lihat [rencana perluasan lokal dan rilis](docs/v6/JOURNEY_ALL_E1.md) untuk batas seed, verifikasi, dan rilis.
+
 Tiga pelajaran reviewed, yaitu subjek dan kata kerja, kolokasi, serta ide pokok, menyediakan dua aktivitas sela dan satu praktik akhir. Tekan **Mulai latihan** untuk membuat atau melanjutkan sesi server. Membuka, memuat ulang, atau melakukan prefetch halaman tidak memulai sesi. **Baca lengkap** mempertahankan materi, sumber, tugas, dan tombol penyelesaian lama.
 
 Manifest pilot aktif memakai revisi `pilot-r2-20261212`. Ekspor seed membedakan kolom text dari JSONB; recovery mempertahankan riwayat revisi retired, mengunci tabel, dan memeriksa seluruh field sebelum commit.

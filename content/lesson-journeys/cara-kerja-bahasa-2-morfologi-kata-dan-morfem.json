@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "cara-kerja-bahasa-2-morfologi-kata-dan-morfem",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Morfologi: kata dan morfem",
+      "text": "Kamu menyusun catatan kata baru untuk membaca artikel. Uji akar dan afiks, tetapi jangan menganggap setiap potongan ejaan pasti morfem bermakna sama."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "kata-terdiri-dari-bagian-yang-bermakna"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "morfem-bebas-dan-terikat"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "dua-jenis-afiks-infleksi-dan-derivasi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "proses-pembentukan-kata"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "mengapa-analisis-morfem-berguna-bagi-penerjemah"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

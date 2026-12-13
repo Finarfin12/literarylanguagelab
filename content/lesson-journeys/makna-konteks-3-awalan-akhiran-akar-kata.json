@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "makna-konteks-3-awalan-akhiran-akar-kata",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Awalan, akhiran, dan akar kata sebagai petunjuk makna",
+      "text": "Kamu mengurai kata baru dari petunjuk bentuk. Perlakukan afiks sebagai hipotesis, lalu cocokkan hasilnya dengan makna kalimat."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "kata-punya-bagian"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "awalan-yang-paling-sering-muncul"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "akhiran-yang-paling-sering-muncul"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "cara-menguraikan-kata-baru"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-kedua-kata-yang-lebih-panjang"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "awas-petunjuk-bentuk-bisa-menyesatkan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

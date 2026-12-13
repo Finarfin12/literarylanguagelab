@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menerjemahkan-teks-informatif-4-teks-sejarah",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Menerjemahkan teks sejarah",
+      "text": "Kamu membaca naskah sejarah dengan nama tempat dan urutan peristiwa lama. Pertahankan konteks waktu, atribusi, dan batas klaim sebab-akibat."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "teks-sejarah-fakta-yang-ditulis-dari-sudut-pandang"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "nama-gelar-dan-toponim"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "penanggalan"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "kala-dan-urutan-waktu"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "sebab-akibat-dan-sudut-pandang"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "istilah-yang-berubah-menurut-zaman"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

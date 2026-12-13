@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "proyek-akhir-4-menyusun-portofolio",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Menyusun portofolio penerjemah",
+      "text": "Kamu memilih karya untuk portofolio pemula. Tunjukkan bukti yang relevan dan peranmu dengan jujur, tanpa memasukkan materi yang belum boleh dibagikan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "portofolio-bukti-kemampuan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "apa-yang-membedakan-portofolio-dari-cv"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "memilih-karya"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "struktur-portofolio"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menulis-komentar-karya"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "hak-cipta-izin-dan-kerahasiaan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "format-dan-pemeliharaan"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] - Seluruh Modul Belajar, kandidat lokal E1
+
+- Registry 150 pelajaran published dalam 30 modul; 147 konfigurasi baru menyediakan dua aktivitas sela dan satu praktik akhir yang sesuai topik. Tiga pilot r2 dipertahankan.
+- Validasi hash bacaan dan konfigurasi, penilaian server, Mulai latihan eksplisit, flag, serta fallback Baca lengkap berlaku untuk seluruh registry.
+- Seed lokal dibatasi batch eksplisit, typed text/JSONB, pemeriksaan seluruh field dan table lock. Riwayat tidak dihapus; rollback memerlukan exact ID dan usage nol.
+- Materi, sumber, tugas, kuis, progres dan CEFR lama dipertahankan. Versi rilis berikutnya disiapkan sebagai 0.5.34 pada E2 setelah review, bukan klaim sudah live.
+
 ## [0.5.33] - Pilot Modul Belajar interaktif
 
 - Koreksi seed additive r2: riwayat r1 dipertahankan sebagai retired; sembilan display menggunakan text, dengan table lock dan readback canonical penuh.

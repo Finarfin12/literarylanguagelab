@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-kalimat-3-kala-sederhana",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Kala sederhana: sekarang, lampau, dan akan datang",
+      "text": "Kamu mencatat rutinitas, kegiatan kemarin, dan rencana. Pilih bentuk berdasarkan konteks waktu, lalu periksa kata bantu pada negatif."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "waktu-pada-kata-kerja"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "simple-present-kebiasaan-fakta-dan-jadwal"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "simple-past-peristiwa-yang-sudah-selesai"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "simple-future-rencana-dan-prediksi"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "tiga-kala-berdampingan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

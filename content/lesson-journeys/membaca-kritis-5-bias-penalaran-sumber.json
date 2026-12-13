@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "membaca-kritis-5-bias-penalaran-sumber",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Bias, kekeliruan penalaran, dan menilai sumber",
+      "text": "Kamu memeriksa unggahan tentang kebijakan sekolah. Cari lompatan penalaran dan sumber yang dapat ditelusuri tanpa menyamakan bias dengan kebohongan otomatis."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "tiga-hal-yang-bisa-membelokkan-sebuah-teks"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "bias"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kekeliruan-penalaran"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "menilai-sumber"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menyusun-penilaian-akhir"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

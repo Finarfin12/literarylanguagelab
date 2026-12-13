@@ -8,6 +8,8 @@ The interface is intended for Indonesian speakers learning English. This README 
 
 ## Interactive lesson pilot (0.5.33)
 
+The local expansion candidate covers all 150 published lessons across 30 subjects, with 450 private graded activities. It retains the three original pilot revisions and the complete reading material. This candidate has not been released. Availability still requires a matching published server revision for each lesson; a missing or mismatched revision falls back to full reading. See [the local expansion and release plan](docs/v6/JOURNEY_ALL_E1.md) for the seed, verification and release boundaries.
+
 Three reviewed lessons add two inline activities and a final practice: subjects and verbs, collocations, and main ideas. Select **Start practice** to create or resume a private server session. Opening, refreshing or prefetching a lesson does not start practice. **Read in full** preserves the original material, sources, tasks and completion control.
 
 The server grades answers and stores the first answer or explicit explanation reveal atomically. A repeat request resumes the saved result; a conflicting answer is rejected. Revealed explanations are counted as assisted practice. Practice does not change CEFR, spaced repetition, skill evidence or official lesson completion. The core flow uses no paid AI.

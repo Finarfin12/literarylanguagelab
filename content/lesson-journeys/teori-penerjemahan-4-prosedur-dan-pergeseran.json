@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "teori-penerjemahan-4-prosedur-dan-pergeseran",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Prosedur dan pergeseran penerjemahan",
+      "text": "Kamu mencatat teknik pada beberapa pasangan sumber-sasaran. Bedakan penamaan teknik dari penilaian apakah teknik itu tepat untuk konteksnya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dari-teori-ke-teknik"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tiga-prosedur-langsung"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "empat-prosedur-tidak-langsung"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "ringkasan-prosedur"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "pergeseran-shifts"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "pergeseran-yang-wajar-dan-yang-merugikan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "memakai-prosedur-secara-berurutan"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

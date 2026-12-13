@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menulis-paragraf-2-paragraf-deskriptif",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Paragraf deskriptif: melukis dengan kata",
+      "text": "Kamu menggambarkan bengkel kecil bagi pembaca yang belum pernah datang. Pilih detail konkret dan susun pandangan pembaca dengan urutan ruang."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "tujuan-deskripsi"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "lima-indera-sebagai-bahan"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kata-konkret-mengalahkan-kata-umum"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "urutan-ruang"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "struktur-paragraf-deskriptif"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "kesalahan-yang-umum"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

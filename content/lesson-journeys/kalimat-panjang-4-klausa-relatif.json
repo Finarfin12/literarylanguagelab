@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "kalimat-panjang-4-klausa-relatif",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Klausa relatif: menempelkan keterangan pada kata benda",
+      "text": "Kamu mengenalkan benda dan orang dalam catatan pameran. Periksa nomina yang diterangkan, fungsi kata relatif, dan apakah informasi membatasi atau menambah."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "keterangan-yang-menempel-pada-kata-benda"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "kata-ganti-relatif"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "dua-jenis-klausa-relatif"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "kata-ganti-relatif-boleh-dihilangkan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "membaca-kalimat-dengan-klausa-relatif"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

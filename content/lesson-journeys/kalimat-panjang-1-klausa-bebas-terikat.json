@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "kalimat-panjang-1-klausa-bebas-terikat",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Klausa: bahan dasar kalimat panjang",
+      "text": "Kamu membaca laporan perjalanan kelas. Pisahkan klausa inti dari latar waktu agar kalimat panjang dapat dipahami satu lapis demi satu lapis."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "kalimat-panjang-bukan-kata-kata-yang-panjang"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "dua-jenis-klausa"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "menemukan-klausa-dalam-kalimat"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "empat-jenis-kalimat-menurut-klausanya"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kesalahan-yang-umum"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "hubungan-dengan-bahasa-indonesia"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "dasar-penerjemahan-2-padanan-kata-frasa",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Padanan kata dan frasa",
+      "text": "Kamu menerjemahkan catatan pengelolaan toko. Makna kata kerja berubah menurut pasangan dan konteks; bandingkan kandidat padanan sebelum mencatat keputusan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "tidak-ada-padanan-satu-lawan-satu"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "langkah-memilih-padanan"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "teman-palsu"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "calque-dan-kata-serapan"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kolokasi-dan-frasa-sebagai-satuan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

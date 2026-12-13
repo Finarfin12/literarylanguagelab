@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "dasar-penerjemahan-3-register-nada-konteks",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Menjaga register, nada, dan ranah dalam terjemahan",
+      "text": "Kamu menerjemahkan pesan lembaga dan pesan teman. Jaga tingkat formalitas serta kepastian klaim tanpa menambah rasa akrab atau tegas yang tidak didukung sumber."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "makna-lebih-dari-isi"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tiga-lapis-yang-dijaga"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "register-dalam-bahasa-indonesia"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "menerjemahkan-nada"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menjaga-ranah"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

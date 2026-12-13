@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "membaca-kritis-1-bertanya-pada-teks",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Bertanya pada teks: dari membaca pasif ke membaca kritis",
+      "text": "Kamu membaca usulan perubahan jam perpustakaan. Pisahkan data yang dapat dicek, pendapat, dan bukti sebelum memutuskan setuju atau tidak."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "membaca-kritis-bukan-membaca-dengan-curiga"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "enam-pertanyaan-dasar"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "fakta-opini-dan-penilaian"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "tiga-tahap-membaca"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "mengenali-pendirianmu-sendiri"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

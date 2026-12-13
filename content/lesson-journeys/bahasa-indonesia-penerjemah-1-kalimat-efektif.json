@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "bahasa-indonesia-penerjemah-1-kalimat-efektif",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Kalimat efektif: padu, hemat, dan jelas",
+      "text": "Kamu menyunting pengumuman kegiatan warga. Pertahankan fakta, tetapi bantu pembaca menemukan pelaku, tindakan, dan hubungan gagasan dengan jelas."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "mengapa-penerjemah-perlu-kalimat-efektif"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "kesatuan-satu-gagasan-satu-subjek-jelas"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kehematan-buang-kata-yang-tidak-menambah-makna"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "kepaduan-hubungan-antarbagian-terasa-wajar"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kejelasan-hindari-makna-ganda"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "terjemahan-yang-terlalu-setia-pada-struktur-inggris"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

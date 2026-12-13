@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "makna-konteks-1-konteks-menentukan-makna",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Konteks menentukan makna kata",
+      "text": "Kamu membaca catatan perjalanan yang memakai kata sama untuk keadaan berbeda. Uji makna lewat kalimat dan paragraf sebelum membuka semua entri kamus."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "kata-tidak-punya-satu-arti-tetap"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tiga-tingkat-konteks"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "langkah-menghadapi-kata-yang-artinya-belum-jelas"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "memilih-makna-yang-tepat-di-kamus"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "analisis-teks-sumber-3-kohesi-dan-struktur-argumen",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Kohesi, koherensi, dan struktur argumen",
+      "text": "Kamu meninjau berita tentang kebun kota. Pastikan rujukan kata ganti dan hubungan bukti tidak berubah saat kalimat disusun ulang."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "teks-adalah-lebih-dari-kumpulan-kalimat"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "alat-kohesi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kata-penghubung-dan-hubungan-logis"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "struktur-argumen"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kohesi-dalam-terjemahan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}
