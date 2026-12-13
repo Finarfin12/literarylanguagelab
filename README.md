@@ -8,6 +8,8 @@ The interface is intended for Indonesian speakers learning English. This README 
 
 ## Interactive lesson pilot (0.5.33)
 
+The local morphosyntax candidate adds explicit word-form and constituency details to book lookup, sentence analysis, Sentence Architect and Grammar Clinic, plus reviewed examples in relevant lessons. It distinguishes word classes, phrase categories and grammatical functions. Irregular forms stay whole when a reliable surface segmentation is unavailable. Tree details open on request and include a text outline and available alternative readings. Generated analyses are labelled and are not guarantees of linguistic accuracy. The original reading text and the existing translation, highlight and grading flows remain available. This candidate is local and has not been deployed. See [the local morphosyntax contract and review plan](docs/v6/MORPHOSYNTAX_M1.md).
+
 The local expansion candidate covers all 150 published lessons across 30 subjects, with 450 private graded activities. It retains the three original pilot revisions and the complete reading material. This candidate has not been released. Availability still requires a matching published server revision for each lesson; a missing or mismatched revision falls back to full reading. See [the local expansion and release plan](docs/v6/JOURNEY_ALL_E1.md) for the seed, verification and release boundaries.
 
 Three reviewed lessons add two inline activities and a final practice: subjects and verbs, collocations, and main ideas. Select **Start practice** to create or resume a private server session. Opening, refreshing or prefetching a lesson does not start practice. **Read in full** preserves the original material, sources, tasks and completion control.

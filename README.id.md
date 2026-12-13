@@ -1,5 +1,7 @@
 # Literary Language Lab
 
+Kandidat lokal morfosintaksis menambahkan rincian bentuk kata dan tree konstituen pada lookup buku, analisis kalimat, Sentence Architect, dan Grammar Clinic, serta contoh reviewed pada pelajaran yang relevan. Kelas kata, kategori frasa, dan fungsi gramatikal ditampilkan terpisah. Bentuk irregular tetap utuh bila pemenggalan permukaannya tidak dapat dipastikan. Detail dibuka lewat tombol, dengan outline teks dan alternatif tafsir bila tersedia. Hasil generated berlabel dan tidak menjamin ketepatan linguistik. Bacaan asli, terjemahan, highlight, dan alur penilaian lama tetap tersedia. Kandidat ini belum dideploy. [Kontrak dan rencana review lokal](docs/v6/MORPHOSYNTAX_M1.md).
+
 ## Pilot Modul Belajar interaktif (0.5.33)
 
 Kandidat perluasan lokal mencakup seluruh 150 pelajaran published dalam 30 modul, dengan 450 aktivitas yang dinilai server. Tiga revisi pilot dan bacaan lengkap dipertahankan. Kandidat ini belum dirilis. Setiap pelajaran tetap memerlukan revisi server published dengan hash yang sesuai; bila tidak tersedia atau tidak cocok, Baca lengkap tetap muncul. Lihat [rencana perluasan lokal dan rilis](docs/v6/JOURNEY_ALL_E1.md) untuk batas seed, verifikasi, dan rilis.

@@ -7,6 +7,7 @@ import { positionKey } from "@/lib/lesson-journey/contracts";
 import type { ActivityResult, JourneyOperation, JourneyPresentation, JourneySummary, PublicExercise, PublicJourneySession } from "@/lib/lesson-journey/contracts";
 import type { ExerciseResponse } from "@/lib/exercises/types";
 import PublicActivityFields, { initialResponse, responseReady } from "./actors/PublicActivityFields";
+import ReviewedLessonExamples from "@/components/morphosyntax/ReviewedLessonExamples";
 
 const button="min-h-11 px-4 py-2 rounded-control border border-border bg-card disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2";
 function Reading({markdown}:{markdown:string}) { return <>{parseLessonMarkup(markdown).blocks.map((b,i)=>b.type==="md"?<LessonMarkdown key={i}>{b.text}</LessonMarkdown>:<StepDiagram key={i} steps={b.steps}/>)}</>; }
@@ -54,14 +55,16 @@ function JourneyView({userId,presentation,children,endpoint="/api/lesson-journey
   const step=config.steps[index], exercise=step.kind==="activity"?session?.exercises.find(e=>e.id===step.activityId):undefined;
   const currentResult=exercise?session?.results.find(r=>r.activityId===exercise.id):undefined;
   const missing=config.steps.filter(s=>s.kind==="activity"&&!session?.results.some(r=>r.activityId===s.activityId));
+  const goToPractice=()=>{const next=config.steps.findIndex((item,i)=>item.kind==="activity"&&i>index);setMode("staged");setIndex(next>=0?next:config.steps.findIndex(item=>item.kind==="activity"));};
   return <section className="space-y-5 my-6" aria-label="Pelajaran bertahap">
     <div className="flex flex-wrap gap-2" role="group" aria-label="Tampilan materi"><button type="button" disabled={!hydrated} aria-pressed={mode==="staged"} className={button} onClick={()=>setMode("staged")}>Tampilan bertahap</button><button type="button" disabled={!hydrated} aria-pressed={mode==="full"} className={button} onClick={()=>setMode("full")}>Baca lengkap</button></div>
-    {mode==="full"?children:<div className="bg-card rounded-card border border-border p-4 sm:p-6 space-y-4" aria-busy={busy}>
+    {mode==="full"?<>{children}<ReviewedLessonExamples slug={config.lessonSlug} onPractice={goToPractice}/></>:<div className="bg-card rounded-card border border-border p-4 sm:p-6 space-y-4" aria-busy={busy}>
       <p className="text-sm text-muted-foreground">Bagian {index+1} dari {config.steps.length}. Kamu dapat lanjut membaca meski jawaban belum tepat.</p>
       <h2 ref={heading} tabIndex={-1} className="font-serif text-2xl leading-tight">{step.kind==="intro"?step.title:step.kind==="activity"?step.title:"Baca dan pahami"}</h2>
       {!session&&<div className="flex flex-wrap items-center gap-3 rounded-control border border-border bg-background/60 p-3"><p role="status" className="flex-1 text-sm text-muted-foreground">{busy?"Memuat latihan…":"Latihan bertahap siap dimulai. Bacaan lengkap tetap tersedia."}</p><button type="button" disabled={busy||!hydrated} className={button.replace("bg-card","bg-brand-solid text-on-brand")} onClick={()=>void start()}>{busy?"Memuat…":"Mulai latihan"}</button></div>}
       {step.kind==="intro"&&<LessonMarkdown>{step.text}</LessonMarkdown>}
       {step.kind==="reading"&&<Reading markdown={sections.find(s=>s.anchor===step.anchor)?.markdown??""}/>}
+      {step.kind==="reading"&&<ReviewedLessonExamples slug={config.lessonSlug} anchor={step.anchor} onPractice={goToPractice}/>}
       {step.kind==="activity"&&exercise&&session&&<Activity key={exercise.id} exercise={exercise} result={currentResult} busy={busy} onAnswer={response=>void perform("answer",{sessionId:session.sessionId,revision:session.revision,activityId:exercise.id,response})} onReveal={()=>void perform("reveal",{sessionId:session.sessionId,revision:session.revision,activityId:exercise.id})}/>}
       {error&&<div role="alert" className="space-y-3 border border-danger/40 rounded-control p-3"><p>{error}</p><button type="button" disabled={busy} className={button} onClick={()=>void start()}>Muat ulang sesi</button></div>}
       <div className="flex flex-wrap gap-3 pt-3"><button className={button} type="button" disabled={index===0} onClick={()=>setIndex(i=>i-1)}>Sebelumnya</button>{index<config.steps.length-1?<button className={button} type="button" onClick={()=>setIndex(i=>i+1)}>Lanjut membaca</button>:<button className={button} type="button" disabled={busy||!session||missing.length>0||session.status==="finished"} onClick={()=>session&&void perform("finish",{sessionId:session.sessionId,revision:session.revision})}>Lihat rangkuman sesi</button>}</div>

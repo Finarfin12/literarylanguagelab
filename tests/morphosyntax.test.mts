@@ -1,0 +1,58 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { REVIEWED_EXAMPLES } from "../lib/morphosyntax/reviewed.ts";
+import { validateAnalysis, validateDetailInput } from "../lib/morphosyntax/validation.ts";
+import { sentenceAtSelection, validSpan, prefersSentenceToolbar } from "../lib/morphosyntax/offsets.ts";
+import { AnalysisCache } from "../lib/morphosyntax/cache.ts";
+import { createDetailSession } from "../lib/morphosyntax/client-session.ts";
+import { validLegacyAnalysis } from "../lib/morphosyntax/legacy.ts";
+import { MODULE_MORPHOSYNTAX } from "../lib/morphosyntax/module-links.ts";
+
+const root = path.resolve(process.argv[2] ?? ".");
+let checks = 0;
+function check(name: string, test: () => void) { test(); checks++; console.log("PASS " + name); }
+const find = (id: string) => REVIEWED_EXAMPLES.find(example => example.id === id)!.analysis;
+const example = find("word-formation");
+check("sentence toolbar priority preserves word and phrase lookup",()=>{assert.equal(prefersSentenceToolbar("The teacher worked."),true);assert.equal(prefersSentenceToolbar("“Don't go.”"),true);assert.equal(prefersSentenceToolbar("book"),false);assert.equal(prefersSentenceToolbar("unhappy teacher"),false);});
+function rejected(name: string, change: (analysis: typeof example) => void) { check(name, () => { const copy = structuredClone(example); change(copy); assert.throws(() => validateAnalysis(copy, example.source, "en", "reviewed")); }); }
+check("18 reviewed examples preserve source and node order", () => { assert.equal(REVIEWED_EXAMPLES.length, 18); for (const item of REVIEWED_EXAMPLES) assert.equal(validateAnalysis(item.analysis,item.analysis.source,item.analysis.language,"reviewed"), item.analysis); });
+check("regular worked, derivation unhappy and teacher", () => { assert.deepEqual(example.tokens[3].morphology.parts.map(part=>part.surface),["work","ed"]); assert.equal(example.tokens[1].morphology.parts[0].kind,"derivation"); assert.equal(example.tokens[2].lemma,"teacher"); });
+check("children and went retain irregular whole forms", () => { for (const token of find("irregular").tokens.slice(1,3)) { assert.equal(token.morphology.status,"irregular"); assert.equal(token.morphology.parts.length,0); } assert.equal(find("irregular").tokens[2].lemma,"go"); });
+check("upstream cannot relabel children/went as fabricated regular parts",()=>{for(const [index,parts]of[[1,["child","ren"]],[2,["w","ent"]]] as [number,string[]][]){const copy=structuredClone(find("irregular")),token=copy.tokens[index];let cursor=token.start;token.morphology={status:"regular",parts:parts.map((surface,i)=>{const start=cursor;cursor+=surface.length;return{start,end:cursor,surface,kind:i?"inflection":"root"};})};assert.throws(()=>validateAnalysis(copy,copy.source,"en","reviewed"));}});
+check("homograph and exact second selected occurrence", () => { const text="I book a book. I book a book.";const start=text.lastIndexOf("book");const selected=sentenceAtSelection(text,{start,end:start+4,surface:"book"});assert.equal(selected?.source,"I book a book.");assert.equal(selected?.selected.start,9);assert.equal(find("homograph").tokens[1].partOfSpeech,"VERB");assert.equal(find("homograph").tokens[3].partOfSpeech,"NOUN"); });
+check("phrasal sense vs direction", () => { assert.equal(find("phrasal").groups[0].lemma,"look up"); assert.equal(find("direction").groups.length,0); });
+check("contraction apostrophe, Unicode and punctuation", () => { assert.deepEqual(find("contraction").tokens[1].morphology.parts.map(part=>part.surface),["do","n't"]);assert.equal(validSpan("e\u0301 🙂",{start:0,end:1}),false);assert.equal(validSpan("e\u0301 🙂",{start:3,end:4}),false);assert.equal(validSpan("e\u0301 🙂",{start:3,end:5}),true);const text="“Don’t go.” 🙂";assert.equal(sentenceAtSelection(text,{start:1,end:6,surface:"Don’t"})?.selected.surface,"Don’t"); });
+check("passive, complement and relative roles", () => { assert.ok(!find("passive").roles.some(role=>role.kind==="object")); assert.equal(find("relative").roles.find(role=>role.targetId==="adj")?.kind,"complement");assert.equal(find("relative").roles.find(role=>role.targetId==="t2")?.clauseId,"rel"); });
+check("PP attachment alternatives, coordination and subordinate", () => {assert.equal(find("attachment").alternatives.length,1);assert.equal(find("coordination").constituents.find(node=>node.id==="coord")?.category,"COORD");assert.equal(find("subordinate").roles.find(role=>role.targetId==="sub")?.kind,"modifier");});
+check("Indonesian voice and adjective predicate, no inserted copula",()=>{assert.equal(find("indonesian-passive").tokens[2].features.Voice,"Pass");assert.ok(!find("indonesian-predicate").tokens.some(token=>token.partOfSpeech==="AUX"));assert.equal(find("indonesian-relative").roles.find(role=>role.targetId==="t1")?.kind,"subject");});
+rejected("reject cycles", a=>{a.constituents.at(-1)!.children.push("s");});
+rejected("reject duplicate IDs", a=>{a.tokens[1].id=a.tokens[0].id;});
+rejected("reject omitted token", a=>{a.constituents[0].children.pop();});
+rejected("reject repeated token", a=>{a.constituents[0].children.push("t1");});
+rejected("reject out of range", a=>{a.tokens[0].end=3000;});
+rejected("reject source mismatch", a=>{a.source="changed";});
+rejected("reject overlapping siblings", a=>{a.constituents.at(-1)!.children.reverse();});
+rejected("reject missing roots", a=>{a.roots=[];});
+rejected("reject executable label", a=>{a.constituents[0].label="<script>alert(1)</script>";});
+rejected("reject unknown HTML fields", a=>{Object.assign(a,{html:"<img onerror=alert(1)>"});});
+rejected("reject fake irregular segmentation", a=>{a.tokens[1].morphology.status="irregular";});
+rejected("reject foreign origin", a=>{a.origin="generated";});
+rejected("reject >64 KiB UTF8", a=>{a.notes=["🙂".repeat(18000)];});
+rejected("reject node count 513", a=>{for(let i=0;i<513;i++)a.constituents.push({id:"extra"+i,category:"X",label:"extra",start:0,end:3,children:["t0"]});});
+rejected("reject depth 25", a=>{let child="s";for(let i=0;i<24;i++){const name="wrap"+i;a.constituents.push({id:name,category:"X",label:"wrapper",start:0,end:a.source.length,children:[child]});child=name;}a.roots=[child];});
+check("input limits and invalid selected span",()=>{assert.throws(()=>validateDetailInput("x".repeat(2001),"en"));assert.throws(()=>validateDetailInput("", "en"));assert.throws(()=>validateDetailInput("x","fr"));assert.throws(()=>validateDetailInput("book","en",{start:0,end:4,surface:"books"}));assert.throws(()=>validateDetailInput("\ud800","en"));assert.equal(validateDetailInput("x".repeat(2000),"id").text.length,2000);});
+check("LRU16, TTL15m, no cross actor and cloned values",()=>{let now=0;const cache=new AnalysisCache(()=>now);cache.set("userA|en|v1|same",example);assert.equal(cache.get("userB|en|v1|same"),undefined);cache.get("userA|en|v1|same")!.source="mutated";assert.equal(cache.get("userA|en|v1|same")!.source,example.source);for(let i=0;i<16;i++)cache.set("key"+i,example);assert.equal(cache.get("userA|en|v1|same"),undefined);now=900000;assert.equal(cache.get("key15"),undefined);});
+check("legacy5000 and two translation strategies",()=>{const source="x".repeat(5000);const data={sentence:source,tree:[{type:"Main Clause",text:source,children:[{type:"Unknown",text:source}]}],anatomy_explanation:"limited",translation_strategies:[{name:"Keep Structure",indonesian:"a",explanation:"a"},{name:"Split Sentences",indonesian:"b",explanation:"b"}]};assert.equal(validLegacyAnalysis(data,source),true);assert.equal(validLegacyAnalysis({...data,translation_strategies:[]},source),false);assert.equal(validLegacyAnalysis({...data,anatomy_explanation:"<script>"},source),false);});
+check("all module links use exact existing anchors; no graded artifact changed",()=>{for(const [slug,link]of Object.entries(MODULE_MORPHOSYNTAX)){const manifest=JSON.parse(fs.readFileSync(path.join(root,"content/lesson-journeys",slug+".json"),"utf8"));assert.ok(manifest.steps.some((step:{kind:string;anchor?:string})=>step.kind==="reading"&&step.anchor===link.anchor),slug);for(const id of link.examples)assert.ok(REVIEWED_EXAMPLES.some(example=>example.id===id));}});
+
+let calls=0;
+let release!: (value: Response)=>void;
+const pending=()=>{calls++;return new Promise<Response>(resolve=>{release=resolve;});};
+const session=createDetailSession("I book a book.","en",undefined,pending as typeof fetch);
+assert.equal(calls,0);await session.request();assert.equal(calls,0);
+session.setActor("actorA");const first=session.request();assert.equal(calls,1);await session.request();assert.equal(calls,1);
+session.setActor(null);const generated={...find("homograph"),origin:"generated"};release(new Response(JSON.stringify(generated)));await first;assert.equal(session.getSnapshot().status,"idle");assert.equal(session.getSnapshot().analysis,undefined);checks++;console.log("PASS logout cancels stale result, anonymous0calls and concurrent/rerender0calls");
+session.setActor("actorB");const second=session.request();release(new Response(JSON.stringify(generated)));await second;assert.equal(session.getSnapshot().analysis?.source,generated.source);assert.equal(calls,2);session.clear();assert.equal(session.getSnapshot().analysis,undefined);checks++;console.log("PASS explicit action and navigation clear");
+const invalid=createDetailSession("I book a book.","en",undefined,async()=>new Response("not JSON"));invalid.setActor("actorA");await invalid.request();assert.equal(invalid.getSnapshot().status,"error");checks++;
+console.log(`PASS ${checks} morphosyntax groups; fixture only, no real provider claims.`);

@@ -1,6 +1,10 @@
 import { runAI } from "@/lib/ai/run";
 import { guardAIRoute } from "@/lib/ai/guard";
 import { NextResponse } from "next/server";
+import { detailAnalysis } from "@/lib/morphosyntax/detail.server";
+import { validateDetailInput } from "@/lib/morphosyntax/validation";
+import { MORPHOSYNTAX_VERSION } from "@/lib/morphosyntax/contracts";
+import { validLegacyAnalysis } from "@/lib/morphosyntax/legacy";
 
 const SYSTEM_PROMPT = `You are an expert linguistics parser. 
 You will be provided with a long, complex English sentence.
@@ -59,6 +63,19 @@ export async function POST(req: Request) {
     const { user, supabase, body } = guard;
     const { text } = body as { text?: string };
 
+    if ("mode" in body) {
+      if (body.mode !== "detail" || body.schemaVersion !== MORPHOSYNTAX_VERSION) return NextResponse.json({ error: "Unsupported analysis contract" }, { status: 400 });
+      let input;
+      try { input = validateDetailInput(text, body.language, body.selected); }
+      catch { return NextResponse.json({ error: "Pilih satu kalimat, maksimum 2000 karakter, dengan posisi kata yang sesuai." }, { status: 400 }); }
+      try {
+        const analysis = await detailAnalysis(user.id, input.text, input.language, req.signal);
+        return NextResponse.json(analysis, { headers: { "Cache-Control": "private, no-store" } });
+      } catch {
+        return NextResponse.json({ error: "Analisis detail belum tersedia. Coba kembali secara manual." }, { status: 502 });
+      }
+    }
+
     if (!text || text.trim() === "") {
       return NextResponse.json({ error: "Missing sentence text" }, { status: 400 });
     }
@@ -80,9 +97,9 @@ export async function POST(req: Request) {
     try {
       parsedResult = JSON.parse(resultText);
     } catch {
-      console.error("Failed to parse JSON from AI:", resultText);
       return NextResponse.json({ error: "AI returned invalid JSON" }, { status: 500 });
     }
+    if (!validLegacyAnalysis(parsedResult, text)) return NextResponse.json({ error: "AI returned an invalid analysis structure" }, { status: 502 });
 
     // LOG ACTIVITY
     try {
@@ -92,14 +109,12 @@ export async function POST(req: Request) {
           action_type: `Tool Used: Sentence Architect`,
         });
       }
-    } catch (logError) {
-      console.error("Failed to log activity:", logError);
+    } catch {
+      // Do not log provider output or book text.
     }
 
     return NextResponse.json(parsedResult);
-  } catch (caught) {
-      const error = caught instanceof Error ? caught : new Error(typeof caught === "object" && caught !== null && "message" in caught ? String(caught.message) : "Terjadi kesalahan.");
-    console.error("Sentence Parser Error:", error);
+  } catch {
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }

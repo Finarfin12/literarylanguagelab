@@ -76,6 +76,10 @@ export default function ResponsivePanel({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
+  // A translated, closed aside still extends scrollable overflow and retains
+  // focusable controls. Unmount its DOM while retaining the component's state.
+  if (!open) return null;
+
   const desktopPosition = desktop === "absolute" ? "lg:absolute" : "lg:fixed";
 
   return (

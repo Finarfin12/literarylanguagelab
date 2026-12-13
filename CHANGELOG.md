@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: local morphosyntax M1 candidate
+
+- Shared, explicit word-form and constituency detail panels for book lookup, sentence analysis, Sentence Architect and Grammar Clinic.
+- Strict versioned spans/tree validation, bounded alternatives, per-actor memory cache, cancellation and one provider attempt with a 4096-token ceiling and 20-second deadline.
+- Eighteen internally reviewed English/Indonesian examples, exact module-anchor links and existing private graded practice preserved.
+- Local review only; no new production schema, seed, provider, package version or deployment.
+
 ## [Unreleased] - Seluruh Modul Belajar, kandidat lokal E1
 
 - Registry 150 pelajaran published dalam 30 modul; 147 konfigurasi baru menyediakan dua aktivitas sela dan satu praktik akhir yang sesuai topik. Tiga pilot r2 dipertahankan.

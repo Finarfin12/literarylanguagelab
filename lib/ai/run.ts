@@ -21,6 +21,9 @@ export interface RunAIParams {
 export interface RunAIContext {
   userId?: string;
   timeoutMs?: number;
+  signal?: AbortSignal;
+  /** A caller safety ceiling; admin routing can lower, but cannot raise it. */
+  maxOutputTokens?: number;
   /** Syntax actions must not trigger an automatic second provider attempt. */
   singleAttempt?: boolean;
   /** Keep syntax diagnostics free of raw upstream errors or user identifiers. */
@@ -50,7 +53,8 @@ async function callModel(
   target: ResolvedModel,
   params: RunAIParams,
   overrides: { temperature?: number | null; maxTokens?: number | null },
-  timeoutMs: number
+  timeoutMs: number,
+  ctx: RunAIContext
 ) {
   if (!target.apiKey && !target.allowPrivateNetwork) {
     throw new ProviderError(`API key untuk provider '${target.providerName}' belum dikonfigurasi.`, 401);
@@ -59,21 +63,25 @@ async function callModel(
     await assertSafeBaseUrl(target.baseUrl, target.allowPrivateNetwork);
   }
 
+  ctx.signal?.throwIfAborted();
+  const configuredTokens = overrides.maxTokens ?? params.max_tokens ?? target.defaultMaxTokens;
   return chat({
     baseUrl: target.baseUrl,
     apiKey: target.apiKey,
     model: target.model,
     messages: params.messages,
     temperature: overrides.temperature ?? params.temperature ?? target.defaultTemperature,
-    maxTokens: overrides.maxTokens ?? params.max_tokens ?? target.defaultMaxTokens,
+    maxTokens: ctx.maxOutputTokens === undefined ? configuredTokens : Math.min(configuredTokens ?? ctx.maxOutputTokens, ctx.maxOutputTokens),
     responseFormat: params.response_format,
-    signal: AbortSignal.timeout(timeoutMs),
+    signal: ctx.signal ? AbortSignal.any([ctx.signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
   });
 }
 
 export async function runAI(featureKey: string, params: RunAIParams, ctx: RunAIContext = {}): Promise<RunAIResult> {
+  ctx.signal?.throwIfAborted();
   if (!(await isFeatureOn(featureKey))) throw new FeatureDisabledError(featureKey);
   const route = await resolveFeature(featureKey);
+  ctx.signal?.throwIfAborted();
   const overrides = { temperature: route.temperature, maxTokens: route.maxTokens };
   const timeoutMs = ctx.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   const attempts = route.fallback && !ctx.singleAttempt ? [route.primary, route.fallback] : [route.primary];
@@ -83,7 +91,7 @@ export async function runAI(featureKey: string, params: RunAIParams, ctx: RunAIC
     const target = attempts[i];
     const started = Date.now();
     try {
-      const result = await callModel(target, params, overrides, timeoutMs);
+      const result = await callModel(target, params, overrides, timeoutMs, ctx);
       await logUsage({
         user_id: ctx.redactUsage ? null : ctx.userId ?? null,
         feature_key: featureKey,

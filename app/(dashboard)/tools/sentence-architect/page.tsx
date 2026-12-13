@@ -3,6 +3,7 @@
 import Markdown from "@/components/ui/Markdown";
 import TryExampleButton from "@/components/ui/TryExampleButton";
 import { TOOL_EXAMPLES } from "@/lib/tool-examples";
+import MorphosyntaxPanel from "@/components/morphosyntax/MorphosyntaxPanel";
 import { useState } from "react";
 import { Building2, Loader2, ArrowRight, BookOpen, Layers, GitMerge, Type } from "lucide-react";
 
@@ -106,13 +107,14 @@ export default function SentenceArchitectPage() {
         {error && <p className="text-red-500 mt-4 text-sm font-medium">{error}</p>}
       </div>
 
+      <MorphosyntaxPanel source={text} label="Detail bentuk kata dan tree konstituen" />
       {result && (
         <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
           
           {/* Nested Cards Visualizer */}
           <div>
             <h2 className="text-2xl font-serif font-medium text-foreground mb-4 flex items-center gap-2">
-              <GitMerge className="w-6 h-6 text-brand-ink" /> Dependency Tree
+              <GitMerge className="w-6 h-6 text-brand-ink" /> Ringkasan klausa (format lama)
             </h2>
             <div className="space-y-4">
               {result.tree.map((clause, idx) => (
