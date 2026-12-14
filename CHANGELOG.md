@@ -1,18 +1,18 @@
 # Changelog
 
-## Unreleased: local morphosyntax M1 candidate
+## [0.5.34] - 2026-12-14 - Morphosyntax and staged lesson expansion
 
 - Shared, explicit word-form and constituency detail panels for book lookup, sentence analysis, Sentence Architect and Grammar Clinic.
 - Strict versioned spans/tree validation, bounded alternatives, per-actor memory cache, cancellation and one provider attempt with a 4096-token ceiling and 20-second deadline.
 - Eighteen internally reviewed English/Indonesian examples, exact module-anchor links and existing private graded practice preserved.
-- Local review only; no new production schema, seed, provider, package version or deployment.
+- No new production schema, seed or provider. Interactive production practice remains on the three seeded pilots; 147 unseeded lessons fall back to complete reading.
 
-## [Unreleased] - Seluruh Modul Belajar, kandidat lokal E1
+### Lesson registry and safe fallback
 
 - Registry 150 pelajaran published dalam 30 modul; 147 konfigurasi baru menyediakan dua aktivitas sela dan satu praktik akhir yang sesuai topik. Tiga pilot r2 dipertahankan.
 - Validasi hash bacaan dan konfigurasi, penilaian server, Mulai latihan eksplisit, flag, serta fallback Baca lengkap berlaku untuk seluruh registry.
 - Seed lokal dibatasi batch eksplisit, typed text/JSONB, pemeriksaan seluruh field dan table lock. Riwayat tidak dihapus; rollback memerlukan exact ID dan usage nol.
-- Materi, sumber, tugas, kuis, progres dan CEFR lama dipertahankan. Versi rilis berikutnya disiapkan sebagai 0.5.34 pada E2 setelah review, bukan klaim sudah live.
+- Materi, sumber, tugas, kuis, progres dan CEFR lama dipertahankan. Aplikasi dirilis sebagai 0.5.34; seed E2 untuk 147 pelajaran tetap menunggu review terpisah.
 
 ## [0.5.33] - Pilot Modul Belajar interaktif
 
