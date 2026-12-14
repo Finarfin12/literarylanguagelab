@@ -346,7 +346,7 @@ export default function HelpPage() {
           <ul className="space-y-1.5 md:space-y-2 text-xs md:text-sm text-muted-foreground">
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">•</span> Tanya Kala langsung dari kartu di Beranda atau Kata. Contoh pertanyaan hanya mengisi draf; tekan Kirim saat siap. Ketuk Contoh lain untuk mengganti set tanpa mengirim pesan.</li>
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">1.</span> Ketuk satu kata atau seleksi frasa 2–5 kata untuk membuka 11 lensa arti, lalu pilih Simpan Kata.</li>
-            <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">2.</span> Gunakan Tongkat Ajaib untuk analisis kalimat, atau Tanya soal bacaan untuk mendiskusikan buku.</li>
+            <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">2.</span> Gunakan Tongkat Ajaib untuk analisis kalimat, atau Tanya Kala untuk mendiskusikan buku.</li>
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">•</span> Di pembaca, aktifkan Teks sesuai level, pilih A1–C1 lalu periksa lencananya. Simplify pada Analisis memakai level yang sama meski mode mati.</li>
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">3.</span> Bacaan yang tersimpan di perangkat dapat dibaca offline. AI dan peminjaman di Internet Archive tetap memerlukan internet.</li>
             <li className="flex gap-2"><span className="text-brand-ink font-bold shrink-0">4.</span> Buka Kata untuk review terjadwal atau latihan singkat di Vocab Lab.</li>

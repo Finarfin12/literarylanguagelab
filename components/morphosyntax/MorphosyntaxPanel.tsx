@@ -64,7 +64,7 @@ function DetailPanel({ source, language = "en", selected, label = "Bentuk kata d
   return <section data-no-lookup className="my-4 min-w-0 space-y-3 break-words rounded-card border border-border bg-card p-4 text-foreground" aria-label={label}>
     <h3 className="font-semibold">{label}</h3>
     <p className="text-xs text-muted-foreground">Detail dibuka atas permintaan. POS, kategori frasa, dan fungsi kalimat ditampilkan terpisah.</p>
-    {oversized ? <p>Pilih satu kalimat dengan maksimum 2000 karakter untuk melihat detail.</p> : <button type="button" className={action} disabled={!state.actor || state.status === "loading" || !source.trim()} onClick={() => void session.request()}>{state.status === "loading" ? "Menganalisis…" : state.status === "error" ? "Coba analisis lagi" : "Lihat bentuk kata dan fungsi"}</button>}
+    {oversized ? <p>Kalimat terlalu panjang. Pilih bagian yang lebih pendek, maksimum 2000 karakter.</p> : state.status === "error" && !state.retryable ? null : <button type="button" className={action} disabled={!state.actor || state.status === "loading" || !source.trim()} onClick={() => void session.request()}>{state.status === "loading" ? "Menganalisis…" : state.status === "error" ? "Coba analisis lagi" : "Lihat bentuk kata dan fungsi"}</button>}
     {!state.actor && <p className="text-xs text-muted-foreground">Masuk untuk meminta analisis detail.</p>}
     {state.status === "loading" && <p role="status">Menunggu analisis. Anda dapat menutup panel untuk membatalkan.</p>}
     {state.error && <p role="alert">{state.error}</p>}

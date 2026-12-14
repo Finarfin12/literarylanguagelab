@@ -15,6 +15,7 @@ export interface RunAIParams {
   /** Nilai default dari route. Diabaikan jika admin mengisi temperature di Routing Fitur. */
   temperature?: number;
   max_tokens?: number;
+  reasoning_effort?: "low";
   response_format?: { type: "json_object" | "text" };
 }
 
@@ -73,6 +74,7 @@ async function callModel(
     temperature: overrides.temperature ?? params.temperature ?? target.defaultTemperature,
     maxTokens: ctx.maxOutputTokens === undefined ? configuredTokens : Math.min(configuredTokens ?? ctx.maxOutputTokens, ctx.maxOutputTokens),
     responseFormat: params.response_format,
+    reasoningEffort: /(?:^|[\/])gpt-oss(?:-|$)/i.test(target.model) ? params.reasoning_effort : undefined,
     signal: ctx.signal ? AbortSignal.any([ctx.signal, AbortSignal.timeout(timeoutMs)]) : AbortSignal.timeout(timeoutMs),
   });
 }

@@ -20,6 +20,7 @@ export interface ChatRequest {
   messages: ChatMessage[];
   temperature?: number;
   maxTokens?: number;
+  reasoningEffort?: "low";
   responseFormat?: { type: "json_object" | "text" };
   signal?: AbortSignal;
 }
@@ -74,6 +75,7 @@ export async function chat(req: ChatRequest): Promise<ChatResult> {
   if (req.temperature !== undefined) body.temperature = req.temperature;
   if (req.maxTokens) body.max_tokens = req.maxTokens;
   if (req.responseFormat) body.response_format = req.responseFormat;
+  if (req.reasoningEffort && /(?:^|[\/])gpt-oss(?:-|$)/i.test(req.model)) body.reasoning_effort = req.reasoningEffort;
 
   let res: Response;
   try {

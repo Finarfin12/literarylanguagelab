@@ -12,7 +12,7 @@ import { kalaDraft } from "@/lib/kala-entry";
 import { KALA_GREETINGS, pickGreeting, type KalaStarter } from "@/lib/kala-starters";
 
 type DisplayMessage = KalaMessage & { error?: boolean };
-export default function ChatPanel({ initialContext, initialDraft, focusComposer = false, starters, storageKey }: { initialContext?: string; initialDraft?: string; focusComposer?: boolean; starters: KalaStarter[]; storageKey: string }) {
+export default function ChatPanel({ initialContext, initialDraft, focusComposer = false, starters, storageKey, compact = false, getPassage }: { compact?: boolean; getPassage?: () => string; initialContext?: string; initialDraft?: string; focusComposer?: boolean; starters: KalaStarter[]; storageKey: string }) {
   const [greeting, setGreeting] = useState(KALA_GREETINGS[0]);
   useEffect(() => { void Promise.resolve().then(() => setGreeting(pickGreeting(new Date().getHours()))); }, []);
   const [messages, setMessages] = useState<DisplayMessage[]>([]);
@@ -66,7 +66,7 @@ export default function ChatPanel({ initialContext, initialDraft, focusComposer 
     setMessages(next); setInput(""); setState("thinking"); setBusy(true);
     const controller = new AbortController(); pending.current = controller;
     try {
-      const response = await fetch("/api/kala/chat", { method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, body: JSON.stringify({ messages: next.filter(m => !m.error).slice(-12).map(({ role, content }) => ({ role, content })), chatId, context: contextKey }) });
+      const response = await fetch("/api/kala/chat", { method: "POST", headers: { "Content-Type": "application/json" }, signal: controller.signal, body: JSON.stringify({ messages: next.filter(m => !m.error).slice(-12).map(({ role, content }) => ({ role, content })), chatId, context: contextKey, ...(compact && contextKey?.startsWith("teks:") ? { passage: getPassage?.() } : {}) }) });
       const data = await response.json();
       if (!response.ok) throw new Error(response.status === 429 ? "Batas pertanyaan sementara tercapai. Coba lagi nanti." : data.error || "Kala belum bisa menjawab. Coba lagi.");
       setMessages([...next, { role: "assistant", content: data.reply }]);
@@ -80,7 +80,7 @@ export default function ChatPanel({ initialContext, initialDraft, focusComposer 
       else { setMessages([...next, { role: "assistant", content: e instanceof Error ? e.message : "Kala belum bisa menjawab.", error: true }]); setState("error"); }
     } finally { if (pending.current === controller) { pending.current = null; setBusy(false); } }
   };
-  const fresh = () => { if (busy) return; if (answering.current) clearTimeout(answering.current); setMessages([]); setInput(""); setChatId(null); setContext(null); setContextKey(null); setState("idle"); setHistoryOpen(false); };
+  const fresh = () => { if (busy) return; if (answering.current) clearTimeout(answering.current); setMessages([]); setInput(""); setChatId(null); setContext(null); setContextKey(compact ? initialContext || null : null); setState("idle"); setHistoryOpen(false); };
   const open = async (id: string) => {
     if (busy) return;
     try {
@@ -97,15 +97,15 @@ export default function ChatPanel({ initialContext, initialDraft, focusComposer 
     } catch { setNotice("Percakapan belum bisa dihapus."); }
   };
   const history = <ChatHistory chats={chats} current={chatId} fresh={fresh} open={id => void open(id)} remove={id => void remove(id)} />;
-  return <div className="grid lg:grid-cols-[230px_minmax(0,1fr)] gap-6">
-    <aside className="hidden lg:block" aria-label="Riwayat percakapan">{history}</aside>
+  return <div className={compact ? "min-w-0" : "grid lg:grid-cols-[230px_minmax(0,1fr)] gap-6"}>
+    {!compact && <aside className="hidden lg:block" aria-label="Riwayat percakapan">{history}</aside>}
     <dialog ref={historyDialog} aria-label="Riwayat percakapan" onCancel={() => setHistoryOpen(false)} onClose={() => setHistoryOpen(false)} className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[80vh] w-full max-w-none overflow-y-auto bg-card text-foreground border-t border-border rounded-t-card p-5 backdrop:bg-black/30"><button className="min-h-11 underline mb-3" onClick={() => setHistoryOpen(false)}>Tutup riwayat</button>{history}</dialog>
     <section className="min-w-0">
-      <button className="lg:hidden min-h-11 underline mb-3" aria-expanded={historyOpen} onClick={() => setHistoryOpen(!historyOpen)}>{historyOpen ? "Tutup riwayat" : "Riwayat percakapan"}</button>
-      <div className="flex flex-col sm:flex-row-reverse items-center sm:justify-between gap-3 mb-5"><KalaAnimated state={state === "idle" && input ? "listening" : state} animations={animations} /><div><h2 className="font-serif text-2xl">Belajar bersama Kala</h2><p className="mt-2 text-muted-foreground">Tanya soal bahasa Inggris, sastra, atau terjemahan. Kita bahas pelan-pelan.</p></div></div>
+      {!compact && <button className="lg:hidden min-h-11 underline mb-3" aria-expanded={historyOpen} onClick={() => setHistoryOpen(!historyOpen)}>{historyOpen ? "Tutup riwayat" : "Riwayat percakapan"}</button>}
+      {!compact && <div className="flex flex-col sm:flex-row-reverse items-center sm:justify-between gap-3 mb-5"><KalaAnimated state={state === "idle" && input ? "listening" : state} animations={animations} /><div><h2 className="font-serif text-2xl">Belajar bersama Kala</h2><p className="mt-2 text-muted-foreground">Tanya soal bahasa Inggris, sastra, atau terjemahan. Kita bahas pelan-pelan.</p></div></div>}
       {context && <div className="flex items-center gap-3 bg-brand-tint rounded-control p-3 mb-4"><span className="min-w-0 break-words text-sm">Membahas: {context.title}</span><button className="min-h-11 shrink-0 underline text-sm" onClick={() => { setContext(null); setContextKey(null); }}>Lepas konteks</button></div>}
       {notice && <p role="status" className="mb-4 text-sm text-muted-foreground">{notice}</p>}
-      {!messages.length && <><p data-kala-greeting>{greeting}</p><StarterPrompts initialStarters={starters} storageKey={storageKey} choose={s => { setInput(s); setState("listening"); document.getElementById("kala-message")?.focus(); }} /></>}
+      {!messages.length && <><p data-kala-greeting>{compact ? "Ada bagian yang ingin kamu pahami? Kita bahas bacaan ini bersama." : greeting}</p>{compact ? <div className="mt-3 grid gap-2" aria-label="Contoh pertanyaan bacaan">{starters.map(s => <button key={s.id} className="min-h-11 rounded-control border border-border p-3 text-left text-sm" onClick={() => { setInput(s.text); document.getElementById("kala-message")?.focus(); }}>{s.text}</button>)}</div> : <StarterPrompts initialStarters={starters} storageKey={storageKey} choose={s => { setInput(s); setState("listening"); document.getElementById("kala-message")?.focus(); }} />}</>}
       <div role="log" aria-label="Percakapan dengan Kala" aria-live="polite" className="space-y-4 max-h-[55vh] overflow-y-auto py-3">{messages.map((m, i) => <MessageBubble key={i} message={m} error={m.error} />)}{busy && <p role="status" className="text-muted-foreground">Kala sedang berpikir…</p>}<div ref={end} /></div>
       <Composer focusOnMount={focusComposer} value={input} onChange={s => { setInput(s); setState(s ? "listening" : "idle"); }} busy={busy} send={() => void send()} stop={() => pending.current?.abort()} />
       <p className="text-xs text-muted-foreground mt-3">Jawaban AI bisa keliru. Periksa kembali hal yang penting.</p>

@@ -4,14 +4,13 @@ import { IconButton } from "@/components/ui/Tip";
 
 import { formatReadingTime } from "@/lib/reading-time";
 import Markdown from "@/components/ui/Markdown";
-import Link from "next/link";
 import { useState, useRef, useEffect, useEffectEvent, useMemo, useCallback } from "react";
 import { MessageSquareQuote, Clock, Keyboard, BrainCircuit, Loader2, CheckCircle2, XCircle, BookOpen, Mic, Square, Headphones, Wand2, X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
 import WordLookupSidebar from "./WordLookupSidebar";
 import { sentenceAtSelection, prefersSentenceToolbar } from "@/lib/morphosyntax/offsets";
 import type { SelectedWord } from "@/lib/morphosyntax/contracts";
 import ResponsivePanel from "@/components/ui/ResponsivePanel";
-import ReadingCompanionSidebar from "./ReadingCompanionSidebar";
+import ReaderKalaPanel from "./ReaderKalaPanel";
 import { createClient } from "@/utils/supabase/client";
 import { CulturalReference, type IdiomMark } from "./CulturalTextRenderer";
 import ReaderBlock, { type ReaderUnit } from "./ReaderBlock";
@@ -86,6 +85,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
     window.getSelection()?.removeAllRanges();
   }, []);
   const [showCompanion, setShowCompanion] = useState(false);
+  const [kalaMounted, setKalaMounted] = useState(false);
   const [culturalRefs, setCulturalRefs] = useState<CulturalReference[]>([]);
   const [prefs, setPrefs] = useState<import("@/lib/user-preferences").ReaderPreferences | null>(null);
   const [speakingIndex, setSpeakingIndex] = useState<number | null>(null);
@@ -149,6 +149,15 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
   const pendingScrollBlock = useRef<number | null>(null);
   const restoredRef = useRef(false);
   const page = pages[Math.min(pageIndex, pages.length - 1)];
+  const getReadingPassage = useCallback(() => {
+    const scroller = scrollRef.current;
+    const top = (scroller?.getBoundingClientRect().top ?? 0) + 80;
+    const visible = [...(scroller?.querySelectorAll<HTMLElement>("[id^=block-]") ?? [])].find(el => el.getBoundingClientRect().bottom > top);
+    const start = visible ? Number(visible.id.slice(6)) : page.start;
+    let excerpt = "";
+    for (let index = start; index < units.length && excerpt.length < 3000; index++) excerpt += (excerpt ? "\n" : "") + units[index].text;
+    return excerpt.slice(0, 3000);
+  }, [page.start, units]);
 
   // Penanda idiom (Fase 14f): satu panggilan /api/detect-idioms per halaman (bukan per paragraf), hasil di-cache per halaman.
   // Daftar idiom per blok dikirim sebagai prop ke ReaderBlock (memo) sehingga blok lain tidak ikut di-render ulang.
@@ -566,6 +575,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
         // Ctrl + 1: Toggle AI Companion
         if (e.ctrlKey && e.key === "1") {
           e.preventDefault();
+          setKalaMounted(true);
           setShowCompanion(prev => !prev);
         }
       };
@@ -1001,14 +1011,12 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
             )}
           </div>
           <button 
-            onClick={() => setShowCompanion(true)} 
+            onClick={() => { setKalaMounted(true); setShowCompanion(true); }}
             className="shrink-0 min-h-[44px] px-4 py-2 bg-brand-solid hover:bg-brand-hover text-on-brand rounded-full font-medium flex items-center gap-2 text-sm"
           >
             <MessageSquareQuote className="w-4 h-4" />
-            <span className="hidden md:inline">Tanya soal bacaan</span>
-            <span className="md:hidden">Tanya</span>
+            <span>Tanya Kala</span>
           </button>
-          <Link href={`/lingowise?konteks=${encodeURIComponent(`teks:${textId}`)}`} className="min-h-11 inline-flex items-center px-3 text-sm text-brand-ink underline shrink-0">Tanya Kala</Link>
         </div>
 
         {pages.length > 1 && (
@@ -1407,15 +1415,8 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
         </div>
       )}
 
-      {/* Pop-up Area for Reading Companion */}
-      {showCompanion && (
-        <ReadingCompanionSidebar
-          title={title}
-          author={author}
-          content={content || blocks?.map(b => b.text).join("\n") || ""}
-          onClose={() => setShowCompanion(false)}
-        />
-      )}
+      {/* Reader chat shares Kala history and stays mounted while closed. */}
+      {kalaMounted && <ReaderKalaPanel key={textId} textId={textId} title={title} open={showCompanion} getPassage={getReadingPassage} onClose={() => setShowCompanion(false)} />}
 
       {/* Tongkat Ajaib (Inspect Mode): bisa digeser, menempel ke tepi; disembunyikan saat panel Word Lookup terbuka */}
       <MagicWandButton

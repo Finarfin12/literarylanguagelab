@@ -6,6 +6,10 @@ import { validateDetailInput } from "@/lib/morphosyntax/validation";
 import { MORPHOSYNTAX_VERSION } from "@/lib/morphosyntax/contracts";
 import { validLegacyAnalysis } from "@/lib/morphosyntax/legacy";
 
+import { detailError } from "@/lib/morphosyntax/errors";
+
+export const maxDuration = 30;
+
 const SYSTEM_PROMPT = `You are an expert linguistics parser. 
 You will be provided with a long, complex English sentence.
 Your task is to parse the grammatical anatomy of this sentence into a strictly formatted JSON object.
@@ -71,8 +75,9 @@ export async function POST(req: Request) {
       try {
         const analysis = await detailAnalysis(user.id, input.text, input.language, req.signal);
         return NextResponse.json(analysis, { headers: { "Cache-Control": "private, no-store" } });
-      } catch {
-        return NextResponse.json({ error: "Analisis detail belum tersedia. Coba kembali secara manual." }, { status: 502 });
+      } catch (error) {
+        const mapped = detailError(error);
+        return NextResponse.json({ error: mapped.error, code: mapped.code, retryable: mapped.retryable }, { status: mapped.status, headers: { "Cache-Control": "private, no-store" } });
       }
     }
 

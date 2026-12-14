@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.5.36] - 2026-12-14 - Reader Kala and compact analysis
+
+- Unified the reader question entry into one in-place Kala panel with shared history, Indonesian reading prompts and bounded authorized passage context.
+- Preserved the current chat across panel close/minimize, keyboard shortcuts and full Kala page behavior; removed the unused companion endpoint and feature catalog entry.
+- Added deterministic surface-to-offset expansion with unchanged strict morphosyntax validation and GPT-OSS-only low reasoning effort.
+- Distinguished incomplete/oversized analysis, provider rate limits and transient failures; non-retryable failures suggest a shorter selection.
+- Kept legacy parsing, the 4,096-token ceiling, model routing, database schema and existing lesson history unchanged.
+
+
 ## [0.5.35] - 2026-12-14 - All lesson practice activated
 
 - Published 147 additive lesson revisions and 441 private keys in 15 bounded batches, enabling practice across all 150 published lessons.
