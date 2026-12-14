@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-kata-kalimat-inggris-4-pasif-pertanyaan-relatif-dan-pembelahan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Pasif, pertanyaan, klausa relatif, dan pembelahan",
+      "text": "Kamu menelaah cara penulis menyorot informasi tertentu. Bedakan fokus cleft dari pengisi there/it agar terjemahan tidak menambah lokasi atau pelaku."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "pola-dasar-yang-ditata-ulang"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "struktur-informasi-lama-dan-baru"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "pasif"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "pertanyaan"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "klausa-relatif"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "pembelahan-cleft"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "ekstraposisi-dan-there"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

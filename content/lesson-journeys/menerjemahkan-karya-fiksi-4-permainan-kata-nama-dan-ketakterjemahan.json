@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menerjemahkan-karya-fiksi-4-permainan-kata-nama-dan-ketakterjemahan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Permainan kata, nama bermakna, dan ketakterjemahan",
+      "text": "Kamu menerjemahkan cerita anak dengan nama bermakna dan permainan bahasa. Cari fungsi humor dan karakter, lalu pilih strategi yang sesuai pembaca."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "ketika-bahasa-bermain-dengan-dirinya-sendiri"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "jenis-permainan-kata"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "empat-strategi-utama"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "nama-tokoh-dan-tempat"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "ketakterjemahan-batas-dan-sikap"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "kapan-menyertakan-catatan-penerjemah"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

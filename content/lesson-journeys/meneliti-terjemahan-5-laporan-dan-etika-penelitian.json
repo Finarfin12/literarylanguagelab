@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "meneliti-terjemahan-5-laporan-dan-etika-penelitian",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Laporan penelitian dan etika",
+      "text": "Kamu menyusun laporan studi kecil yang melibatkan tanggapan pembaca. Jelaskan cara kerja dan lindungi peserta, lalu laporkan hasil yang tidak sesuai dugaan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "penelitian-belum-selesai-sebelum-dilaporkan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "struktur-laporan"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "menulis-dengan-klaim-yang-setara-bukti"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "sitasi-dan-daftar-pustaka"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "etika-penelitian"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "mini-proyek"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

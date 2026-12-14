@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "terjemahan-domain-khusus-5-alur-kerja-dan-pengendalian-mutu",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Alur kerja dan pengendalian mutu di domain khusus",
+      "text": "Kamu menyiapkan serah-terima latihan dokumen bidang. Cocokkan glosarium, angka, rujukan, dan daftar ketidakpastian sebelum menyatakan pekerjaan lengkap."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dari-prinsip-ke-prosedur"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "alur-kerja-enam-tahap"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "glosarium-bilingual-yang-berguna"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "daftar-periksa-mutu-domain-khusus"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kapan-perlu-langkah-tambahan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "menangani-ketidakpastian"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "kerahasiaan-dan-penyimpanan"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

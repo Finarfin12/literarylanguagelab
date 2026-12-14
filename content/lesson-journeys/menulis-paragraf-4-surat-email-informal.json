@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menulis-paragraf-4-surat-email-informal",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Surat dan email informal kepada teman",
+      "text": "Kamu menulis pesan kepada teman yang sudah akrab. Sampaikan kabar dan undangan dalam paragraf yang jelas, dengan nada hangat tanpa membuat pesan sungguhan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "menulis-kepada-teman"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "bagian-bagian-pesan-informal"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "register-santai-yang-masih-sopan"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "contoh-pesan-informal"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "contoh-kedua-pesan-undangan-dan-ucapan-terima-kasih"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "menjaga-alur"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "kesalahan-yang-umum"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

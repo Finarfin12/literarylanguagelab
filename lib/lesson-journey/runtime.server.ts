@@ -1,9 +1,9 @@
-﻿import "server-only";
+import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import type { JourneyRepository } from "./repository.server";
 import { createJourneyService } from "./service.server.ts";
 import { postgresJourneyRepository } from "./postgres-repository.server.ts";
-import { loadPilotPresentation, loadPilotRevision } from "./catalog.server.ts";
+import { loadJourneyPresentation, loadJourneyRevision } from "./catalog.server.ts";
 import type { JourneyPresentation } from "./contracts";
 
 // No credentials, missing migration, unpublished/retired seed, or unavailable RPC => complete reading.
@@ -26,7 +26,7 @@ export function productionJourneyService(): ReturnType<typeof createJourneyServi
 }
 /** Kesiapan SSR tidak memulai sesi; seluruh operasi tulis memerlukan aksi POST. */
 export async function enabledJourneyForLesson(lesson: string, body: string, userId?:string, flagOn=true): Promise<JourneyPresentation | null> {
-  const presentation=loadPilotPresentation(lesson,body), expected=presentation?loadPilotRevision(lesson,presentation.config.revision,body):null;
+  const presentation=loadJourneyPresentation(lesson,body), expected=presentation?loadJourneyRevision(lesson,presentation.config.revision,body):null;
   const url=process.env.NEXT_PUBLIC_SUPABASE_URL, key=process.env.SUPABASE_SERVICE_ROLE_KEY;
   if(!presentation || !expected || !userId || !flagOn || !url || !key) return null;
   const started=Date.now(), controller=new AbortController();

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "analisis-sastra-5-lensa-kritis-dasar",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Lensa kritis dasar untuk membaca sastra",
+      "text": "Kamu memilih lensa untuk cerita tentang kerja, keluarga, dan akses pendidikan. Mulai dari pertanyaan yang cocok, lalu kembali ke bukti teks."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "satu-teks-banyak-cara-membaca"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "lensa-yang-paling-sering-dipakai"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "cara-menerapkan-satu-lensa"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "menulis-dengan-lensa"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kesalahan-umum"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "terjemahan-domain-khusus-2-terjemahan-hukum",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Terjemahan hukum: sistem, istilah, dan kata modal",
+      "text": "Kamu membaca kontrak latihan fiktif untuk mengamati bahasa, bukan menafsirkan hak nyata. Periksa fungsi modal dan perbedaan sistem sebelum memilih istilah."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "hukum-terikat-sistem"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "strategi-untuk-istilah-tanpa-padanan"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kata-modal-ketepatan-kewajiban"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "frasa-baku-kontrak"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "frasa-latin"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "struktur-dan-format"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

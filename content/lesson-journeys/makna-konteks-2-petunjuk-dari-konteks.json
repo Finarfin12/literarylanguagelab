@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "makna-konteks-2-petunjuk-dari-konteks",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Menebak arti kata baru dari petunjuk di sekitarnya",
+      "text": "Kamu membaca teks pengetahuan dengan kata baru. Cari definisi, contoh, atau kontras di sekitarnya dan tentukan kapan tebakan masih perlu diperiksa."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "penulis-sering-memberi-petunjuk-tanpa-kita-sadari"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "lima-jenis-petunjuk"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "urutan-langkah-menebak"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kapan-petunjuk-tidak-cukup"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

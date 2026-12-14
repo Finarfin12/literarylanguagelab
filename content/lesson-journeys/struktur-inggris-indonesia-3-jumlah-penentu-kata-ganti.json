@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-inggris-indonesia-3-jumlah-penentu-kata-ganti",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Jumlah, penentu, dan kata ganti",
+      "text": "Kamu menerjemahkan undangan kelompok. Periksa jumlah dan siapa yang tercakup oleh we sebelum memilih kami atau kita."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "hal-hal-kecil-yang-menentukan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "jumlah-jamak-yang-wajib-dan-jamak-yang-opsional"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "artikel-dan-penentu"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "kata-ganti"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "subjek-yang-dilesapkan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

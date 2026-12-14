@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "bahasa-indonesia-penerjemah-2-afiksasi",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Afiksasi: memilih imbuhan yang tepat",
+      "text": "Kamu meninjau laporan kebun sekolah. Pilih imbuhan menurut benda yang dikenai tindakan dan makna yang hendak disampaikan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "imbuhan-membawa-makna-bukan-hiasan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "jenis-afiks"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "awalan-men-dan-peluluhan-bunyi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "ber-dan-ter"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kan-dan-i"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "imbuhan-sebagai-alat-menerjemahkan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

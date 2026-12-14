@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "pemikiran-teori-kritis-3-pembaca-dekonstruksi-dan-pengarang",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Pembaca, dekonstruksi, dan kematian pengarang",
+      "text": "Kamu membandingkan dua pembacaan atas teks ambigu. Pertimbangkan peran pembaca dan ketegangan internal tanpa menjadikan semua tafsir kebal bukti."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "pergeseran-ke-pembaca"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "teori-resepsi-dan-tanggapan-pembaca"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "hermeneutika-modern"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "pascastrukturalisme-dan-dekonstruksi"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kematian-pengarang"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "bagi-penerjemah-menafsir-selalu-terjadi"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

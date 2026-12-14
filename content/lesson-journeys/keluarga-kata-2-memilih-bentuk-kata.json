@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "keluarga-kata-2-memilih-bentuk-kata",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Memilih bentuk kata yang tepat di dalam kalimat",
+      "text": "Kamu menyiapkan laporan pendek kegiatan kelas. Baca kata di sekitar celah untuk menentukan kelas kata, lalu periksa bentuk gramatikal akhirnya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "kalimat-meminta-kelas-kata-tertentu"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "empat-tempat-dan-kelas-katanya"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "akhiran-sebagai-petunjuk-kelas"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "langkah-memilih-bentuk"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "bentuk-verb-juga-bagian-dari-memilih-bentuk"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "kesalahan-yang-umum"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

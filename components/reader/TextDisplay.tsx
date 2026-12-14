@@ -8,6 +8,8 @@ import Link from "next/link";
 import { useState, useRef, useEffect, useEffectEvent, useMemo, useCallback } from "react";
 import { MessageSquareQuote, Clock, Keyboard, BrainCircuit, Loader2, CheckCircle2, XCircle, BookOpen, Mic, Square, Headphones, Wand2, X, ChevronLeft, ChevronRight, Volume2 } from "lucide-react";
 import WordLookupSidebar from "./WordLookupSidebar";
+import { sentenceAtSelection, prefersSentenceToolbar } from "@/lib/morphosyntax/offsets";
+import type { SelectedWord } from "@/lib/morphosyntax/contracts";
 import ResponsivePanel from "@/components/ui/ResponsivePanel";
 import ReadingCompanionSidebar from "./ReadingCompanionSidebar";
 import { createClient } from "@/utils/supabase/client";
@@ -76,6 +78,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
   const [selectedWord, setSelectedWord] = useState<string | null>(null);
   const [contextSentence, setContextSentence] = useState<string | null>(null);
   const [positionOffset, setPositionOffset] = useState<number | null>(null);
+  const [analysisContext, setAnalysisContext] = useState<{ source: string; selected: SelectedWord } | null>(null);
   const [activeSidebar, setActiveSidebar] = useState<"lookup" | null>(null);
   const closeLookup = useCallback(() => {
     setActiveSidebar(null);
@@ -408,17 +411,29 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
     return () => { window.clearTimeout(show); window.clearTimeout(hide); };
   }, []);
   // Satu pintu untuk membuka panel: ketuk kata (T1), seleksi frasa (T3), semuanya lewat openLookup.
-  const lookupRef = useRef<{ word: string | null; open: boolean }>({ word: null, open: false });
+  const lookupRef = useRef<{ word: string | null; open: boolean; occurrence: string }>({ word: null, open: false, occurrence: "" });
   useEffect(() => {
-    lookupRef.current = { word: selectedWord, open: activeSidebar === "lookup" };
+    lookupRef.current = { ...lookupRef.current, word: selectedWord, open: activeSidebar === "lookup" };
   }, [selectedWord, activeSidebar]);
 
-  const openLookup = useCallback((word: string, block: Element | null, fallbackContext: string) => {
+  const openLookup = useCallback((word: string, block: Element | null, fallbackContext: string, range?: Range) => {
     // Cegah panel ganda: kata yang sama yang sudah terbuka (ketuk lalu seleksi, atau klik ganda) tidak diproses ulang.
-    if (lookupRef.current.open && lookupRef.current.word?.toLowerCase() === word.toLowerCase()) return;
+    const sourceRoot = block?.querySelector("[data-syntax-source]") ?? block;
+    const source = sourceRoot?.textContent || fallbackContext;
+    let context: { source: string; selected: SelectedWord } | null = null;
+    if (range && sourceRoot?.contains(range.startContainer) && sourceRoot.contains(range.endContainer)) {
+      const prefix = range.cloneRange(); prefix.selectNodeContents(sourceRoot); prefix.setEnd(range.startContainer, range.startOffset);
+      const start = prefix.toString().length;
+      const surface = range.toString();
+      context = sentenceAtSelection(source, { start, end: start + surface.length, surface });
+    }
+    const occurrence = JSON.stringify([block?.getAttribute("data-block-idx"), context]);
+    if (lookupRef.current.open && lookupRef.current.word === word && lookupRef.current.occurrence === occurrence) return;
+    lookupRef.current.occurrence = occurrence;
     const idx = block ? parseInt(block.getAttribute("data-block-idx") || "-1") : -1;
     setSelectedWord(word);
-    setContextSentence(sentenceAround(block?.querySelector("[data-syntax-source]")?.textContent || block?.textContent || fallbackContext, word));
+    setAnalysisContext(context);
+    setContextSentence(context?.source.slice(0, 500) ?? sentenceAround(source, word));
     setPositionOffset(idx >= 0 ? idx : null);
     setActiveSidebar("lookup");
     setTapHint(false);
@@ -439,8 +454,9 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
       if (!rootRef.current?.contains(anchorEl)) return;
       const phrase = phraseFromSelection(selection.toString());
       if (!phrase) return;
+      if (onTextSelect && prefersSentenceToolbar(selection.toString())) return;
       const block = anchorEl.closest("[data-block-idx]");
-      openLookup(phrase, block, anchorEl.textContent || phrase);
+      openLookup(phrase, block, anchorEl.textContent || phrase, selection.getRangeAt(0));
     };
     const onChange = () => {
       if (timer) clearTimeout(timer);
@@ -451,7 +467,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
       document.removeEventListener("selectionchange", onChange);
       if (timer) clearTimeout(timer);
     };
-  }, [openLookup]);
+  }, [openLookup, onTextSelect]);
 
   // T1/T2/T5: ketuk sekali pada kata. Gerak > 10 px atau > 500 ms (gulir, tekan lama) bukan ketukan; elemen interaktif diabaikan;
   // Tongkat Ajaib aktif = ketukan untuk analisis kalimat (perilaku lama). Seleksi yang sedang ada ditangani jalur T3.
@@ -471,7 +487,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
       const hit = wordAtClientPoint(document, root, x, y);
       if (!hit) return;
       setLookupHighlight(hit.range);
-      openLookup(hit.word, hit.block, hit.word);
+      openLookup(hit.word, hit.block, hit.word, hit.range);
     },
     [openLookup]
   );
@@ -1103,6 +1119,7 @@ export default function TextDisplay({ textId, title, author, content, blocks, on
             author={author}
             textId={textId}
             positionOffset={positionOffset}
+            analysisContext={analysisContext}
             dictionaryPrefs={prefs?.dictionary}
             learningPrefs={prefs?.learning}
             units={units}

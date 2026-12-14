@@ -15,6 +15,8 @@ import {
   type BuildResult, type LensView,
 } from "@/lib/lens-state";
 import { lookupErrorMessage } from "@/lib/lens-safe";
+import MorphosyntaxPanel from "@/components/morphosyntax/MorphosyntaxPanel";
+import type { SelectedWord } from "@/lib/morphosyntax/contracts";
 
 const SemanticMapViewer = dynamic(() => import("./SemanticMapViewer"), { ssr: false, loading: () => <div className="h-[350px] flex items-center justify-center bg-foreground/5 rounded-2xl animate-pulse"><Loader2 className="w-6 h-6 animate-spin text-brand" /></div> });
 
@@ -23,6 +25,7 @@ interface WordLookupSidebarProps {
   contextSentence: string | null;
   textId: string;
   positionOffset?: number | null;
+  analysisContext?: { source: string; selected: SelectedWord } | null;
   title: string;
   author: string;
   dictionaryPrefs?: import("@/lib/user-preferences").ReaderPreferences["dictionary"];
@@ -58,8 +61,8 @@ const MAP_LEGEND = [
   { label: "Makna serupa", color: "#ef4444" },
 ];
 
-export default function WordLookupSidebar(props:WordLookupSidebarProps) {return <WordLookupView key={`${props.word}:${props.contextSentence}`} {...props}/>;}
-function WordLookupView({ word, contextSentence, textId, positionOffset, title, author, dictionaryPrefs, learningPrefs, units = [], pages = [], chapters = [], onJumpToQuote, onClose }: WordLookupSidebarProps) {
+export default function WordLookupSidebar(props:WordLookupSidebarProps) {return <WordLookupView key={JSON.stringify([props.textId,props.word,props.contextSentence,props.analysisContext])} {...props}/>;}
+function WordLookupView({ word, contextSentence, textId, positionOffset, analysisContext, title, author, dictionaryPrefs, learningPrefs, units = [], pages = [], chapters = [], onJumpToQuote, onClose }: WordLookupSidebarProps) {
   const [state, dispatch] = useReducer(lensReducer, initialLensState);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -344,6 +347,7 @@ function WordLookupView({ word, contextSentence, textId, positionOffset, title, 
         <div className="bg-card border border-border rounded-card p-4 mb-6">
           <p className="text-xs text-muted-foreground mb-2 uppercase tracking-wider font-bold">Konteks Kalimat</p>
           <p data-testid="lookup-context" className="text-sm italic text-foreground/80 leading-relaxed">&quot;{contextSentence}&quot;</p>
+          {analysisContext ? <MorphosyntaxPanel source={analysisContext.source} selected={analysisContext.selected} label={`Bentuk dan fungsi: ${word}`} /> : <p className="text-xs text-muted-foreground">Pilih satu kemunculan kata di bacaan untuk melihat fungsi tepatnya.</p>}
         </div>
 
         {activeRelevance.dim && (

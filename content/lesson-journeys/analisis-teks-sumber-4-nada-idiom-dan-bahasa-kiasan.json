@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "analisis-teks-sumber-4-nada-idiom-dan-bahasa-kiasan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Nada, sikap, idiom, dan bahasa kiasan",
+      "text": "Kamu menerjemahkan catatan relawan yang hangat tetapi sesekali ironis. Cari maksud dan nada sebelum memilih padanan ungkapan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "apa-yang-dikatakan-dan-bagaimana-dikatakan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tanda-tanda-nada"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "idiom"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "metafora-simile-dan-ironi"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menangani-penanda-budaya"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "mencatat-keputusan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

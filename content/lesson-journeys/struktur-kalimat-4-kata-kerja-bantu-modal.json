@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-kalimat-4-kata-kerja-bantu-modal",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Kata kerja bantu dan modal",
+      "text": "Kamu membaca aturan ruang dan permintaan bantuan. Bedakan larangan dari tidak wajib, lalu bentuk pertanyaan dengan modal yang tepat."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "apa-itu-kata-kerja-bantu"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "pertanyaan-ya-tidak"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "pertanyaan-dengan-kata-tanya"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "negatif"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kata-kerja-modal"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "perbedaan-penting-must-not-dan-do-not-have-to"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

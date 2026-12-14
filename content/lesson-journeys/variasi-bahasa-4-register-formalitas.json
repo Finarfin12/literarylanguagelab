@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "variasi-bahasa-4-register-formalitas",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Register dan tingkat formalitas",
+      "text": "Kamu mengubah pesan santai menjadi permintaan informasi resmi. Sesuaikan hubungan dan sarana, tetapi periksa bahwa isi tidak berubah."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "satu-orang-banyak-cara-berbicara"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tiga-penentu-register"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "tiga-tingkat-formalitas"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "mengubah-register"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "register-dalam-membaca-dan-menerjemahkan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

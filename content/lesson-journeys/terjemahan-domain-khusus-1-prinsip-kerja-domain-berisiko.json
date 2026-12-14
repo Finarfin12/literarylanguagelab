@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "terjemahan-domain-khusus-1-prinsip-kerja-domain-berisiko",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Prinsip kerja di domain berisiko tinggi",
+      "text": "Kamu menerima latihan teks bidang yang belum dikuasai. Nilai kebutuhan verifikasi dan batas kompetensi; contoh ini bukan dokumen untuk keputusan nyata."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "ketika-kesalahan-punya-harga"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "apa-yang-khas-dari-teks-domain-khusus"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "menilai-risiko-dan-kompetensi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "riset-terminologi-aturan-tiga-sumber"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "ketelitian-konsistensi-dan-dokumentasi"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "kerahasiaan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "kapan-perlu-ahli-bidang"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

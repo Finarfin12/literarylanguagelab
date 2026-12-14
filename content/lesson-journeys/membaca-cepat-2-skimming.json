@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "membaca-cepat-2-skimming",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Skimming: menangkap gambaran umum secara cepat",
+      "text": "Kamu menyeleksi artikel untuk tugas sebelum membacanya mendalam. Gunakan struktur teks untuk menilai topik dan relevansi, lalu cek rincian jika artikel dipilih."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "apa-itu-skimming"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "lima-langkah-skimming"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "contoh-men-skim-sebuah-artikel"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "tidak-semua-teks-cocok-di-skim"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kesalahan-yang-sering-terjadi"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

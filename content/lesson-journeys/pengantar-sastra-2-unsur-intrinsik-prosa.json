@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "pengantar-sastra-2-unsur-intrinsik-prosa",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Unsur intrinsik prosa: tokoh, latar, alur, sudut pandang, tema",
+      "text": "Kamu membaca cerita tentang seseorang yang terus membagikan makanan tanpa disebut baik oleh narator. Gunakan tindakan dan akses narator sebagai bukti."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "unsur-unsur-yang-membangun-cerita-dari-dalam"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tokoh"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "latar"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "alur"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "sudut-pandang"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "tema"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

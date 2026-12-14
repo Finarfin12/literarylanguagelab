@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "keluarga-kata-4-kolokasi-lanjutan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Kolokasi lanjutan dan kesalahan yang paling umum",
+      "text": "Kamu menyunting laporan cuaca dan kegiatan. Jangan mengganti kata dengan sinonim hanya karena arti dasarnya mirip; periksa pasangan dan ragamnya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "sinonim-tidak-selalu-bisa-bertukar"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "kolokasi-adjective-noun-yang-berguna"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kolokasi-adverb-adjective"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "kesalahan-yang-paling-umum"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kolokasi-dan-register"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "cara-memeriksa-kolokasi"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

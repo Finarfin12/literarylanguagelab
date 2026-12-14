@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "makna-dan-nuansa-2-relasi-makna-dan-medan-makna",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Relasi makna dan medan makna",
+      "text": "Kamu menyusun glosarium tentang tanaman dan peralatan. Bedakan jenis, bagian, dan tingkat kekhususan agar terjemahan tidak menambah informasi."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "kata-hidup-dalam-jaringan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "sinonim-mirip-tidak-sama"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "antonim-berlawanan-dengan-tiga-cara"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "hiponimi-hipernimi-dan-meronimi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "medan-makna"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "analisis-komponen"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { IconButton } from "@/components/ui/Tip";
 
 
 import Markdown from "@/components/ui/Markdown";
+import MorphosyntaxPanel from "@/components/morphosyntax/MorphosyntaxPanel";
 import { useState, useEffect } from "react";
 import { CheckCircle, XCircle, AlertTriangle, Loader2, Mic, MicOff, Sparkles, ArrowRight, Lightbulb, Copy, Check, BarChart3, Brain, Play } from "lucide-react";
 import { useSpeechToText } from "@/hooks/useSpeechToText";
@@ -66,6 +67,7 @@ export default function GrammarClinicPage() {
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<GrammarResult | null>(null);
+  const [analyzedOriginal, setAnalyzedOriginal] = useState("");
   const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -122,7 +124,8 @@ export default function GrammarClinicPage() {
   });
 
   const handleAnalyze = async () => {
-    const input = text.trim();
+    const original = text;
+    const input = original.trim();
     if (!input) {
       Swal.fire({ title: "Perhatian", text: "Masukkan teks bahasa Inggris terlebih dahulu!", icon: "warning", confirmButtonColor: "#2fa16b" });
       return;
@@ -141,6 +144,7 @@ export default function GrammarClinicPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Gagal menganalisis");
       setResult(data);
+      setAnalyzedOriginal(original);
       // Refresh stats after analysis
       setStatsLoading(true);fetchStats();
     } catch (caught) {
@@ -202,6 +206,7 @@ export default function GrammarClinicPage() {
         <p className="text-muted-foreground mt-2 text-base sm:text-lg">Tempel teks bahasa Inggris Anda (email, pesan, esai) dan AI akan mengoreksi grammar beserta penjelasan dalam bahasa Indonesia.</p>
       </div>
 
+      {result && <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2"><MorphosyntaxPanel source={analyzedOriginal} label="Detail teks asli" caution={result.corrections.length > 0} /><MorphosyntaxPanel source={result.corrected_text} label="Detail hasil koreksi" /></div>}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Input Panel */}
         <div className="bg-card border border-border rounded-card p-6 relative overflow-hidden">

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "kalimat-panjang-5-membedah-dan-menata",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Membedah dan menata kalimat panjang",
+      "text": "Kamu menerjemahkan laporan kegiatan yang memiliki sisipan panjang. Cari inti dahulu, kemudian kembalikan setiap keterangan tanpa mengganti hubungan maknanya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dari-satuan-ke-keseluruhan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "enam-langkah-membedah"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kalimat-bersarang-dan-keterangan-bertumpuk"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "kapan-memecah-kapan-menggabung"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menerjemahkan-kalimat-panjang"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

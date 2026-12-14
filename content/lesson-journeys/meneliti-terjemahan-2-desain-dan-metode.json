@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "meneliti-terjemahan-2-desain-dan-metode",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Desain dan metode penelitian penerjemahan",
+      "text": "Kamu memilih metode untuk meneliti alasan keputusan penerjemah. Cocokkan pertanyaan dengan data dan siapkan kategori yang dapat diterapkan konsisten."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "desain-mengikuti-pertanyaan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "kualitatif-kuantitatif-dan-campuran"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "metode-utama"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "sampel-dan-data"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kategori-dan-buku-kode"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "protokol-pengumpulan-data"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

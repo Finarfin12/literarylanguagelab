@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "morfologi-sintaksis-indonesia-2-proses-pembentukan-kata",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Proses pembentukan kata: afiksasi, reduplikasi, pemajemukan",
+      "text": "Kamu menyusun catatan pembentukan kata dari teks kelas. Pisahkan afiksasi, pengulangan, dan gabungan dasar agar tidak semua bentuk dianggap jamak."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "empat-cara-membentuk-kata"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "afiksasi"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "reduplikasi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "pemajemukan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "singkatan-dan-akronim"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

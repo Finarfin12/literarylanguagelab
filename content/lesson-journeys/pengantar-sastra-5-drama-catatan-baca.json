@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "pengantar-sastra-5-drama-catatan-baca",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Membaca drama dan menyusun catatan baca sastra",
+      "text": "Kamu menyiapkan catatan diskusi adegan dua tokoh yang berhenti berbicara setelah pertanyaan penting. Gunakan dialog dan arahan panggung sebagai bukti."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "drama-ditulis-untuk-didengar-dan-ditonton"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "struktur-dramatis"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "membaca-dialog"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "membaca-dengan-suara-dan-bermain-peran"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "catatan-baca-yang-sistematis"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

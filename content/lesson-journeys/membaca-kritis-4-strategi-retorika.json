@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "membaca-kritis-4-strategi-retorika",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Strategi retorika: ethos, pathos, logos, dan perangkat bahasa",
+      "text": "Kamu membandingkan dua ajakan relawan. Kenali daya bujuk, lalu periksa apakah cerita, kredibilitas, dan angka benar-benar mendukung klaim."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "bukan-hanya-apa-tetapi-bagaimana"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tiga-daya-bujuk"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "perangkat-retoris"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "persuasi-dan-manipulasi"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

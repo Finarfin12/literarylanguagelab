@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menerjemahkan-karya-fiksi-5-proyek-terjemahan-fiksi",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Proyek terjemahan fiksi pendek",
+      "text": "Kamu menyiapkan proyek cerita pendek. Pisahkan lembar gaya, draf, revisi, dan catatan keputusan agar pilihan kreatif dapat dibaca serta ditinjau."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dari-latihan-ke-proyek"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tahap-1-memilih-teks"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "tahap-2-membaca-dan-menyusun-pendekatan"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "tahap-3-draf-pertama"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "tahap-4-jeda-dan-revisi"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "tahap-5-membaca-keras-dan-meminta-tanggapan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "tahap-6-catatan-penerjemah-dan-laporan-keputusan"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "menilai-hasil-dengan-rubrik"
+    },
+    {
+      "id": "read-9",
+      "kind": "reading",
+      "anchor": "pelajaran-dari-proyek"
+    },
+    {
+      "id": "read-10",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

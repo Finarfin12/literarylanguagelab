@@ -23,7 +23,7 @@ import { resolveItem } from "@/lib/rooms";
 import { MENU_GROUPS } from "@/lib/menu-config";
 import LessonJourney from "@/components/study/LessonJourney";
 import { enabledJourneyForLesson } from "@/lib/lesson-journey/runtime.server";
-import { isPilotLesson } from "@/lib/lesson-journey/catalog.server";
+import { isJourneyLesson } from "@/lib/lesson-journey/catalog.server";
 import { getFeatureFlagStatus } from "@/lib/ai/flags";
 
 export const dynamic = "force-dynamic";
@@ -45,7 +45,7 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
     );
   }
   if (!lesson || lesson.subject_slug !== subjectSlug) notFound();
-  if (!access.visible && !isPilotLesson(lesson.slug)) {
+  if (!access.visible && !isJourneyLesson(lesson.slug)) {
     return (
       <AnimatedPage className="mx-auto w-full max-w-[960px] px-4 md:px-6 pt-6 pb-24">
         <Card><EmptyState title="Segera hadir" description="Modul Belajar sedang disiapkan." /></Card>
@@ -66,8 +66,8 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
   const previewOnly = access.isAdmin && lesson.status === "draft";
   // v6 A4: markup konten (Istilah, Diagram bertahap, Kenapa ini penting) dan waktu baca
   const parsed = parseLessonMarkup(lesson.body_md);
-  const pilotFlag = isPilotLesson(lesson.slug) ? await getFeatureFlagStatus({ fresh: true }) : null;
-  const journey = await enabledJourneyForLesson(lesson.slug, lesson.body_md, user?.id, pilotFlag?.readable === true && pilotFlag.flags.modul_belajar === true);
+  const journeyFlag = isJourneyLesson(lesson.slug) ? await getFeatureFlagStatus({ fresh: true }) : null;
+  const journey = await enabledJourneyForLesson(lesson.slug, lesson.body_md, user?.id, journeyFlag?.readable === true && journeyFlag.flags.modul_belajar === true);
   const fullReading = <article aria-label="Isi pelajaran" className="bg-background rounded-card">
     {parsed.blocks.map((b, i) => (b.type === "md" ? <LessonMarkdown key={i}>{b.text}</LessonMarkdown> : <StepDiagram key={i} steps={b.steps} />))}
   </article>;
@@ -85,8 +85,8 @@ export default async function LessonPage({ params }: { params: Promise<{ subject
 
       <header className="mt-1 mb-6">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-sm font-semibold text-muted-foreground">{code ? `${code} · ` : ""}Pelajaran {position} dari {total}</span>
-          <span className="text-xs font-semibold text-muted-foreground nums">· {parsed.minutes} menit baca</span>
+          <span className="text-sm font-semibold text-muted-foreground">{code ? `${code} Â· ` : ""}Pelajaran {position} dari {total}</span>
+          <span className="text-xs font-semibold text-muted-foreground nums">Â· {parsed.minutes} menit baca</span>
           {previewOnly && <Badge tone="muted">Draf (pratinjau admin)</Badge>}
         </div>
         <div className="flex items-center gap-3">

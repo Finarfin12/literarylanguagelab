@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "terjemahan-domain-khusus-3-terjemahan-kesehatan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Terjemahan kesehatan: istilah, satuan, dan pembaca",
+      "text": "Kamu meninjau teks edukasi kesehatan latihan untuk pembaca awam. Fokus pada kejelasan istilah dan pemeriksaan sumber, tanpa memberi diagnosis atau instruksi pengobatan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "batas-pelajaran-ini"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "dua-kelompok-pembaca"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "terminologi-akar-yunani-dan-latin"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "nama-obat-dan-merek"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "singkatan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "angka-satuan-dan-dosis"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "formulir-persetujuan-dan-edukasi-pasien"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "kehati-hatian-klaim-dan-kerahasiaan"
+    },
+    {
+      "id": "read-9",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "morfologi-sintaksis-indonesia-5-kalimat-kompleks-dan-perbandingan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Kalimat kompleks dan perbandingan dengan bahasa Inggris",
+      "text": "Kamu membandingkan klausa Indonesia dan Inggris. Jaga inti, bawahan, dan rujukan ketika menyusun ulang kalimat panjang."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dari-klausa-ke-kalimat-kompleks"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "jenis-kalimat-menurut-klausa"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "konjungsi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "klausa-relatif-dengan-yang"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "klausa-isi-dengan-bahwa"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "ambiguitas-struktural"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "perbandingan-praktis-untuk-terjemahan"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

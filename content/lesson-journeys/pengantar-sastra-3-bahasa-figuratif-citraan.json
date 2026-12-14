@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "pengantar-sastra-3-bahasa-figuratif-citraan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Bahasa figuratif dan citraan",
+      "text": "Kamu membaca kalimat orisinal tentang kota dan hujan. Kenali cara perbandingan bekerja lalu jelaskan efeknya dalam konteks."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "ketika-kata-berarti-lebih-dari-arti-harfiahnya"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "empat-jenis-yang-paling-sering-muncul"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "citraan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "simbol"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "klise-dan-kesegaran"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "memakai-bahasa-figuratif-saat-membaca"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

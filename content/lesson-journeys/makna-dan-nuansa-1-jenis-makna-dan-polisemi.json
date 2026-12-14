@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "makna-dan-nuansa-1-jenis-makna-dan-polisemi",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Jenis makna, polisemi, dan inti makna",
+      "text": "Kamu membaca kisah yang memakai light untuk benda bawaan dan pencahayaan. Pilih makna aktif tiap kemunculan, lalu periksa nilai rasanya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "makna-bukan-satu-hal"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "makna-leksikal-dan-kontekstual"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "denotasi-dan-konotasi"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "polisemi-dan-homonimi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "makna-inti-dan-makna-periferal"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "peta-makna"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

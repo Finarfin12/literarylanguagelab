@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menerjemahkan-teks-informatif-2-istilah-dan-kolokasi",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Istilah, kolokasi, dan idiom dalam teks informatif",
+      "text": "Kamu membangun glosarium untuk laporan bidang tertentu. Bandingkan konsep dan pasangan kata sebelum memilih padanan yang konsisten."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "istilah-bahasa-khusus-sebuah-bidang"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "mencari-padanan-istilah"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kolokasi-pasangan-kata-yang-lazim"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "glosarium-dan-memori-terjemahan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "idiom-dan-metafora-konvensional"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

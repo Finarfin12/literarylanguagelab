@@ -4,9 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.33, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.34, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
 
-## Interactive lesson pilot (0.5.33)
+## Interactive lessons and morphosyntax (0.5.34)
+
+Morphosyntax details add explicit word-form and constituency details to book lookup, sentence analysis, Sentence Architect and Grammar Clinic, plus reviewed examples in relevant lessons. It distinguishes word classes, phrase categories and grammatical functions. Irregular forms stay whole when a reliable surface segmentation is unavailable. Tree details open on request and include a text outline and available alternative readings. Generated analyses are labelled and are not guarantees of linguistic accuracy. The original reading text and the existing translation, highlight and grading flows remain available. See [the morphosyntax contract and verification boundaries](docs/v6/MORPHOSYNTAX_M1.md).
+
+The application registry covers all 150 published lessons across 30 subjects, with 450 server-private activity definitions. Production interactive practice remains limited to the three seeded pilot lessons; the other 147 lessons use complete reading until a separate seed release. It retains the three original pilot revisions and the complete reading material. Availability still requires a matching published server revision for each lesson; a missing or mismatched revision falls back to full reading. See [the expansion and staged seed plan](docs/v6/JOURNEY_ALL_E1.md) for the seed, verification and release boundaries.
 
 Three reviewed lessons add two inline activities and a final practice: subjects and verbs, collocations, and main ideas. Select **Start practice** to create or resume a private server session. Opening, refreshing or prefetching a lesson does not start practice. **Read in full** preserves the original material, sources, tasks and completion control.
 

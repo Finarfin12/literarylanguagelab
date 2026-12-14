@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "pemikiran-teori-kritis-2-formalisme-kritik-baru-dan-strukturalisme",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Formalisme, Kritik Baru, dan strukturalisme",
+      "text": "Kamu membaca cerita yang mulai dari akhir lalu kembali ke masa lalu. Pisahkan kejadian dari cara penyajiannya dan telusuri efek bentuk."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "teks-di-pusat"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "formalisme-rusia"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kritik-baru"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "strukturalisme"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "naratologi"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "menerapkan-pada-penerjemahan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

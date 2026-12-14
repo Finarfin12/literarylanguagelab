@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "cara-kerja-bahasa-5-bahasa-dalam-masyarakat-dan-perubahan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Bahasa dalam masyarakat: variasi, perubahan, dan pemerolehan",
+      "text": "Kamu meninjau dialog tokoh dari dua generasi. Catat fungsi variasi dan konteks sejarah, sambil membedakan kesesuaian ragam dari penilaian terhadap penuturnya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "bahasa-tidak-seragam"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "empat-sumber-variasi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "alih-kode-dan-campur-kode"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "bagaimana-bahasa-berubah"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "memperoleh-bahasa"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "implikasi-bagi-penerjemah-dan-pembelajar"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

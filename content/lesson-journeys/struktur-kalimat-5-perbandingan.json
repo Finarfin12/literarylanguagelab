@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-kalimat-5-perbandingan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Perbandingan: lebih, paling, dan sama",
+      "text": "Kamu membandingkan ukuran dua ruang dan memilih yang terbesar dalam satu kelompok. Perhatikan bentuk adjective serta cakupan pembanding."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "tiga-tingkat-perbandingan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "adjective-pendek-tambah-er-dan-est"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "adjective-panjang-more-dan-most"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "bentuk-tak-beraturan"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "pola-kalimat-perbandingan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "adverb"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "memperkuat-memperlemah-dan-semakin-semakin"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "menulis-paragraf-5-surat-email-formal",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Surat dan email formal: format, register, dan frasa tetap",
+      "text": "Kamu menyusun draf permintaan informasi kursus kepada lembaga. Nyatakan tujuan, pertanyaan, dan tindakan yang diharapkan dengan sopan; latihan ini tidak mengirim pesan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "kapan-memakai-gaya-formal"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "format-surat-formal"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "salam-pembuka-dan-penutup"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "frasa-tetap-yang-berguna"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menyusun-isi"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "mengubah-informal-menjadi-formal"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "kesalahan-yang-umum"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

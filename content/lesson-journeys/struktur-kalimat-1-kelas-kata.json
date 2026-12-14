@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-kalimat-1-kelas-kata",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Kelas kata: bahan penyusun kalimat",
+      "text": "Kamu membaca kalimat tentang relawan dan menandai peran kata. Kata yang sama dapat berbeda kelas ketika fungsi kalimatnya berubah."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "mengapa-perlu-mengenal-kelas-kata"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "kelas-kata-utama"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "mengenali-kelas-kata-lewat-tempatnya"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "contoh-membedah-sebuah-kalimat"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "kata-yang-sama-kelas-yang-berbeda"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "beberapa-perbedaan-penting-dengan-bahasa-indonesia"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

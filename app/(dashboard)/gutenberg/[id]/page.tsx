@@ -355,15 +355,15 @@ export default function GutenbergReaderPage({ params }: { params: Promise<{ id: 
               top: Math.max(10, selectionCoords.y - 50) 
             }}
           >
-            <IconButton onClick={addHighlight} className="p-2 hover:bg-muted text-warning-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" tip="Sorot">
+            <IconButton onClick={addHighlight} className="min-h-11 min-w-11 p-2 hover:bg-muted text-warning-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" tip="Sorot">
               <Highlighter className="w-4 h-4" /> <span className="hidden sm:inline">Sorot</span>
             </IconButton>
             <div className="w-px h-6 bg-border mx-1"></div>
-            <IconButton onClick={addBookmark} className="p-2 hover:bg-muted text-brand-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" tip="Simpan">
+            <IconButton onClick={addBookmark} className="min-h-11 min-w-11 p-2 hover:bg-muted text-brand-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" tip="Simpan">
               <BookmarkPlus className="w-4 h-4" /> <span className="hidden sm:inline">Tandai</span>
             </IconButton>
             <div className="w-px h-6 bg-border mx-1"></div>
-            <IconButton onClick={openAnalysis} className="p-2 hover:bg-muted text-brand-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" tip="Analisis">
+            <IconButton onClick={openAnalysis} className="min-h-11 min-w-11 p-2 hover:bg-muted text-brand-ink rounded-lg flex items-center gap-2 text-sm font-medium transition-colors" tip="Analisis">
               <ScanSearch className="w-4 h-4" /> <span className="hidden sm:inline">Analisis</span>
             </IconButton>
           </div>

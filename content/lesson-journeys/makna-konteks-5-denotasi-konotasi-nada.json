@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "makna-konteks-5-denotasi-konotasi-nada",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Denotasi, konotasi, dan nada",
+      "text": "Kamu membandingkan dua ulasan tentang tempat yang sama. Gunakan pilihan kata sebagai bukti sikap penulis, sambil memisahkan fakta tempat dari penilaiannya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dua-lapis-makna"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "contoh-kata-bermakna-dekat-dengan-konotasi-berbeda"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "nada-sikap-penulis-yang-terbawa-lewat-pilihan-kata"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "cara-membaca-nada"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

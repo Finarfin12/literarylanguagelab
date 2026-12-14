@@ -24,8 +24,8 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - Simplify pada ✨ Analisis mengikuti pilihan level meski mode baca mati. Cache per teks persis/level/versi menghindari panggilan AI berulang. Maksimal 2.000 karakter per permintaan; cache memerlukan migrasi 0035, sementara fallback tanpa migrasi tetap berfungsi.
 
 ## Pilot Modul Belajar (0.5.33)
-- Tiga pilot: subjek dan kata kerja, kolokasi, ide pokok. Mulai latihan membuat atau melanjutkan sesi hanya setelah tindakan pengguna; membuka halaman tidak membuat sesi. Baca lengkap mempertahankan materi dan sumber.
-- Jawaban pertama tersimpan di server, Lihat penjelasan dihitung berbantuan, Coba lagi tidak menulis hasil baru. Tidak otomatis mengubah CEFR, SRS, bukti kemampuan, atau penyelesaian pelajaran. Tanpa AI berbayar untuk alur inti. Jika pilot tidak tersedia, bacaan lengkap tetap muncul.
+- Pelajaran dengan konfigurasi latihan aktif menyediakan dua aktivitas sela dan satu praktik akhir. Mulai latihan membuat atau melanjutkan sesi hanya setelah tindakan pengguna; membuka halaman tidak membuat sesi. Baca lengkap mempertahankan materi dan sumber.
+- Jawaban pertama tersimpan di server, Lihat penjelasan dihitung berbantuan, Coba lagi tidak menulis hasil baru. Tidak otomatis mengubah CEFR, SRS, bukti kemampuan, atau penyelesaian pelajaran. Tanpa AI berbayar untuk alur inti. Jika konfigurasi latihan tidak tersedia, bacaan lengkap tetap muncul.
 
 ## Fitur Utama
 

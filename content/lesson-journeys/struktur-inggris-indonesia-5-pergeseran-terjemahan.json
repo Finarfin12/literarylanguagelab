@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-inggris-indonesia-5-pergeseran-terjemahan",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Pergeseran dalam terjemahan: transposisi, modulasi, dan penyesuaian",
+      "text": "Kamu menyusun ulang kalimat agar wajar di bahasa sasaran. Jelaskan perubahan kelas atau sudut pandang sambil memeriksa apakah ada makna yang bergeser."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "mengapa-penerjemah-menggeser-struktur"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "jenis-jenis-pergeseran"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kapan-pergeseran-perlu-wajar-atau-berlebihan"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

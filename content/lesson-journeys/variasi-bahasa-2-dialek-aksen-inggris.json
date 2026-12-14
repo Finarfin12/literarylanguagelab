@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "variasi-bahasa-2-dialek-aksen-inggris",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Dialek dan aksen bahasa Inggris di dunia",
+      "text": "Kamu menyiapkan naskah dengan acuan ejaan tertentu dan membaca kosakata lintaswilayah. Bedakan perbedaan konvensi dari kesalahan."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "bahasa-inggris-di-banyak-tempat"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "britania-dan-amerika"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "variasi-besar-lain"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "world-englishes"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "dialek-dalam-teks-sastra"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

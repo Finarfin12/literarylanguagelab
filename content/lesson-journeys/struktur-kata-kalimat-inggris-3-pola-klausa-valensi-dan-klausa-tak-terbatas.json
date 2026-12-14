@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-kata-kalimat-inggris-3-pola-klausa-valensi-dan-klausa-tak-terbatas",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Pola klausa, valensi, dan klausa tak terbatas",
+      "text": "Kamu membandingkan verba slept, gave, dan put. Periksa unsur yang diperlukan lalu temukan klausa nonfinit yang menambah lapis informasi."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "kata-kerja-menentukan-bentuk-klausa"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "tujuh-pola-dasar-klausa"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "valensi-dan-alternasi"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "klausa-terbatas-dan-tak-terbatas"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "menemukan-inti-kalimat-panjang"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

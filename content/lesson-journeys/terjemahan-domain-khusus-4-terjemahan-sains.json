@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "terjemahan-domain-khusus-4-terjemahan-sains",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Terjemahan sains: struktur, nomenklatur, satuan, dan klaim",
+      "text": "Kamu menerjemahkan laporan penelitian latihan. Bedakan temuan dari tafsir dan jaga simbol serta tingkat kepastian klaim."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "sains-menuntut-ketepatan-dan-kejujuran-klaim"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "struktur-imrad"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "nomenklatur-dan-singkatan"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "satuan-dan-angka"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "statistik-dan-kekuatan-klaim"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "istilah-baku-dan-sumber"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "sitasi-dan-daftar-pustaka"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

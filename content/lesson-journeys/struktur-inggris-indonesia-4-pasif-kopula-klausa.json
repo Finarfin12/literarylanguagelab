@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "struktur-inggris-indonesia-4-pasif-kopula-klausa",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Pasif, kopula, dan klausa relatif",
+      "text": "Kamu membandingkan predikat dan fokus kalimat dalam dua bahasa. Pertahankan pelaku yang penting tanpa memaksakan setiap be menjadi adalah."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "tiga-struktur-yang-tampak-sama-tetapi-bekerja-berbeda"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "pasif"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "kopula-to-be"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "klausa-relatif"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

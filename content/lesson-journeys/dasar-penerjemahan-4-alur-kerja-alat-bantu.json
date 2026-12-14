@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "dasar-penerjemahan-4-alur-kerja-alat-bantu",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Alur kerja menerjemahkan dan alat bantu",
+      "text": "Kamu menerima artikel singkat dengan istilah berulang dan tenggat jelas. Atur tahap kerja dan pakai alat bantu tanpa menyerahkan keputusan akhir kepadanya."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "menerjemahkan-adalah-proses"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "enam-tahap"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "alat-bantu-rujukan"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "memori-terjemahan-dan-glosarium-proyek"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "mesin-terjemahan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "etika-dan-kejujuran"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

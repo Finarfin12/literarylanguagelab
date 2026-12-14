@@ -1,9 +1,10 @@
-﻿import "server-only";
+import "server-only";
+import { JOURNEY_ACTIVITIES } from "./registry.server.ts";
 import { gradeAnswer, validateExerciseDraft } from "../exercises/grade.ts";
 import type { ActivityResult, JourneyConfig, JourneyOperation, JourneySummary, PublicJourneySession } from "./contracts";
 import type { AtomicJourneyRepository } from "./repository.server";
 import { JourneyFault, publicExercise, responseFor, validateJourneyRequest } from "./service.server.ts";
-import { PILOT_ACTIVITIES, canonicalArtifact, revisionKeyVersion, type PrivateActivity } from "./pilots.server.ts";
+import { canonicalArtifact, revisionKeyVersion, type PrivateActivity } from "./pilots.server.ts";
 
 export interface JourneyRpcTransport {
   /** Resolve only after COMMIT; reject ambiguous/failed commits. No silent retries. */
@@ -37,7 +38,7 @@ export function postgresJourneyRepository(transport:JourneyRpcTransport):AtomicJ
     try { return await transport.call(name,parameters) as T; } catch(error) { return rpcFault(error); }
   }
   function revision(row:ResumeRow, privateActivities?:PrivateActivity[]) {
-    const c=row.manifest, known=PILOT_ACTIVITIES[row.session.lesson_slug];
+    const c=row.manifest, known=JOURNEY_ACTIVITIES[row.session.lesson_slug];
     if (!known || c.lessonSlug!==row.session.lesson_slug || c.revision!==row.revision || c.schemaVersion!==1 ||
       row.session.key_version!==revisionKeyVersion(c,privateActivities??known) ||
       (privateActivities && row.session.key_version!==revisionKeyVersion(c,known))) {

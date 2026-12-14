@@ -5,6 +5,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { X, Languages, BookOpen, Search, GitMerge, Zap, Music } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import MorphosyntaxPanel from "@/components/morphosyntax/MorphosyntaxPanel";
 import { lookupErrorKind, lookupErrorMessage } from "@/lib/lens-safe";
 
 import { coverageLabel, type ReaderLevel } from "@/lib/simplify-rules";
@@ -130,6 +131,7 @@ function SentenceAnalysisView({ sentence, title, author, onClose, level }: Sente
 
       {/* Main Content Area */}
       <div className="flex-1 overflow-y-auto p-5">
+        <MorphosyntaxPanel source={sentence} label="Detail morfosintaksis kalimat" />
         {loading ? (
           <div className="flex flex-col items-center justify-center h-40 space-y-4 text-brand-ink">
             <div className="relative">
@@ -141,7 +143,7 @@ function SentenceAnalysisView({ sentence, title, author, onClose, level }: Sente
         ) : activeMode === "sentence-grammar" && result && typeof result === "object" ? (
           <div className="space-y-6">
             <h3 className="text-lg font-bold text-foreground flex items-center gap-2 mb-2">
-              <GitMerge className="w-5 h-5 text-brand-ink" /> Dependency Tree
+              <GitMerge className="w-5 h-5 text-brand-ink" /> Ringkasan klausa
             </h3>
             <div className="space-y-4">
               {(typeof result === "object" ? result?.tree : undefined)?.map((clause, idx: number) => (

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "meneliti-terjemahan-1-pertanyaan-dan-jenis-penelitian",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Pertanyaan dan jenis penelitian penerjemahan",
+      "text": "Kamu merancang penelitian kecil dari terjemahan cerita. Batasi fenomena dan jenis data agar pertanyaan dapat dijawab dalam waktu yang tersedia."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dari-praktik-ke-penelitian"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "bidang-penelitian-penerjemahan"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "jenis-tujuan-penelitian"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "pertanyaan-penelitian-yang-baik"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "dari-pertanyaan-ke-rencana"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "hipotesis-dan-sikap-ilmiah"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

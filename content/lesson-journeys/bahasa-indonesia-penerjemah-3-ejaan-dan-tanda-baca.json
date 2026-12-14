@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "bahasa-indonesia-penerjemah-3-ejaan-dan-tanda-baca",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Ejaan, huruf kapital, dan tanda baca",
+      "text": "Kamu memeriksa kartu petunjuk ruang baca. Bedakan kata depan dari imbuhan dan jangan memindahkan kebiasaan ejaan Inggris begitu saja."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "ejaan-adalah-janji-kepada-pembaca"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "huruf-kapital"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "huruf-miring"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "di-dan-di"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "tanda-baca-yang-berbeda-dari-bahasa-inggris"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "angka-dan-bilangan"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "unsur-serapan"
+    },
+    {
+      "id": "read-8",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}

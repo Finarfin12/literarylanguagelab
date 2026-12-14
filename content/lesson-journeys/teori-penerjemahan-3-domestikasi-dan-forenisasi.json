@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "lessonSlug": "teori-penerjemahan-3-domestikasi-dan-forenisasi",
+  "revision": "pilot-r1-20261212",
+  "steps": [
+    {
+      "id": "situasi",
+      "kind": "intro",
+      "title": "Domestikasi dan forenisasi",
+      "text": "Kamu menyiapkan cerita berlatar budaya lain. Bandingkan kebutuhan pembaca dengan pentingnya nama, makanan, dan perayaan bagi latar."
+    },
+    {
+      "id": "read-1",
+      "kind": "reading",
+      "anchor": "dua-arah-yang-berlawanan"
+    },
+    {
+      "id": "read-2",
+      "kind": "reading",
+      "anchor": "ketidaktampakan-penerjemah"
+    },
+    {
+      "id": "read-3",
+      "kind": "reading",
+      "anchor": "penerapan-pada-unsur-nyata"
+    },
+    {
+      "id": "check-1",
+      "kind": "activity",
+      "activityId": "checkpoint-1",
+      "title": "Cek pemahaman 1"
+    },
+    {
+      "id": "read-4",
+      "kind": "reading",
+      "anchor": "menimbang-dalam-praktik"
+    },
+    {
+      "id": "check-2",
+      "kind": "activity",
+      "activityId": "checkpoint-2",
+      "title": "Cek pemahaman 2"
+    },
+    {
+      "id": "read-5",
+      "kind": "reading",
+      "anchor": "cara-cara-menjaga-keseimbangan"
+    },
+    {
+      "id": "read-6",
+      "kind": "reading",
+      "anchor": "sikap-kritis"
+    },
+    {
+      "id": "read-7",
+      "kind": "reading",
+      "anchor": "contoh-dan-pembahasan"
+    },
+    {
+      "id": "check-3",
+      "kind": "activity",
+      "activityId": "checkpoint-3",
+      "title": "Praktik akhir"
+    }
+  ]
+}
