@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.35] - 2026-12-14 - All lesson practice activated
+
+- Published 147 additive lesson revisions and 441 private keys in 15 bounded batches, enabling practice across all 150 published lessons.
+- Preserved all 150 reading bodies, three pilot r2 revisions, retired history, existing learning records and feature flag. No schema or provider change.
+- Exact full-field readback passed for every new revision/key. Eight local PostgreSQL guard/recovery groups passed; production authenticated UI smoke remains untested.
+- Updated English/Indonesian documentation and help to distinguish activation evidence from untested signed-in flows.
+
 ## [0.5.34] - 2026-12-14 - Morphosyntax and staged lesson expansion
 
 - Shared, explicit word-form and constituency detail panels for book lookup, sentence analysis, Sentence Architect and Grammar Clinic.

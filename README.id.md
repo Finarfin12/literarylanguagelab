@@ -2,11 +2,11 @@
 
 Rincian morfosintaksis menambahkan rincian bentuk kata dan tree konstituen pada lookup buku, analisis kalimat, Sentence Architect, dan Grammar Clinic, serta contoh reviewed pada pelajaran yang relevan. Kelas kata, kategori frasa, dan fungsi gramatikal ditampilkan terpisah. Bentuk irregular tetap utuh bila pemenggalan permukaannya tidak dapat dipastikan. Detail dibuka lewat tombol, dengan outline teks dan alternatif tafsir bila tersedia. Hasil generated berlabel dan tidak menjamin ketepatan linguistik. Bacaan asli, terjemahan, highlight, dan alur penilaian lama tetap tersedia. [Kontrak dan batas verifikasi](docs/v6/MORPHOSYNTAX_M1.md).
 
-## Modul Belajar dan morfosintaksis (0.5.34)
+## Modul Belajar dan morfosintaksis (0.5.35)
 
-Registry aplikasi mencakup seluruh 150 pelajaran published dalam 30 modul, dengan 450 definisi aktivitas private di server. Latihan interaktif produksi tetap terbatas pada tiga pilot yang sudah memiliki seed; 147 pelajaran lainnya menyediakan bacaan lengkap sampai rilis seed terpisah. Tiga revisi pilot dan bacaan lengkap dipertahankan. Setiap pelajaran tetap memerlukan revisi server published dengan hash yang sesuai; bila tidak tersedia atau tidak cocok, Baca lengkap tetap muncul. Lihat [rencana perluasan dan seed bertahap](docs/v6/JOURNEY_ALL_E1.md) untuk batas seed, verifikasi, dan rilis.
+Seluruh 150 pelajaran published dalam 30 modul kini memiliki revisi server aktif yang cocok, dengan 450 definisi aktivitas private. Aktivasi additive menambah 147 pelajaran dan 441 kunci sambil mempertahankan tiga revisi pilot, riwayat retired, dan bacaan lengkap. Bila revisi tidak tersedia atau hash tidak cocok, Baca lengkap tetap muncul. Lihat [aktivasi, pemulihan, dan batas verifikasi](docs/v6/JOURNEY_ALL_E1.md).
 
-Tiga pelajaran reviewed, yaitu subjek dan kata kerja, kolokasi, serta ide pokok, menyediakan dua aktivitas sela dan satu praktik akhir. Tekan **Mulai latihan** untuk membuat atau melanjutkan sesi server. Membuka, memuat ulang, atau melakukan prefetch halaman tidak memulai sesi. **Baca lengkap** mempertahankan materi, sumber, tugas, dan tombol penyelesaian lama.
+Setiap pelajaran menyediakan dua aktivitas sela dan satu praktik akhir yang sesuai topik. Tekan **Mulai latihan** untuk membuat atau melanjutkan sesi server. Membuka, memuat ulang, atau melakukan prefetch halaman tidak memulai sesi. **Baca lengkap** mempertahankan materi, sumber, tugas, dan tombol penyelesaian lama.
 
 Manifest pilot aktif memakai revisi `pilot-r2-20261212`. Ekspor seed membedakan kolom text dari JSONB; recovery mempertahankan riwayat revisi retired, mengunci tabel, dan memeriksa seluruh field sebelum commit.
 
