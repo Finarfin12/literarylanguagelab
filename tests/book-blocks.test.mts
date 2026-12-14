@@ -113,7 +113,7 @@ test("O4 header pembaca: label Indonesia, tanpa 'Ask AI Companion' dan 'Est:'", 
   const td = read("components/reader/TextDisplay.tsx");
   assert.ok(!/Ask AI Companion|Est: /.test(td));
   assert.match(td, /formatReadingTime\(readingTimeMinutes\)/);
-  assert.match(td, /Tanya soal bacaan/);
+  assert.match(td, /Tanya Kala/);
   assert.ok(!/Ask AI Companion/.test(read("app/(dashboard)/help/page.tsx")));
 });
 

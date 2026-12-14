@@ -4,7 +4,13 @@
 
 [Visit the website](https://www.literarylanguagelab.my.id) · [Indonesian documentation](README.id.md)
 
-The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.35, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+The interface is intended for Indonesian speakers learning English. This README uses English names for its controls; the application displays Indonesian labels. Product documentation below covers version 0.5.36, including the word lens update, text at your level (0.5.6), the December 6, 2026 source audit update for the Basic Sentence Structure study module and the desktop room navigation update. Deployment-specific content and AI availability depend on administrator configuration.
+
+## Reader conversations and compact sentence analysis (0.5.36)
+
+The reader has one **Ask Kala** button that opens a compact chat panel without leaving the book. It uses the same conversation history as the full Kala page. Closing or minimizing the panel preserves the current conversation while the reader remains open. Ctrl+1 toggles the panel and Escape closes it. Authorized reading context includes the book title and up to 3,000 characters from the current reading position; the passage is treated as quoted data and is not stored in conversation context.
+
+Detailed analysis now asks the model for compact surfaces and a constituency tree. The server computes exact UTF-16 offsets and applies the existing strict validator. Low reasoning effort is passed only to GPT-OSS models. The 4,096-token ceiling and one-attempt limit remain in place. Incomplete output asks the reader to choose a shorter sentence, while temporary provider limits have a separate retry message. Legacy parsing and highlighting keep their existing contracts. No provider, model routing or database schema is changed.
 
 ## Interactive lessons and morphosyntax (0.5.35)
 

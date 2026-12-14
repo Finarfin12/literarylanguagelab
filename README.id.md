@@ -1,5 +1,12 @@
 # Literary Language Lab
 
+## Tanya Kala dan analisis kalimat ringkas (0.5.36)
+
+Reader kini mempunyai satu tombol **Tanya Kala** yang membuka panel di halaman buku dan memakai riwayat chat Kala. Menutup atau mengecilkan panel mempertahankan percakapan selama halaman terbuka. Ctrl+1 membuka/menutup panel dan Esc menutupnya. Konteks sah berisi judul dan maksimal 3.000 karakter dari posisi bacaan saat ini, termasuk Gutenberg. Kutipan diperlakukan sebagai data dan tidak disimpan dalam konteks percakapan.
+
+Analisis detail meminta surface dan tree ringkas, lalu server menghitung offset UTF-16 dengan validator ketat yang sama. Reasoning effort rendah hanya diteruskan ke model GPT-OSS. Batas 4.096 token dan satu percobaan tetap berlaku. Jawaban terpotong meminta pengguna memilih kalimat lebih pendek; batas penyedia sementara mempunyai pesan terpisah. Parser lama dan highlight tidak berubah. Tidak ada perubahan model, routing penyedia, atau skema database.
+
+
 Rincian morfosintaksis menambahkan rincian bentuk kata dan tree konstituen pada lookup buku, analisis kalimat, Sentence Architect, dan Grammar Clinic, serta contoh reviewed pada pelajaran yang relevan. Kelas kata, kategori frasa, dan fungsi gramatikal ditampilkan terpisah. Bentuk irregular tetap utuh bila pemenggalan permukaannya tidak dapat dipastikan. Detail dibuka lewat tombol, dengan outline teks dan alternatif tafsir bila tersedia. Hasil generated berlabel dan tidak menjamin ketepatan linguistik. Bacaan asli, terjemahan, highlight, dan alur penilaian lama tetap tersedia. [Kontrak dan batas verifikasi](docs/v6/MORPHOSYNTAX_M1.md).
 
 ## Modul Belajar dan morfosintaksis (0.5.35)

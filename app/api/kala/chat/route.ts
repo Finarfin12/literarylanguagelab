@@ -3,7 +3,7 @@ import { requireUser, type AuthContext } from "@/lib/auth";
 import { guardAIRoute } from "@/lib/ai/guard";
 import { runAI } from "@/lib/ai/run";
 import { featureListForAI } from "@/lib/feature-search";
-import { kalaHistory, kalaPrompt, kalaTitle, parseKalaContext, validateKalaMessages, type KalaContext } from "@/lib/kala-chat";
+import { kalaHistory, kalaPrompt, kalaPassage, kalaTitle, parseKalaContext, validateKalaMessages, type KalaContext } from "@/lib/kala-chat";
 import { loadLesson } from "@/lib/study-server";
 import { getStudyAccess } from "@/lib/study-access";
 
@@ -98,7 +98,8 @@ export async function POST(req: Request) {
       if (auth.body.context === undefined) context = await contextFor(auth, data.context?.key);
     }
     const { data: profile } = await auth.supabase.from("profiles").select("cefr_level").eq("id", auth.user.id).maybeSingle();
-    const result = await runAI("kala-chat", { messages: [{ role: "system", content: kalaPrompt(profile?.cefr_level || "A1", context, featureListForAI()) }, ...kalaHistory(messages)], max_tokens: 1500 }, { userId: auth.user.id });
+    const passage = kalaPassage(context, auth.body.passage);
+    const result = await runAI("kala-chat", { messages: [{ role: "system", content: kalaPrompt(profile?.cefr_level || "A1", context, featureListForAI(), passage) }, ...kalaHistory(messages)], max_tokens: 1500 }, { userId: auth.user.id });
     const reply = result.content?.trim().slice(0, 8000);
     if (!reply) return NextResponse.json({ error: "Kala belum mendapat jawaban. Coba lagi." }, { status: 502 });
     let sessionOnly = false;

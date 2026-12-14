@@ -33,7 +33,7 @@ Literary Language Lab adalah platform e-learning web yang membantu penutur bahas
 - Koleksi teks sastra untuk dibaca
 - Tambah teks via AI generator (tulis prompt, AI buatkan cerita) atau manual entry
 - OCR Lens: upload foto halaman buku, AI scan teksnya
-- Reader: baca teks dengan Word Lookup (klik kata untuk 11 lensa dalam 4 kelompok: Makna, Bunyi, Asal & budaya, Struktur; Kutipan di buku ini mencari kalimat nyata di buku yang sedang dibuka tanpa AI) dan Reading Companion (chat AI tentang teks)
+- Reader: baca teks dengan Word Lookup (klik kata untuk 11 lensa dalam 4 kelompok: Makna, Bunyi, Asal & budaya, Struktur; Kutipan di buku ini mencari kalimat nyata di buku yang sedang dibuka tanpa AI) dan Tanya Kala (chat AI tentang teks)
 - Pre-Reading Vocab Preview: belajar 8-12 kosa kata krusial via AI sebelum mulai membaca (bisa diaktifkan/matikan di Settings).
 - Listening Challenge: kuis pemahaman lisan via STT di akhir bab buku.
 
